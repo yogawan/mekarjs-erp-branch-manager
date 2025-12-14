@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Lora } from "next/font/google";
 import "./globals.css";
+import PageLoadingIndicator from "@/components/PageLoadingIndicator";
 
 const lora = Lora({
   variable: "--font-lora",
@@ -24,6 +25,7 @@ export default function RootLayout({
       <body
         className={`${lora.variable} antialiased`}
       >
+        <PageLoadingIndicator />
         {children}
       </body>
     </html>

@@ -1,40 +1,363 @@
+// @/app/page.tsx
+"use client";
+
 import LoginForm from "@/components/LoginForm";
 import Image from "next/image";
+import { motion, AnimatePresence } from "framer-motion";
+import { Sparkles, Eye, EyeOff, TrendingUp, TrendingDown } from "lucide-react";
+import { useState, useEffect } from "react";
 
 export default function LoginPage() {
-	return (
-		<div className="min-h-screen grid md:grid-cols-2">
-			{/* Left - Login Form */}
-			<div className="bg-background flex items-center justify-center px-4 py-8">
-				<div className="w-full max-w-md">
-					{/* Header */}
-					<div className="text-center mb-8">
-						<h1 className="text-3xl font-normal text-foreground mb-2">
-							MekarJS ERP
-						</h1>
-						<p className="text-gray-600">Branch Manager Portal</p>
-					</div>
+	const branches = [
+		{
+			name: "Cabang 1",
+			profit: 972512128,
+			dailyChange: 25000000,
+		},
+		{
+			name: "Cabang 2",
+			profit: 998128512,
+			dailyChange: -15000000,
+		},
+		{
+			name: "Cabang 3",
+			profit: 899512256,
+			dailyChange: 42000000,
+		},
+	];
 
-					<LoginForm />
+	const currencies = [
+		{ code: "SGD", flag: "🇸🇬", name: "Singapore Dollar" },
+		{ code: "IDR", flag: "🇮🇩", name: "Indonesian Rupiah" },
+		{ code: "MYR", flag: "🇲🇾", name: "Malaysian Ringgit" },
+		{ code: "USD", flag: "🇺🇸", name: "US Dollar" },
+	];
+
+	const [currentBranchIndex, setCurrentBranchIndex] = useState(0);
+	const [showProfit, setShowProfit] = useState(true);
+	const [selectedCurrency, setSelectedCurrency] = useState("SGD");
+	const [exchangeRates, setExchangeRates] = useState<Record<string, number>>({
+		IDR: 1,
+		SGD: 0.000086,
+		MYR: 0.00029,
+		USD: 0.000063,
+	});
+
+	useEffect(() => {
+		const interval = setInterval(() => {
+			setCurrentBranchIndex((prev) => (prev + 1) % branches.length);
+		}, 3000);
+
+		return () => clearInterval(interval);
+	}, []);
+
+	// Fetch exchange rates from Hexarate API
+	useEffect(() => {
+		const fetchExchangeRates = async () => {
+			try {
+				const response = await fetch(
+					"https://hexarate.paikama.co/api/rates/latest/IDR"
+				);
+				const data = await response.json();
+
+				if (data && data.data) {
+					setExchangeRates({
+						IDR: 1,
+						SGD: data.data.SGD || 0.000086,
+						MYR: data.data.MYR || 0.00029,
+						USD: data.data.USD || 0.000063,
+					});
+				}
+			} catch (error) {
+				console.error("Failed to fetch exchange rates:", error);
+			}
+		};
+
+		fetchExchangeRates();
+		// Refresh rates every 5 minutes
+		const rateInterval = setInterval(fetchExchangeRates, 300000);
+		return () => clearInterval(rateInterval);
+	}, []);
+
+	const currentBranch = branches[currentBranchIndex];
+	const isPositive = currentBranch.dailyChange >= 0;
+
+	const formatCurrency = (amount: number) => {
+		const convertedAmount = amount * (exchangeRates[selectedCurrency] || 1);
+
+		return new Intl.NumberFormat(
+			selectedCurrency === "IDR" ? "id-ID" : "en-US",
+			{
+				style: "currency",
+				currency: selectedCurrency,
+				minimumFractionDigits: 2,
+				maximumFractionDigits: 2,
+			}
+		).format(convertedAmount);
+	};
+
+	return (
+		<div className="min-h-screen grid md:grid-cols-2 overflow-hidden">
+			{/* Left - Login Form */}
+			<motion.div
+				initial={{ opacity: 0, x: -50 }}
+				animate={{ opacity: 1, x: 0 }}
+				transition={{ duration: 0.6, ease: "easeOut" }}
+				className="bg-background flex items-center justify-center px-4 py-8 relative"
+			>
+				{/* Animated Background Gradient */}
+				<motion.div
+					animate={{
+						background: [
+							"radial-gradient(circle at 20% 50%, rgba(255, 187, 0, 0.1) 0%, transparent 50%)",
+							"radial-gradient(circle at 80% 50%, rgba(255, 187, 0, 0.1) 0%, transparent 50%)",
+							"radial-gradient(circle at 20% 50%, rgba(255, 187, 0, 0.1) 0%, transparent 50%)",
+						],
+					}}
+					transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
+					className="absolute inset-0 pointer-events-none"
+				/>
+
+				<div className="w-full max-w-md relative z-10">
+					{/* Header */}
+					<motion.div
+						initial={{ opacity: 0, y: -20 }}
+						animate={{ opacity: 1, y: 0 }}
+						transition={{ duration: 0.6, delay: 0.2 }}
+						className="text-left mb-8"
+					>
+						{/* <motion.div
+							initial={{ scale: 0 }}
+							animate={{ scale: 1 }}
+							transition={{
+								duration: 0.5,
+								delay: 0.3,
+								type: "spring",
+								stiffness: 200,
+							}}
+							className="inline-flex items-center justify-center mb-4"
+						>
+							<div className="relative">
+								<motion.div
+									animate={{
+										rotate: [0, 360],
+									}}
+									transition={{
+										duration: 20,
+										repeat: Infinity,
+										ease: "linear",
+									}}
+									className="absolute inset-0 bg-gradient-to-r from-primary to-yellow-300 rounded-full blur-xl opacity-50"
+								/>
+								<div className="relative bg-primary p-4 rounded-2xl">
+									<Sparkles className="w-8 h-8 text-white" />
+								</div>
+							</div>
+						</motion.div> */}
+						<motion.p
+							initial={{ opacity: 0 }}
+							animate={{ opacity: 1 }}
+							transition={{ duration: 0.6, delay: 0.5 }}
+							className="text-gray-600 text-lg mb-3"
+						>
+							<i>MekarJS ERP System</i>
+						</motion.p>
+
+						<motion.h1
+							initial={{ opacity: 0 }}
+							animate={{ opacity: 1 }}
+							transition={{ duration: 0.6, delay: 0.4 }}
+							className="text-4xl font-medium text-foreground mb-1 bg-gradient-to-r from-gray-900 to-gray-600 bg-clip-text text-transparent"
+						>
+							Portal ERP Pengelola Cabang MekarJS - Stone Crusher & Mining
+						</motion.h1>
+					</motion.div>
+
+					<motion.div
+						initial={{ opacity: 0, y: 20 }}
+						animate={{ opacity: 1, y: 0 }}
+						transition={{ duration: 0.6, delay: 0.6 }}
+					>
+						<LoginForm />
+					</motion.div>
+
+					{/* Net Profit Display */}
+					<motion.div
+						initial={{ opacity: 0, y: 20 }}
+						animate={{ opacity: 1, y: 0 }}
+						transition={{ duration: 0.6, delay: 0.7 }}
+						className="mt-6 bg-gradient-to-br from-green-50 to-emerald-50 border border-green-200 rounded-2xl p-4"
+					>
+						<div className="flex items-center justify-between mb-2">
+							<div className="flex items-center gap-2">
+								<motion.div
+									key={currentBranchIndex}
+									animate={{
+										scale: [1, 1.2, 1],
+									}}
+									transition={{ duration: 0.5 }}
+								>
+									{isPositive ? (
+										<TrendingUp className="w-5 h-5 text-green-600" />
+									) : (
+										<TrendingDown className="w-5 h-5 text-red-600" />
+									)}
+								</motion.div>
+								<div>
+									<AnimatePresence mode="wait">
+										<motion.span
+											key={currentBranch.name}
+											initial={{ opacity: 0, y: -10 }}
+											animate={{ opacity: 1, y: 0 }}
+											exit={{ opacity: 0, y: 10 }}
+											transition={{ duration: 0.3 }}
+											className="text-sm font-bold text-gray-800 block"
+										>
+											{currentBranch.name}
+										</motion.span>
+									</AnimatePresence>
+									<span className="text-xs text-gray-600">
+										Net Profit Bulan Ini
+									</span>
+								</div>
+							</div>
+							<div className="flex items-center gap-2">
+								{/* Currency Selector */}
+								<select
+									value={selectedCurrency}
+									onChange={(e) => setSelectedCurrency(e.target.value)}
+									className="px-2 py-1 text-xs font-medium bg-white border border-green-300 rounded-lg hover:bg-green-50 transition cursor-pointer focus:outline-none focus:ring-2 focus:ring-green-500"
+								>
+									{currencies.map((currency) => (
+										<option key={currency.code} value={currency.code}>
+											{currency.flag} {currency.code}
+										</option>
+									))}
+								</select>
+
+								<motion.button
+									whileHover={{ scale: 1.1 }}
+									whileTap={{ scale: 0.95 }}
+									onClick={() => setShowProfit(!showProfit)}
+									className="p-1 hover:bg-green-100 rounded-lg transition"
+								>
+									{showProfit ? (
+										<Eye className="w-5 h-5 text-gray-600" />
+									) : (
+										<EyeOff className="w-5 h-5 text-gray-600" />
+									)}
+								</motion.button>
+							</div>
+						</div>
+						<AnimatePresence mode="wait">
+							<motion.div
+								key={`${currentBranchIndex}-${showProfit}`}
+								initial={{ opacity: 0, x: 20 }}
+								animate={{ opacity: 1, x: 0 }}
+								exit={{ opacity: 0, x: -20 }}
+								transition={{ duration: 0.3 }}
+							>
+								<div className="text-4xl font-medium text-green-700 mb-3">
+									{showProfit ? formatCurrency(currentBranch.profit) : "Rp. ***.***.***"}
+								</div>
+								<div className={`flex items-center gap-1 text-sm ${isPositive ? "text-green-600" : "text-red-600"}`}>
+									<span>{isPositive ? "+" : ""}</span>
+									<span className="font-semibold">
+										{showProfit ? formatCurrency(Math.abs(currentBranch.dailyChange)) : "Rp. **.***.***"}
+									</span>
+									<span className="text-gray-600">hari ini</span>
+								</div>
+							</motion.div>
+						</AnimatePresence>
+						<div className="flex items-center justify-between mt-2">
+							<p className="text-xs text-gray-500">
+								Update setiap 3 detik
+							</p>
+							<div className="flex gap-1">
+								{branches.map((_, index) => (
+									<div
+										key={index}
+										className={`h-1.5 rounded-full transition-all ${index === currentBranchIndex
+											? "w-6 bg-green-600"
+											: "w-1.5 bg-gray-300"
+											}`}
+									/>
+								))}
+							</div>
+						</div>
+					</motion.div>
 
 					{/* Footer */}
-					<div className="mt-6 text-center text-sm text-gray-500">
-						© 2025 PT. Mekar Jaya Sejahtera
-					</div>
+					<motion.div
+						initial={{ opacity: 0 }}
+						animate={{ opacity: 1 }}
+						transition={{ duration: 0.6, delay: 0.8 }}
+						className="mt-8 text-center text-sm text-gray-500"
+					>
+						<motion.p
+							whileHover={{ scale: 1.05 }}
+							transition={{ type: "spring", stiffness: 300 }}
+						>
+							© 2025 PT. Mekar J*** S******** Mining & Stone Crusher
+						</motion.p>
+					</motion.div>
 				</div>
-			</div>
+			</motion.div>
 
 			{/* Right - Image */}
-			<div className="hidden md:block relative">
-				<Image
-					src="https://res.cloudinary.com/dy4hqxkv1/image/upload/v1765321241/anatol-rurac-uSRLqYkS2w0-unsplash_tska4y.jpg"
-					alt="MekarJS ERP"
-					fill
-					className="object-cover"
-					priority
-				/>
-			</div>
+			<motion.div
+				initial={{ opacity: 0, x: 50 }}
+				animate={{ opacity: 1, x: 0 }}
+				transition={{ duration: 0.6, ease: "easeOut" }}
+				className="hidden md:block relative overflow-hidden"
+			>
+				<motion.div
+					initial={{ scale: 1.2 }}
+					animate={{ scale: 1 }}
+					transition={{ duration: 1, ease: "easeOut" }}
+					className="relative w-full h-full"
+				>
+					<Image
+						src="https://res.cloudinary.com/dy4hqxkv1/image/upload/v1765321241/anatol-rurac-uSRLqYkS2w0-unsplash_tska4y.jpg"
+						alt="MekarJS ERP"
+						fill
+						className="object-cover"
+						priority
+					/>
+					{/* Overlay Gradient */}
+					<motion.div
+						initial={{ opacity: 0 }}
+						animate={{ opacity: 1 }}
+						transition={{ duration: 1, delay: 0.3 }}
+						className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"
+					/>
+
+					{/* Floating Text */}
+					<motion.div
+						initial={{ opacity: 0, y: 50 }}
+						animate={{ opacity: 1, y: 0 }}
+						transition={{ duration: 0.8, delay: 0.5 }}
+						className="absolute bottom-12 left-12 right-12 text-white"
+					>
+						<motion.h2
+							initial={{ opacity: 0, x: -20 }}
+							animate={{ opacity: 1, x: 0 }}
+							transition={{ duration: 0.6, delay: 0.7 }}
+							className="text-3xl font-bold mb-3"
+						>
+							Kelola Bisnis Anda dengan Mudah
+						</motion.h2>
+						<motion.p
+							initial={{ opacity: 0, x: -20 }}
+							animate={{ opacity: 1, x: 0 }}
+							transition={{ duration: 0.6, delay: 0.8 }}
+							className="text-lg text-gray-200"
+						>
+							Sistem ERP milik PT. Mekar J*** S******** Mining & Stone Crusher terintegrasi untuk manajemen cabang yang efisien
+						</motion.p>
+					</motion.div>
+				</motion.div>
+			</motion.div>
 		</div>
 	);
 }
-

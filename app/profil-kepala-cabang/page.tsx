@@ -1,5 +1,6 @@
 // @/app/profil-kepala-cabang/page.tsx
 import Sidebar from "@/components/Sidebar";
+import LogoutButton from "@/components/LogoutButton";
 import { getProfile } from "@/lib/actions/profile";
 import { redirect } from "next/navigation";
 import { User, Building2, Mail, Phone, MapPin, Calendar, CheckCircle, XCircle, ExternalLink } from "lucide-react";
@@ -20,13 +21,16 @@ export default async function ProfilKepalaCabangPage() {
 			<Sidebar />
 			<main className="flex-1 lg:ml-64 p-4 lg:p-8">
 				{/* Header */}
-				<div className="mb-6">
-					<h1 className="text-3xl font-bold text-foreground">
-						Profil Kepala Cabang
-					</h1>
-					<p className="text-gray-600 mt-1">
-						Informasi akun dan cabang yang Anda kelola
-					</p>
+				<div className="mb-6 flex justify-between items-start">
+					<div>
+						<h1 className="text-3xl font-bold text-foreground">
+							Profil Kepala Cabang
+						</h1>
+						<p className="text-gray-600 mt-1">
+							Informasi akun dan cabang yang Anda kelola
+						</p>
+					</div>
+					<LogoutButton />
 				</div>
 
 				<div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
