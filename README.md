@@ -1,3 +1,5 @@
+![Preview Application](https://res.cloudinary.com/dy4hqxkv1/image/upload/v1765810437/Screenshot_from_2025-12-15_21-43-51_zilisf.png)
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
