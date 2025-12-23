@@ -32,8 +32,8 @@ export default function PageLoadingIndicator() {
                     <Icon
                         icon="eos-icons:three-dots-loading"
                         className="text-primary mx-auto mb-4"
-                        width={80}
-                        height={80}
+                        width={200}
+                        height={200}
                     />
                 </div>
             </main>

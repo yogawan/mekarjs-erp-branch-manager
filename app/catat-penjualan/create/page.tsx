@@ -4,7 +4,7 @@
 import Sidebar from "@/components/Sidebar";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ShoppingCart, User, Package, Hash, DollarSign, ArrowLeft, CheckCircle, AlertCircle } from "lucide-react";
+import { ShoppingCart, User, Package, Hash, DollarSign, ArrowLeft, CheckCircle, AlertCircle, Search, X, Mail, MapPin, Tag } from "lucide-react";
 import { Icon } from "@iconify/react";
 import { createSale } from "@/lib/actions/sale";
 
@@ -32,12 +32,19 @@ const CreateCatatPenjualanPage = () => {
     const [error, setError] = useState<string | null>(null);
     const [success, setSuccess] = useState(false);
 
+    // Modal states
+    const [showCustomerModal, setShowCustomerModal] = useState(false);
+    const [showProductModal, setShowProductModal] = useState(false);
+    const [customerSearch, setCustomerSearch] = useState("");
+    const [productSearch, setProductSearch] = useState("");
+
     const [formData, setFormData] = useState({
         customerId: "",
         productId: "",
         jumlah: 0,
     });
 
+    const [selectedCustomer, setSelectedCustomer] = useState<Customer | null>(null);
     const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
 
     // Fetch customers and products
@@ -69,6 +76,16 @@ const CreateCatatPenjualanPage = () => {
 
         fetchData();
     }, []);
+
+    // Update selected customer when customerId changes
+    useEffect(() => {
+        if (formData.customerId) {
+            const customer = customers.find((c) => c._id === formData.customerId);
+            setSelectedCustomer(customer || null);
+        } else {
+            setSelectedCustomer(null);
+        }
+    }, [formData.customerId, customers]);
 
     // Update selected product when productId changes
     useEffect(() => {
@@ -128,6 +145,30 @@ const CreateCatatPenjualanPage = () => {
         }).format(amount);
     };
 
+    // Filter customers based on search
+    const filteredCustomers = customers.filter((customer) =>
+        customer.nama.toLowerCase().includes(customerSearch.toLowerCase()) ||
+        customer.email.toLowerCase().includes(customerSearch.toLowerCase())
+    );
+
+    // Filter products based on search
+    const filteredProducts = products.filter((product) =>
+        product.nama.toLowerCase().includes(productSearch.toLowerCase()) ||
+        product.kodeSku.toLowerCase().includes(productSearch.toLowerCase())
+    );
+
+    const handleSelectCustomer = (customer: Customer) => {
+        setFormData({ ...formData, customerId: customer._id });
+        setShowCustomerModal(false);
+        setCustomerSearch("");
+    };
+
+    const handleSelectProduct = (product: Product) => {
+        setFormData({ ...formData, productId: product._id });
+        setShowProductModal(false);
+        setProductSearch("");
+    };
+
     if (loading) {
         return (
             <div className="flex">
@@ -137,8 +178,8 @@ const CreateCatatPenjualanPage = () => {
                         <Icon
                             icon="eos-icons:three-dots-loading"
                             className="text-primary mx-auto mb-4"
-                            width={80}
-                            height={80}
+                            width={200}
+                            height={200}
                         />
                     </div>
                 </main>
@@ -206,27 +247,27 @@ const CreateCatatPenjualanPage = () => {
                                     <User className="w-4 h-4" />
                                     Pelanggan
                                 </label>
-                                <select
-                                    value={formData.customerId}
-                                    onChange={(e) =>
-                                        setFormData({ ...formData, customerId: e.target.value })
-                                    }
-                                    className="w-full px-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
-                                    required
+                                <button
+                                    type="button"
+                                    onClick={() => setShowCustomerModal(true)}
+                                    className="w-full px-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition text-left flex items-center justify-between hover:bg-gray-50"
                                     disabled={submitting}
                                 >
-                                    <option value="">Pilih Pelanggan</option>
-                                    {customers.map((customer) => (
-                                        <option key={customer._id} value={customer._id}>
-                                            {customer.nama} - {customer.email}
-                                        </option>
-                                    ))}
-                                </select>
-                                {formData.customerId && (
-                                    <div className="mt-2 p-3 bg-gray-50 rounded-xl">
-                                        <p className="text-sm text-gray-600">
-                                            {customers.find((c) => c._id === formData.customerId)?.alamat}
-                                        </p>
+                                    <span className={selectedCustomer ? "text-foreground" : "text-gray-400"}>
+                                        {selectedCustomer ? selectedCustomer.nama : "Pilih Pelanggan"}
+                                    </span>
+                                    <User className="w-5 h-5 text-gray-400" />
+                                </button>
+                                {selectedCustomer && (
+                                    <div className="mt-2 p-3 bg-gray-50 rounded-xl space-y-1">
+                                        <div className="flex items-center gap-2 text-sm text-gray-600">
+                                            <Mail className="w-3.5 h-3.5" />
+                                            <span>{selectedCustomer.email}</span>
+                                        </div>
+                                        <div className="flex items-start gap-2 text-sm text-gray-600">
+                                            <MapPin className="w-3.5 h-3.5 mt-0.5" />
+                                            <span>{selectedCustomer.alamat}</span>
+                                        </div>
                                     </div>
                                 )}
                             </div>
@@ -237,24 +278,23 @@ const CreateCatatPenjualanPage = () => {
                                     <Package className="w-4 h-4" />
                                     Produk
                                 </label>
-                                <select
-                                    value={formData.productId}
-                                    onChange={(e) =>
-                                        setFormData({ ...formData, productId: e.target.value })
-                                    }
-                                    className="w-full px-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
-                                    required
+                                <button
+                                    type="button"
+                                    onClick={() => setShowProductModal(true)}
+                                    className="w-full px-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition text-left flex items-center justify-between hover:bg-gray-50"
                                     disabled={submitting}
                                 >
-                                    <option value="">Pilih Produk</option>
-                                    {products.map((product) => (
-                                        <option key={product._id} value={product._id}>
-                                            {product.nama} ({product.kodeSku}) - {formatCurrency(product.hargaJual)}/{product.satuan}
-                                        </option>
-                                    ))}
-                                </select>
+                                    <span className={selectedProduct ? "text-foreground" : "text-gray-400"}>
+                                        {selectedProduct ? selectedProduct.nama : "Pilih Produk"}
+                                    </span>
+                                    <Package className="w-5 h-5 text-gray-400" />
+                                </button>
                                 {selectedProduct && (
                                     <div className="mt-2 p-3 bg-blue-50 rounded-xl">
+                                        <div className="flex items-center gap-2 mb-2">
+                                            <Tag className="w-3.5 h-3.5 text-blue-600" />
+                                            <span className="text-sm font-medium text-blue-900">{selectedProduct.kodeSku}</span>
+                                        </div>
                                         <div className="flex justify-between items-center">
                                             <span className="text-sm text-gray-600">Harga Satuan:</span>
                                             <span className="text-sm font-semibold text-blue-900">
@@ -338,6 +378,154 @@ const CreateCatatPenjualanPage = () => {
                         </div>
                     </form>
                 </div>
+
+                {/* Customer Modal */}
+                {showCustomerModal && (
+                    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+                        <div className="bg-white rounded-3xl w-full max-w-2xl max-h-[80vh] flex flex-col">
+                            {/* Modal Header */}
+                            <div className="p-6 border-b border-gray-200">
+                                <div className="flex items-center justify-between mb-4">
+                                    <h2 className="text-2xl font-bold text-foreground flex items-center gap-2">
+                                        <User className="w-6 h-6 text-primary" />
+                                        Pilih Pelanggan
+                                    </h2>
+                                    <button
+                                        onClick={() => {
+                                            setShowCustomerModal(false);
+                                            setCustomerSearch("");
+                                        }}
+                                        className="p-2 hover:bg-gray-100 rounded-full transition"
+                                    >
+                                        <X className="w-5 h-5" />
+                                    </button>
+                                </div>
+                                {/* Search */}
+                                <div className="relative">
+                                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+                                    <input
+                                        type="text"
+                                        value={customerSearch}
+                                        onChange={(e) => setCustomerSearch(e.target.value)}
+                                        placeholder="Cari nama atau email pelanggan..."
+                                        className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                                        autoFocus
+                                    />
+                                </div>
+                            </div>
+
+                            {/* Modal Body */}
+                            <div className="flex-1 overflow-y-auto p-6">
+                                {filteredCustomers.length === 0 ? (
+                                    <div className="text-center py-12">
+                                        <User className="w-16 h-16 text-gray-300 mx-auto mb-4" />
+                                        <p className="text-gray-500">Tidak ada pelanggan ditemukan</p>
+                                    </div>
+                                ) : (
+                                    <div className="grid gap-3">
+                                        {filteredCustomers.map((customer) => (
+                                            <button
+                                                key={customer._id}
+                                                type="button"
+                                                onClick={() => handleSelectCustomer(customer)}
+                                                className={`p-4 border rounded-2xl text-left transition hover:border-primary hover:bg-primary/5 ${formData.customerId === customer._id
+                                                        ? "border-primary bg-primary/5"
+                                                        : "border-gray-200"
+                                                    }`}
+                                            >
+                                                <h3 className="font-semibold text-foreground mb-1">{customer.nama}</h3>
+                                                <div className="flex items-center gap-2 text-sm text-gray-600 mb-1">
+                                                    <Mail className="w-3.5 h-3.5" />
+                                                    <span>{customer.email}</span>
+                                                </div>
+                                                <div className="flex items-start gap-2 text-sm text-gray-600">
+                                                    <MapPin className="w-3.5 h-3.5 mt-0.5" />
+                                                    <span>{customer.alamat}</span>
+                                                </div>
+                                            </button>
+                                        ))}
+                                    </div>
+                                )}
+                            </div>
+                        </div>
+                    </div>
+                )}
+
+                {/* Product Modal */}
+                {showProductModal && (
+                    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+                        <div className="bg-white rounded-3xl w-full max-w-2xl max-h-[80vh] flex flex-col">
+                            {/* Modal Header */}
+                            <div className="p-6 border-b border-gray-200">
+                                <div className="flex items-center justify-between mb-4">
+                                    <h2 className="text-2xl font-bold text-foreground flex items-center gap-2">
+                                        <Package className="w-6 h-6 text-primary" />
+                                        Pilih Produk
+                                    </h2>
+                                    <button
+                                        onClick={() => {
+                                            setShowProductModal(false);
+                                            setProductSearch("");
+                                        }}
+                                        className="p-2 hover:bg-gray-100 rounded-full transition"
+                                    >
+                                        <X className="w-5 h-5" />
+                                    </button>
+                                </div>
+                                {/* Search */}
+                                <div className="relative">
+                                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+                                    <input
+                                        type="text"
+                                        value={productSearch}
+                                        onChange={(e) => setProductSearch(e.target.value)}
+                                        placeholder="Cari nama atau kode SKU produk..."
+                                        className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                                        autoFocus
+                                    />
+                                </div>
+                            </div>
+
+                            {/* Modal Body */}
+                            <div className="flex-1 overflow-y-auto p-6">
+                                {filteredProducts.length === 0 ? (
+                                    <div className="text-center py-12">
+                                        <Package className="w-16 h-16 text-gray-300 mx-auto mb-4" />
+                                        <p className="text-gray-500">Tidak ada produk ditemukan</p>
+                                    </div>
+                                ) : (
+                                    <div className="grid gap-3">
+                                        {filteredProducts.map((product) => (
+                                            <button
+                                                key={product._id}
+                                                type="button"
+                                                onClick={() => handleSelectProduct(product)}
+                                                className={`p-4 border rounded-2xl text-left transition hover:border-primary hover:bg-primary/5 ${formData.productId === product._id
+                                                        ? "border-primary bg-primary/5"
+                                                        : "border-gray-200"
+                                                    }`}
+                                            >
+                                                <div className="flex items-start justify-between mb-2">
+                                                    <h3 className="font-semibold text-foreground">{product.nama}</h3>
+                                                    <span className="inline-flex items-center gap-1 px-2 py-1 bg-purple-100 text-purple-800 rounded-full text-xs font-medium">
+                                                        <Tag className="w-3 h-3" />
+                                                        {product.kodeSku}
+                                                    </span>
+                                                </div>
+                                                <div className="flex items-center justify-between">
+                                                    <span className="text-sm text-gray-600">Harga</span>
+                                                    <span className="text-sm font-semibold text-primary">
+                                                        {formatCurrency(product.hargaJual)} / {product.satuan}
+                                                    </span>
+                                                </div>
+                                            </button>
+                                        ))}
+                                    </div>
+                                )}
+                            </div>
+                        </div>
+                    </div>
+                )}
             </main>
         </div>
     );

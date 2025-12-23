@@ -2,6 +2,7 @@ export interface Customer {
     _id: string;
     nama: string;
     email: string;
+    alamat: string;
 }
 
 export interface Product {
@@ -25,4 +26,9 @@ export interface Sale {
 export interface SalesResponse {
     success: boolean;
     data: Sale[];
+}
+
+export interface SaleDetailResponse {
+    success: boolean;
+    data: Sale;
 }

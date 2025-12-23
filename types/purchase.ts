@@ -29,3 +29,8 @@ export interface PurchasesResponse {
     success: boolean;
     data: Purchase[];
 }
+
+export interface PurchaseDetailResponse {
+    success: boolean;
+    data: Purchase;
+}
