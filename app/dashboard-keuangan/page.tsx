@@ -1,4 +1,6 @@
 // @/app/dashboard-keuangan/page.tsx
+"use client";
+
 import Sidebar from "@/components/Sidebar";
 import {
     getFinanceOverview,
@@ -7,7 +9,8 @@ import {
     getFinanceIncome,
     getFinanceExpenses,
 } from "@/lib/actions/finance";
-import { redirect } from "next/navigation";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 import {
     TrendingUp,
     TrendingDown,
@@ -22,29 +25,55 @@ import {
     CheckCircle,
     XCircle,
     Calendar,
+    Wallet,
+    X,
 } from "lucide-react";
 
-export default async function DashboardKeuanganPage() {
-    let overview, cashflow, payments, income, expenses;
+export default function DashboardKeuanganPage() {
+    const router = useRouter();
+    const [overview, setOverview] = useState<any>(null);
+    const [cashflow, setCashflow] = useState<any>(null);
+    const [payments, setPayments] = useState<any>(null);
+    const [income, setIncome] = useState<any>(null);
+    const [expenses, setExpenses] = useState<any>(null);
+    const [loading, setLoading] = useState(true);
+    const [showModal, setShowModal] = useState(false);
+    const [accountNumber, setAccountNumber] = useState("");
+    const [withdrawalAmount, setWithdrawalAmount] = useState("");
 
-    try {
-        const [overviewRes, cashflowRes, paymentsRes, incomeRes, expensesRes] =
-            await Promise.all([
-                getFinanceOverview(),
-                getFinanceCashflow(),
-                getFinancePayments(),
-                getFinanceIncome(),
-                getFinanceExpenses(),
-            ]);
+    useEffect(() => {
+        async function fetchData() {
+            try {
+                const [overviewRes, cashflowRes, paymentsRes, incomeRes, expensesRes] =
+                    await Promise.all([
+                        getFinanceOverview(),
+                        getFinanceCashflow(),
+                        getFinancePayments(),
+                        getFinanceIncome(),
+                        getFinanceExpenses(),
+                    ]);
 
-        overview = overviewRes.data;
-        cashflow = cashflowRes.data;
-        payments = paymentsRes.data;
-        income = incomeRes.data;
-        expenses = expensesRes.data;
-    } catch (error) {
-        redirect("/");
-    }
+                setOverview(overviewRes.data);
+                setCashflow(cashflowRes.data);
+                setPayments(paymentsRes.data);
+                setIncome(incomeRes.data);
+                setExpenses(expensesRes.data);
+            } catch (error) {
+                router.push("/");
+            } finally {
+                setLoading(false);
+            }
+        }
+        fetchData();
+    }, [router]);
+
+    const handleWithdrawal = () => {
+        // Dummy function - just show alert
+        alert(`Penarikan berhasil!\nRekening: ${accountNumber}\nJumlah: ${formatCurrency(Number(withdrawalAmount))}`);
+        setShowModal(false);
+        setAccountNumber("");
+        setWithdrawalAmount("");
+    };
 
     // Format currency
     const formatCurrency = (amount: number) => {
@@ -86,6 +115,32 @@ export default async function DashboardKeuanganPage() {
                 return "bg-red-100 text-red-800";
         }
     };
+
+    if (loading) {
+        return (
+            <div className="flex">
+                <Sidebar />
+                <main className="flex-1 lg:ml-64 p-4 lg:p-8">
+                    <div className="flex items-center justify-center h-96">
+                        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
+                    </div>
+                </main>
+            </div>
+        );
+    }
+
+    if (!overview || !cashflow || !payments || !income || !expenses) {
+        return (
+            <div className="flex">
+                <Sidebar />
+                <main className="flex-1 lg:ml-64 p-4 lg:p-8">
+                    <div className="flex items-center justify-center h-96">
+                        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
+                    </div>
+                </main>
+            </div>
+        );
+    }
 
     return (
         <div className="flex">
@@ -166,7 +221,7 @@ export default async function DashboardKeuanganPage() {
                                 Sumber Pemasukan
                             </h3>
                             <div className="space-y-3">
-                                {overview.incomeSources.map((source, index) => (
+                                {overview.incomeSources.map((source: any, index: number) => (
                                     <div key={index} className="space-y-2">
                                         <div className="flex justify-between items-center">
                                             <span className="text-sm text-gray-700">
@@ -197,7 +252,7 @@ export default async function DashboardKeuanganPage() {
                                 Sumber Pengeluaran
                             </h3>
                             <div className="space-y-3">
-                                {overview.expenseSources.map((source, index) => (
+                                {overview.expenseSources.map((source: any, index: number) => (
                                     <div key={index} className="space-y-2">
                                         <div className="flex justify-between items-center">
                                             <span className="text-sm text-gray-700">
@@ -318,7 +373,7 @@ export default async function DashboardKeuanganPage() {
                                     </tr>
                                 </thead>
                                 <tbody className="divide-y divide-gray-200">
-                                    {cashflow.cashflow.map((transaction, index) => (
+                                    {cashflow.cashflow.map((transaction: any, index: number) => (
                                         <tr key={index} className="hover:bg-gray-50">
                                             <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
                                                 {formatDateTime(transaction.date)}
@@ -326,8 +381,8 @@ export default async function DashboardKeuanganPage() {
                                             <td className="px-6 py-4 whitespace-nowrap">
                                                 <span
                                                     className={`inline-flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium ${transaction.type.startsWith("PEMASUKAN")
-                                                            ? "bg-green-100 text-green-800"
-                                                            : "bg-red-100 text-red-800"
+                                                        ? "bg-green-100 text-green-800"
+                                                        : "bg-red-100 text-red-800"
                                                         }`}
                                                 >
                                                     {transaction.type.startsWith("PEMASUKAN") ? (
@@ -340,8 +395,8 @@ export default async function DashboardKeuanganPage() {
                                             </td>
                                             <td
                                                 className={`px-6 py-4 whitespace-nowrap text-sm text-right font-semibold ${transaction.type.startsWith("PEMASUKAN")
-                                                        ? "text-green-600"
-                                                        : "text-red-600"
+                                                    ? "text-green-600"
+                                                    : "text-red-600"
                                                     }`}
                                             >
                                                 {transaction.type.startsWith("PEMASUKAN") ? "+" : "-"}
@@ -400,7 +455,7 @@ export default async function DashboardKeuanganPage() {
 
                     {/* Payment Transactions */}
                     <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
-                        {payments.transactions.map((transaction) => (
+                        {payments.transactions.map((transaction: any) => (
                             <div
                                 key={transaction._id}
                                 className="bg-white border border-black/10 rounded-3xl p-6"
@@ -514,7 +569,7 @@ export default async function DashboardKeuanganPage() {
                             Penjualan Langsung
                         </h3>
                         <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
-                            {income.sales.map((sale) => (
+                            {income.sales.map((sale: any) => (
                                 <div
                                     key={sale._id}
                                     className="bg-white border border-black/10 rounded-3xl p-6"
@@ -568,7 +623,7 @@ export default async function DashboardKeuanganPage() {
                             Order yang Sudah Dibayar
                         </h3>
                         <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
-                            {income.orders.map((order) => (
+                            {income.orders.map((order: any) => (
                                 <div
                                     key={order._id}
                                     className="bg-white border border-black/10 rounded-3xl p-6"
@@ -645,7 +700,7 @@ export default async function DashboardKeuanganPage() {
 
                     {/* Purchases */}
                     <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
-                        {expenses.purchases.map((purchase) => (
+                        {expenses.purchases.map((purchase: any) => (
                             <div
                                 key={purchase._id}
                                 className="bg-white border border-black/10 rounded-3xl p-6"
@@ -695,6 +750,127 @@ export default async function DashboardKeuanganPage() {
                         ))}
                     </div>
                 </section>
+
+                {/* FAB - Tarik ke Rekening */}
+                <button
+                    onClick={() => setShowModal(true)}
+                    className="fixed bottom-8 right-8 lg:right-16 bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white p-4 rounded-full shadow-2xl hover:shadow-3xl transition-all duration-300 flex items-center gap-3 group z-50"
+                >
+                    <Wallet className="w-6 h-6 group-hover:scale-110 transition-transform" />
+                    <span className="font-semibold pr-2">Tarik ke Rekening</span>
+                </button>
+
+                {/* Modal */}
+                {showModal && (
+                    <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+                        <div className="bg-white rounded-3xl shadow-2xl max-w-md w-full overflow-hidden animate-in fade-in zoom-in duration-200">
+                            {/* Modal Header */}
+                            <div className="bg-gradient-to-r from-green-600 to-green-700 p-6 text-white">
+                                <div className="flex items-center justify-between">
+                                    <div className="flex items-center gap-3">
+                                        <div className="p-2 bg-white/20 rounded-xl">
+                                            <Wallet className="w-6 h-6" />
+                                        </div>
+                                        <h3 className="text-xl font-bold">Tarik ke Rekening</h3>
+                                    </div>
+                                    <button
+                                        onClick={() => {
+                                            setShowModal(false);
+                                            setAccountNumber("");
+                                            setWithdrawalAmount("");
+                                        }}
+                                        className="p-2 hover:bg-white/20 rounded-full transition"
+                                    >
+                                        <X className="w-5 h-5" />
+                                    </button>
+                                </div>
+                            </div>
+
+                            {/* Modal Body */}
+                            <div className="p-6 space-y-5">
+                                {/* Available Balance */}
+                                <div className="bg-gradient-to-br from-green-50 to-green-100 p-4 rounded-2xl border border-green-200">
+                                    <p className="text-sm text-green-700 mb-1">Saldo Tersedia</p>
+                                    <p className="text-2xl font-bold text-green-800">
+                                        {formatCurrency(overview?.netProfit || 0)}
+                                    </p>
+                                </div>
+
+                                {/* Account Number Input */}
+                                <div>
+                                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                                        Nomor Rekening Tujuan
+                                    </label>
+                                    <input
+                                        type="text"
+                                        value={accountNumber}
+                                        onChange={(e) => setAccountNumber(e.target.value.replace(/\D/g, ""))}
+                                        placeholder="Masukkan nomor rekening"
+                                        className="w-full px-4 py-3 border-2 border-gray-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition"
+                                        maxLength={20}
+                                    />
+                                    <p className="text-xs text-gray-500 mt-1">
+                                        Hanya angka, maksimal 20 digit
+                                    </p>
+                                </div>
+
+                                {/* Amount Input */}
+                                <div>
+                                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                                        Jumlah Penarikan
+                                    </label>
+                                    <div className="relative">
+                                        <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 font-medium">
+                                            Rp
+                                        </span>
+                                        <input
+                                            type="text"
+                                            value={withdrawalAmount}
+                                            onChange={(e) => setWithdrawalAmount(e.target.value.replace(/\D/g, ""))}
+                                            placeholder="0"
+                                            className="w-full pl-12 pr-4 py-3 border-2 border-gray-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition"
+                                        />
+                                    </div>
+                                    {withdrawalAmount && (
+                                        <p className="text-xs text-gray-600 mt-1">
+                                            {formatCurrency(Number(withdrawalAmount))}
+                                        </p>
+                                    )}
+                                </div>
+
+                                {/* Info Box */}
+                                <div className="bg-blue-50 border border-blue-200 rounded-2xl p-4">
+                                    <p className="text-xs text-blue-800">
+                                        <strong>Catatan:</strong> Ini adalah fitur dummy untuk demonstrasi.
+                                        Tidak ada transaksi yang sebenarnya akan diproses.
+                                    </p>
+                                </div>
+                            </div>
+
+                            {/* Modal Footer */}
+                            <div className="p-6 bg-gray-50 flex gap-3">
+                                <button
+                                    onClick={() => {
+                                        setShowModal(false);
+                                        setAccountNumber("");
+                                        setWithdrawalAmount("");
+                                    }}
+                                    className="flex-1 px-6 py-3 bg-gray-200 text-gray-700 rounded-2xl hover:bg-gray-300 transition font-medium"
+                                >
+                                    Batal
+                                </button>
+                                <button
+                                    onClick={handleWithdrawal}
+                                    disabled={!accountNumber || !withdrawalAmount || Number(withdrawalAmount) <= 0}
+                                    className="flex-1 px-6 py-3 bg-gradient-to-r from-green-600 to-green-700 text-white rounded-2xl hover:from-green-700 hover:to-green-800 transition font-semibold disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                                >
+                                    <Wallet className="w-5 h-5" />
+                                    Tarik Dana
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                )}
             </main>
         </div>
     );

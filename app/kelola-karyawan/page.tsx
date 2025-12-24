@@ -13,6 +13,7 @@ import {
   CheckCircle,
   XCircle,
   Plus,
+  ClipboardList,
 } from "lucide-react";
 import Link from "next/link";
 import { formatCurrency, formatDate } from "@/lib/utils/format";
@@ -58,13 +59,22 @@ export default async function KelolaKaryawanPage() {
               Manajemen data karyawan perusahaan
             </p>
           </div>
-          <Link
-            href="/kelola-karyawan/create"
-            className="flex items-center gap-2 bg-primary text-white px-4 py-2 rounded-full hover:bg-yellow-600 transition"
-          >
-            <Plus className="w-5 h-5" />
-            Tambah Karyawan
-          </Link>
+          <div className="flex items-center gap-3">
+            <Link
+              href="/kelola-karyawan/presensi"
+              className="flex items-center gap-2 bg-blue-600 text-white px-4 py-2 rounded-full hover:bg-blue-700 transition"
+            >
+              <ClipboardList className="w-5 h-5" />
+              Absen Karyawan
+            </Link>
+            <Link
+              href="/kelola-karyawan/create"
+              className="flex items-center gap-2 bg-primary text-white px-4 py-2 rounded-full hover:bg-yellow-600 transition"
+            >
+              <Plus className="w-5 h-5" />
+              Tambah Karyawan
+            </Link>
+          </div>
         </div>
 
         {/* Stats */}
