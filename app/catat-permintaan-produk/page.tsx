@@ -1,4 +1,4 @@
-// @/app/prediksi-penjualan/page.tsx
+// @/app/catat-permintaan-produk/page.tsx
 import Sidebar from "@/components/Sidebar";
 import { getInventoryForecasts } from "@/lib/actions/forecast";
 import { redirect } from "next/navigation";
@@ -59,17 +59,17 @@ export default async function PrediksiPenjualanPage() {
         {/* Header */}
         <div className="mb-6">
           <h1 className="text-3xl font-bold text-foreground">
-            Prediksi Penjualan
+            Catat Permintaan Produk
           </h1>
           <p className="text-gray-600 mt-1">
-            Forecasting permintaan inventory berdasarkan data historis
+            Catat permintaan produk berdasarkan data historis
           </p>
         </div>
 
         {/* Stats */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
           <div className="bg-white p-5 rounded-3xl">
-            <p className="text-gray-600 text-sm">Total Prediksi</p>
+            <p className="text-gray-600 text-sm">Total Permintaan</p>
             <p className="text-2xl font-bold text-foreground">
               {totalForecasts}
             </p>
@@ -81,7 +81,7 @@ export default async function PrediksiPenjualanPage() {
             </p>
           </div>
           <div className="bg-white p-5 rounded-3xl">
-            <p className="text-gray-600 text-sm">Total Permintaan Diprediksi</p>
+            <p className="text-gray-600 text-sm">Total Permintaan</p>
             <p className="text-2xl font-bold text-orange-600">
               {totalPredictedDemand}
             </p>
@@ -107,10 +107,13 @@ export default async function PrediksiPenjualanPage() {
                   </div>
                   <div>
                     <h3 className="font-semibold text-lg text-foreground">
-                      {forecast.produkId
-                        ? `Produk ${forecast.produkId}`
-                        : "Produk Umum"}
+                      {forecast.produkId?.nama || "Produk Umum"}
                     </h3>
+                    {forecast.produkId?.kodeSku && (
+                      <p className="text-xs text-gray-500 mt-0.5">
+                        {forecast.produkId.kodeSku}
+                      </p>
+                    )}
                     <span
                       className={`inline-block px-2 py-1 rounded-full text-xs font-medium mt-1 ${getPeriodBadge(forecast.periode)}`}
                     >

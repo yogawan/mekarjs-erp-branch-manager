@@ -1,8 +1,9 @@
 import type { Warehouse } from "./warehouse";
+import type { Product } from "./product";
 
 export interface InventoryForecast {
     _id: string;
-    produkId: string | null;
+    produkId: Product | null;
     gudangId: Warehouse | null;
     stokSaatIni: number;
     permintaanDiprediksi: number;
@@ -12,6 +13,7 @@ export interface InventoryForecast {
     updatedAt: string;
     __v: number;
 }
+
 
 export interface InventoryForecastsResponse {
     success: boolean;

@@ -38,7 +38,7 @@ const menuItems: MenuItem[] = [
   { label: "Kelola Produk", icon: Package },
   { label: "Kelola Warehouse", icon: Warehouse },
   { label: "Kelola Inventory", icon: Boxes },
-  { label: "Prediksi Penjualan", icon: LineChart },
+  { label: "Catat Permintaan Produk", icon: LineChart },
   { label: "Lacak Perpindahan Inventory", icon: Shuffle },
   { label: "Kelola Karyawan", icon: UserCog },
   { label: "Kelola Status Orderan Pembeli Material", icon: ClipboardList },
