@@ -85,10 +85,11 @@ export default async function KelolaInventoryPage() {
                   </div>
                   <div>
                     <h3 className="font-semibold text-lg text-foreground">
-                      {inventory.produkId
-                        ? `Produk ${inventory.produkId}`
-                        : "Produk Tidak Tersedia"}
+                      {inventory.produkId?.nama || "Produk Tidak Tersedia"}
                     </h3>
+                    <p className="text-xs text-gray-500 mt-0.5">
+                      {inventory.produkId?.kodeSku}
+                    </p>
                     {inventory.jumlah <= inventory.stokMinimum && (
                       <span className="inline-flex items-center gap-1 px-2 py-1 bg-red-100 text-red-800 rounded-full text-xs font-medium mt-1">
                         <AlertTriangle className="w-3 h-3" />
@@ -138,13 +139,12 @@ export default async function KelolaInventoryPage() {
               <div className="mb-4">
                 <div className="w-full bg-gray-200 rounded-full h-2">
                   <div
-                    className={`h-2 rounded-full ${
-                      inventory.jumlah <= inventory.stokMinimum
-                        ? "bg-red-500"
-                        : inventory.jumlah <= inventory.stokMinimum * 2
-                          ? "bg-orange-500"
-                          : "bg-green-500"
-                    }`}
+                    className={`h-2 rounded-full ${inventory.jumlah <= inventory.stokMinimum
+                      ? "bg-red-500"
+                      : inventory.jumlah <= inventory.stokMinimum * 2
+                        ? "bg-orange-500"
+                        : "bg-green-500"
+                      }`}
                     style={{
                       width: `${Math.min((inventory.jumlah / (inventory.stokMinimum * 3)) * 100, 100)}%`,
                     }}
@@ -162,17 +162,17 @@ export default async function KelolaInventoryPage() {
               {/* Actions */}
               <div className="pt-4 border-t border-gray-200 flex gap-2">
                 <Link
-                  href={`/kelola-inventory/${inventory._id}`}
+                  href={`/kelola-inventory/${inventory._id}/detail`}
                   className="flex-1 text-center px-4 py-2 bg-gray-100 text-foreground rounded-full hover:bg-gray-200 transition text-sm font-medium"
                 >
                   Detail
                 </Link>
-                <button
-                  type="button"
-                  className="flex-1 px-4 py-2 bg-primary text-white rounded-full hover:bg-yellow-600 transition text-sm font-medium"
+                <Link
+                  href={`/kelola-inventory/${inventory._id}/update`}
+                  className="flex-1 text-center px-4 py-2 bg-primary text-white rounded-full hover:bg-yellow-600 transition text-sm font-medium"
                 >
-                  Edit
-                </button>
+                  Ubah
+                </Link>
               </div>
             </div>
           ))}

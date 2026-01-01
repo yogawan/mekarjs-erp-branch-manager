@@ -1,8 +1,9 @@
 import type { Warehouse } from "./warehouse";
+import type { Product } from "./product";
 
 export interface Inventory {
     _id: string;
-    produkId: string | null;
+    produkId: Product;
     gudangId: Warehouse;
     jumlah: number;
     stokMinimum: number;
@@ -15,3 +16,16 @@ export interface InventoriesResponse {
     success: boolean;
     data: Inventory[];
 }
+
+export interface InventoryCreateResponse {
+    success: boolean;
+    data: Inventory;
+}
+
+export interface InventoryDetailResponse {
+    success: boolean;
+    data: Inventory;
+}
+
+
+
