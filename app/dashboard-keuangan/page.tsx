@@ -1,6 +1,5 @@
 // @/app/dashboard-keuangan/page.tsx
 "use client";
-
 import Sidebar from "@/components/Sidebar";
 import {
     getFinanceOverview,
@@ -28,6 +27,7 @@ import {
     Wallet,
     X,
 } from "lucide-react";
+import PageLoadingIndicator from "@/components/PageLoadingIndicator";
 
 export default function DashboardKeuanganPage() {
     const router = useRouter();
@@ -118,14 +118,7 @@ export default function DashboardKeuanganPage() {
 
     if (loading) {
         return (
-            <div className="flex">
-                <Sidebar />
-                <main className="flex-1 lg:ml-64 p-4 lg:p-8">
-                    <div className="flex items-center justify-center h-96">
-                        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
-                    </div>
-                </main>
-            </div>
+            <PageLoadingIndicator />
         );
     }
 

@@ -13,3 +13,9 @@ export interface CustomersResponse {
 	success: boolean;
 	data: Customer[];
 }
+
+export interface CustomerCreateResponse {
+	message: string;
+	customer: Customer;
+}
+

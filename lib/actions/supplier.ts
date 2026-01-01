@@ -127,3 +127,30 @@ export async function updateSupplier(
 	return response.json();
 }
 
+export async function deleteSupplier(id: string) {
+	const token = await getAuthToken();
+
+	if (!token) {
+		throw new Error("Unauthorized");
+	}
+
+	const response = await fetch(
+		`${API_BASE_URL}/api/branch-manager/supplier/${id}`,
+		{
+			method: "DELETE",
+			headers: {
+				Authorization: `Bearer ${token}`,
+				"Content-Type": "application/json",
+			},
+		},
+	);
+
+	if (!response.ok) {
+		const errorData = await response.json();
+		throw new Error(errorData.message || "Failed to delete supplier");
+	}
+
+	return response.json();
+}
+
+

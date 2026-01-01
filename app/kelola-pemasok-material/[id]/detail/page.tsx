@@ -1,8 +1,7 @@
-// @/kelola-pemasok-material/[id]/detail/page.tsx
+// @/app/kelola-pemasok-material/[id]/detail/page.tsx
 "use client";
-
 import Sidebar from "@/components/Sidebar";
-import { getSupplierById } from "@/lib/actions/supplier";
+import { getSupplierById, deleteSupplier } from "@/lib/actions/supplier";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
@@ -16,6 +15,9 @@ import {
     CheckCircle,
     XCircle,
     Tag,
+    Trash2,
+    AlertTriangle,
+    X,
 } from "lucide-react";
 import Link from "next/link";
 import { Icon } from "@iconify/react";
@@ -41,6 +43,8 @@ export default function DetailKelolaPemasokMaterialPage({ params }: PageProps) {
     const router = useRouter();
     const [supplier, setSupplier] = useState<Supplier | null>(null);
     const [loading, setLoading] = useState(true);
+    const [showDeleteModal, setShowDeleteModal] = useState(false);
+    const [deleting, setDeleting] = useState(false);
 
     useEffect(() => {
         const fetchSupplier = async () => {
@@ -67,6 +71,20 @@ export default function DetailKelolaPemasokMaterialPage({ params }: PageProps) {
             hour: "2-digit",
             minute: "2-digit",
         });
+    };
+
+    const handleDelete = async () => {
+        if (!supplier) return;
+
+        try {
+            setDeleting(true);
+            await deleteSupplier(supplier._id);
+            router.push("/kelola-pemasok-material");
+        } catch (error: any) {
+            alert(error.message || "Gagal menghapus pemasok");
+            setDeleting(false);
+            setShowDeleteModal(false);
+        }
     };
 
     if (loading) {
@@ -272,9 +290,64 @@ export default function DetailKelolaPemasokMaterialPage({ params }: PageProps) {
                             >
                                 Edit Pemasok
                             </Link>
+                            <button
+                                type="button"
+                                onClick={() => setShowDeleteModal(true)}
+                                className="w-full px-4 py-3 bg-red-600 text-white rounded-full hover:bg-red-700 transition font-medium flex items-center justify-center gap-2"
+                            >
+                                <Trash2 className="w-4 h-4" />
+                                Hapus Pemasok
+                            </button>
                         </div>
                     </div>
                 </div>
+
+                {/* Delete Confirmation Modal */}
+                {showDeleteModal && (
+                    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+                        <div className="bg-white rounded-3xl w-full max-w-md p-6">
+                            <div className="flex items-center gap-3 mb-4">
+                                <div className="p-3 bg-red-100 rounded-full">
+                                    <AlertTriangle className="w-6 h-6 text-red-600" />
+                                </div>
+                                <h2 className="text-xl font-bold text-foreground">
+                                    Konfirmasi Hapus
+                                </h2>
+                            </div>
+                            <p className="text-gray-600 mb-6">
+                                Apakah Anda yakin ingin menghapus pemasok <span className="font-semibold">{supplier?.namaPerusahaan}</span>? Tindakan ini tidak dapat dibatalkan.
+                            </p>
+                            <div className="flex gap-3">
+                                <button
+                                    type="button"
+                                    onClick={() => setShowDeleteModal(false)}
+                                    className="flex-1 px-4 py-3 border border-gray-300 text-gray-700 rounded-full hover:bg-gray-50 transition font-medium"
+                                    disabled={deleting}
+                                >
+                                    Batal
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={handleDelete}
+                                    className="flex-1 px-4 py-3 bg-red-600 text-white rounded-full hover:bg-red-700 transition font-medium disabled:opacity-50 flex items-center justify-center gap-2"
+                                    disabled={deleting}
+                                >
+                                    {deleting ? (
+                                        <>
+                                            <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></div>
+                                            Menghapus...
+                                        </>
+                                    ) : (
+                                        <>
+                                            <Trash2 className="w-4 h-4" />
+                                            Hapus
+                                        </>
+                                    )}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                )}
             </main>
         </div>
     );
