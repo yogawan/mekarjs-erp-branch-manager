@@ -1,6 +1,7 @@
 "use server";
 
 import { getAuthToken } from "./auth";
+import { API_BASE_URL } from "@/lib/config/api";
 import type {
     FinanceOverviewResponse,
     FinanceCashflowResponse,
@@ -9,7 +10,7 @@ import type {
     FinanceExpensesResponse,
 } from "@/types/finance";
 
-const BASE_URL = "https://mekarjs-erp-core-service.yogawanadityapratama.com/api/branch-manager/finance";
+const BASE_URL = `${API_BASE_URL}/api/branch-manager/finance`;
 
 export async function getFinanceOverview(): Promise<FinanceOverviewResponse> {
     const token = await getAuthToken();

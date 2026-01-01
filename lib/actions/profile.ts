@@ -1,4 +1,5 @@
 import { getAuthToken } from "./auth";
+import { API_BASE_URL } from "@/lib/config/api";
 
 export interface ProfileResponse {
 	message: string;
@@ -33,7 +34,7 @@ export async function getProfile(): Promise<ProfileResponse> {
 	}
 
 	const response = await fetch(
-		"https://mekarjs-erp-core-service.yogawanadityapratama.com/api/branch-manager/account/profile",
+		`${API_BASE_URL}/api/branch-manager/account/profile`,
 		{
 			method: "GET",
 			headers: {

@@ -2,6 +2,7 @@
 
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { API_BASE_URL } from "@/lib/config/api";
 import type { LoginRequest } from "@/types/auth";
 
 export async function loginAction(_prevState: unknown, formData: FormData) {
@@ -14,7 +15,7 @@ export async function loginAction(_prevState: unknown, formData: FormData) {
 
 	try {
 		const response = await fetch(
-			"https://mekarjs-erp-core-service.yogawanadityapratama.com/api/branch-manager/account/login",
+			`${API_BASE_URL}/api/branch-manager/account/login`,
 			{
 				method: "POST",
 				headers: {

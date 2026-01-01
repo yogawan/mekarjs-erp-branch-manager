@@ -1,6 +1,7 @@
 "use server";
 
 import { getAuthToken } from "./auth";
+import { API_BASE_URL } from "@/lib/config/api";
 import type { PurchasesResponse, PurchaseDetailResponse } from "@/types/purchase";
 
 export async function getPurchases(): Promise<PurchasesResponse> {
@@ -11,7 +12,7 @@ export async function getPurchases(): Promise<PurchasesResponse> {
     }
 
     const response = await fetch(
-        "https://mekarjs-erp-core-service.yogawanadityapratama.com/api/branch-manager/purchase",
+        `${API_BASE_URL}/api/branch-manager/purchase`,
         {
             method: "GET",
             headers: {
@@ -37,7 +38,7 @@ export async function getPurchaseById(id: string): Promise<PurchaseDetailRespons
     }
 
     const response = await fetch(
-        `https://mekarjs-erp-core-service.yogawanadityapratama.com/api/branch-manager/purchase/${id}`,
+        `${API_BASE_URL}/api/branch-manager/purchase/${id}`,
         {
             method: "GET",
             headers: {
@@ -69,7 +70,7 @@ export async function createPurchase(data: {
     }
 
     const response = await fetch(
-        "https://mekarjs-erp-core-service.yogawanadityapratama.com/api/branch-manager/purchase",
+        `${API_BASE_URL}/api/branch-manager/purchase`,
         {
             method: "POST",
             headers: {
@@ -105,7 +106,7 @@ export async function updatePurchase(
     }
 
     const response = await fetch(
-        `https://mekarjs-erp-core-service.yogawanadityapratama.com/api/branch-manager/purchase/${id}`,
+        `${API_BASE_URL}/api/branch-manager/purchase/${id}`,
         {
             method: "PUT",
             headers: {

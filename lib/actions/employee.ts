@@ -1,6 +1,7 @@
 "use server";
 
 import { getAuthToken } from "./auth";
+import { API_BASE_URL } from "@/lib/config/api";
 import type { EmployeesResponse } from "@/types/employee";
 
 export async function getEmployees(): Promise<EmployeesResponse> {
@@ -11,7 +12,7 @@ export async function getEmployees(): Promise<EmployeesResponse> {
     }
 
     const response = await fetch(
-        "https://mekarjs-erp-core-service.yogawanadityapratama.com/api/branch-manager/employee",
+        `${API_BASE_URL}/api/branch-manager/employee`,
         {
             method: "GET",
             headers: {

@@ -1,6 +1,7 @@
 "use server";
 
 import { getAuthToken } from "./auth";
+import { API_BASE_URL } from "@/lib/config/api";
 import type { SalesResponse, SaleDetailResponse } from "@/types/sale";
 
 export async function getSales(): Promise<SalesResponse> {
@@ -11,7 +12,7 @@ export async function getSales(): Promise<SalesResponse> {
     }
 
     const response = await fetch(
-        "https://mekarjs-erp-core-service.yogawanadityapratama.com/api/branch-manager/sale",
+        `${API_BASE_URL}/api/branch-manager/sale`,
         {
             method: "GET",
             headers: {
@@ -37,7 +38,7 @@ export async function getSaleById(id: string): Promise<SaleDetailResponse> {
     }
 
     const response = await fetch(
-        `https://mekarjs-erp-core-service.yogawanadityapratama.com/api/branch-manager/sale/${id}`,
+        `${API_BASE_URL}/api/branch-manager/sale/${id}`,
         {
             method: "GET",
             headers: {
@@ -67,7 +68,7 @@ export async function createSale(data: {
     }
 
     const response = await fetch(
-        "https://mekarjs-erp-core-service.yogawanadityapratama.com/api/branch-manager/sale",
+        `${API_BASE_URL}/api/branch-manager/sale`,
         {
             method: "POST",
             headers: {
@@ -101,7 +102,7 @@ export async function updateSale(
     }
 
     const response = await fetch(
-        `https://mekarjs-erp-core-service.yogawanadityapratama.com/api/branch-manager/sale/${id}`,
+        `${API_BASE_URL}/api/branch-manager/sale/${id}`,
         {
             method: "PUT",
             headers: {

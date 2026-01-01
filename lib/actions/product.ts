@@ -1,6 +1,7 @@
 "use server";
 
 import { getAuthToken } from "./auth";
+import { API_BASE_URL } from "@/lib/config/api";
 import type { ProductsResponse } from "@/types/product";
 
 export async function getProducts(): Promise<ProductsResponse> {
@@ -11,7 +12,7 @@ export async function getProducts(): Promise<ProductsResponse> {
     }
 
     const response = await fetch(
-        "https://mekarjs-erp-core-service.yogawanadityapratama.com/api/branch-manager/product",
+        `${API_BASE_URL}/api/branch-manager/product`,
         {
             method: "GET",
             headers: {

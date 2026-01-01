@@ -1,9 +1,8 @@
 "use server";
 
 import { getAuthToken } from "./auth";
+import { API_BASE_URL } from "@/lib/config/api";
 import type { AIRequest, AIResponse } from "@/types/ai";
-
-const BASE_URL = "https://mekarjs-erp-core-service.yogawanadityapratama.com";
 
 export async function askGroq(question: string): Promise<AIResponse> {
     const token = await getAuthToken();
@@ -16,7 +15,7 @@ export async function askGroq(question: string): Promise<AIResponse> {
         askToMekarJSLLM: question,
     };
 
-    const response = await fetch(`${BASE_URL}/api/ai-llm/groq`, {
+    const response = await fetch(`${API_BASE_URL}/api/ai-llm/groq`, {
         method: "POST",
         headers: {
             Authorization: `Bearer ${token}`,
@@ -52,7 +51,7 @@ export async function askGemini(question: string): Promise<AIResponse> {
         askToMekarJSLLM: question,
     };
 
-    const response = await fetch(`${BASE_URL}/api/ai-llm/gemini`, {
+    const response = await fetch(`${API_BASE_URL}/api/ai-llm/gemini`, {
         method: "POST",
         headers: {
             Authorization: `Bearer ${token}`,

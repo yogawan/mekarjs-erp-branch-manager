@@ -1,9 +1,10 @@
 "use server";
 
 import { getAuthToken } from "./auth";
+import { API_BASE_URL } from "@/lib/config/api";
 import type { LandingPageResponse, UpdateLandingPageData } from "@/types/landingPage";
 
-const BASE_URL = "https://mekarjs-erp-core-service.yogawanadityapratama.com/api/branch-manager/landing-page";
+const BASE_URL = `${API_BASE_URL}/api/branch-manager/landing-page`;
 
 export async function getLandingPage(): Promise<LandingPageResponse> {
     const token = await getAuthToken();
