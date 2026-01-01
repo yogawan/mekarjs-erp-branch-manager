@@ -15,3 +15,8 @@ export interface SuppliersResponse {
 	success: boolean;
 	data: Supplier[];
 }
+
+export interface SupplierDetailResponse {
+	success: boolean;
+	data: Supplier;
+}

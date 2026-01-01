@@ -78,11 +78,10 @@ export default async function KelolaPemasokMaterialPage() {
                       {supplier.namaPerusahaan}
                     </h3>
                     <span
-                      className={`inline-block px-2 py-1 rounded-full text-xs font-medium mt-1 ${
-                        supplier.isActive
-                          ? "bg-green-100 text-green-800"
-                          : "bg-red-100 text-red-800"
-                      }`}
+                      className={`inline-block px-2 py-1 rounded-full text-xs font-medium mt-1 ${supplier.isActive
+                        ? "bg-green-100 text-green-800"
+                        : "bg-red-100 text-red-800"
+                        }`}
                     >
                       {supplier.isActive ? "Aktif" : "Nonaktif"}
                     </span>
@@ -131,17 +130,17 @@ export default async function KelolaPemasokMaterialPage() {
               {/* Actions */}
               <div className="mt-4 pt-4 border-t border-gray-200 flex gap-2">
                 <Link
-                  href={`/kelola-pemasok-material/${supplier._id}`}
+                  href={`/kelola-pemasok-material/${supplier._id}/detail`}
                   className="flex-1 text-center px-4 py-2 bg-gray-100 text-foreground rounded-full hover:bg-gray-200 transition text-sm font-medium"
                 >
                   Detail
                 </Link>
-                <button
-                  type="button"
-                  className="flex-1 px-4 py-2 bg-primary text-white rounded-full hover:bg-yellow-600 transition text-sm font-medium"
+                <Link
+                  href={`/kelola-pemasok-material/${supplier._id}/update`}
+                  className="flex-1 text-center px-4 py-2 bg-primary text-white rounded-full hover:bg-yellow-600 transition text-sm font-medium"
                 >
                   Edit
-                </button>
+                </Link>
               </div>
             </div>
           ))}
