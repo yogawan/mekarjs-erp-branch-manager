@@ -19,3 +19,16 @@ export interface CustomerCreateResponse {
 	customer: Customer;
 }
 
+export interface CustomerDetailResponse {
+	success: boolean;
+	data: Customer;
+}
+
+export interface CustomerUpdateResponse {
+	success: boolean;
+	message: string;
+	data: Customer;
+}
+
+
+

@@ -67,3 +67,15 @@ export async function getAuthToken(): Promise<string | null> {
 	const token = cookieStore.get("auth_token");
 	return token?.value || null;
 }
+
+export async function getBranchManager(): Promise<any | null> {
+	const cookieStore = await cookies();
+	const branchManager = cookieStore.get("branch_manager");
+	if (!branchManager?.value) return null;
+	try {
+		return JSON.parse(branchManager.value);
+	} catch {
+		return null;
+	}
+}
+

@@ -90,16 +90,15 @@ export default function Sidebar() {
         <nav className="mt-5 flex flex-col gap-2">
           {menuItems.map((item) => {
             const href = toHref(item.label);
-            const isActive = pathname === href;
+            const isActive = pathname === href || pathname.startsWith(href + "/");
 
             return (
               <Link
                 key={href}
                 href={href}
                 onClick={() => setIsOpen(false)}
-                className={`text-black/50 flex items-center gap-3 px-4 py-2 rounded-3xl transition ${
-                  isActive ? "bg-primary text-white font-medium" : "hover:bg-gray-300"
-                }`}
+                className={`text-black/50 flex items-center gap-3 px-4 py-2 rounded-3xl transition ${isActive ? "bg-primary text-white font-medium" : "hover:bg-gray-300"
+                  }`}
               >
                 <item.icon className="w-5 h-5 shrink-0" />
                 {item.label}

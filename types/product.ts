@@ -29,3 +29,15 @@ export interface ProductsResponse {
     success: boolean;
     data: Product[];
 }
+
+export interface ProductCreateResponse {
+    success: boolean;
+    data: Product;
+}
+
+export interface ProductDetailResponse {
+    success: boolean;
+    data: Product;
+}
+
+

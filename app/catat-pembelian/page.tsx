@@ -176,7 +176,7 @@ export default async function CatatPembelianPage() {
                   href={`/catat-pembelian/${purchase._id}/update`}
                   className="flex-1 text-center px-4 py-2 bg-primary text-white rounded-full hover:bg-yellow-600 transition text-sm font-medium"
                 >
-                  Edit
+                  Ubah
                 </Link>
               </div>
             </div>

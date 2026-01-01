@@ -79,8 +79,8 @@ export default async function KelolaPembeliMaterialPage() {
                     </h3>
                     <span
                       className={`inline-block px-2 py-1 rounded-full text-xs font-medium mt-1 ${customer.isActive
-                          ? "bg-green-100 text-green-800"
-                          : "bg-red-100 text-red-800"
+                        ? "bg-green-100 text-green-800"
+                        : "bg-red-100 text-red-800"
                         }`}
                     >
                       {customer.isActive ? "Aktif" : "Nonaktif"}
@@ -123,12 +123,12 @@ export default async function KelolaPembeliMaterialPage() {
                 >
                   Detail
                 </Link>
-                <button
-                  type="button"
-                  className="flex-1 px-4 py-2 bg-primary text-white rounded-full hover:bg-yellow-600 transition text-sm font-medium"
+                <Link
+                  href={`/kelola-pembeli-material/${customer._id}/update`}
+                  className="flex-1 text-center px-4 py-2 bg-primary text-white rounded-full hover:bg-yellow-600 transition text-sm font-medium"
                 >
-                  Edit
-                </button>
+                  Ubah Status Akun Pembeli
+                </Link>
               </div>
             </div>
           ))}
