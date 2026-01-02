@@ -2,6 +2,7 @@ export interface OrderCustomer {
     _id: string;
     nama: string;
     email: string;
+    alamat?: string;
 }
 
 export interface OrderProduct {
@@ -10,6 +11,7 @@ export interface OrderProduct {
     kodeSku: string;
     satuan: string;
     hargaJual: number;
+    deskripsi?: string;
 }
 
 export interface Order {
@@ -41,4 +43,9 @@ export interface OrdersResponse {
         limit: number;
         totalPages: number;
     };
+}
+
+export interface OrderDetailResponse {
+    success: boolean;
+    data: Order;
 }
