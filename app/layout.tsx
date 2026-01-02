@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Lora } from "next/font/google";
 import "./globals.css";
 import PageLoadingIndicator from "@/components/PageLoadingIndicator";
+import TanyaAIFab from "@/components/TanyaAIFab";
 
 const lora = Lora({
   variable: "--font-lora",
@@ -27,6 +28,7 @@ export default function RootLayout({
       >
         <PageLoadingIndicator />
         {children}
+        <TanyaAIFab />
       </body>
     </html>
   );

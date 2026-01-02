@@ -3,7 +3,7 @@
 import { askGroq, askGemini } from "@/lib/actions/ai";
 import type { Message, AIProvider } from "@/types/ai";
 import { useState, useRef, useEffect } from "react";
-import { Send, Bot, User, Sparkles, CheckCircle, AlertTriangle, TrendingUp, TrendingDown } from "lucide-react";
+import { Send, Bot, User, Sparkles, CheckCircle, AlertTriangle, TrendingUp, TrendingDown, ArrowLeft } from "lucide-react";
 
 // Component to format AI response with markdown-like styling
 const FormattedAIResponse = ({ content }: { content: string }) => {
@@ -209,6 +209,15 @@ const TanyaAIPage = () => {
     return (
         <div className="flex">
             <main className="flex-1 lg:ml-8 p-4 lg:p-8 flex flex-col h-screen">
+                {/* Back Button */}
+                <button
+                    onClick={() => window.history.back()}
+                    className="mb-4 inline-flex items-center gap-2 text-gray-600 hover:text-gray-900 transition-colors"
+                >
+                    <ArrowLeft className="w-5 h-5" />
+                    <span className="font-medium">Kembali</span>
+                </button>
+
                 {/* Header */}
                 <div className="mb-6">
                     <div className="flex justify-between items-center">

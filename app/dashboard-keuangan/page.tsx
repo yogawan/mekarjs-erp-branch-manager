@@ -42,7 +42,21 @@ export default function DashboardKeuanganPage() {
     const [showModal, setShowModal] = useState(false);
     const [accountNumber, setAccountNumber] = useState("");
     const [withdrawalAmount, setWithdrawalAmount] = useState("");
-    const [showCurrency, setShowCurrency] = useState(true);
+    const [showCurrency, setShowCurrency] = useState(() => {
+        // Load from localStorage on initial render
+        if (typeof window !== 'undefined') {
+            const saved = localStorage.getItem('isHide');
+            return saved === null ? true : saved === 'false';
+        }
+        return true;
+    });
+
+    // Save to localStorage whenever showCurrency changes
+    useEffect(() => {
+        if (typeof window !== 'undefined') {
+            localStorage.setItem('isHide', (!showCurrency).toString());
+        }
+    }, [showCurrency]);
 
     useEffect(() => {
         async function fetchData() {
@@ -235,7 +249,7 @@ export default function DashboardKeuanganPage() {
                                         </div>
                                         <div className="text-right">
                                             <p className="text-xs text-gray-400 mb-1">CVV</p>
-                                            <p className="text-sm font-semibold">123</p>
+                                            <p className="text-sm font-semibold">{showCurrency ? '123' : '***'}</p>
                                         </div>
                                     </div>
 
@@ -299,7 +313,7 @@ export default function DashboardKeuanganPage() {
                                         </div>
                                         <div className="text-right">
                                             <p className="text-xs text-red-200 mb-1">CVV</p>
-                                            <p className="text-sm font-semibold">123</p>
+                                            <p className="text-sm font-semibold">{showCurrency ? '123' : '***'}</p>
                                         </div>
                                     </div>
 
@@ -363,7 +377,7 @@ export default function DashboardKeuanganPage() {
                                         </div>
                                         <div className="text-right">
                                             <p className="text-xs text-red-200 mb-1">CVV</p>
-                                            <p className="text-sm font-semibold">123</p>
+                                            <p className="text-sm font-semibold">{showCurrency ? '123' : '***'}</p>
                                         </div>
                                     </div>
 
