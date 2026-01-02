@@ -70,7 +70,7 @@ export default async function PrediksiPenjualanPage() {
           </div>
           <Link
             href="/catat-permintaan-produk/create"
-            className="inline-flex items-center gap-2 px-4 py-2.5 bg-primary text-white rounded-full hover:bg-primary/90 transition font-medium shadow-sm whitespace-nowrap"
+            className="inline-flex items-center gap-2 px-4 py-2.5 bg-primary text-white rounded-full hover:bg-primary/90 transition font-medium whitespace-nowrap"
           >
             <Plus className="w-5 h-5" />
             Catat Permintaan Produk Baru
