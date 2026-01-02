@@ -29,7 +29,7 @@ interface MenuItem {
 }
 
 const menuItems: MenuItem[] = [
-  { label: "Tanya AI", icon: MessageCircleQuestion },
+  // { label: "Tanya AI", icon: MessageCircleQuestion },
   { label: "Dashboard Keuangan", icon: LayoutDashboard },
   { label: "Kelola Pemasok Material", icon: Truck },
   { label: "Catat Pembelian", icon: FilePlus2 },

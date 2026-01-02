@@ -169,15 +169,15 @@ export default function DashboardKeuanganPage() {
                                 title={showCurrency ? "Sembunyikan angka" : "Tampilkan angka"}
                             >
                                 {showCurrency ? (
-                                    <Eye className="w-6 h-6 text-gray-600" />
+                                    <Eye className="w-8 h-8 text-gray-600" />
                                 ) : (
-                                    <EyeOff className="w-6 h-6 text-gray-600" />
+                                    <EyeOff className="w-8 h-8 text-gray-600" />
                                 )}
                             </button>
                         </div>
                         <button
                             onClick={() => setShowModal(true)}
-                            className="bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white px-6 py-4 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 flex items-center gap-3 group whitespace-nowrap"
+                            className="bg-gradient-to-r from-primary to-primary hover:from-green-700 hover:to-green-800 text-white px-6 py-4 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 flex items-center gap-3 group whitespace-nowrap"
                         >
                             <Wallet className="w-6 h-6 group-hover:scale-110 transition-transform" />
                             <span className="font-semibold">Tarik ke Rekening</span>
@@ -380,7 +380,7 @@ export default function DashboardKeuanganPage() {
                     </div>
 
                     {/* Key Metrics */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
                         <div className="bg-white p-5 rounded-3xl border border-black/10">
                             <div className="flex items-center gap-3 mb-2">
                                 <div className="p-2 bg-green-100 rounded-lg">

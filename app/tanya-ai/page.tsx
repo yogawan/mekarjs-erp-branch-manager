@@ -1,7 +1,5 @@
 // @/app/tanya-ai/page.tsx
 "use client";
-
-import Sidebar from "@/components/Sidebar";
 import { askGroq, askGemini } from "@/lib/actions/ai";
 import type { Message, AIProvider } from "@/types/ai";
 import { useState, useRef, useEffect } from "react";
@@ -210,8 +208,7 @@ const TanyaAIPage = () => {
 
     return (
         <div className="flex">
-            <Sidebar />
-            <main className="flex-1 lg:ml-64 p-4 lg:p-8 flex flex-col h-screen">
+            <main className="flex-1 lg:ml-8 p-4 lg:p-8 flex flex-col h-screen">
                 {/* Header */}
                 <div className="mb-6">
                     <div className="flex justify-between items-center">
@@ -230,7 +227,7 @@ const TanyaAIPage = () => {
                             <button
                                 onClick={() => setProvider("groq")}
                                 className={`px-4 py-2 rounded-full transition-all font-medium ${provider === "groq"
-                                    ? "bg-primary text-white shadow-md"
+                                    ? "bg-primary text-white "
                                     : "text-gray-600 hover:bg-gray-100"
                                     }`}
                             >
@@ -239,7 +236,7 @@ const TanyaAIPage = () => {
                             <button
                                 onClick={() => setProvider("gemini")}
                                 className={`px-4 py-2 rounded-full transition-all font-medium ${provider === "gemini"
-                                    ? "bg-primary text-white shadow-md"
+                                    ? "bg-primary text-white "
                                     : "text-gray-600 hover:bg-gray-100"
                                     }`}
                             >
@@ -250,17 +247,51 @@ const TanyaAIPage = () => {
                 </div>
 
                 {/* Messages Container */}
-                <div className="flex-1 bg-white rounded-3xl p-6 mb-4 overflow-y-auto border border-gray-100 shadow-sm">
+                <div className="flex-1 p-5 mb-5 bg-white rounded-4xl overflow-y-auto">
                     {messages.length === 0 ? (
-                        <div className="h-full flex flex-col items-center justify-center text-center">
-                            <div className="p-6 bg-gradient-to-br from-primary/10 to-yellow-100 rounded-full mb-4">
-                                <Bot className="w-16 h-16 text-primary" />
+                        <div className="h-full flex flex-col items-center justify-center text-center max-w-4xl mx-auto px-4">
+                            {/* Greeting */}
+                            <div className="mb-6">
+                                <p className="text-lg text-gray-600 flex items-center justify-center gap-2 mb-4">
+                                    <Sparkles className="w-5 h-5 text-primary" />
+                                    Halo, Selamat Datang
+                                </p>
+                                <h1 className="text-6xl md:text-8xl font-medium text-foreground mb-8">
+                                    Sebaiknya kita mulai dari mana?
+                                </h1>
                             </div>
-                            <h3 className="text-xl font-semibold text-gray-700 mb-2">
-                                Mulai Percakapan
-                            </h3>
-                            <p className="text-gray-500 max-w-md">
-                                Ajukan pertanyaan tentang kondisi bisnis, analisis data, atau insight lainnya kepada AI Assistant
+
+                            {/* Suggestion Chips */}
+                            <div className="flex flex-wrap gap-3 justify-center mb-8">
+                                <button
+                                    onClick={() => setInput("Bagaimana kondisi keuangan cabang saat ini?")}
+                                    className="px-6 py-3 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-full transition-colors text-sm font-medium"
+                                >
+                                    💰 Analisis Keuangan
+                                </button>
+                                <button
+                                    onClick={() => setInput("Berapa total penjualan bulan ini?")}
+                                    className="px-6 py-3 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-full transition-colors text-sm font-medium"
+                                >
+                                    📊 Total Penjualan
+                                </button>
+                                <button
+                                    onClick={() => setInput("Apa saja produk yang paling laku?")}
+                                    className="px-6 py-3 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-full transition-colors text-sm font-medium"
+                                >
+                                    🔥 Produk Terlaris
+                                </button>
+                                <button
+                                    onClick={() => setInput("Bagaimana performa karyawan?")}
+                                    className="px-6 py-3 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-full transition-colors text-sm font-medium"
+                                >
+                                    👥 Performa Karyawan
+                                </button>
+                            </div>
+
+                            {/* Additional Info */}
+                            <p className="text-sm text-gray-500">
+                                Pilih salah satu saran di atas atau ketik pertanyaan Anda sendiri
                             </p>
                         </div>
                     ) : (
@@ -274,14 +305,14 @@ const TanyaAIPage = () => {
                                         }`}
                                 >
                                     {message.role === "ai" && (
-                                        <div className="flex-shrink-0 w-10 h-10 rounded-full bg-gradient-to-br from-primary to-yellow-600 flex items-center justify-center shadow-md">
+                                        <div className="flex-shrink-0 w-10 h-10 rounded-full bg-gradient-to-br from-primary to-yellow-600 flex items-center justify-center ">
                                             <Bot className="w-6 h-6 text-white" />
                                         </div>
                                     )}
                                     <div
                                         className={`rounded-2xl px-5 py-4 ${message.role === "user"
-                                            ? "max-w-[70%] bg-gradient-to-r from-primary to-yellow-600 text-white shadow-md"
-                                            : "max-w-[85%] bg-gradient-to-br from-gray-50 to-white text-gray-800 border border-gray-200 shadow-sm"
+                                            ? "max-w-[70%] bg-gradient-to-r from-primary to-yellow-600 text-white "
+                                            : "max-w-[85%] bg-gradient-to-br from-gray-50 to-white text-gray-800 border border-gray-200 "
                                             }`}
                                     >
                                         {message.role === "user" ? (
@@ -301,7 +332,7 @@ const TanyaAIPage = () => {
                                         )}
                                     </div>
                                     {message.role === "user" && (
-                                        <div className="flex-shrink-0 w-10 h-10 rounded-full bg-gradient-to-br from-gray-700 to-gray-900 flex items-center justify-center shadow-md">
+                                        <div className="flex-shrink-0 w-10 h-10 rounded-full bg-gradient-to-br from-gray-700 to-gray-900 flex items-center justify-center ">
                                             <User className="w-6 h-6 text-white" />
                                         </div>
                                     )}
@@ -309,10 +340,10 @@ const TanyaAIPage = () => {
                             ))}
                             {isLoading && (
                                 <div className="flex gap-3 justify-start">
-                                    <div className="flex-shrink-0 w-10 h-10 rounded-full bg-gradient-to-br from-primary to-yellow-600 flex items-center justify-center shadow-md">
+                                    <div className="flex-shrink-0 w-10 h-10 rounded-full bg-gradient-to-br from-primary to-yellow-600 flex items-center justify-center ">
                                         <Bot className="w-6 h-6 text-white" />
                                     </div>
-                                    <div className="bg-gradient-to-br from-gray-50 to-white rounded-2xl px-5 py-4 border border-gray-200 shadow-sm">
+                                    <div className="bg-gradient-to-br from-gray-50 to-white rounded-2xl px-5 py-4 border border-gray-200 ">
                                         <div className="flex gap-1.5">
                                             <div className="w-2.5 h-2.5 bg-primary rounded-full animate-bounce" />
                                             <div
@@ -338,7 +369,7 @@ const TanyaAIPage = () => {
 
                 {/* Error Display */}
                 {error && (
-                    <div className="bg-red-50 border-l-4 border-red-500 text-red-700 px-5 py-4 rounded-r-2xl mb-4 flex items-start gap-3 shadow-sm">
+                    <div className="bg-red-50 border-l-4 border-red-500 text-red-700 px-5 py-4 rounded-r-2xl mb-4 flex items-start gap-3 ">
                         <AlertTriangle className="w-5 h-5 flex-shrink-0 mt-0.5" />
                         <div>
                             <p className="font-semibold">Terjadi Kesalahan</p>
@@ -355,12 +386,12 @@ const TanyaAIPage = () => {
                         onChange={(e) => setInput(e.target.value)}
                         placeholder="Ketik pertanyaan Anda..."
                         disabled={isLoading}
-                        className="flex-1 px-6 py-4 rounded-full border-2 border-gray-200 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent disabled:bg-gray-100 disabled:cursor-not-allowed transition shadow-sm"
+                        className="flex-1 px-6 py-4 rounded-full border-2 border-gray-200 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent disabled:bg-gray-100 disabled:cursor-not-allowed transition "
                     />
                     <button
                         type="submit"
                         disabled={isLoading || !input.trim()}
-                        className="bg-gradient-to-r from-primary to-yellow-600 text-white px-8 py-4 rounded-full hover:shadow-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2 font-medium shadow-md"
+                        className="bg-gradient-to-r from-primary to-yellow-600 text-white px-8 py-4 rounded-full hover: transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2 font-medium "
                     >
                         <Send className="w-5 h-5" />
                         Kirim

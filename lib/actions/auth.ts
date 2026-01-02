@@ -52,7 +52,7 @@ export async function loginAction(_prevState: unknown, formData: FormData) {
 	}
 
 	// Redirect di luar try-catch
-	redirect("/tanya-ai");
+	redirect("/dashboard-keuangan");
 }
 
 export async function logoutAction() {
