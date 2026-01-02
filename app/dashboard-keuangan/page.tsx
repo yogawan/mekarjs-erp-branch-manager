@@ -26,6 +26,8 @@ import {
     Calendar,
     Wallet,
     X,
+    Eye,
+    EyeOff,
 } from "lucide-react";
 import PageLoadingIndicator from "@/components/PageLoadingIndicator";
 
@@ -40,6 +42,7 @@ export default function DashboardKeuanganPage() {
     const [showModal, setShowModal] = useState(false);
     const [accountNumber, setAccountNumber] = useState("");
     const [withdrawalAmount, setWithdrawalAmount] = useState("");
+    const [showCurrency, setShowCurrency] = useState(true);
 
     useEffect(() => {
         async function fetchData() {
@@ -77,6 +80,10 @@ export default function DashboardKeuanganPage() {
 
     // Format currency
     const formatCurrency = (amount: number) => {
+        if (!showCurrency) {
+            const digitCount = amount.toString().length;
+            return "Rp " + "*".repeat(digitCount);
+        }
         return new Intl.NumberFormat("id-ID", {
             style: "currency",
             currency: "IDR",
@@ -151,9 +158,226 @@ export default function DashboardKeuanganPage() {
 
                 {/* Overview Section */}
                 <section className="mb-8">
-                    <h2 className="text-2xl font-bold text-foreground mb-4">
-                        Ringkasan Keuangan
-                    </h2>
+                    <div className="flex items-center justify-between gap-6 mb-12">
+                        <div className="flex items-center gap-4">
+                            <h2 className="text-8xl font-medium text-foreground">
+                                {formatCurrency(overview.netProfit)},00
+                            </h2>
+                            <button
+                                onClick={() => setShowCurrency(!showCurrency)}
+                                className="p-3 hover:bg-gray-100 rounded-full transition-colors"
+                                title={showCurrency ? "Sembunyikan angka" : "Tampilkan angka"}
+                            >
+                                {showCurrency ? (
+                                    <Eye className="w-6 h-6 text-gray-600" />
+                                ) : (
+                                    <EyeOff className="w-6 h-6 text-gray-600" />
+                                )}
+                            </button>
+                        </div>
+                        <button
+                            onClick={() => setShowModal(true)}
+                            className="bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white px-6 py-4 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 flex items-center gap-3 group whitespace-nowrap"
+                        >
+                            <Wallet className="w-6 h-6 group-hover:scale-110 transition-transform" />
+                            <span className="font-semibold">Tarik ke Rekening</span>
+                        </button>
+                    </div>
+
+                    {/* Debit Cards */}
+                    <div className="flex gap-5 mb-8">
+                        {/* Black Card */}
+                        <div className="w-128">
+                            <div className="relative bg-gradient-to-br from-gray-900 via-black to-gray-800 rounded-3xl p-8 text-white shadow-2xl overflow-hidden">
+                                {/* Background Pattern */}
+                                <div className="absolute inset-0 opacity-10">
+                                    <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-yellow-500 to-transparent rounded-full blur-3xl"></div>
+                                    <div className="absolute bottom-0 left-0 w-48 h-48 bg-gradient-to-tr from-blue-500 to-transparent rounded-full blur-3xl"></div>
+                                </div>
+
+                                {/* Card Content */}
+                                <div className="relative z-10">
+                                    {/* OCBC Logo & Mastercard */}
+                                    <div className="flex justify-between items-start mb-8">
+                                        <img
+                                            src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Logo-ocbc.svg/1280px-Logo-ocbc.svg.png"
+                                            alt="OCBC"
+                                            className="h-8 w-auto"
+                                        />
+                                        <img
+                                            src="https://logos-world.net/wp-content/uploads/2020/09/Mastercard-Logo.png"
+                                            alt="Mastercard"
+                                            className="h-8 w-auto opacity-90"
+                                        />
+                                    </div>
+
+                                    {/* Global Debit Label */}
+                                    <div className="mb-4">
+                                        <p className="text-xs uppercase tracking-widest text-white-200 font-semibold">Global Debit</p>
+                                    </div>
+
+                                    {/* Card Number */}
+                                    <div className="mb-6">
+                                        <p className="text-2xl font-mono tracking-wider">
+                                            {showCurrency ? `1234 1234 1234 ${overview.netProfit.toString().slice(-4)}` : '**** **** **** ****'}
+                                        </p>
+                                    </div>
+
+                                    {/* Card Details */}
+                                    <div className="flex justify-between items-end">
+                                        <div>
+                                            <p className="text-xs text-gray-400 mb-1">Card Holder</p>
+                                            <p className="text-sm font-semibold tracking-wide uppercase">Toekidjo Yogawan</p>
+                                        </div>
+                                        <div className="text-right">
+                                            <p className="text-xs text-gray-400 mb-1">Expires</p>
+                                            <p className="text-sm font-semibold">12/28</p>
+                                        </div>
+                                        <div className="text-right">
+                                            <p className="text-xs text-gray-400 mb-1">CVV</p>
+                                            <p className="text-sm font-semibold">123</p>
+                                        </div>
+                                    </div>
+
+                                    {/* Balance Display */}
+                                    <div className="mt-6 pt-6 border-t border-gray-700">
+                                        <p className="text-xs text-gray-400 mb-1">Available Balance</p>
+                                        <p className="text-xl font-bold">
+                                            {formatCurrency(overview.netProfit)}
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* OCBC Red Card */}
+                        <div className="w-128">
+                            <div className="relative bg-gradient-to-br from-red-600 via-red-700 to-red-900 rounded-3xl p-8 text-white shadow-2xl overflow-hidden">
+                                {/* Background Pattern */}
+                                <div className="absolute inset-0 opacity-10">
+                                    <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-orange-400 to-transparent rounded-full blur-3xl"></div>
+                                    <div className="absolute bottom-0 left-0 w-48 h-48 bg-gradient-to-tr from-pink-500 to-transparent rounded-full blur-3xl"></div>
+                                </div>
+
+                                {/* Card Content */}
+                                <div className="relative z-10">
+                                    {/* OCBC Logo & Mastercard */}
+                                    <div className="flex justify-between items-start mb-8">
+                                        <img
+                                            src="https://companieslogo.com/img/orig/O39.SI_BIG.D-29a40d11.png?t=1729873664"
+                                            alt="OCBC"
+                                            className="h-8 w-auto"
+                                        />
+                                        <img
+                                            src="https://logos-world.net/wp-content/uploads/2020/09/Mastercard-Logo.png"
+                                            alt="Mastercard"
+                                            className="h-8 w-auto opacity-90"
+                                        />
+                                    </div>
+
+                                    {/* Global Debit Label */}
+                                    <div className="mb-4">
+                                        <p className="text-xs uppercase tracking-widest text-red-200 font-semibold">Global Debit</p>
+                                    </div>
+
+                                    {/* Card Number */}
+                                    <div className="mb-6">
+                                        <p className="text-2xl font-mono tracking-wider">
+                                            {showCurrency ? `1234 1234 1234 ${overview.totalIncome.toString().slice(-4)}` : '**** **** **** ****'}
+                                        </p>
+                                    </div>
+
+                                    {/* Card Details */}
+                                    <div className="flex justify-between items-end">
+                                        <div>
+                                            <p className="text-xs text-red-200 mb-1">Card Holder</p>
+                                            <p className="text-sm font-semibold tracking-wide uppercase">Gianto Yogawan</p>
+                                        </div>
+                                        <div className="text-right">
+                                            <p className="text-xs text-red-200 mb-1">Expires</p>
+                                            <p className="text-sm font-semibold">06/29</p>
+                                        </div>
+                                        <div className="text-right">
+                                            <p className="text-xs text-red-200 mb-1">CVV</p>
+                                            <p className="text-sm font-semibold">123</p>
+                                        </div>
+                                    </div>
+
+                                    {/* Balance Display */}
+                                    <div className="mt-6 pt-6 border-t border-red-500/30">
+                                        <p className="text-xs text-red-200 mb-1">Available Balance</p>
+                                        <p className="text-xl font-bold">
+                                            {formatCurrency(overview.totalIncome)}
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* OCBC Red Card */}
+                        <div className="w-128">
+                            <div className="relative bg-gradient-to-br from-red-600 via-red-700 to-red-900 rounded-3xl p-8 text-white shadow-2xl overflow-hidden">
+                                {/* Background Pattern */}
+                                <div className="absolute inset-0 opacity-10">
+                                    <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-orange-400 to-transparent rounded-full blur-3xl"></div>
+                                    <div className="absolute bottom-0 left-0 w-48 h-48 bg-gradient-to-tr from-pink-500 to-transparent rounded-full blur-3xl"></div>
+                                </div>
+
+                                {/* Card Content */}
+                                <div className="relative z-10">
+                                    {/* OCBC Logo & Mastercard */}
+                                    <div className="flex justify-between items-start mb-8">
+                                        <img
+                                            src="https://companieslogo.com/img/orig/O39.SI_BIG.D-29a40d11.png?t=1729873664"
+                                            alt="OCBC"
+                                            className="h-8 w-auto"
+                                        />
+                                        <img
+                                            src="https://logos-world.net/wp-content/uploads/2020/09/Mastercard-Logo.png"
+                                            alt="Mastercard"
+                                            className="h-8 w-auto opacity-90"
+                                        />
+                                    </div>
+
+                                    {/* Global Debit Label */}
+                                    <div className="mb-4">
+                                        <p className="text-xs uppercase tracking-widest text-red-200 font-semibold">Global Debit</p>
+                                    </div>
+
+                                    {/* Card Number */}
+                                    <div className="mb-6">
+                                        <p className="text-2xl font-mono tracking-wider">
+                                            {showCurrency ? `1234 1234 1234 ${overview.totalIncome.toString().slice(-4)}` : '**** **** **** ****'}
+                                        </p>
+                                    </div>
+
+                                    {/* Card Details */}
+                                    <div className="flex justify-between items-end">
+                                        <div>
+                                            <p className="text-xs text-red-200 mb-1">Card Holder</p>
+                                            <p className="text-sm font-semibold tracking-wide uppercase">Yogawan Aditya Pratama</p>
+                                        </div>
+                                        <div className="text-right">
+                                            <p className="text-xs text-red-200 mb-1">Expires</p>
+                                            <p className="text-sm font-semibold">06/29</p>
+                                        </div>
+                                        <div className="text-right">
+                                            <p className="text-xs text-red-200 mb-1">CVV</p>
+                                            <p className="text-sm font-semibold">123</p>
+                                        </div>
+                                    </div>
+
+                                    {/* Balance Display */}
+                                    <div className="mt-6 pt-6 border-t border-red-500/30">
+                                        <p className="text-xs text-red-200 mb-1">Available Balance</p>
+                                        <p className="text-xl font-bold">
+                                            {formatCurrency(overview.totalIncome)}
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
 
                     {/* Key Metrics */}
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
@@ -177,19 +401,7 @@ export default function DashboardKeuanganPage() {
                                 <p className="text-gray-600 text-sm">Total Pengeluaran</p>
                             </div>
                             <p className="text-2xl font-bold text-red-600">
-                                {formatCurrency(overview.totalExpenses)}
-                            </p>
-                        </div>
-
-                        <div className="bg-white p-5 rounded-3xl border border-black/10">
-                            <div className="flex items-center gap-3 mb-2">
-                                <div className="p-2 bg-blue-100 rounded-lg">
-                                    <DollarSign className="w-6 h-6 text-blue-600" />
-                                </div>
-                                <p className="text-gray-600 text-sm">Laba Bersih</p>
-                            </div>
-                            <p className="text-2xl font-bold text-blue-600">
-                                {formatCurrency(overview.netProfit)}
+                                {formatCurrency(overview.totalIncome)}
                             </p>
                         </div>
 
@@ -743,15 +955,6 @@ export default function DashboardKeuanganPage() {
                         ))}
                     </div>
                 </section>
-
-                {/* FAB - Tarik ke Rekening */}
-                <button
-                    onClick={() => setShowModal(true)}
-                    className="fixed bottom-8 right-8 lg:right-16 bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white p-4 rounded-full shadow-2xl hover:shadow-3xl transition-all duration-300 flex items-center gap-3 group z-50"
-                >
-                    <Wallet className="w-6 h-6 group-hover:scale-110 transition-transform" />
-                    <span className="font-semibold pr-2">Tarik ke Rekening</span>
-                </button>
 
                 {/* Modal */}
                 {showModal && (
