@@ -19,3 +19,8 @@ export interface InventoryForecastsResponse {
     success: boolean;
     data: InventoryForecast[];
 }
+
+export interface InventoryForecastDetailResponse {
+    success: boolean;
+    data: InventoryForecast;
+}

@@ -1,31 +1,324 @@
 // @/app/catat-permintaan-produk/[id]/detail/page.tsx
 "use client";
-
 import Sidebar from "@/components/Sidebar";
-import { ArrowLeft } from "lucide-react";
+import { getInventoryForecastById } from "@/lib/actions/forecast";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import {
+    ArrowLeft,
+    TrendingUp,
+    Package,
+    Warehouse,
+    Hash,
+    BarChart3,
+    Calendar,
+    Tag,
+    AlertCircle,
+} from "lucide-react";
+import Link from "next/link";
+import { Icon } from "@iconify/react";
+import type { InventoryForecast } from "@/types/forecast";
+import { formatDate, formatCurrency } from "@/lib/utils/format";
 
-export default function DetailPermintaanPage() {
+interface PageProps {
+    params: Promise<{ id: string }>;
+}
+
+export default function DetailPermintaanPage({ params }: PageProps) {
     const router = useRouter();
+    const [forecast, setForecast] = useState<InventoryForecast | null>(null);
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+        const fetchForecast = async () => {
+            try {
+                const { id } = await params;
+                const response = await getInventoryForecastById(id);
+                setForecast(response.data);
+            } catch (error) {
+                router.push("/catat-permintaan-produk");
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchForecast();
+    }, [params, router]);
+
+    if (loading) {
+        return (
+            <div className="flex">
+                <Sidebar />
+                <main className="flex-1 lg:ml-64 p-4 lg:p-8 flex items-center justify-center min-h-screen">
+                    <div className="text-center">
+                        <Icon
+                            icon="eos-icons:three-dots-loading"
+                            className="text-primary mx-auto mb-4"
+                            width={200}
+                            height={200}
+                        />
+                    </div>
+                </main>
+            </div>
+        );
+    }
+
+    if (!forecast) return null;
+
+    // Check if stock is sufficient
+    const isStockSufficient = forecast.stokSaatIni >= forecast.permintaanDiprediksi;
+    const stockDifference = forecast.permintaanDiprediksi - forecast.stokSaatIni;
+
+    // Get period badge
+    const getPeriodBadge = (periode: string) => {
+        const badges = {
+            harian: "bg-blue-100 text-blue-800",
+            mingguan: "bg-green-100 text-green-800",
+            bulanan: "bg-purple-100 text-purple-800",
+        };
+        return badges[periode as keyof typeof badges] || "bg-gray-100 text-gray-800";
+    };
 
     return (
         <div className="flex">
             <Sidebar />
             <main className="flex-1 lg:ml-64 p-4 lg:p-8">
+                {/* Header */}
                 <div className="mb-6">
-                    <button
-                        onClick={() => router.back()}
-                        className="flex items-center gap-2 text-gray-600 hover:text-gray-900 mb-4 transition"
+                    <Link
+                        href="/catat-permintaan-produk"
+                        className="inline-flex items-center gap-2 text-gray-600 hover:text-gray-900 mb-4 transition"
                     >
-                        <ArrowLeft className="w-5 h-5" />
-                        Kembali
-                    </button>
+                        <ArrowLeft className="w-4 h-4" />
+                        <span>Kembali ke Daftar Permintaan</span>
+                    </Link>
                     <h1 className="text-3xl font-bold text-foreground">
-                        Detail Permintaan
+                        Detail Permintaan Produk
                     </h1>
                     <p className="text-gray-600 mt-1">
-                        Halaman ini sedang dalam pengembangan
+                        Informasi lengkap prediksi permintaan produk
                     </p>
+                </div>
+
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    {/* Main Info */}
+                    <div className="lg:col-span-2 space-y-6">
+                        {/* Product Info Card */}
+                        <div className="bg-white rounded-3xl p-6 border border-black/10">
+                            <div className="flex items-center gap-2 mb-4">
+                                <Package className="w-5 h-5 text-primary" />
+                                <h2 className="text-xl font-semibold text-foreground">
+                                    Informasi Produk
+                                </h2>
+                            </div>
+                            <div className="space-y-4">
+                                <div>
+                                    <label className="text-sm text-gray-600">Nama Produk</label>
+                                    <p className="text-lg font-semibold text-foreground mt-1">
+                                        {forecast.produkId?.nama || "Produk Umum"}
+                                    </p>
+                                </div>
+                                <div className="grid grid-cols-2 gap-4">
+                                    <div>
+                                        <label className="text-sm text-gray-600">Kode SKU</label>
+                                        <div className="flex items-center gap-2 mt-1">
+                                            <Tag className="w-4 h-4 text-gray-500" />
+                                            <p className="text-sm font-medium text-gray-700">
+                                                {forecast.produkId?.kodeSku || "-"}
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <label className="text-sm text-gray-600">Satuan</label>
+                                        <p className="text-sm font-medium text-gray-700 mt-1">
+                                            {forecast.produkId?.satuan || "-"}
+                                        </p>
+                                    </div>
+                                </div>
+                                {forecast.produkId?.deskripsi && (
+                                    <div>
+                                        <label className="text-sm text-gray-600">Deskripsi</label>
+                                        <p className="text-sm text-gray-700 mt-1">
+                                            {forecast.produkId.deskripsi}
+                                        </p>
+                                    </div>
+                                )}
+                                {forecast.produkId?.hargaJual && (
+                                    <div>
+                                        <label className="text-sm text-gray-600">Harga Jual</label>
+                                        <p className="text-base font-semibold text-foreground mt-1">
+                                            {formatCurrency(forecast.produkId.hargaJual)}
+                                        </p>
+                                    </div>
+                                )}
+                            </div>
+                        </div>
+
+                        {/* Warehouse Info Card */}
+                        <div className="bg-white rounded-3xl p-6 border border-black/10">
+                            <div className="flex items-center gap-2 mb-4">
+                                <Warehouse className="w-5 h-5 text-primary" />
+                                <h2 className="text-xl font-semibold text-foreground">
+                                    Informasi Gudang
+                                </h2>
+                            </div>
+                            <div className="space-y-4">
+                                <div>
+                                    <label className="text-sm text-gray-600">Nama Gudang</label>
+                                    <p className="text-base font-medium text-foreground mt-1">
+                                        {forecast.gudangId?.nama || "-"}
+                                    </p>
+                                </div>
+                                <div>
+                                    <label className="text-sm text-gray-600">Kode Gudang</label>
+                                    <p className="text-sm text-gray-700 mt-1">
+                                        {forecast.gudangId?.kode || "-"}
+                                    </p>
+                                </div>
+                                {forecast.gudangId?.alamat && (
+                                    <div>
+                                        <label className="text-sm text-gray-600">Alamat</label>
+                                        <p className="text-sm text-gray-700 mt-1">
+                                            {forecast.gudangId.alamat}
+                                        </p>
+                                    </div>
+                                )}
+                            </div>
+                        </div>
+
+                        {/* Forecast Details Card */}
+                        <div className="bg-white rounded-3xl p-6 border border-black/10">
+                            <div className="flex items-center gap-2 mb-4">
+                                <TrendingUp className="w-5 h-5 text-primary" />
+                                <h2 className="text-xl font-semibold text-foreground">
+                                    Detail Prediksi
+                                </h2>
+                            </div>
+                            <div className="space-y-4">
+                                <div>
+                                    <label className="text-sm text-gray-600">Periode</label>
+                                    <div className="mt-1">
+                                        <span
+                                            className={`inline-block px-3 py-1 rounded-full text-sm font-medium ${getPeriodBadge(forecast.periode)}`}
+                                        >
+                                            {forecast.periode.charAt(0).toUpperCase() +
+                                                forecast.periode.slice(1)}
+                                        </span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label className="text-sm text-gray-600">Tanggal Prediksi</label>
+                                    <div className="flex items-center gap-2 mt-1">
+                                        <Calendar className="w-4 h-4 text-gray-500" />
+                                        <p className="text-sm font-medium text-gray-700">
+                                            {formatDate(forecast.tanggalPrediksi)}
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* Sidebar Info */}
+                    <div className="space-y-6">
+                        {/* Stock Card */}
+                        <div className="bg-gradient-to-br from-blue-500 to-blue-600 rounded-3xl p-6 text-white">
+                            <div className="flex items-center gap-2 mb-4">
+                                <Hash className="w-5 h-5" />
+                                <h2 className="text-lg font-semibold">Stok Saat Ini</h2>
+                            </div>
+                            <p className="text-4xl font-bold mb-2">
+                                {forecast.stokSaatIni}
+                            </p>
+                            <p className="text-blue-100 text-sm">
+                                {forecast.produkId?.satuan || "Unit"}
+                            </p>
+                        </div>
+
+                        {/* Demand Card */}
+                        <div className="bg-gradient-to-br from-orange-500 to-orange-600 rounded-3xl p-6 text-white">
+                            <div className="flex items-center gap-2 mb-4">
+                                <BarChart3 className="w-5 h-5" />
+                                <h2 className="text-lg font-semibold">Permintaan Diprediksi</h2>
+                            </div>
+                            <p className="text-4xl font-bold mb-2">
+                                {forecast.permintaanDiprediksi}
+                            </p>
+                            <p className="text-orange-100 text-sm">
+                                {forecast.produkId?.satuan || "Unit"}
+                            </p>
+                        </div>
+
+                        {/* Stock Status Card */}
+                        <div className="bg-white rounded-3xl p-6 border border-black/10">
+                            <h2 className="text-lg font-semibold text-foreground mb-4">
+                                Status Stok
+                            </h2>
+                            {isStockSufficient ? (
+                                <div className="flex items-start gap-3 p-4 bg-green-50 rounded-2xl">
+                                    <Package className="w-5 h-5 text-green-600 mt-0.5" />
+                                    <div>
+                                        <p className="font-semibold text-green-900">
+                                            Stok Mencukupi
+                                        </p>
+                                        <p className="text-sm text-green-700 mt-1">
+                                            Stok saat ini dapat memenuhi permintaan yang diprediksi
+                                        </p>
+                                    </div>
+                                </div>
+                            ) : (
+                                <div className="flex items-start gap-3 p-4 bg-red-50 rounded-2xl">
+                                    <AlertCircle className="w-5 h-5 text-red-600 mt-0.5" />
+                                    <div>
+                                        <p className="font-semibold text-red-900">
+                                            Perlu Restock
+                                        </p>
+                                        <p className="text-sm text-red-700 mt-1">
+                                            Kekurangan {stockDifference} {forecast.produkId?.satuan || "unit"}
+                                        </p>
+                                    </div>
+                                </div>
+                            )}
+                        </div>
+
+                        {/* Timeline Card */}
+                        <div className="bg-white rounded-3xl p-6 border border-black/10">
+                            <div className="flex items-center gap-2 mb-4">
+                                <Calendar className="w-5 h-5 text-primary" />
+                                <h2 className="text-lg font-semibold text-foreground">
+                                    Timeline
+                                </h2>
+                            </div>
+                            <div className="space-y-4">
+                                <div>
+                                    <label className="text-xs text-gray-500 uppercase tracking-wide">
+                                        Dibuat
+                                    </label>
+                                    <p className="text-sm font-medium text-foreground mt-1">
+                                        {formatDate(forecast.createdAt)}
+                                    </p>
+                                </div>
+                                <div>
+                                    <label className="text-xs text-gray-500 uppercase tracking-wide">
+                                        Terakhir Diperbarui
+                                    </label>
+                                    <p className="text-sm font-medium text-foreground mt-1">
+                                        {formatDate(forecast.updatedAt)}
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Actions */}
+                        <div className="space-y-3">
+                            <Link
+                                href={`/catat-permintaan-produk/${forecast._id}/update`}
+                                className="w-full px-4 py-3 bg-primary text-white rounded-full hover:bg-yellow-600 transition font-medium flex items-center justify-center gap-2"
+                            >
+                                Edit Permintaan
+                            </Link>
+                        </div>
+                    </div>
                 </div>
             </main>
         </div>

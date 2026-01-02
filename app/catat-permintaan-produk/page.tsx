@@ -2,6 +2,7 @@
 import Sidebar from "@/components/Sidebar";
 import { getInventoryForecasts } from "@/lib/actions/forecast";
 import { redirect } from "next/navigation";
+import Link from "next/link";
 import {
   TrendingUp,
   Package,
@@ -9,6 +10,7 @@ import {
   Calendar,
   BarChart3,
   AlertCircle,
+  Plus,
 } from "lucide-react";
 import { formatDate } from "@/lib/utils/format";
 
@@ -57,13 +59,22 @@ export default async function PrediksiPenjualanPage() {
       <Sidebar />
       <main className="flex-1 lg:ml-64 p-4 lg:p-8">
         {/* Header */}
-        <div className="mb-6">
-          <h1 className="text-3xl font-bold text-foreground">
-            Catat Permintaan Produk
-          </h1>
-          <p className="text-gray-600 mt-1">
-            Catat permintaan produk berdasarkan data historis
-          </p>
+        <div className="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <h1 className="text-3xl font-bold text-foreground">
+              Catat Permintaan Produk
+            </h1>
+            <p className="text-gray-600 mt-1">
+              Catat permintaan produk berdasarkan data historis
+            </p>
+          </div>
+          <Link
+            href="/catat-permintaan-produk/create"
+            className="inline-flex items-center gap-2 px-4 py-2.5 bg-primary text-white rounded-full hover:bg-primary/90 transition font-medium shadow-sm whitespace-nowrap"
+          >
+            <Plus className="w-5 h-5" />
+            Catat Permintaan Produk Baru
+          </Link>
         </div>
 
         {/* Stats */}
@@ -189,7 +200,7 @@ export default async function PrediksiPenjualanPage() {
               </div>
 
               {/* Prediction Date */}
-              <div className="pt-3 border-t border-gray-200">
+              <div className="pt-3 border-t border-gray-200 mb-4">
                 <div className="flex items-center gap-2 text-sm text-gray-600">
                   <Calendar className="w-4 h-4" />
                   <span>
@@ -197,6 +208,23 @@ export default async function PrediksiPenjualanPage() {
                   </span>
                 </div>
               </div>
+
+              {/* Actions */}
+              <div className="pt-4 border-t border-gray-200 flex gap-2">
+                <Link
+                  href={`/catat-permintaan-produk/${forecast._id}/detail`}
+                  className="flex-1 text-center px-4 py-2 bg-gray-100 text-foreground rounded-full hover:bg-gray-200 transition text-sm font-medium"
+                >
+                  Detail
+                </Link>
+                <Link
+                  href={`/catat-permintaan-produk/${forecast._id}/update`}
+                  className="flex-1 text-center px-4 py-2 bg-primary text-white rounded-full hover:bg-yellow-600 transition text-sm font-medium"
+                >
+                  Ubah
+                </Link>
+              </div>
+
             </div>
           ))}
         </div>
