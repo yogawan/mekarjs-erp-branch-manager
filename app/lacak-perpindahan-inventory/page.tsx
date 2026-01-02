@@ -2,12 +2,14 @@
 import Sidebar from "@/components/Sidebar";
 import { getInventoryMovements } from "@/lib/actions/inventoryMovement";
 import { redirect } from "next/navigation";
+import Link from "next/link";
 import {
   ArrowRight,
   Package,
   Warehouse,
   Calendar,
   FileText,
+  Plus,
 } from "lucide-react";
 
 export default async function LacakPerpindahanInventoryPage() {
@@ -45,13 +47,22 @@ export default async function LacakPerpindahanInventoryPage() {
       <Sidebar />
       <main className="flex-1 lg:ml-64 p-4 lg:p-8">
         {/* Header */}
-        <div className="mb-6">
-          <h1 className="text-3xl font-bold text-foreground">
-            Lacak Perpindahan Inventory
-          </h1>
-          <p className="text-gray-600 mt-1">
-            Monitor perpindahan barang antar gudang
-          </p>
+        <div className="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <h1 className="text-3xl font-bold text-foreground">
+              Lacak Perpindahan Inventory
+            </h1>
+            <p className="text-gray-600 mt-1">
+              Monitor perpindahan barang antar gudang
+            </p>
+          </div>
+          <Link
+            href="/lacak-perpindahan-inventory/create"
+            className="inline-flex items-center gap-2 px-4 py-2.5 bg-primary text-white rounded-full hover:bg-primary/90 transition font-medium whitespace-nowrap"
+          >
+            <Plus className="w-5 h-5" />
+            Catat Perpindahan Barang
+          </Link>
         </div>
 
         {/* Stats */}
@@ -165,11 +176,27 @@ export default async function LacakPerpindahanInventoryPage() {
               )}
 
               {/* Date */}
-              <div className="pt-3 border-t border-gray-200">
+              <div className="pt-3 border-t border-gray-200 mb-4">
                 <div className="flex items-center gap-2 text-xs text-gray-500">
                   <Calendar className="w-3 h-3" />
                   <span>{formatDate(movement.createdAt)}</span>
                 </div>
+              </div>
+
+              {/* Actions */}
+              <div className="pt-4 border-t border-gray-200 flex gap-2">
+                <Link
+                  href={`/lacak-perpindahan-inventory/${movement._id}/detail`}
+                  className="flex-1 text-center px-4 py-2 bg-gray-100 text-foreground rounded-full hover:bg-gray-200 transition text-sm font-medium"
+                >
+                  Detail
+                </Link>
+                <Link
+                  href={`/lacak-perpindahan-inventory/${movement._id}/update`}
+                  className="flex-1 text-center px-4 py-2 bg-primary text-white rounded-full hover:bg-yellow-600 transition text-sm font-medium"
+                >
+                  Ubah
+                </Link>
               </div>
             </div>
           ))}

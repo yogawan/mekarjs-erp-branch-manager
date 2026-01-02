@@ -40,3 +40,8 @@ export interface InventoryMovementResponse {
     success: boolean;
     data: InventoryMovement[];
 }
+
+export interface InventoryMovementDetailResponse {
+    success: boolean;
+    data: InventoryMovement;
+}
