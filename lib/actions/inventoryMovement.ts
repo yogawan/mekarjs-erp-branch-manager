@@ -128,3 +128,29 @@ export async function updateInventoryMovement(
 
     return response.json();
 }
+
+export async function deleteInventoryMovement(id: string) {
+    const token = await getAuthToken();
+
+    if (!token) {
+        throw new Error("Unauthorized");
+    }
+
+    const response = await fetch(
+        `${API_BASE_URL}/api/branch-manager/inventory-forecast/${id}`,
+        {
+            method: "DELETE",
+            headers: {
+                Authorization: `Bearer ${token}`,
+                "Content-Type": "application/json",
+            },
+        },
+    );
+
+    if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.message || "Failed to delete inventory movement");
+    }
+
+    return response.json();
+}

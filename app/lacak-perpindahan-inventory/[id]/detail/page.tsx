@@ -1,7 +1,7 @@
 // @/app/lacak-perpindahan-inventory/[id]/detail/page.tsx
 "use client";
 import Sidebar from "@/components/Sidebar";
-import { getInventoryMovementById } from "@/lib/actions/inventoryMovement";
+import { getInventoryMovementById, deleteInventoryMovement } from "@/lib/actions/inventoryMovement";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
@@ -13,6 +13,8 @@ import {
     Calendar,
     FileText,
     Tag,
+    Trash2,
+    X,
 } from "lucide-react";
 import Link from "next/link";
 import { Icon } from "@iconify/react";
@@ -27,6 +29,9 @@ export default function DetailPerpindahanPage({ params }: PageProps) {
     const router = useRouter();
     const [movement, setMovement] = useState<InventoryMovement | null>(null);
     const [loading, setLoading] = useState(true);
+    const [showDeleteModal, setShowDeleteModal] = useState(false);
+    const [isDeleting, setIsDeleting] = useState(false);
+    const [deleteError, setDeleteError] = useState<string | null>(null);
 
     useEffect(() => {
         const fetchMovement = async () => {
@@ -72,6 +77,21 @@ export default function DetailPerpindahanPage({ params }: PageProps) {
             TRANSFER: "bg-blue-100 text-blue-800",
         };
         return badges[tipe as keyof typeof badges] || "bg-gray-100 text-gray-800";
+    };
+
+    const handleDelete = async () => {
+        if (!movement) return;
+
+        setIsDeleting(true);
+        setDeleteError(null);
+
+        try {
+            await deleteInventoryMovement(movement._id);
+            router.push("/lacak-perpindahan-inventory");
+        } catch (error) {
+            setDeleteError(error instanceof Error ? error.message : "Gagal menghapus perpindahan inventory");
+            setIsDeleting(false);
+        }
     };
 
     return (
@@ -316,10 +336,95 @@ export default function DetailPerpindahanPage({ params }: PageProps) {
                             >
                                 Edit Perpindahan
                             </Link>
+                            <button
+                                onClick={() => setShowDeleteModal(true)}
+                                className="w-full px-4 py-3 bg-red-500 text-white rounded-full hover:bg-red-600 transition font-medium flex items-center justify-center gap-2"
+                            >
+                                <Trash2 className="w-4 h-4" />
+                                Hapus Perpindahan
+                            </button>
                         </div>
                     </div>
                 </div>
             </main>
+
+            {/* Delete Confirmation Modal */}
+            {showDeleteModal && (
+                <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+                    <div className="bg-white rounded-3xl p-6 max-w-md w-full">
+                        <div className="flex items-center justify-between mb-4">
+                            <h3 className="text-xl font-semibold text-foreground">
+                                Konfirmasi Hapus
+                            </h3>
+                            <button
+                                onClick={() => {
+                                    setShowDeleteModal(false);
+                                    setDeleteError(null);
+                                }}
+                                className="text-gray-400 hover:text-gray-600 transition"
+                                disabled={isDeleting}
+                            >
+                                <X className="w-5 h-5" />
+                            </button>
+                        </div>
+
+                        <div className="mb-6">
+                            <div className="flex items-center gap-3 mb-4">
+                                <div className="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center">
+                                    <Trash2 className="w-6 h-6 text-red-600" />
+                                </div>
+                                <div>
+                                    <p className="text-gray-700">
+                                        Apakah Anda yakin ingin menghapus perpindahan ini?
+                                    </p>
+                                    <p className="text-sm text-gray-500 mt-1">
+                                        Tindakan ini tidak dapat dibatalkan.
+                                    </p>
+                                </div>
+                            </div>
+
+                            {deleteError && (
+                                <div className="bg-red-50 border border-red-200 rounded-2xl p-4">
+                                    <p className="text-sm text-red-600">{deleteError}</p>
+                                </div>
+                            )}
+                        </div>
+
+                        <div className="flex gap-3">
+                            <button
+                                onClick={() => {
+                                    setShowDeleteModal(false);
+                                    setDeleteError(null);
+                                }}
+                                className="flex-1 px-4 py-3 bg-gray-100 text-gray-700 rounded-full hover:bg-gray-200 transition font-medium"
+                                disabled={isDeleting}
+                            >
+                                Batal
+                            </button>
+                            <button
+                                onClick={handleDelete}
+                                className="flex-1 px-4 py-3 bg-red-500 text-white rounded-full hover:bg-red-600 transition font-medium flex items-center justify-center gap-2"
+                                disabled={isDeleting}
+                            >
+                                {isDeleting ? (
+                                    <>
+                                        <Icon
+                                            icon="eos-icons:three-dots-loading"
+                                            className="w-5 h-5"
+                                        />
+                                        Menghapus...
+                                    </>
+                                ) : (
+                                    <>
+                                        <Trash2 className="w-4 h-4" />
+                                        Hapus
+                                    </>
+                                )}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            )}
         </div>
     );
 }
