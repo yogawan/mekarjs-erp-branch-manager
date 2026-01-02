@@ -23,3 +23,8 @@ export interface EmployeesResponse {
     success: boolean;
     data: Employee[];
 }
+
+export interface EmployeeDetailResponse {
+    success: boolean;
+    data: Employee;
+}

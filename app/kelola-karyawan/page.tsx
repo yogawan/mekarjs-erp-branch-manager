@@ -195,17 +195,17 @@ export default async function KelolaKaryawanPage() {
               {/* Actions */}
               <div className="pt-4 border-t border-gray-200 flex gap-2">
                 <Link
-                  href={`/kelola-karyawan/${employee._id}`}
+                  href={`/kelola-karyawan/${employee._id}/detail`}
                   className="flex-1 text-center px-4 py-2 bg-gray-100 text-foreground rounded-full hover:bg-gray-200 transition text-sm font-medium"
                 >
                   Detail
                 </Link>
-                <button
-                  type="button"
-                  className="flex-1 px-4 py-2 bg-primary text-white rounded-full hover:bg-yellow-600 transition text-sm font-medium"
+                <Link
+                  href={`/kelola-karyawan/${employee._id}/update`}
+                  className="flex-1 text-center px-4 py-2 bg-primary text-white rounded-full hover:bg-yellow-600 transition text-sm font-medium"
                 >
-                  Edit
-                </button>
+                  Ubah
+                </Link>
               </div>
             </div>
           ))}

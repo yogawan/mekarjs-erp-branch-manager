@@ -1,6 +1,5 @@
-"use client";
-
 // @/app/kelola-karyawan/presensi/page.tsx
+"use client";
 import Sidebar from "@/components/Sidebar";
 import { getEmployees } from "@/lib/actions/employee";
 import {
@@ -12,6 +11,7 @@ import {
     AlertCircle,
     ClipboardList,
     ChevronDown,
+    ArrowLeft,
 } from "lucide-react";
 import { formatDate } from "@/lib/utils/format";
 import { useEffect, useState } from "react";
@@ -120,6 +120,17 @@ export default function PresensiKaryawanPage() {
         <div className="flex">
             <Sidebar />
             <main className="flex-1 lg:ml-64 p-4 lg:p-8">
+                {/* Back Button */}
+                <div className="mb-4">
+                    <button
+                        onClick={() => router.push("/kelola-karyawan")}
+                        className="flex items-center gap-2 text-gray-600 hover:text-gray-900 transition"
+                    >
+                        <ArrowLeft className="w-5 h-5" />
+                        Kembali ke Kelola Karyawan
+                    </button>
+                </div>
+
                 {/* Header */}
                 <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center mb-6 gap-4">
                     <div>
@@ -230,8 +241,8 @@ export default function PresensiKaryawanPage() {
                                                 )
                                             }
                                             className={`w-full px-4 py-3 rounded-2xl border-2 appearance-none cursor-pointer font-medium text-sm transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary/50 ${employee.attendance
-                                                    ? getAttendanceBadge(employee.attendance)
-                                                    : "border-gray-300 bg-white text-gray-500"
+                                                ? getAttendanceBadge(employee.attendance)
+                                                : "border-gray-300 bg-white text-gray-500"
                                                 }`}
                                         >
                                             <option value="">Pilih Status</option>
