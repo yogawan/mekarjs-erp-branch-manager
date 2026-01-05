@@ -83,25 +83,25 @@ export default function DetailOrderPage({ params }: PageProps) {
     // Get order status badge
     const getOrderStatusBadge = (status: string) => {
         const badges = {
-            diproses: "bg-blue-100 text-blue-800",
-            sedang_loading: "bg-yellow-100 text-yellow-800",
-            dalam_perjalanan: "bg-purple-100 text-purple-800",
-            tiba_di_tujuan: "bg-indigo-100 text-indigo-800",
-            sedang_dibongkar: "bg-orange-100 text-orange-800",
-            selesai: "bg-green-100 text-green-800",
+            diproses: "bg-primary/20 text-foreground border border-primary/30",
+            sedang_loading: "bg-primary/20 text-foreground border border-primary/30",
+            dalam_perjalanan: "bg-primary/20 text-foreground border border-primary/30",
+            tiba_di_tujuan: "bg-primary/20 text-foreground border border-primary/30",
+            sedang_dibongkar: "bg-primary/20 text-foreground border border-primary/30",
+            selesai: "bg-primary/30 text-foreground border border-primary/40",
         };
-        return badges[status as keyof typeof badges] || "bg-gray-100 text-gray-800";
+        return badges[status as keyof typeof badges] || "bg-background text-text-secondary border border-card-border";
     };
 
     // Get payment status badge
     const getPaymentStatusBadge = (status: string) => {
         const badges = {
-            pending: "bg-yellow-100 text-yellow-800",
-            settlement: "bg-green-100 text-green-800",
-            expire: "bg-red-100 text-red-800",
-            cancel: "bg-gray-100 text-gray-800",
+            pending: "bg-primary/20 text-foreground border border-primary/30",
+            settlement: "bg-primary/30 text-foreground border border-primary/40",
+            expire: "bg-red-100 text-red-800 border border-red-200",
+            cancel: "bg-background text-text-secondary border border-card-border",
         };
-        return badges[status as keyof typeof badges] || "bg-gray-100 text-gray-800";
+        return badges[status as keyof typeof badges] || "bg-background text-text-secondary border border-card-border";
     };
 
     // Get order status label
@@ -125,7 +125,7 @@ export default function DetailOrderPage({ params }: PageProps) {
                 <div className="mb-6">
                     <Link
                         href="/kelola-status-orderan-pembeli-material"
-                        className="inline-flex items-center gap-2 text-gray-600 hover:text-gray-900 mb-4 transition"
+                        className="inline-flex items-center gap-2 text-text-secondary hover:text-foreground mb-4 transition"
                     >
                         <ArrowLeft className="w-4 h-4" />
                         <span>Kembali ke Daftar Order</span>
@@ -133,7 +133,7 @@ export default function DetailOrderPage({ params }: PageProps) {
                     <h1 className="text-3xl font-bold text-foreground">
                         Detail Order
                     </h1>
-                    <p className="text-gray-600 mt-1">
+                    <p className="text-text-secondary mt-1">
                         Informasi lengkap pesanan material
                     </p>
                 </div>
@@ -142,7 +142,7 @@ export default function DetailOrderPage({ params }: PageProps) {
                     {/* Main Info */}
                     <div className="lg:col-span-2 space-y-6">
                         {/* Order Info Card */}
-                        <div className="bg-white rounded-3xl p-6 border border-black/10">
+                        <div className="bg-card-bg rounded-3xl p-6 border border-card-border shadow-sm">
                             <div className="flex items-center gap-2 mb-4">
                                 <ShoppingCart className="w-5 h-5 text-primary" />
                                 <h2 className="text-xl font-semibold text-foreground">
@@ -151,9 +151,9 @@ export default function DetailOrderPage({ params }: PageProps) {
                             </div>
                             <div className="space-y-4">
                                 <div>
-                                    <label className="text-sm text-gray-600">Order ID</label>
+                                    <label className="text-sm text-text-secondary">Order ID</label>
                                     <div className="flex items-center gap-2 mt-1">
-                                        <Hash className="w-4 h-4 text-gray-500" />
+                                        <Hash className="w-4 h-4 text-text-muted" />
                                         <p className="text-base font-semibold text-foreground">
                                             {order.orderId}
                                         </p>
@@ -161,7 +161,7 @@ export default function DetailOrderPage({ params }: PageProps) {
                                 </div>
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     <div>
-                                        <label className="text-sm text-gray-600">Status Order</label>
+                                        <label className="text-sm text-text-secondary">Status Order</label>
                                         <div className="mt-1">
                                             <span
                                                 className={`inline-flex items-center gap-1 px-3 py-1 rounded-full text-sm font-medium ${getOrderStatusBadge(order.orderStatus)}`}
@@ -172,7 +172,7 @@ export default function DetailOrderPage({ params }: PageProps) {
                                         </div>
                                     </div>
                                     <div>
-                                        <label className="text-sm text-gray-600">Status Pembayaran</label>
+                                        <label className="text-sm text-text-secondary">Status Pembayaran</label>
                                         <div className="mt-1">
                                             <span
                                                 className={`inline-flex items-center gap-1 px-3 py-1 rounded-full text-sm font-medium ${getPaymentStatusBadge(order.paymentStatus)}`}
@@ -187,7 +187,7 @@ export default function DetailOrderPage({ params }: PageProps) {
                         </div>
 
                         {/* Customer Info Card */}
-                        <div className="bg-white rounded-3xl p-6 border border-black/10">
+                        <div className="bg-card-bg rounded-3xl p-6 border border-card-border shadow-sm">
                             <div className="flex items-center gap-2 mb-4">
                                 <User className="w-5 h-5 text-primary" />
                                 <h2 className="text-xl font-semibold text-foreground">
@@ -196,26 +196,26 @@ export default function DetailOrderPage({ params }: PageProps) {
                             </div>
                             <div className="space-y-4">
                                 <div>
-                                    <label className="text-sm text-gray-600">Nama Pelanggan</label>
+                                    <label className="text-sm text-text-secondary">Nama Pelanggan</label>
                                     <p className="text-lg font-semibold text-foreground mt-1">
                                         {order.customerId.nama}
                                     </p>
                                 </div>
                                 <div>
-                                    <label className="text-sm text-gray-600">Email</label>
+                                    <label className="text-sm text-text-secondary">Email</label>
                                     <div className="flex items-center gap-2 mt-1">
-                                        <Mail className="w-4 h-4 text-gray-500" />
-                                        <p className="text-sm font-medium text-gray-700">
+                                        <Mail className="w-4 h-4 text-text-muted" />
+                                        <p className="text-sm font-medium text-foreground">
                                             {order.customerId.email}
                                         </p>
                                     </div>
                                 </div>
                                 {order.customerId.alamat && (
                                     <div>
-                                        <label className="text-sm text-gray-600">Alamat Pengiriman</label>
+                                        <label className="text-sm text-text-secondary">Alamat Pengiriman</label>
                                         <div className="flex items-start gap-2 mt-1">
-                                            <MapPin className="w-4 h-4 text-gray-500 mt-1" />
-                                            <p className="text-sm text-gray-700">
+                                            <MapPin className="w-4 h-4 text-text-muted mt-1" />
+                                            <p className="text-sm text-foreground">
                                                 {order.customerId.alamat}
                                             </p>
                                         </div>
@@ -225,7 +225,7 @@ export default function DetailOrderPage({ params }: PageProps) {
                         </div>
 
                         {/* Product Info Card */}
-                        <div className="bg-white rounded-3xl p-6 border border-black/10">
+                        <div className="bg-card-bg rounded-3xl p-6 border border-card-border shadow-sm">
                             <div className="flex items-center gap-2 mb-4">
                                 <Package className="w-5 h-5 text-primary" />
                                 <h2 className="text-xl font-semibold text-foreground">
@@ -234,42 +234,42 @@ export default function DetailOrderPage({ params }: PageProps) {
                             </div>
                             <div className="space-y-4">
                                 <div>
-                                    <label className="text-sm text-gray-600">Nama Produk</label>
+                                    <label className="text-sm text-text-secondary">Nama Produk</label>
                                     <p className="text-lg font-semibold text-foreground mt-1">
                                         {order.productId.nama}
                                     </p>
                                 </div>
                                 <div className="grid grid-cols-2 gap-4">
                                     <div>
-                                        <label className="text-sm text-gray-600">Kode SKU</label>
-                                        <p className="text-sm font-medium text-gray-700 mt-1">
+                                        <label className="text-sm text-text-secondary">Kode SKU</label>
+                                        <p className="text-sm font-medium text-foreground mt-1">
                                             {order.productId.kodeSku}
                                         </p>
                                     </div>
                                     <div>
-                                        <label className="text-sm text-gray-600">Satuan</label>
-                                        <p className="text-sm font-medium text-gray-700 mt-1">
+                                        <label className="text-sm text-text-secondary">Satuan</label>
+                                        <p className="text-sm font-medium text-foreground mt-1">
                                             {order.productId.satuan}
                                         </p>
                                     </div>
                                 </div>
                                 {order.productId.deskripsi && (
                                     <div>
-                                        <label className="text-sm text-gray-600">Deskripsi</label>
-                                        <p className="text-sm text-gray-700 mt-1">
+                                        <label className="text-sm text-text-secondary">Deskripsi</label>
+                                        <p className="text-sm text-foreground mt-1">
                                             {order.productId.deskripsi}
                                         </p>
                                     </div>
                                 )}
                                 <div className="grid grid-cols-2 gap-4">
                                     <div>
-                                        <label className="text-sm text-gray-600">Harga Satuan</label>
+                                        <label className="text-sm text-text-secondary">Harga Satuan</label>
                                         <p className="text-base font-semibold text-foreground mt-1">
                                             {formatCurrency(order.productId.hargaJual)}
                                         </p>
                                     </div>
                                     <div>
-                                        <label className="text-sm text-gray-600">Jumlah</label>
+                                        <label className="text-sm text-text-secondary">Jumlah</label>
                                         <p className="text-base font-semibold text-foreground mt-1">
                                             {order.quantity} {order.productId.satuan}
                                         </p>
@@ -282,7 +282,7 @@ export default function DetailOrderPage({ params }: PageProps) {
                     {/* Sidebar Info */}
                     <div className="space-y-6">
                         {/* Total Amount Card */}
-                        <div className="bg-gradient-to-br from-primary to-yellow-600 rounded-3xl p-6 text-white">
+                        <div className="bg-gradient-to-br from-primary to-yellow-600 rounded-3xl p-6 text-black shadow-md">
                             <div className="flex items-center gap-2 mb-4">
                                 <DollarSign className="w-5 h-5" />
                                 <h2 className="text-lg font-semibold">Total Pembayaran</h2>
@@ -290,13 +290,13 @@ export default function DetailOrderPage({ params }: PageProps) {
                             <p className="text-3xl font-bold mb-2">
                                 {formatCurrency(order.grossAmount)}
                             </p>
-                            <p className="text-yellow-100 text-sm">
+                            <p className="text-black/70 text-sm">
                                 {order.quantity} {order.productId.satuan} × {formatCurrency(order.productId.hargaJual)}
                             </p>
                         </div>
 
                         {/* Timeline Card */}
-                        <div className="bg-white rounded-3xl p-6 border border-black/10">
+                        <div className="bg-card-bg rounded-3xl p-6 border border-card-border shadow-sm">
                             <div className="flex items-center gap-2 mb-4">
                                 <Calendar className="w-5 h-5 text-primary" />
                                 <h2 className="text-lg font-semibold text-foreground">
@@ -305,7 +305,7 @@ export default function DetailOrderPage({ params }: PageProps) {
                             </div>
                             <div className="space-y-4">
                                 <div>
-                                    <label className="text-xs text-gray-500 uppercase tracking-wide">
+                                    <label className="text-xs text-text-muted uppercase tracking-wide">
                                         Dibuat
                                     </label>
                                     <p className="text-sm font-medium text-foreground mt-1">
@@ -313,7 +313,7 @@ export default function DetailOrderPage({ params }: PageProps) {
                                     </p>
                                 </div>
                                 <div>
-                                    <label className="text-xs text-gray-500 uppercase tracking-wide">
+                                    <label className="text-xs text-text-muted uppercase tracking-wide">
                                         Terakhir Diperbarui
                                     </label>
                                     <p className="text-sm font-medium text-foreground mt-1">
@@ -325,10 +325,10 @@ export default function DetailOrderPage({ params }: PageProps) {
 
                         {/* Payment Link Card */}
                         {order.paymentUrl && (
-                            <div className="bg-blue-50 rounded-3xl p-6 border border-blue-200">
+                            <div className="bg-primary/10 rounded-3xl p-6 border border-primary/30 shadow-sm">
                                 <div className="flex items-center gap-2 mb-3">
-                                    <CreditCard className="w-5 h-5 text-blue-600" />
-                                    <h2 className="text-lg font-semibold text-blue-900">
+                                    <CreditCard className="w-5 h-5 text-primary" />
+                                    <h2 className="text-lg font-semibold text-foreground">
                                         Link Pembayaran
                                     </h2>
                                 </div>
@@ -336,7 +336,7 @@ export default function DetailOrderPage({ params }: PageProps) {
                                     href={order.paymentUrl}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="block w-full px-4 py-3 bg-blue-600 text-white rounded-full hover:bg-blue-700 transition font-medium text-center text-sm"
+                                    className="block w-full px-4 py-3 bg-primary text-black rounded-full hover:bg-primary/90 transition font-medium text-center text-sm shadow-sm"
                                 >
                                     Buka Link Pembayaran
                                 </a>
@@ -347,7 +347,7 @@ export default function DetailOrderPage({ params }: PageProps) {
                         <div className="space-y-3">
                             <Link
                                 href={`/kelola-status-orderan-pembeli-material/${order._id}/update`}
-                                className="w-full px-4 py-3 bg-primary text-white rounded-full hover:bg-yellow-600 transition font-medium flex items-center justify-center gap-2"
+                                className="w-full px-4 py-3 bg-primary text-black rounded-full hover:bg-primary/90 transition font-medium flex items-center justify-center gap-2 shadow-md"
                             >
                                 <Truck className="w-4 h-4" />
                                 Update Status

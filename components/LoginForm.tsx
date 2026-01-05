@@ -1,5 +1,5 @@
+// @/components/LoginForm.tsx
 "use client";
-
 import { useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
 import { loginAction } from "@/lib/actions/auth";
@@ -45,7 +45,7 @@ export default function LoginForm() {
 						type="email"
 						required
 						disabled={isPending}
-						className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition disabled:bg-gray-100 disabled:cursor-not-allowed"
+						className="w-full text-foreground px-4 py-3 dark:bg-card-bg rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition disabled:opacity-50 disabled:cursor-not-allowed"
 						placeholder="Masukan email kamu ..."
 					/>
 				</motion.div>
@@ -70,7 +70,7 @@ export default function LoginForm() {
 							type={showPassword ? "text" : "password"}
 							required
 							disabled={isPending}
-							className="w-full px-4 py-3 pr-12 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition disabled:bg-gray-100 disabled:cursor-not-allowed"
+							className="w-full px-4 py-3 pr-12 dark:bg-card-bg text-foreground rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition disabled:opacity-50 disabled:cursor-not-allowed"
 							placeholder="*********************"
 						/>
 						<motion.button
@@ -78,7 +78,7 @@ export default function LoginForm() {
 							whileTap={{ scale: 0.95 }}
 							type="button"
 							onClick={() => setShowPassword(!showPassword)}
-							className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700 transition"
+							className="absolute right-3 top-1/2 -translate-y-1/2 text-text-muted hover:text-text-secondary transition"
 							disabled={isPending}
 						>
 							{showPassword ? (

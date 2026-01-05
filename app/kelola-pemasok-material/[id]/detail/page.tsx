@@ -115,7 +115,7 @@ export default function DetailKelolaPemasokMaterialPage({ params }: PageProps) {
                 <div className="mb-6">
                     <Link
                         href="/kelola-pemasok-material"
-                        className="inline-flex items-center gap-2 text-gray-600 hover:text-gray-900 mb-4 transition"
+                        className="inline-flex items-center gap-2 text-text-secondary hover:text-foreground mb-4 transition"
                     >
                         <ArrowLeft className="w-4 h-4" />
                         <span>Kembali ke Daftar Pemasok</span>
@@ -123,7 +123,7 @@ export default function DetailKelolaPemasokMaterialPage({ params }: PageProps) {
                     <h1 className="text-3xl font-bold text-foreground">
                         Detail Pemasok Material
                     </h1>
-                    <p className="text-gray-600 mt-1">
+                    <p className="text-text-secondary mt-1">
                         Informasi lengkap pemasok material
                     </p>
                 </div>
@@ -132,7 +132,7 @@ export default function DetailKelolaPemasokMaterialPage({ params }: PageProps) {
                     {/* Main Info */}
                     <div className="lg:col-span-2 space-y-6">
                         {/* Company Card */}
-                        <div className="bg-white rounded-3xl p-6 border border-black/10">
+                        <div className="bg-card-bg rounded-3xl p-6 border border-card-border">
                             <div className="flex items-center gap-2 mb-4">
                                 <Building2 className="w-5 h-5 text-primary" />
                                 <h2 className="text-xl font-semibold text-foreground">
@@ -141,21 +141,21 @@ export default function DetailKelolaPemasokMaterialPage({ params }: PageProps) {
                             </div>
                             <div className="space-y-4">
                                 <div>
-                                    <label className="text-sm text-gray-600">Nama Perusahaan</label>
+                                    <label className="text-sm text-text-secondary">Nama Perusahaan</label>
                                     <p className="text-lg font-semibold text-foreground mt-1">
                                         {supplier.namaPerusahaan}
                                     </p>
                                 </div>
                                 <div>
-                                    <label className="text-sm text-gray-600">Status</label>
+                                    <label className="text-sm text-text-secondary">Status</label>
                                     <div className="mt-1">
                                         {supplier.isActive ? (
-                                            <span className="inline-flex items-center gap-1 px-3 py-1.5 bg-green-100 text-green-800 rounded-full text-sm font-medium">
+                                            <span className="inline-flex items-center gap-1 px-3 py-1.5 bg-primary/10 text-primary rounded-full text-sm font-medium">
                                                 <CheckCircle className="w-3.5 h-3.5" />
                                                 Aktif
                                             </span>
                                         ) : (
-                                            <span className="inline-flex items-center gap-1 px-3 py-1.5 bg-red-100 text-red-800 rounded-full text-sm font-medium">
+                                            <span className="inline-flex items-center gap-1 px-3 py-1.5 bg-primary/5 text-text-muted rounded-full text-sm font-medium">
                                                 <XCircle className="w-3.5 h-3.5" />
                                                 Tidak Aktif
                                             </span>
@@ -166,7 +166,7 @@ export default function DetailKelolaPemasokMaterialPage({ params }: PageProps) {
                         </div>
 
                         {/* Contact Card */}
-                        <div className="bg-white rounded-3xl p-6 border border-black/10">
+                        <div className="bg-card-bg rounded-3xl p-6 border border-card-border">
                             <div className="flex items-center gap-2 mb-4">
                                 <Phone className="w-5 h-5 text-primary" />
                                 <h2 className="text-xl font-semibold text-foreground">
@@ -175,28 +175,28 @@ export default function DetailKelolaPemasokMaterialPage({ params }: PageProps) {
                             </div>
                             <div className="space-y-4">
                                 <div>
-                                    <label className="text-sm text-gray-600">Email</label>
+                                    <label className="text-sm text-text-secondary">Email</label>
                                     <div className="flex items-center gap-2 mt-1">
-                                        <Mail className="w-4 h-4 text-gray-500" />
-                                        <p className="text-sm text-gray-700">
+                                        <Mail className="w-4 h-4 text-text-muted" />
+                                        <p className="text-sm text-foreground">
                                             {supplier.email}
                                         </p>
                                     </div>
                                 </div>
                                 <div>
-                                    <label className="text-sm text-gray-600">Kontak</label>
+                                    <label className="text-sm text-text-secondary">Kontak</label>
                                     <div className="flex items-center gap-2 mt-1">
-                                        <Phone className="w-4 h-4 text-gray-500" />
-                                        <p className="text-sm text-gray-700">
+                                        <Phone className="w-4 h-4 text-text-muted" />
+                                        <p className="text-sm text-foreground">
                                             {supplier.kontak}
                                         </p>
                                     </div>
                                 </div>
                                 <div>
-                                    <label className="text-sm text-gray-600">Alamat</label>
+                                    <label className="text-sm text-text-secondary">Alamat</label>
                                     <div className="flex items-start gap-2 mt-1">
-                                        <MapPin className="w-4 h-4 text-gray-500 mt-0.5" />
-                                        <p className="text-sm text-gray-700">
+                                        <MapPin className="w-4 h-4 text-text-muted mt-0.5" />
+                                        <p className="text-sm text-foreground">
                                             {supplier.alamatPerusahaan}
                                         </p>
                                     </div>
@@ -205,7 +205,7 @@ export default function DetailKelolaPemasokMaterialPage({ params }: PageProps) {
                         </div>
 
                         {/* Materials Card */}
-                        <div className="bg-white rounded-3xl p-6 border border-black/10">
+                        <div className="bg-card-bg rounded-3xl p-6 border border-card-border">
                             <div className="flex items-center gap-2 mb-4">
                                 <Package className="w-5 h-5 text-primary" />
                                 <h2 className="text-xl font-semibold text-foreground">
@@ -225,7 +225,7 @@ export default function DetailKelolaPemasokMaterialPage({ params }: PageProps) {
                                     ))}
                                 </div>
                             ) : (
-                                <p className="text-gray-500 text-sm">Tidak ada material terdaftar</p>
+                                <p className="text-text-muted text-sm">Tidak ada material terdaftar</p>
                             )}
                         </div>
                     </div>
@@ -255,7 +255,7 @@ export default function DetailKelolaPemasokMaterialPage({ params }: PageProps) {
                         </div>
 
                         {/* Timeline Card */}
-                        <div className="bg-white rounded-3xl p-6 border border-black/10">
+                        <div className="bg-card-bg rounded-3xl p-6 border border-card-border">
                             <div className="flex items-center gap-2 mb-4">
                                 <Calendar className="w-5 h-5 text-primary" />
                                 <h2 className="text-lg font-semibold text-foreground">
@@ -264,7 +264,7 @@ export default function DetailKelolaPemasokMaterialPage({ params }: PageProps) {
                             </div>
                             <div className="space-y-4">
                                 <div>
-                                    <label className="text-xs text-gray-500 uppercase tracking-wide">
+                                    <label className="text-xs text-text-muted uppercase tracking-wide">
                                         Dibuat
                                     </label>
                                     <p className="text-sm font-medium text-foreground mt-1">
@@ -272,7 +272,7 @@ export default function DetailKelolaPemasokMaterialPage({ params }: PageProps) {
                                     </p>
                                 </div>
                                 <div>
-                                    <label className="text-xs text-gray-500 uppercase tracking-wide">
+                                    <label className="text-xs text-text-muted uppercase tracking-wide">
                                         Terakhir Diperbarui
                                     </label>
                                     <p className="text-sm font-medium text-foreground mt-1">
@@ -305,7 +305,7 @@ export default function DetailKelolaPemasokMaterialPage({ params }: PageProps) {
                 {/* Delete Confirmation Modal */}
                 {showDeleteModal && (
                     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-                        <div className="bg-white rounded-3xl w-full max-w-md p-6">
+                        <div className="bg-card-bg border border-card-border rounded-3xl w-full max-w-md p-6">
                             <div className="flex items-center gap-3 mb-4">
                                 <div className="p-3 bg-red-100 rounded-full">
                                     <AlertTriangle className="w-6 h-6 text-red-600" />
@@ -314,14 +314,14 @@ export default function DetailKelolaPemasokMaterialPage({ params }: PageProps) {
                                     Konfirmasi Hapus
                                 </h2>
                             </div>
-                            <p className="text-gray-600 mb-6">
+                            <p className="text-text-secondary mb-6">
                                 Apakah Anda yakin ingin menghapus pemasok <span className="font-semibold">{supplier?.namaPerusahaan}</span>? Tindakan ini tidak dapat dibatalkan.
                             </p>
                             <div className="flex gap-3">
                                 <button
                                     type="button"
                                     onClick={() => setShowDeleteModal(false)}
-                                    className="flex-1 px-4 py-3 border border-gray-300 text-gray-700 rounded-full hover:bg-gray-50 transition font-medium"
+                                    className="flex-1 px-4 py-3 border border-card-border text-foreground rounded-full hover:bg-background transition font-medium"
                                     disabled={deleting}
                                 >
                                     Batal

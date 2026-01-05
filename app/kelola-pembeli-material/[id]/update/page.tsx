@@ -106,7 +106,7 @@ const UpdateKelolaPembeliMaterialPage = ({ params }: PageProps) => {
                     <div className="mb-6">
                         <button
                             onClick={() => router.back()}
-                            className="flex items-center gap-2 text-gray-600 hover:text-gray-900 mb-4 transition"
+                            className="flex items-center gap-2 text-text-secondary hover:text-foreground mb-4 transition"
                         >
                             <ArrowLeft className="w-5 h-5" />
                             Kembali
@@ -119,7 +119,7 @@ const UpdateKelolaPembeliMaterialPage = ({ params }: PageProps) => {
                                 <h1 className="text-3xl font-bold text-foreground">
                                     Ubah Status Akun Pembeli
                                 </h1>
-                                <p className="text-gray-600 mt-1">
+                                <p className="text-text-secondary mt-1">
                                     Aktifkan atau nonaktifkan akun pembeli material
                                 </p>
                             </div>
@@ -150,24 +150,24 @@ const UpdateKelolaPembeliMaterialPage = ({ params }: PageProps) => {
 
                     {/* Form */}
                     <form onSubmit={handleSubmit}>
-                        <div className="bg-white rounded-3xl p-6 lg:p-8 space-y-6">
+                        <div className="bg-card-bg border border-card-border rounded-3xl p-6 lg:p-8 space-y-6">
                             {/* Customer Info (Read-only) */}
-                            <div className="bg-gray-50 rounded-2xl p-6 space-y-4">
+                            <div className="bg-background rounded-2xl p-6 space-y-4">
                                 <h3 className="text-lg font-semibold text-foreground mb-4">Informasi Pembeli</h3>
                                 <div>
-                                    <label className="text-sm text-gray-600">Nama Lengkap</label>
+                                    <label className="text-sm text-text-secondary">Nama Lengkap</label>
                                     <p className="text-base font-medium text-foreground mt-1">
                                         {customerData.nama}
                                     </p>
                                 </div>
                                 <div>
-                                    <label className="text-sm text-gray-600">Email</label>
+                                    <label className="text-sm text-text-secondary">Email</label>
                                     <p className="text-base font-medium text-foreground mt-1">
                                         {customerData.email}
                                     </p>
                                 </div>
                                 <div>
-                                    <label className="text-sm text-gray-600">Alamat</label>
+                                    <label className="text-sm text-text-secondary">Alamat</label>
                                     <p className="text-base font-medium text-foreground mt-1">
                                         {customerData.alamat}
                                     </p>
@@ -175,8 +175,8 @@ const UpdateKelolaPembeliMaterialPage = ({ params }: PageProps) => {
                             </div>
 
                             {/* Status Toggle */}
-                            <div className="border-t border-gray-200 pt-6">
-                                <label className="text-sm font-medium text-gray-700 mb-3 block">
+                            <div className="border-t border-card-border pt-6">
+                                <label className="text-sm font-medium text-foreground mb-3 block">
                                     Status Akun
                                 </label>
                                 <div className="flex items-center gap-4">
@@ -231,7 +231,7 @@ const UpdateKelolaPembeliMaterialPage = ({ params }: PageProps) => {
                                 <button
                                     type="button"
                                     onClick={() => router.back()}
-                                    className="flex-1 px-6 py-3 border border-gray-300 text-gray-700 rounded-full hover:bg-gray-50 transition font-medium"
+                                    className="flex-1 px-6 py-3 border border-card-border text-foreground rounded-full hover:bg-background transition font-medium"
                                     disabled={submitting}
                                 >
                                     Batal

@@ -25,7 +25,7 @@ export default async function KelolaPembeliMaterialPage() {
             <h1 className="text-3xl font-bold text-foreground">
               Kelola Pembeli Material
             </h1>
-            <p className="text-gray-600 mt-1">
+            <p className="text-text-secondary mt-1">
               Manajemen data pelanggan dan pembeli material
             </p>
           </div>
@@ -40,21 +40,21 @@ export default async function KelolaPembeliMaterialPage() {
 
         {/* Stats */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-          <div className="bg-white p-5 rounded-3xl">
-            <p className="text-gray-600 text-sm">Total Pembeli</p>
+          <div className="bg-card-bg border border-card-border p-5 rounded-3xl">
+            <p className="text-text-secondary text-sm">Total Pembeli</p>
             <p className="text-2xl font-bold text-foreground">
               {customers.length}
             </p>
           </div>
-          <div className="bg-white p-5 rounded-3xl">
-            <p className="text-gray-600 text-sm">Pembeli Aktif</p>
-            <p className="text-2xl font-bold text-green-600">
+          <div className="bg-card-bg border border-card-border p-5 rounded-3xl">
+            <p className="text-text-secondary text-sm">Pembeli Aktif</p>
+            <p className="text-2xl font-bold text-primary">
               {customers.filter((c) => c.isActive).length}
             </p>
           </div>
-          <div className="bg-white p-5 rounded-3xl">
-            <p className="text-gray-600 text-sm">Pembeli Nonaktif</p>
-            <p className="text-2xl font-bold text-red-600">
+          <div className="bg-card-bg border border-card-border p-5 rounded-3xl">
+            <p className="text-text-secondary text-sm">Pembeli Nonaktif</p>
+            <p className="text-2xl font-bold text-text-secondary">
               {customers.filter((c) => !c.isActive).length}
             </p>
           </div>
@@ -65,7 +65,7 @@ export default async function KelolaPembeliMaterialPage() {
           {customers.map((customer) => (
             <div
               key={customer._id}
-              className="border border-black/10 rounded-4xl p-6 transition"
+              className="bg-card-bg border border-card-border rounded-4xl p-6 transition"
             >
               {/* Header */}
               <div className="flex justify-between items-start mb-4">
@@ -79,8 +79,8 @@ export default async function KelolaPembeliMaterialPage() {
                     </h3>
                     <span
                       className={`inline-block px-2 py-1 rounded-full text-xs font-medium mt-1 ${customer.isActive
-                        ? "bg-green-100 text-green-800"
-                        : "bg-red-100 text-red-800"
+                        ? "bg-primary/10 text-primary"
+                        : "bg-primary/5 text-text-muted"
                         }`}
                     >
                       {customer.isActive ? "Aktif" : "Nonaktif"}
@@ -91,19 +91,19 @@ export default async function KelolaPembeliMaterialPage() {
 
               {/* Contact Info */}
               <div className="space-y-3 mb-4">
-                <div className="flex items-center gap-2 text-sm text-gray-600">
+                <div className="flex items-center gap-2 text-sm text-text-secondary">
                   <Mail className="w-4 h-4 shrink-0" />
                   <span className="truncate">{customer.email}</span>
                 </div>
-                <div className="flex items-start gap-2 text-sm text-gray-600">
+                <div className="flex items-start gap-2 text-sm text-text-secondary">
                   <MapPin className="w-4 h-4 shrink-0 mt-0.5" />
                   <span className="line-clamp-2">{customer.alamat}</span>
                 </div>
               </div>
 
               {/* Metadata */}
-              <div className="pt-4 border-t border-gray-200">
-                <div className="text-xs text-gray-500">
+              <div className="pt-4 border-t border-card-border">
+                <div className="text-xs text-text-muted">
                   <p>
                     Bergabung:{" "}
                     {new Date(customer.createdAt).toLocaleDateString("id-ID", {
@@ -116,10 +116,10 @@ export default async function KelolaPembeliMaterialPage() {
               </div>
 
               {/* Actions */}
-              <div className="mt-4 pt-4 border-t border-gray-200 flex gap-2">
+              <div className="mt-4 pt-4 border-t border-card-border flex gap-2">
                 <Link
                   href={`/kelola-pembeli-material/${customer._id}/detail`}
-                  className="flex-1 text-center px-4 py-2 bg-gray-100 text-foreground rounded-full hover:bg-gray-200 transition text-sm font-medium"
+                  className="flex-1 text-center px-4 py-2 bg-background text-foreground rounded-full hover:bg-primary/10 transition text-sm font-medium"
                 >
                   Detail
                 </Link>
@@ -136,12 +136,12 @@ export default async function KelolaPembeliMaterialPage() {
 
         {/* Empty State */}
         {customers.length === 0 && (
-          <div className="text-center py-12 bg-white rounded-xl shadow-md">
-            <Users className="w-16 h-16 text-gray-300 mx-auto mb-4" />
-            <h3 className="text-xl font-semibold text-gray-700 mb-2">
+          <div className="text-center py-12 bg-card-bg border border-card-border rounded-xl shadow-md">
+            <Users className="w-16 h-16 text-text-muted mx-auto mb-4" />
+            <h3 className="text-xl font-semibold text-foreground mb-2">
               Belum ada pembeli
             </h3>
-            <p className="text-gray-500 mb-6">
+            <p className="text-text-secondary mb-6">
               Tambahkan pembeli material pertama Anda
             </p>
             <Link

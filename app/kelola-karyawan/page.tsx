@@ -55,7 +55,7 @@ export default async function KelolaKaryawanPage() {
             <h1 className="text-3xl font-bold text-foreground">
               Kelola Karyawan
             </h1>
-            <p className="text-gray-600 mt-1">
+            <p className="text-text-secondary mt-1">
               Manajemen data karyawan perusahaan
             </p>
           </div>
@@ -69,7 +69,7 @@ export default async function KelolaKaryawanPage() {
             </Link>
             <Link
               href="/kelola-karyawan/create"
-              className="flex items-center gap-2 bg-primary text-white px-4 py-2 rounded-full hover:bg-yellow-600 transition"
+              className="flex items-center gap-2 bg-primary text-foreground px-4 py-2 rounded-full hover:opacity-90 transition"
             >
               <Plus className="w-5 h-5" />
               Tambah Karyawan
@@ -79,26 +79,26 @@ export default async function KelolaKaryawanPage() {
 
         {/* Stats */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
-          <div className="bg-white p-5 rounded-3xl">
-            <p className="text-gray-600 text-sm">Total Karyawan</p>
+          <div className="bg-card-bg border border-card-border p-5 rounded-3xl">
+            <p className="text-text-secondary text-sm">Total Karyawan</p>
             <p className="text-2xl font-bold text-foreground">
               {totalEmployees}
             </p>
           </div>
-          <div className="bg-white p-5 rounded-3xl">
-            <p className="text-gray-600 text-sm">Karyawan Aktif</p>
+          <div className="bg-card-bg border border-card-border p-5 rounded-3xl">
+            <p className="text-text-secondary text-sm">Karyawan Aktif</p>
             <p className="text-2xl font-bold text-green-600">
               {activeEmployees}
             </p>
           </div>
-          <div className="bg-white p-5 rounded-3xl">
-            <p className="text-gray-600 text-sm">Karyawan Nonaktif</p>
+          <div className="bg-card-bg border border-card-border p-5 rounded-3xl">
+            <p className="text-text-secondary text-sm">Karyawan Nonaktif</p>
             <p className="text-2xl font-bold text-red-600">
               {inactiveEmployees}
             </p>
           </div>
-          <div className="bg-white p-5 rounded-3xl">
-            <p className="text-gray-600 text-sm">Total Gaji Aktif</p>
+          <div className="bg-card-bg border border-card-border p-5 rounded-3xl">
+            <p className="text-text-secondary text-sm">Total Gaji Aktif</p>
             <p className="text-2xl font-bold text-blue-600">
               {formatCurrency(totalSalary)}
             </p>
@@ -110,7 +110,7 @@ export default async function KelolaKaryawanPage() {
           {employees.map((employee) => (
             <div
               key={employee._id}
-              className="bg-background border border-black/10 rounded-4xl p-6 transition"
+              className="bg-card-bg border border-card-border rounded-4xl p-6 transition hover:shadow-lg"
             >
               {/* Header */}
               <div className="flex justify-between items-start mb-4">
@@ -133,17 +133,17 @@ export default async function KelolaKaryawanPage() {
               </div>
 
               {/* Branch Info */}
-              <div className="bg-gray-50 p-3 rounded-2xl mb-4">
+              <div className="bg-background p-3 rounded-2xl mb-4">
                 <div className="flex items-center gap-2 mb-2">
-                  <Building2 className="w-4 h-4 text-gray-600" />
-                  <span className="text-sm font-medium text-gray-700">
+                  <Building2 className="w-4 h-4 text-text-secondary" />
+                  <span className="text-sm font-medium text-text-secondary">
                     Cabang
                   </span>
                 </div>
                 <p className="text-sm font-semibold text-foreground">
                   {employee.cabangId.namaCabang}
                 </p>
-                <p className="text-xs text-gray-600 mt-1">
+                <p className="text-xs text-text-secondary mt-1">
                   {employee.cabangId.kodeCabang}
                 </p>
               </div>
@@ -151,29 +151,29 @@ export default async function KelolaKaryawanPage() {
               {/* Contact Info */}
               <div className="space-y-2 mb-4">
                 <div className="flex items-center gap-2">
-                  <Mail className="w-4 h-4 text-gray-600" />
-                  <span className="text-sm text-gray-700 truncate">
+                  <Mail className="w-4 h-4 text-text-secondary" />
+                  <span className="text-sm text-text-secondary truncate">
                     {employee.email}
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Phone className="w-4 h-4 text-gray-600" />
-                  <span className="text-sm text-gray-700">
+                  <Phone className="w-4 h-4 text-text-secondary" />
+                  <span className="text-sm text-text-secondary">
                     {employee.telepon}
                   </span>
                 </div>
                 <div className="flex items-start gap-2">
-                  <MapPin className="w-4 h-4 text-gray-600 mt-0.5 shrink-0" />
-                  <span className="text-sm text-gray-700 line-clamp-2">
+                  <MapPin className="w-4 h-4 text-text-secondary mt-0.5 shrink-0" />
+                  <span className="text-sm text-text-secondary line-clamp-2">
                     {employee.alamat}
                   </span>
                 </div>
               </div>
 
               {/* Salary & Join Date */}
-              <div className="space-y-3 mb-4 pt-3 border-t border-gray-200">
+              <div className="space-y-3 mb-4 pt-3 border-t border-card-border">
                 <div className="flex justify-between items-center">
-                  <span className="text-sm text-gray-600 flex items-center gap-1">
+                  <span className="text-sm text-text-secondary flex items-center gap-1">
                     <DollarSign className="w-4 h-4" />
                     Gaji
                   </span>
@@ -182,7 +182,7 @@ export default async function KelolaKaryawanPage() {
                   </span>
                 </div>
                 <div className="flex justify-between items-center">
-                  <span className="text-sm text-gray-600 flex items-center gap-1">
+                  <span className="text-sm text-text-secondary flex items-center gap-1">
                     <Calendar className="w-4 h-4" />
                     Tanggal Masuk
                   </span>
@@ -193,16 +193,16 @@ export default async function KelolaKaryawanPage() {
               </div>
 
               {/* Actions */}
-              <div className="pt-4 border-t border-gray-200 flex gap-2">
+              <div className="pt-4 border-t border-card-border flex gap-2">
                 <Link
                   href={`/kelola-karyawan/${employee._id}/detail`}
-                  className="flex-1 text-center px-4 py-2 bg-gray-100 text-foreground rounded-full hover:bg-gray-200 transition text-sm font-medium"
+                  className="flex-1 text-center px-4 py-2 bg-background text-foreground rounded-full hover:opacity-80 transition text-sm font-medium"
                 >
                   Detail
                 </Link>
                 <Link
                   href={`/kelola-karyawan/${employee._id}/update`}
-                  className="flex-1 text-center px-4 py-2 bg-primary text-white rounded-full hover:bg-yellow-600 transition text-sm font-medium"
+                  className="flex-1 text-center px-4 py-2 bg-primary text-foreground rounded-full hover:opacity-90 transition text-sm font-medium"
                 >
                   Ubah
                 </Link>
@@ -213,17 +213,17 @@ export default async function KelolaKaryawanPage() {
 
         {/* Empty State */}
         {employees.length === 0 && (
-          <div className="text-center py-12 bg-white rounded-xl shadow-md">
-            <Users className="w-16 h-16 text-gray-300 mx-auto mb-4" />
-            <h3 className="text-xl font-semibold text-gray-700 mb-2">
+          <div className="text-center py-12 bg-card-bg border border-card-border rounded-xl">
+            <Users className="w-16 h-16 text-text-muted mx-auto mb-4" />
+            <h3 className="text-xl font-semibold text-foreground mb-2">
               Belum ada karyawan
             </h3>
-            <p className="text-gray-500 mb-6">
+            <p className="text-text-secondary mb-6">
               Tambahkan karyawan pertama Anda
             </p>
             <Link
               href="/kelola-karyawan/create"
-              className="inline-flex items-center gap-2 bg-primary text-white px-6 py-3 rounded-lg hover:bg-yellow-600 transition"
+              className="inline-flex items-center gap-2 bg-primary text-foreground px-6 py-3 rounded-lg hover:opacity-90 transition"
             >
               <Plus className="w-5 h-5" />
               Tambah Karyawan

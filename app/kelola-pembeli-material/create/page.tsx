@@ -77,7 +77,7 @@ const CreateKelolaPembeliMaterialPage = () => {
                     <div className="mb-6">
                         <button
                             onClick={() => router.back()}
-                            className="flex items-center gap-2 text-gray-600 hover:text-gray-900 mb-4 transition"
+                            className="flex items-center gap-2 text-text-secondary hover:text-foreground mb-4 transition"
                         >
                             <ArrowLeft className="w-5 h-5" />
                             Kembali
@@ -90,7 +90,7 @@ const CreateKelolaPembeliMaterialPage = () => {
                                 <h1 className="text-3xl font-bold text-foreground">
                                     Tambah Pembeli Material Baru
                                 </h1>
-                                <p className="text-gray-600 mt-1">
+                                <p className="text-text-secondary mt-1">
                                     Buat akun pembeli material baru
                                 </p>
                             </div>
@@ -121,10 +121,10 @@ const CreateKelolaPembeliMaterialPage = () => {
 
                     {/* Form */}
                     <form onSubmit={handleSubmit}>
-                        <div className="bg-white rounded-3xl p-6 lg:p-8 space-y-6">
+                        <div className="bg-card-bg border border-card-border rounded-3xl p-6 lg:p-8 space-y-6">
                             {/* Name */}
                             <div>
-                                <label className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
+                                <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-2">
                                     <User className="w-4 h-4" />
                                     Nama Lengkap
                                 </label>
@@ -134,7 +134,7 @@ const CreateKelolaPembeliMaterialPage = () => {
                                     onChange={(e) =>
                                         setFormData({ ...formData, nama: e.target.value })
                                     }
-                                    className="w-full px-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                                    className="w-full px-4 py-3 border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                                     placeholder="Contoh: Ali Sahat Pardomoan"
                                     required
                                     disabled={submitting}
@@ -143,7 +143,7 @@ const CreateKelolaPembeliMaterialPage = () => {
 
                             {/* Email */}
                             <div>
-                                <label className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
+                                <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-2">
                                     <Mail className="w-4 h-4" />
                                     Email
                                 </label>
@@ -153,7 +153,7 @@ const CreateKelolaPembeliMaterialPage = () => {
                                     onChange={(e) =>
                                         setFormData({ ...formData, email: e.target.value })
                                     }
-                                    className="w-full px-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                                    className="w-full px-4 py-3 border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                                     placeholder="Contoh: alisahat@gmail.com"
                                     required
                                     disabled={submitting}
@@ -162,7 +162,7 @@ const CreateKelolaPembeliMaterialPage = () => {
 
                             {/* Password */}
                             <div>
-                                <label className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
+                                <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-2">
                                     <Lock className="w-4 h-4" />
                                     Password
                                 </label>
@@ -172,20 +172,20 @@ const CreateKelolaPembeliMaterialPage = () => {
                                     onChange={(e) =>
                                         setFormData({ ...formData, password: e.target.value })
                                     }
-                                    className="w-full px-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                                    className="w-full px-4 py-3 border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                                     placeholder="Minimal 8 karakter"
                                     required
                                     disabled={submitting}
                                     minLength={8}
                                 />
-                                <p className="text-xs text-gray-500 mt-1">
+                                <p className="text-xs text-text-muted mt-1">
                                     Password harus minimal 8 karakter
                                 </p>
                             </div>
 
                             {/* Address */}
                             <div>
-                                <label className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
+                                <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-2">
                                     <MapPin className="w-4 h-4" />
                                     Alamat
                                 </label>
@@ -194,7 +194,7 @@ const CreateKelolaPembeliMaterialPage = () => {
                                     onChange={(e) =>
                                         setFormData({ ...formData, alamat: e.target.value })
                                     }
-                                    className="w-full px-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition resize-none"
+                                    className="w-full px-4 py-3 border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition resize-none"
                                     placeholder="Contoh: Mentawai Island"
                                     rows={3}
                                     required
@@ -207,7 +207,7 @@ const CreateKelolaPembeliMaterialPage = () => {
                                 <button
                                     type="button"
                                     onClick={() => router.back()}
-                                    className="flex-1 px-6 py-3 border border-gray-300 text-gray-700 rounded-full hover:bg-gray-50 transition font-medium"
+                                    className="flex-1 px-6 py-3 border border-card-border text-foreground rounded-full hover:bg-background transition font-medium"
                                     disabled={submitting}
                                 >
                                     Batal

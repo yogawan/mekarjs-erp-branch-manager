@@ -190,7 +190,7 @@ export default function DetailCatatPenjualanPage({ params }: PageProps) {
                     {/* Main Info */}
                     <div className="lg:col-span-2 space-y-6">
                         {/* Product Card */}
-                        <div className="bg-white rounded-3xl p-6 border border-black/10">
+                        <div className="bg-card-bg rounded-3xl p-6 border border-card-border shadow-sm">
                             <div className="flex items-center gap-2 mb-4">
                                 <Package className="w-5 h-5 text-primary" />
                                 <h2 className="text-xl font-semibold text-foreground">
@@ -199,15 +199,15 @@ export default function DetailCatatPenjualanPage({ params }: PageProps) {
                             </div>
                             <div className="space-y-4">
                                 <div>
-                                    <label className="text-sm text-gray-600">Nama Produk</label>
+                                    <label className="text-sm text-text-secondary">Nama Produk</label>
                                     <p className="text-lg font-semibold text-foreground mt-1">
                                         {sale.productId.nama}
                                     </p>
                                 </div>
                                 <div>
-                                    <label className="text-sm text-gray-600">Kode SKU</label>
+                                    <label className="text-sm text-text-secondary">Kode SKU</label>
                                     <div className="mt-1">
-                                        <span className="inline-flex items-center gap-1 px-3 py-1.5 bg-purple-100 text-purple-800 rounded-full text-sm font-medium">
+                                        <span className="inline-flex items-center gap-1 px-3 py-1.5 bg-primary/10 text-foreground rounded-full text-sm font-medium">
                                             <Tag className="w-3.5 h-3.5" />
                                             {sale.productId.kodeSku}
                                         </span>
@@ -217,7 +217,7 @@ export default function DetailCatatPenjualanPage({ params }: PageProps) {
                         </div>
 
                         {/* Customer Card */}
-                        <div className="bg-white rounded-3xl p-6 border border-black/10">
+                        <div className="bg-card-bg rounded-3xl p-6 border border-card-border shadow-sm">
                             <div className="flex items-center gap-2 mb-4">
                                 <User className="w-5 h-5 text-primary" />
                                 <h2 className="text-xl font-semibold text-foreground">
@@ -226,25 +226,25 @@ export default function DetailCatatPenjualanPage({ params }: PageProps) {
                             </div>
                             <div className="space-y-4">
                                 <div>
-                                    <label className="text-sm text-gray-600">Nama Pelanggan</label>
+                                    <label className="text-sm text-text-secondary">Nama Pelanggan</label>
                                     <p className="text-lg font-semibold text-foreground mt-1">
                                         {sale.customerId.nama}
                                     </p>
                                 </div>
                                 <div>
-                                    <label className="text-sm text-gray-600">Email</label>
+                                    <label className="text-sm text-text-secondary">Email</label>
                                     <div className="flex items-center gap-2 mt-1">
-                                        <Mail className="w-4 h-4 text-gray-500" />
-                                        <p className="text-sm text-gray-700">
+                                        <Mail className="w-4 h-4 text-text-secondary" />
+                                        <p className="text-sm text-foreground">
                                             {sale.customerId.email}
                                         </p>
                                     </div>
                                 </div>
                                 <div>
-                                    <label className="text-sm text-gray-600">Alamat</label>
+                                    <label className="text-sm text-text-secondary">Alamat</label>
                                     <div className="flex items-start gap-2 mt-1">
-                                        <MapPin className="w-4 h-4 text-gray-500 mt-0.5" />
-                                        <p className="text-sm text-gray-700">
+                                        <MapPin className="w-4 h-4 text-text-secondary mt-0.5" />
+                                        <p className="text-sm text-foreground">
                                             {sale.customerId.alamat}
                                         </p>
                                     </div>
@@ -253,7 +253,7 @@ export default function DetailCatatPenjualanPage({ params }: PageProps) {
                         </div>
 
                         {/* Transaction Details */}
-                        <div className="bg-white rounded-3xl p-6 border border-black/10">
+                        <div className="bg-card-bg rounded-3xl p-6 border border-card-border shadow-sm">
                             <div className="flex items-center gap-2 mb-4">
                                 <ShoppingCart className="w-5 h-5 text-primary" />
                                 <h2 className="text-xl font-semibold text-foreground">
@@ -261,20 +261,20 @@ export default function DetailCatatPenjualanPage({ params }: PageProps) {
                                 </h2>
                             </div>
                             <div className="space-y-4">
-                                <div className="flex justify-between items-center py-3 border-b border-gray-100">
-                                    <span className="text-gray-600">Jumlah</span>
+                                <div className="flex justify-between items-center py-3 border-b border-card-border">
+                                    <span className="text-text-secondary">Jumlah</span>
                                     <span className="text-lg font-semibold text-foreground">
                                         {sale.jumlah} pcs
                                     </span>
                                 </div>
-                                <div className="flex justify-between items-center py-3 border-b border-gray-100">
-                                    <span className="text-gray-600">Harga Satuan</span>
+                                <div className="flex justify-between items-center py-3 border-b border-card-border">
+                                    <span className="text-text-secondary">Harga Satuan</span>
                                     <span className="text-lg font-semibold text-foreground">
                                         {formatCurrency(sale.hargaSatuan)}
                                     </span>
                                 </div>
                                 <div className="flex justify-between items-center py-4 bg-primary/5 -mx-6 px-6 rounded-2xl">
-                                    <span className="text-lg font-semibold text-gray-700 flex items-center gap-2">
+                                    <span className="text-lg font-semibold text-foreground flex items-center gap-2">
                                         <DollarSign className="w-5 h-5 text-primary" />
                                         Total Harga
                                     </span>
@@ -311,7 +311,7 @@ export default function DetailCatatPenjualanPage({ params }: PageProps) {
                         </div>
 
                         {/* Timeline Card */}
-                        <div className="bg-white rounded-3xl p-6 border border-black/10">
+                        <div className="bg-card-bg rounded-3xl p-6 border border-card-border shadow-sm">
                             <div className="flex items-center gap-2 mb-4">
                                 <Calendar className="w-5 h-5 text-primary" />
                                 <h2 className="text-lg font-semibold text-foreground">
@@ -320,7 +320,7 @@ export default function DetailCatatPenjualanPage({ params }: PageProps) {
                             </div>
                             <div className="space-y-4">
                                 <div>
-                                    <label className="text-xs text-gray-500 uppercase tracking-wide">
+                                    <label className="text-xs text-text-muted uppercase tracking-wide">
                                         Dibuat
                                     </label>
                                     <p className="text-sm font-medium text-foreground mt-1">
@@ -328,7 +328,7 @@ export default function DetailCatatPenjualanPage({ params }: PageProps) {
                                     </p>
                                 </div>
                                 <div>
-                                    <label className="text-xs text-gray-500 uppercase tracking-wide">
+                                    <label className="text-xs text-text-muted uppercase tracking-wide">
                                         Terakhir Diperbarui
                                     </label>
                                     <p className="text-sm font-medium text-foreground mt-1">
@@ -349,7 +349,7 @@ export default function DetailCatatPenjualanPage({ params }: PageProps) {
                             <button
                                 type="button"
                                 onClick={generatePDF}
-                                className="w-full px-4 py-3 bg-green-600 text-white rounded-full hover:bg-green-700 transition font-medium flex items-center justify-center gap-2"
+                                className="w-full px-4 py-3 bg-primary text-white rounded-full hover:bg-yellow-600 transition font-medium flex items-center justify-center gap-2"
                             >
                                 <Download className="w-4 h-4" />
                                 Cetak Invoice PDF

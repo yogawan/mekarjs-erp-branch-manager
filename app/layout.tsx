@@ -3,6 +3,7 @@ import { Lora } from "next/font/google";
 import "./globals.css";
 import PageLoadingIndicator from "@/components/PageLoadingIndicator";
 import TanyaAIFab from "@/components/TanyaAIFab";
+import { ThemeProvider } from "@/contexts/ThemeContext";
 
 const lora = Lora({
   variable: "--font-lora",
@@ -26,9 +27,11 @@ export default function RootLayout({
       <body
         className={`${lora.variable} antialiased`}
       >
-        <PageLoadingIndicator />
-        {children}
-        <TanyaAIFab />
+        <ThemeProvider>
+          <PageLoadingIndicator />
+          {children}
+          <TanyaAIFab />
+        </ThemeProvider>
       </body>
     </html>
   );

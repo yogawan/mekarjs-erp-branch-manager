@@ -87,7 +87,7 @@ export default function DetailPermintaanPage({ params }: PageProps) {
                 <div className="mb-6">
                     <Link
                         href="/catat-permintaan-produk"
-                        className="inline-flex items-center gap-2 text-gray-600 hover:text-gray-900 mb-4 transition"
+                        className="inline-flex items-center gap-2 text-text-secondary hover:text-foreground mb-4 transition"
                     >
                         <ArrowLeft className="w-4 h-4" />
                         <span>Kembali ke Daftar Permintaan</span>
@@ -95,7 +95,7 @@ export default function DetailPermintaanPage({ params }: PageProps) {
                     <h1 className="text-3xl font-bold text-foreground">
                         Detail Permintaan Produk
                     </h1>
-                    <p className="text-gray-600 mt-1">
+                    <p className="text-text-secondary mt-1">
                         Informasi lengkap prediksi permintaan produk
                     </p>
                 </div>
@@ -104,7 +104,7 @@ export default function DetailPermintaanPage({ params }: PageProps) {
                     {/* Main Info */}
                     <div className="lg:col-span-2 space-y-6">
                         {/* Product Info Card */}
-                        <div className="bg-white rounded-3xl p-6 border border-black/10">
+                        <div className="bg-card-bg border border-card-border rounded-3xl p-6 shadow-sm">
                             <div className="flex items-center gap-2 mb-4">
                                 <Package className="w-5 h-5 text-primary" />
                                 <h2 className="text-xl font-semibold text-foreground">
@@ -113,39 +113,39 @@ export default function DetailPermintaanPage({ params }: PageProps) {
                             </div>
                             <div className="space-y-4">
                                 <div>
-                                    <label className="text-sm text-gray-600">Nama Produk</label>
+                                    <label className="text-sm text-text-secondary">Nama Produk</label>
                                     <p className="text-lg font-semibold text-foreground mt-1">
                                         {forecast.produkId?.nama || "Produk Umum"}
                                     </p>
                                 </div>
                                 <div className="grid grid-cols-2 gap-4">
                                     <div>
-                                        <label className="text-sm text-gray-600">Kode SKU</label>
+                                        <label className="text-sm text-text-secondary">Kode SKU</label>
                                         <div className="flex items-center gap-2 mt-1">
-                                            <Tag className="w-4 h-4 text-gray-500" />
-                                            <p className="text-sm font-medium text-gray-700">
+                                            <Tag className="w-4 h-4 text-text-muted" />
+                                            <p className="text-sm font-medium text-text-secondary">
                                                 {forecast.produkId?.kodeSku || "-"}
                                             </p>
                                         </div>
                                     </div>
                                     <div>
-                                        <label className="text-sm text-gray-600">Satuan</label>
-                                        <p className="text-sm font-medium text-gray-700 mt-1">
+                                        <label className="text-sm text-text-secondary">Satuan</label>
+                                        <p className="text-sm font-medium text-text-secondary mt-1">
                                             {forecast.produkId?.satuan || "-"}
                                         </p>
                                     </div>
                                 </div>
                                 {forecast.produkId?.deskripsi && (
                                     <div>
-                                        <label className="text-sm text-gray-600">Deskripsi</label>
-                                        <p className="text-sm text-gray-700 mt-1">
+                                        <label className="text-sm text-text-secondary">Deskripsi</label>
+                                        <p className="text-sm text-text-secondary mt-1">
                                             {forecast.produkId.deskripsi}
                                         </p>
                                     </div>
                                 )}
                                 {forecast.produkId?.hargaJual && (
                                     <div>
-                                        <label className="text-sm text-gray-600">Harga Jual</label>
+                                        <label className="text-sm text-text-secondary">Harga Jual</label>
                                         <p className="text-base font-semibold text-foreground mt-1">
                                             {formatCurrency(forecast.produkId.hargaJual)}
                                         </p>
@@ -155,7 +155,7 @@ export default function DetailPermintaanPage({ params }: PageProps) {
                         </div>
 
                         {/* Warehouse Info Card */}
-                        <div className="bg-white rounded-3xl p-6 border border-black/10">
+                        <div className="bg-card-bg border border-card-border rounded-3xl p-6 shadow-sm">
                             <div className="flex items-center gap-2 mb-4">
                                 <Warehouse className="w-5 h-5 text-primary" />
                                 <h2 className="text-xl font-semibold text-foreground">
@@ -164,21 +164,21 @@ export default function DetailPermintaanPage({ params }: PageProps) {
                             </div>
                             <div className="space-y-4">
                                 <div>
-                                    <label className="text-sm text-gray-600">Nama Gudang</label>
+                                    <label className="text-sm text-text-secondary">Nama Gudang</label>
                                     <p className="text-base font-medium text-foreground mt-1">
                                         {forecast.gudangId?.nama || "-"}
                                     </p>
                                 </div>
                                 <div>
-                                    <label className="text-sm text-gray-600">Kode Gudang</label>
-                                    <p className="text-sm text-gray-700 mt-1">
+                                    <label className="text-sm text-text-secondary">Kode Gudang</label>
+                                    <p className="text-sm text-text-secondary mt-1">
                                         {forecast.gudangId?.kode || "-"}
                                     </p>
                                 </div>
                                 {forecast.gudangId?.alamat && (
                                     <div>
-                                        <label className="text-sm text-gray-600">Alamat</label>
-                                        <p className="text-sm text-gray-700 mt-1">
+                                        <label className="text-sm text-text-secondary">Alamat</label>
+                                        <p className="text-sm text-text-secondary mt-1">
                                             {forecast.gudangId.alamat}
                                         </p>
                                     </div>
@@ -187,7 +187,7 @@ export default function DetailPermintaanPage({ params }: PageProps) {
                         </div>
 
                         {/* Forecast Details Card */}
-                        <div className="bg-white rounded-3xl p-6 border border-black/10">
+                        <div className="bg-card-bg border border-card-border rounded-3xl p-6 shadow-sm">
                             <div className="flex items-center gap-2 mb-4">
                                 <TrendingUp className="w-5 h-5 text-primary" />
                                 <h2 className="text-xl font-semibold text-foreground">
@@ -196,7 +196,7 @@ export default function DetailPermintaanPage({ params }: PageProps) {
                             </div>
                             <div className="space-y-4">
                                 <div>
-                                    <label className="text-sm text-gray-600">Periode</label>
+                                    <label className="text-sm text-text-secondary">Periode</label>
                                     <div className="mt-1">
                                         <span
                                             className={`inline-block px-3 py-1 rounded-full text-sm font-medium ${getPeriodBadge(forecast.periode)}`}
@@ -207,10 +207,10 @@ export default function DetailPermintaanPage({ params }: PageProps) {
                                     </div>
                                 </div>
                                 <div>
-                                    <label className="text-sm text-gray-600">Tanggal Prediksi</label>
+                                    <label className="text-sm text-text-secondary">Tanggal Prediksi</label>
                                     <div className="flex items-center gap-2 mt-1">
-                                        <Calendar className="w-4 h-4 text-gray-500" />
-                                        <p className="text-sm font-medium text-gray-700">
+                                        <Calendar className="w-4 h-4 text-text-muted" />
+                                        <p className="text-sm font-medium text-text-secondary">
                                             {formatDate(forecast.tanggalPrediksi)}
                                         </p>
                                     </div>
@@ -250,30 +250,30 @@ export default function DetailPermintaanPage({ params }: PageProps) {
                         </div>
 
                         {/* Stock Status Card */}
-                        <div className="bg-white rounded-3xl p-6 border border-black/10">
+                        <div className="bg-card-bg border border-card-border rounded-3xl p-6 shadow-sm">
                             <h2 className="text-lg font-semibold text-foreground mb-4">
                                 Status Stok
                             </h2>
                             {isStockSufficient ? (
-                                <div className="flex items-start gap-3 p-4 bg-green-50 rounded-2xl">
-                                    <Package className="w-5 h-5 text-green-600 mt-0.5" />
+                                <div className="flex items-start gap-3 p-4 bg-primary/10 rounded-2xl">
+                                    <Package className="w-5 h-5 text-primary mt-0.5" />
                                     <div>
-                                        <p className="font-semibold text-green-900">
+                                        <p className="font-semibold text-foreground">
                                             Stok Mencukupi
                                         </p>
-                                        <p className="text-sm text-green-700 mt-1">
+                                        <p className="text-sm text-text-secondary mt-1">
                                             Stok saat ini dapat memenuhi permintaan yang diprediksi
                                         </p>
                                     </div>
                                 </div>
                             ) : (
-                                <div className="flex items-start gap-3 p-4 bg-red-50 rounded-2xl">
-                                    <AlertCircle className="w-5 h-5 text-red-600 mt-0.5" />
+                                <div className="flex items-start gap-3 p-4 bg-red-50 dark:bg-red-900/20 rounded-2xl">
+                                    <AlertCircle className="w-5 h-5 text-red-600 dark:text-red-400 mt-0.5" />
                                     <div>
-                                        <p className="font-semibold text-red-900">
+                                        <p className="font-semibold text-red-900 dark:text-red-300">
                                             Perlu Restock
                                         </p>
-                                        <p className="text-sm text-red-700 mt-1">
+                                        <p className="text-sm text-red-700 dark:text-red-400 mt-1">
                                             Kekurangan {stockDifference} {forecast.produkId?.satuan || "unit"}
                                         </p>
                                     </div>
@@ -282,7 +282,7 @@ export default function DetailPermintaanPage({ params }: PageProps) {
                         </div>
 
                         {/* Timeline Card */}
-                        <div className="bg-white rounded-3xl p-6 border border-black/10">
+                        <div className="bg-card-bg border border-card-border rounded-3xl p-6 shadow-sm">
                             <div className="flex items-center gap-2 mb-4">
                                 <Calendar className="w-5 h-5 text-primary" />
                                 <h2 className="text-lg font-semibold text-foreground">
@@ -291,7 +291,7 @@ export default function DetailPermintaanPage({ params }: PageProps) {
                             </div>
                             <div className="space-y-4">
                                 <div>
-                                    <label className="text-xs text-gray-500 uppercase tracking-wide">
+                                    <label className="text-xs text-text-muted uppercase tracking-wide">
                                         Dibuat
                                     </label>
                                     <p className="text-sm font-medium text-foreground mt-1">
@@ -299,7 +299,7 @@ export default function DetailPermintaanPage({ params }: PageProps) {
                                     </p>
                                 </div>
                                 <div>
-                                    <label className="text-xs text-gray-500 uppercase tracking-wide">
+                                    <label className="text-xs text-text-muted uppercase tracking-wide">
                                         Terakhir Diperbarui
                                     </label>
                                     <p className="text-sm font-medium text-foreground mt-1">
@@ -313,7 +313,7 @@ export default function DetailPermintaanPage({ params }: PageProps) {
                         <div className="space-y-3">
                             <Link
                                 href={`/catat-permintaan-produk/${forecast._id}/update`}
-                                className="w-full px-4 py-3 bg-primary text-white rounded-full hover:bg-yellow-600 transition font-medium flex items-center justify-center gap-2"
+                                className="w-full px-4 py-3 bg-primary text-foreground rounded-full hover:bg-primary/90 transition font-medium flex items-center justify-center gap-2"
                             >
                                 Edit Permintaan
                             </Link>

@@ -73,21 +73,21 @@ export default async function CatatPembelianPage() {
 
         {/* Stats */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-          <div className="bg-white p-5 rounded-3xl">
-            <p className="text-gray-600 text-sm">Total Pembelian</p>
+          <div className="bg-card-bg p-5 rounded-3xl border border-card-border shadow-sm">
+            <p className="text-text-secondary text-sm">Total Pembelian</p>
             <p className="text-2xl font-bold text-foreground">
               {totalPurchases}
             </p>
           </div>
-          <div className="bg-white p-5 rounded-3xl">
-            <p className="text-gray-600 text-sm">Total Nilai Pembelian</p>
-            <p className="text-2xl font-bold text-green-600">
+          <div className="bg-card-bg p-5 rounded-3xl border border-card-border shadow-sm">
+            <p className="text-text-secondary text-sm">Total Nilai Pembelian</p>
+            <p className="text-2xl font-bold text-primary">
               {formatCurrency(totalValue)}
             </p>
           </div>
-          <div className="bg-white p-5 rounded-3xl">
-            <p className="text-gray-600 text-sm">Total Material</p>
-            <p className="text-2xl font-bold text-blue-600">
+          <div className="bg-card-bg p-5 rounded-3xl border border-card-border shadow-sm">
+            <p className="text-text-secondary text-sm">Total Material</p>
+            <p className="text-2xl font-bold text-primary">
               {uniqueMaterials}
             </p>
           </div>
@@ -98,7 +98,7 @@ export default async function CatatPembelianPage() {
           {purchases.map((purchase) => (
             <div
               key={purchase._id}
-              className="bg-background border border-black/10 rounded-4xl p-6 transition"
+              className="bg-card-bg border border-card-border rounded-4xl p-6 transition"
             >
               {/* Header */}
               <div className="flex justify-between items-start mb-4">
@@ -110,7 +110,7 @@ export default async function CatatPembelianPage() {
                     <h3 className="font-semibold text-lg text-foreground">
                       {purchase.namaMaterial}
                     </h3>
-                    <span className="inline-block px-2 py-1 bg-blue-100 text-blue-800 rounded-full text-xs font-medium mt-1">
+                    <span className="inline-block px-2 py-1 bg-primary/10 text-foreground rounded-full text-xs font-medium mt-1">
                       {purchase.unit}
                     </span>
                   </div>
@@ -118,17 +118,17 @@ export default async function CatatPembelianPage() {
               </div>
 
               {/* Supplier Info */}
-              <div className="bg-gray-50 p-3 rounded-2xl mb-4">
+              <div className="bg-primary/5 p-3 rounded-2xl mb-4">
                 <div className="flex items-center gap-2 mb-2">
-                  <Building2 className="w-4 h-4 text-gray-600" />
-                  <span className="text-sm font-medium text-gray-700">
+                  <Building2 className="w-4 h-4 text-text-secondary" />
+                  <span className="text-sm font-medium text-foreground">
                     Supplier
                   </span>
                 </div>
                 <p className="text-sm font-semibold text-foreground">
                   {purchase.supplierId.namaPerusahaan}
                 </p>
-                <p className="text-xs text-gray-600 mt-1">
+                <p className="text-xs text-text-secondary mt-1">
                   {purchase.supplierId.kontak}
                 </p>
               </div>
@@ -136,19 +136,19 @@ export default async function CatatPembelianPage() {
               {/* Purchase Details */}
               <div className="space-y-3 mb-4">
                 <div className="flex justify-between items-center">
-                  <span className="text-sm text-gray-600">Jumlah</span>
+                  <span className="text-sm text-text-secondary">Jumlah</span>
                   <span className="text-sm font-semibold text-foreground">
                     {purchase.jumlah} {purchase.unit}
                   </span>
                 </div>
                 <div className="flex justify-between items-center">
-                  <span className="text-sm text-gray-600">Harga per Unit</span>
+                  <span className="text-sm text-text-secondary">Harga per Unit</span>
                   <span className="text-sm font-semibold text-foreground">
                     {formatCurrency(purchase.hargaPerUnit)}
                   </span>
                 </div>
-                <div className="flex justify-between items-center pt-2 border-t border-gray-200">
-                  <span className="text-sm font-medium text-gray-700 flex items-center gap-1">
+                <div className="flex justify-between items-center pt-2 border-t border-card-border">
+                  <span className="text-sm font-medium text-foreground flex items-center gap-1">
                     <DollarSign className="w-4 h-4" />
                     Total Harga
                   </span>
@@ -159,16 +159,16 @@ export default async function CatatPembelianPage() {
               </div>
 
               {/* Date */}
-              <div className="flex items-center gap-2 text-xs text-gray-500 mb-4">
+              <div className="flex items-center gap-2 text-xs text-text-muted mb-4">
                 <Calendar className="w-3 h-3" />
                 <span>{formatDate(purchase.createdAt)}</span>
               </div>
 
               {/* Actions */}
-              <div className="pt-4 border-t border-gray-200 flex gap-2">
+              <div className="pt-4 border-t border-card-border flex gap-2">
                 <Link
                   href={`/catat-pembelian/${purchase._id}/detail`}
-                  className="flex-1 text-center px-4 py-2 bg-gray-100 text-foreground rounded-full hover:bg-gray-200 transition text-sm font-medium"
+                  className="flex-1 text-center px-4 py-2 bg-background text-foreground rounded-full hover:bg-primary/10 transition text-sm font-medium"
                 >
                   Detail
                 </Link>
@@ -185,7 +185,7 @@ export default async function CatatPembelianPage() {
 
         {/* Empty State */}
         {purchases.length === 0 && (
-          <div className="text-center py-12 bg-white rounded-xl shadow-md">
+          <div className="text-center py-12 bg-card-bg rounded-xl border border-card-border shadow-sm">
             <ShoppingCart className="w-16 h-16 text-gray-300 mx-auto mb-4" />
             <h3 className="text-xl font-semibold text-gray-700 mb-2">
               Belum ada pembelian

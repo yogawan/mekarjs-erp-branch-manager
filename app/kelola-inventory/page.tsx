@@ -39,13 +39,13 @@ export default async function KelolaInventoryPage() {
             <h1 className="text-3xl font-bold text-foreground">
               Kelola Inventory
             </h1>
-            <p className="text-gray-600 mt-1">
+            <p className="text-text-secondary mt-1">
               Manajemen stok barang di gudang
             </p>
           </div>
           <Link
             href="/kelola-inventory/create"
-            className="flex items-center gap-2 bg-primary text-white px-4 py-2 rounded-full hover:bg-yellow-600 transition"
+            className="flex items-center gap-2 bg-primary text-foreground px-4 py-2 rounded-full hover:opacity-90 transition"
           >
             <Plus className="w-5 h-5" />
             Tambah Inventory
@@ -54,18 +54,18 @@ export default async function KelolaInventoryPage() {
 
         {/* Stats */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-          <div className="bg-white p-5 rounded-3xl">
-            <p className="text-gray-600 text-sm">Total Item</p>
+          <div className="bg-card-bg border border-card-border p-5 rounded-3xl">
+            <p className="text-text-secondary text-sm">Total Item</p>
             <p className="text-2xl font-bold text-foreground">
               {inventories.length}
             </p>
           </div>
-          <div className="bg-white p-5 rounded-3xl">
-            <p className="text-gray-600 text-sm">Total Stok</p>
-            <p className="text-2xl font-bold text-blue-600">{totalItems}</p>
+          <div className="bg-card-bg border border-card-border p-5 rounded-3xl">
+            <p className="text-text-secondary text-sm">Total Stok</p>
+            <p className="text-2xl font-bold text-primary">{totalItems}</p>
           </div>
-          <div className="bg-white p-5 rounded-3xl">
-            <p className="text-gray-600 text-sm">Stok Rendah</p>
+          <div className="bg-card-bg border border-card-border p-5 rounded-3xl">
+            <p className="text-text-secondary text-sm">Stok Rendah</p>
             <p className="text-2xl font-bold text-red-600">{lowStockItems}</p>
           </div>
         </div>
@@ -75,7 +75,7 @@ export default async function KelolaInventoryPage() {
           {inventories.map((inventory) => (
             <div
               key={inventory._id}
-              className="bg-background border border-black/10 rounded-4xl p-6 transition"
+              className="bg-card-bg border border-card-border rounded-4xl p-6 transition hover:shadow-lg"
             >
               {/* Header */}
               <div className="flex justify-between items-start mb-4">
@@ -87,7 +87,7 @@ export default async function KelolaInventoryPage() {
                     <h3 className="font-semibold text-lg text-foreground">
                       {inventory.produkId?.nama || "Produk Tidak Tersedia"}
                     </h3>
-                    <p className="text-xs text-gray-500 mt-0.5">
+                    <p className="text-xs text-text-muted mt-0.5">
                       {inventory.produkId?.kodeSku}
                     </p>
                     {inventory.jumlah <= inventory.stokMinimum && (
@@ -101,17 +101,17 @@ export default async function KelolaInventoryPage() {
               </div>
 
               {/* Warehouse Info */}
-              <div className="bg-gray-50 p-3 rounded-2xl mb-4">
+              <div className="bg-background p-3 rounded-2xl mb-4">
                 <div className="flex items-center gap-2 mb-2">
-                  <Warehouse className="w-4 h-4 text-gray-600" />
-                  <span className="text-sm font-medium text-gray-700">
+                  <Warehouse className="w-4 h-4 text-text-secondary" />
+                  <span className="text-sm font-medium text-text-secondary">
                     Gudang
                   </span>
                 </div>
                 <p className="text-sm font-semibold text-foreground">
                   {inventory.gudangId.nama}
                 </p>
-                <p className="text-xs text-gray-600 mt-1">
+                <p className="text-xs text-text-secondary mt-1">
                   {inventory.gudangId.kode}
                 </p>
               </div>
@@ -119,13 +119,13 @@ export default async function KelolaInventoryPage() {
               {/* Stock Details */}
               <div className="space-y-3 mb-4">
                 <div className="flex justify-between items-center">
-                  <span className="text-sm text-gray-600">Jumlah Stok</span>
+                  <span className="text-sm text-text-secondary">Jumlah Stok</span>
                   <span className="text-lg font-bold text-foreground">
                     {inventory.jumlah}
                   </span>
                 </div>
-                <div className="flex justify-between items-center pt-2 border-t border-gray-200">
-                  <span className="text-sm font-medium text-gray-700 flex items-center gap-1">
+                <div className="flex justify-between items-center pt-2 border-t border-card-border">
+                  <span className="text-sm font-medium text-text-secondary flex items-center gap-1">
                     <TrendingDown className="w-4 h-4" />
                     Stok Minimum
                   </span>
@@ -137,7 +137,7 @@ export default async function KelolaInventoryPage() {
 
               {/* Stock Status Bar */}
               <div className="mb-4">
-                <div className="w-full bg-gray-200 rounded-full h-2">
+                <div className="w-full bg-background rounded-full h-2">
                   <div
                     className={`h-2 rounded-full ${inventory.jumlah <= inventory.stokMinimum
                       ? "bg-red-500"
@@ -150,7 +150,7 @@ export default async function KelolaInventoryPage() {
                     }}
                   />
                 </div>
-                <p className="text-xs text-gray-500 mt-1">
+                <p className="text-xs text-text-muted mt-1">
                   {inventory.jumlah <= inventory.stokMinimum
                     ? "Perlu restock segera"
                     : inventory.jumlah <= inventory.stokMinimum * 2
@@ -160,16 +160,16 @@ export default async function KelolaInventoryPage() {
               </div>
 
               {/* Actions */}
-              <div className="pt-4 border-t border-gray-200 flex gap-2">
+              <div className="pt-4 border-t border-card-border flex gap-2">
                 <Link
                   href={`/kelola-inventory/${inventory._id}/detail`}
-                  className="flex-1 text-center px-4 py-2 bg-gray-100 text-foreground rounded-full hover:bg-gray-200 transition text-sm font-medium"
+                  className="flex-1 text-center px-4 py-2 bg-background text-foreground rounded-full hover:opacity-80 transition text-sm font-medium"
                 >
                   Detail
                 </Link>
                 <Link
                   href={`/kelola-inventory/${inventory._id}/update`}
-                  className="flex-1 text-center px-4 py-2 bg-primary text-white rounded-full hover:bg-yellow-600 transition text-sm font-medium"
+                  className="flex-1 text-center px-4 py-2 bg-primary text-foreground rounded-full hover:opacity-90 transition text-sm font-medium"
                 >
                   Ubah
                 </Link>
@@ -180,17 +180,17 @@ export default async function KelolaInventoryPage() {
 
         {/* Empty State */}
         {inventories.length === 0 && (
-          <div className="text-center py-12 bg-white rounded-xl shadow-md">
-            <Package className="w-16 h-16 text-gray-300 mx-auto mb-4" />
-            <h3 className="text-xl font-semibold text-gray-700 mb-2">
+          <div className="text-center py-12 bg-card-bg border border-card-border rounded-xl">
+            <Package className="w-16 h-16 text-text-muted mx-auto mb-4" />
+            <h3 className="text-xl font-semibold text-foreground mb-2">
               Belum ada inventory
             </h3>
-            <p className="text-gray-500 mb-6">
+            <p className="text-text-secondary mb-6">
               Tambahkan inventory pertama Anda
             </p>
             <Link
               href="/kelola-inventory/create"
-              className="inline-flex items-center gap-2 bg-primary text-white px-6 py-3 rounded-lg hover:bg-yellow-600 transition"
+              className="inline-flex items-center gap-2 bg-primary text-foreground px-6 py-3 rounded-lg hover:opacity-90 transition"
             >
               <Plus className="w-5 h-5" />
               Tambah Inventory

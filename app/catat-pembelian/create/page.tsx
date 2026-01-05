@@ -206,7 +206,7 @@ const CreateCatatPembelianPage = () => {
 
                     {/* Form */}
                     <form onSubmit={handleSubmit}>
-                        <div className="bg-white rounded-3xl p-6 lg:p-8 space-y-6">
+                        <div className="bg-card-bg rounded-3xl p-6 lg:p-8 space-y-6 border border-card-border shadow-sm">
                             {/* Supplier Selection */}
                             <div>
                                 <label className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
@@ -216,7 +216,7 @@ const CreateCatatPembelianPage = () => {
                                 <button
                                     type="button"
                                     onClick={() => setShowSupplierModal(true)}
-                                    className="w-full px-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition text-left flex items-center justify-between hover:bg-gray-50"
+                                    className="w-full px-4 py-3 border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition text-left flex items-center justify-between hover:bg-primary/5"
                                     disabled={submitting}
                                 >
                                     <span className={selectedSupplier ? "text-foreground" : "text-gray-400"}>
@@ -225,16 +225,16 @@ const CreateCatatPembelianPage = () => {
                                     <Building2 className="w-5 h-5 text-gray-400" />
                                 </button>
                                 {selectedSupplier && (
-                                    <div className="mt-2 p-3 bg-gray-50 rounded-xl space-y-1">
-                                        <div className="flex items-center gap-2 text-sm text-gray-600">
+                                    <div className="mt-2 p-3 bg-primary/5 rounded-xl space-y-1">
+                                        <div className="flex items-center gap-2 text-sm text-text-secondary">
                                             <Mail className="w-3.5 h-3.5" />
                                             <span>{selectedSupplier.email}</span>
                                         </div>
-                                        <div className="flex items-center gap-2 text-sm text-gray-600">
+                                        <div className="flex items-center gap-2 text-sm text-text-secondary">
                                             <MapPin className="w-3.5 h-3.5" />
                                             <span>{selectedSupplier.kontak}</span>
                                         </div>
-                                        <div className="flex items-start gap-2 text-sm text-gray-600">
+                                        <div className="flex items-start gap-2 text-sm text-text-secondary">
                                             <Layers className="w-3.5 h-3.5 mt-0.5" />
                                             <span>{selectedSupplier.alamatPerusahaan}</span>
                                         </div>
@@ -254,7 +254,7 @@ const CreateCatatPembelianPage = () => {
                                     onChange={(e) =>
                                         setFormData({ ...formData, namaMaterial: e.target.value })
                                     }
-                                    className="w-full px-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                                    className="w-full px-4 py-3 border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                                     placeholder="Contoh: Abu Batu, Pasir, Semen"
                                     required
                                     disabled={submitting}
@@ -273,7 +273,7 @@ const CreateCatatPembelianPage = () => {
                                     onChange={(e) =>
                                         setFormData({ ...formData, unit: e.target.value })
                                     }
-                                    className="w-full px-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                                    className="w-full px-4 py-3 border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                                     placeholder="Contoh: m3, kg, ton"
                                     required
                                     disabled={submitting}
@@ -292,7 +292,7 @@ const CreateCatatPembelianPage = () => {
                                     onChange={(e) =>
                                         setFormData({ ...formData, hargaPerUnit: Number(e.target.value) })
                                     }
-                                    className="w-full px-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                                    className="w-full px-4 py-3 border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                                     placeholder="Masukkan harga per unit"
                                     min="1"
                                     required
@@ -312,7 +312,7 @@ const CreateCatatPembelianPage = () => {
                                     onChange={(e) =>
                                         setFormData({ ...formData, jumlah: Number(e.target.value) })
                                     }
-                                    className="w-full px-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                                    className="w-full px-4 py-3 border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                                     placeholder="Masukkan jumlah"
                                     min="1"
                                     required
@@ -347,7 +347,7 @@ const CreateCatatPembelianPage = () => {
                                 <button
                                     type="button"
                                     onClick={() => router.back()}
-                                    className="flex-1 px-6 py-3 border border-gray-300 text-gray-700 rounded-full hover:bg-gray-50 transition font-medium"
+                                    className="flex-1 px-6 py-3 border border-card-border text-foreground rounded-full hover:bg-primary/5 transition font-medium"
                                     disabled={submitting}
                                 >
                                     Batal
@@ -377,9 +377,9 @@ const CreateCatatPembelianPage = () => {
                 {/* Supplier Modal */}
                 {showSupplierModal && (
                     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-                        <div className="bg-white rounded-3xl w-full max-w-2xl max-h-[80vh] flex flex-col">
+                        <div className="bg-card-bg rounded-3xl w-full max-w-2xl max-h-[80vh] flex flex-col border border-card-border shadow-lg">
                             {/* Modal Header */}
-                            <div className="p-6 border-b border-gray-200">
+                            <div className="p-6 border-b border-card-border">
                                 <div className="flex items-center justify-between mb-4">
                                     <h2 className="text-2xl font-bold text-foreground flex items-center gap-2">
                                         <Building2 className="w-6 h-6 text-primary" />
@@ -390,7 +390,7 @@ const CreateCatatPembelianPage = () => {
                                             setShowSupplierModal(false);
                                             setSupplierSearch("");
                                         }}
-                                        className="p-2 hover:bg-gray-100 rounded-full transition"
+                                        className="p-2 hover:bg-primary/10 rounded-full transition"
                                     >
                                         <X className="w-5 h-5" />
                                     </button>
@@ -403,7 +403,7 @@ const CreateCatatPembelianPage = () => {
                                         value={supplierSearch}
                                         onChange={(e) => setSupplierSearch(e.target.value)}
                                         placeholder="Cari nama atau email supplier..."
-                                        className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                                        className="w-full pl-10 pr-4 py-3 border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
                                         autoFocus
                                     />
                                 </div>
@@ -413,8 +413,8 @@ const CreateCatatPembelianPage = () => {
                             <div className="flex-1 overflow-y-auto p-6">
                                 {filteredSuppliers.length === 0 ? (
                                     <div className="text-center py-12">
-                                        <Building2 className="w-16 h-16 text-gray-300 mx-auto mb-4" />
-                                        <p className="text-gray-500">Tidak ada supplier ditemukan</p>
+                                        <Building2 className="w-16 h-16 text-text-muted mx-auto mb-4" />
+                                        <p className="text-text-secondary">Tidak ada supplier ditemukan</p>
                                     </div>
                                 ) : (
                                     <div className="grid gap-3">
@@ -425,19 +425,19 @@ const CreateCatatPembelianPage = () => {
                                                 onClick={() => handleSelectSupplier(supplier)}
                                                 className={`p-4 border rounded-2xl text-left transition hover:border-primary hover:bg-primary/5 ${formData.supplierId === supplier._id
                                                         ? "border-primary bg-primary/5"
-                                                        : "border-gray-200"
+                                                        : "border-card-border"
                                                     }`}
                                             >
                                                 <h3 className="font-semibold text-foreground mb-1">{supplier.namaPerusahaan}</h3>
-                                                <div className="flex items-center gap-2 text-sm text-gray-600 mb-1">
+                                                <div className="flex items-center gap-2 text-sm text-text-secondary mb-1">
                                                     <Mail className="w-3.5 h-3.5" />
                                                     <span>{supplier.email}</span>
                                                 </div>
-                                                <div className="flex items-center gap-2 text-sm text-gray-600 mb-1">
+                                                <div className="flex items-center gap-2 text-sm text-text-secondary mb-1">
                                                     <MapPin className="w-3.5 h-3.5" />
                                                     <span>{supplier.kontak}</span>
                                                 </div>
-                                                <div className="flex items-start gap-2 text-sm text-gray-600">
+                                                <div className="flex items-start gap-2 text-sm text-text-secondary">
                                                     <Layers className="w-3.5 h-3.5 mt-0.5" />
                                                     <span>{supplier.alamatPerusahaan}</span>
                                                 </div>

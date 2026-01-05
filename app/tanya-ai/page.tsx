@@ -62,7 +62,7 @@ const FormattedAIResponse = ({ content }: { content: string }) => {
             else if (line.trim() === '---') {
                 flushList();
                 elements.push(
-                    <hr key={`hr-${index}`} className="my-6 border-t-2 border-gray-200" />
+                    <hr key={`hr-${index}`} className="my-6 border-t-2 border-card-border" />
                 );
             }
             // Bullet points (*   or -)
@@ -83,7 +83,7 @@ const FormattedAIResponse = ({ content }: { content: string }) => {
                 const parts = line.split('**');
                 const formatted = parts.map((part, i) =>
                     i % 2 === 1 ? (
-                        <strong key={i} className="font-bold text-foreground bg-yellow-100 px-1 rounded">
+                        <strong key={i} className="font-bold text-foreground bg-yellow-100 dark:bg-yellow-900/30 px-1 rounded">
                             {part}
                         </strong>
                     ) : (
@@ -91,7 +91,7 @@ const FormattedAIResponse = ({ content }: { content: string }) => {
                     )
                 );
                 elements.push(
-                    <p key={`p-${index}`} className="my-2 leading-relaxed text-gray-700">
+                    <p key={`p-${index}`} className="my-2 leading-relaxed text-text-secondary">
                         {formatted}
                     </p>
                 );
@@ -101,10 +101,10 @@ const FormattedAIResponse = ({ content }: { content: string }) => {
                 flushList();
                 const text = line.replace(/\*\*/g, '');
                 elements.push(
-                    <div key={`critical-${index}`} className="my-3 p-4 bg-red-50 border-l-4 border-red-500 rounded-r-xl">
+                    <div key={`critical-${index}`} className="my-3 p-4 bg-red-50 dark:bg-red-900/20 border-l-4 border-red-500 rounded-r-xl">
                         <div className="flex items-start gap-2">
-                            <AlertTriangle className="w-5 h-5 text-red-600 mt-0.5 flex-shrink-0" />
-                            <p className="font-semibold text-red-900">{text}</p>
+                            <AlertTriangle className="w-5 h-5 text-red-600 dark:text-red-400 mt-0.5 flex-shrink-0" />
+                            <p className="font-semibold text-red-900 dark:text-red-300">{text}</p>
                         </div>
                     </div>
                 );
@@ -114,10 +114,10 @@ const FormattedAIResponse = ({ content }: { content: string }) => {
                 flushList();
                 const text = line.replace(/\*\*/g, '');
                 elements.push(
-                    <div key={`positive-${index}`} className="my-3 p-4 bg-green-50 border-l-4 border-green-500 rounded-r-xl">
+                    <div key={`positive-${index}`} className="my-3 p-4 bg-green-50 dark:bg-green-900/20 border-l-4 border-green-500 rounded-r-xl">
                         <div className="flex items-start gap-2">
-                            <CheckCircle className="w-5 h-5 text-green-600 mt-0.5 flex-shrink-0" />
-                            <p className="font-medium text-green-900">{text}</p>
+                            <CheckCircle className="w-5 h-5 text-green-600 dark:text-green-400 mt-0.5 flex-shrink-0" />
+                            <p className="font-medium text-green-900 dark:text-green-300">{text}</p>
                         </div>
                     </div>
                 );
@@ -133,7 +133,7 @@ const FormattedAIResponse = ({ content }: { content: string }) => {
                 const text = line.replace(/\*\*/g, '');
                 if (text.trim()) {
                     elements.push(
-                        <p key={`p-${index}`} className="my-2 leading-relaxed text-gray-700">
+                        <p key={`p-${index}`} className="my-2 leading-relaxed text-text-secondary">
                             {text}
                         </p>
                     );
@@ -212,7 +212,7 @@ const TanyaAIPage = () => {
                 {/* Back Button */}
                 <button
                     onClick={() => window.history.back()}
-                    className="mb-4 inline-flex items-center gap-2 text-gray-600 hover:text-gray-900 transition-colors"
+                    className="mb-4 inline-flex items-center gap-2 text-text-secondary hover:text-foreground transition-colors"
                 >
                     <ArrowLeft className="w-5 h-5" />
                     <span className="font-medium">Kembali</span>
@@ -226,18 +226,18 @@ const TanyaAIPage = () => {
                                 <Sparkles className="w-8 h-8 text-primary" />
                                 Tanya AI MekarJS
                             </h1>
-                            <p className="text-gray-600 mt-1">
+                            <p className="text-text-secondary mt-1">
                                 Ajukan pertanyaan kepada AI Assistant
                             </p>
                         </div>
 
                         {/* AI Provider Toggle */}
-                        <div className="flex gap-2 bg-white p-1 rounded-full border border-gray-200">
+                        <div className="flex gap-2 bg-card-bg p-1 rounded-full border border-card-border">
                             <button
                                 onClick={() => setProvider("groq")}
                                 className={`px-4 py-2 rounded-full transition-all font-medium ${provider === "groq"
                                     ? "bg-primary text-white "
-                                    : "text-gray-600 hover:bg-gray-100"
+                                    : "text-text-secondary hover:bg-background"
                                     }`}
                             >
                                 Groq
@@ -246,7 +246,7 @@ const TanyaAIPage = () => {
                                 onClick={() => setProvider("gemini")}
                                 className={`px-4 py-2 rounded-full transition-all font-medium ${provider === "gemini"
                                     ? "bg-primary text-white "
-                                    : "text-gray-600 hover:bg-gray-100"
+                                    : "text-text-secondary hover:bg-background"
                                     }`}
                             >
                                 Gemini
@@ -256,12 +256,12 @@ const TanyaAIPage = () => {
                 </div>
 
                 {/* Messages Container */}
-                <div className="flex-1 p-5 mb-5 bg-white rounded-4xl overflow-y-auto">
+                <div className="flex-1 p-5 mb-5 bg-card-bg rounded-4xl overflow-y-auto">
                     {messages.length === 0 ? (
                         <div className="h-full flex flex-col items-center justify-center text-center max-w-4xl mx-auto px-4">
                             {/* Greeting */}
                             <div className="mb-6">
-                                <p className="text-lg text-gray-600 flex items-center justify-center gap-2 mb-4">
+                                <p className="text-lg text-text-secondary flex items-center justify-center gap-2 mb-4">
                                     <Sparkles className="w-5 h-5 text-primary" />
                                     Halo, Selamat Datang
                                 </p>
@@ -274,32 +274,32 @@ const TanyaAIPage = () => {
                             <div className="flex flex-wrap gap-3 justify-center mb-8">
                                 <button
                                     onClick={() => setInput("Bagaimana kondisi keuangan cabang saat ini?")}
-                                    className="px-6 py-3 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-full transition-colors text-sm font-medium"
+                                    className="px-6 py-3 bg-background hover:bg-card-border/20 text-foreground rounded-full transition-colors text-sm font-medium"
                                 >
                                     💰 Analisis Keuangan
                                 </button>
                                 <button
                                     onClick={() => setInput("Berapa total penjualan bulan ini?")}
-                                    className="px-6 py-3 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-full transition-colors text-sm font-medium"
+                                    className="px-6 py-3 bg-background hover:bg-card-border/20 text-foreground rounded-full transition-colors text-sm font-medium"
                                 >
                                     📊 Total Penjualan
                                 </button>
                                 <button
                                     onClick={() => setInput("Apa saja produk yang paling laku?")}
-                                    className="px-6 py-3 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-full transition-colors text-sm font-medium"
+                                    className="px-6 py-3 bg-background hover:bg-card-border/20 text-foreground rounded-full transition-colors text-sm font-medium"
                                 >
                                     🔥 Produk Terlaris
                                 </button>
                                 <button
                                     onClick={() => setInput("Bagaimana performa karyawan?")}
-                                    className="px-6 py-3 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-full transition-colors text-sm font-medium"
+                                    className="px-6 py-3 bg-background hover:bg-card-border/20 text-foreground rounded-full transition-colors text-sm font-medium"
                                 >
                                     👥 Performa Karyawan
                                 </button>
                             </div>
 
                             {/* Additional Info */}
-                            <p className="text-sm text-gray-500">
+                            <p className="text-sm text-text-muted">
                                 Pilih salah satu saran di atas atau ketik pertanyaan Anda sendiri
                             </p>
                         </div>
@@ -321,7 +321,7 @@ const TanyaAIPage = () => {
                                     <div
                                         className={`rounded-2xl px-5 py-4 ${message.role === "user"
                                             ? "max-w-[70%] bg-gradient-to-r from-primary to-yellow-600 text-white "
-                                            : "max-w-[85%] bg-gradient-to-br from-gray-50 to-white text-gray-800 border border-gray-200 "
+                                            : "max-w-[85%] bg-card-bg text-foreground border border-card-border "
                                             }`}
                                     >
                                         {message.role === "user" ? (
@@ -332,7 +332,7 @@ const TanyaAIPage = () => {
                                             <FormattedAIResponse content={message.content} />
                                         )}
                                         {message.provider && (
-                                            <div className="flex items-center gap-1 mt-3 pt-3 border-t border-gray-200">
+                                            <div className="flex items-center gap-1 mt-3 pt-3 border-t border-card-border">
                                                 <Sparkles className="w-3 h-3 opacity-50" />
                                                 <p className="text-xs opacity-60 font-medium">
                                                     Powered by {message.provider === "groq" ? "Groq" : "Gemini"}
@@ -341,7 +341,7 @@ const TanyaAIPage = () => {
                                         )}
                                     </div>
                                     {message.role === "user" && (
-                                        <div className="flex-shrink-0 w-10 h-10 rounded-full bg-gradient-to-br from-gray-700 to-gray-900 flex items-center justify-center ">
+                                        <div className="flex-shrink-0 w-10 h-10 rounded-full bg-gradient-to-br from-gray-700 to-gray-900 dark:from-gray-600 dark:to-gray-800 flex items-center justify-center ">
                                             <User className="w-6 h-6 text-white" />
                                         </div>
                                     )}
@@ -352,7 +352,7 @@ const TanyaAIPage = () => {
                                     <div className="flex-shrink-0 w-10 h-10 rounded-full bg-gradient-to-br from-primary to-yellow-600 flex items-center justify-center ">
                                         <Bot className="w-6 h-6 text-white" />
                                     </div>
-                                    <div className="bg-gradient-to-br from-gray-50 to-white rounded-2xl px-5 py-4 border border-gray-200 ">
+                                    <div className="bg-card-bg rounded-2xl px-5 py-4 border border-card-border ">
                                         <div className="flex gap-1.5">
                                             <div className="w-2.5 h-2.5 bg-primary rounded-full animate-bounce" />
                                             <div
@@ -378,8 +378,8 @@ const TanyaAIPage = () => {
 
                 {/* Error Display */}
                 {error && (
-                    <div className="bg-red-50 border-l-4 border-red-500 text-red-700 px-5 py-4 rounded-r-2xl mb-4 flex items-start gap-3 ">
-                        <AlertTriangle className="w-5 h-5 flex-shrink-0 mt-0.5" />
+                    <div className="bg-red-50 dark:bg-red-900/20 border-l-4 border-red-500 text-red-700 dark:text-red-300 px-5 py-4 rounded-r-2xl mb-4 flex items-start gap-3 ">
+                        <AlertTriangle className="w-5 h-5 flex-shrink-0 mt-0.5 text-red-600 dark:text-red-400" />
                         <div>
                             <p className="font-semibold">Terjadi Kesalahan</p>
                             <p className="text-sm mt-1">{error}</p>
@@ -395,7 +395,7 @@ const TanyaAIPage = () => {
                         onChange={(e) => setInput(e.target.value)}
                         placeholder="Ketik pertanyaan Anda..."
                         disabled={isLoading}
-                        className="flex-1 px-6 py-4 rounded-full border-2 border-gray-200 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent disabled:bg-gray-100 disabled:cursor-not-allowed transition "
+                        className="flex-1 px-6 py-4 rounded-full border-2 border-card-border bg-card-bg text-foreground placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent disabled:opacity-50 disabled:cursor-not-allowed transition "
                     />
                     <button
                         type="submit"

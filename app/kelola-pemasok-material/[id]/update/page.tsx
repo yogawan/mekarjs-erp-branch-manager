@@ -162,7 +162,7 @@ const UpdateKelolaPemasokMaterialPage = ({ params }: PageProps) => {
                     <div className="mb-6">
                         <button
                             onClick={() => router.back()}
-                            className="flex items-center gap-2 text-gray-600 hover:text-gray-900 mb-4 transition"
+                            className="flex items-center gap-2 text-text-secondary hover:text-foreground mb-4 transition"
                         >
                             <ArrowLeft className="w-5 h-5" />
                             Kembali
@@ -175,7 +175,7 @@ const UpdateKelolaPemasokMaterialPage = ({ params }: PageProps) => {
                                 <h1 className="text-3xl font-bold text-foreground">
                                     Edit Pemasok Material
                                 </h1>
-                                <p className="text-gray-600 mt-1">
+                                <p className="text-text-secondary mt-1">
                                     Perbarui data pemasok material
                                 </p>
                             </div>
@@ -206,10 +206,10 @@ const UpdateKelolaPemasokMaterialPage = ({ params }: PageProps) => {
 
                     {/* Form */}
                     <form onSubmit={handleSubmit}>
-                        <div className="bg-white rounded-3xl p-6 lg:p-8 space-y-6">
+                        <div className="bg-card-bg border border-card-border rounded-3xl p-6 lg:p-8 space-y-6">
                             {/* Company Name */}
                             <div>
-                                <label className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
+                                <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-2">
                                     <Building2 className="w-4 h-4" />
                                     Nama Perusahaan
                                 </label>
@@ -219,7 +219,7 @@ const UpdateKelolaPemasokMaterialPage = ({ params }: PageProps) => {
                                     onChange={(e) =>
                                         setFormData({ ...formData, namaPerusahaan: e.target.value })
                                     }
-                                    className="w-full px-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                                    className="w-full px-4 py-3 border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                                     placeholder="Contoh: PT. Pasir Merapi Nusantara"
                                     required
                                     disabled={submitting}
@@ -228,7 +228,7 @@ const UpdateKelolaPemasokMaterialPage = ({ params }: PageProps) => {
 
                             {/* Email */}
                             <div>
-                                <label className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
+                                <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-2">
                                     <Mail className="w-4 h-4" />
                                     Email
                                 </label>
@@ -238,7 +238,7 @@ const UpdateKelolaPemasokMaterialPage = ({ params }: PageProps) => {
                                     onChange={(e) =>
                                         setFormData({ ...formData, email: e.target.value })
                                     }
-                                    className="w-full px-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                                    className="w-full px-4 py-3 border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                                     placeholder="Contoh: support@pasirmerapinusantara.com"
                                     required
                                     disabled={submitting}
@@ -247,7 +247,7 @@ const UpdateKelolaPemasokMaterialPage = ({ params }: PageProps) => {
 
                             {/* Contact */}
                             <div>
-                                <label className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
+                                <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-2">
                                     <Phone className="w-4 h-4" />
                                     Kontak
                                 </label>
@@ -257,7 +257,7 @@ const UpdateKelolaPemasokMaterialPage = ({ params }: PageProps) => {
                                     onChange={(e) =>
                                         setFormData({ ...formData, kontak: e.target.value })
                                     }
-                                    className="w-full px-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                                    className="w-full px-4 py-3 border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                                     placeholder="Contoh: +62-813-7766-4002"
                                     required
                                     disabled={submitting}
@@ -266,7 +266,7 @@ const UpdateKelolaPemasokMaterialPage = ({ params }: PageProps) => {
 
                             {/* Address */}
                             <div>
-                                <label className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
+                                <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-2">
                                     <MapPin className="w-4 h-4" />
                                     Alamat Perusahaan
                                 </label>
@@ -275,7 +275,7 @@ const UpdateKelolaPemasokMaterialPage = ({ params }: PageProps) => {
                                     onChange={(e) =>
                                         setFormData({ ...formData, alamatPerusahaan: e.target.value })
                                     }
-                                    className="w-full px-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition resize-none"
+                                    className="w-full px-4 py-3 border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition resize-none"
                                     placeholder="Contoh: Jl. Magelang – Yogyakarta KM 17, Sleman"
                                     rows={3}
                                     required
@@ -285,7 +285,7 @@ const UpdateKelolaPemasokMaterialPage = ({ params }: PageProps) => {
 
                             {/* Materials */}
                             <div>
-                                <label className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
+                                <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-2">
                                     <Package className="w-4 h-4" />
                                     Material yang Di-Supply
                                 </label>
@@ -296,7 +296,7 @@ const UpdateKelolaPemasokMaterialPage = ({ params }: PageProps) => {
                                             value={materialInput}
                                             onChange={(e) => setMaterialInput(e.target.value)}
                                             onKeyPress={handleKeyPress}
-                                            className="flex-1 px-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                                            className="flex-1 px-4 py-3 border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                                             placeholder="Contoh: Pasir Vulkanik, Abu Batu, Sirtu Kasar"
                                             disabled={submitting}
                                         />
@@ -341,10 +341,10 @@ const UpdateKelolaPemasokMaterialPage = ({ params }: PageProps) => {
                                     onChange={(e) =>
                                         setFormData({ ...formData, isActive: e.target.checked })
                                     }
-                                    className="w-5 h-5 text-primary border-gray-300 rounded focus:ring-2 focus:ring-primary"
+                                    className="w-5 h-5 text-primary border-card-border rounded focus:ring-2 focus:ring-primary"
                                     disabled={submitting}
                                 />
-                                <label htmlFor="isActive" className="text-sm font-medium text-gray-700">
+                                <label htmlFor="isActive" className="text-sm font-medium text-foreground">
                                     Status Aktif
                                 </label>
                             </div>
@@ -354,7 +354,7 @@ const UpdateKelolaPemasokMaterialPage = ({ params }: PageProps) => {
                                 <button
                                     type="button"
                                     onClick={() => router.back()}
-                                    className="flex-1 px-6 py-3 border border-gray-300 text-gray-700 rounded-full hover:bg-gray-50 transition font-medium"
+                                    className="flex-1 px-6 py-3 border border-card-border text-foreground rounded-full hover:bg-background transition font-medium"
                                     disabled={submitting}
                                 >
                                     Batal

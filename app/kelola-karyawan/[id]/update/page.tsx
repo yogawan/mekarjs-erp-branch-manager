@@ -141,7 +141,7 @@ const UpdateKaryawanPage = ({ params }: PageProps) => {
                     <div className="mb-6">
                         <button
                             onClick={() => router.back()}
-                            className="flex items-center gap-2 text-gray-600 hover:text-gray-900 mb-4 transition"
+                            className="flex items-center gap-2 text-text-secondary hover:text-foreground mb-4 transition"
                         >
                             <ArrowLeft className="w-5 h-5" />
                             Kembali
@@ -154,7 +154,7 @@ const UpdateKaryawanPage = ({ params }: PageProps) => {
                                 <h1 className="text-3xl font-bold text-foreground">
                                     Edit Data Karyawan
                                 </h1>
-                                <p className="text-gray-600 mt-1">
+                                <p className="text-text-secondary mt-1">
                                     Perbarui informasi karyawan
                                 </p>
                             </div>
@@ -185,10 +185,10 @@ const UpdateKaryawanPage = ({ params }: PageProps) => {
 
                     {/* Form */}
                     <form onSubmit={handleSubmit}>
-                        <div className="bg-white rounded-3xl p-6 lg:p-8 space-y-6">
+                        <div className="bg-card-bg border border-card-border rounded-3xl p-6 lg:p-8 space-y-6">
                             {/* Nama */}
                             <div>
-                                <label className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
+                                <label className="flex items-center gap-2 text-sm font-medium text-text-secondary mb-2">
                                     <User className="w-4 h-4" />
                                     Nama Lengkap
                                 </label>
@@ -198,7 +198,7 @@ const UpdateKaryawanPage = ({ params }: PageProps) => {
                                     onChange={(e) =>
                                         setFormData({ ...formData, nama: e.target.value })
                                     }
-                                    className="w-full px-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                                    className="w-full px-4 py-3 bg-background border border-card-border text-foreground rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                                     placeholder="Masukkan nama lengkap"
                                     required
                                     disabled={submitting}
@@ -207,7 +207,7 @@ const UpdateKaryawanPage = ({ params }: PageProps) => {
 
                             {/* Email */}
                             <div>
-                                <label className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
+                                <label className="flex items-center gap-2 text-sm font-medium text-text-secondary mb-2">
                                     <Mail className="w-4 h-4" />
                                     Email
                                 </label>
@@ -217,7 +217,7 @@ const UpdateKaryawanPage = ({ params }: PageProps) => {
                                     onChange={(e) =>
                                         setFormData({ ...formData, email: e.target.value })
                                     }
-                                    className="w-full px-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                                    className="w-full px-4 py-3 bg-background border border-card-border text-foreground rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                                     placeholder="contoh@email.com"
                                     required
                                     disabled={submitting}
@@ -226,7 +226,7 @@ const UpdateKaryawanPage = ({ params }: PageProps) => {
 
                             {/* Telepon */}
                             <div>
-                                <label className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
+                                <label className="flex items-center gap-2 text-sm font-medium text-text-secondary mb-2">
                                     <Phone className="w-4 h-4" />
                                     Nomor Telepon
                                 </label>
@@ -236,7 +236,7 @@ const UpdateKaryawanPage = ({ params }: PageProps) => {
                                     onChange={(e) =>
                                         setFormData({ ...formData, telepon: e.target.value })
                                     }
-                                    className="w-full px-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                                    className="w-full px-4 py-3 bg-background border border-card-border text-foreground rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                                     placeholder="08xxxxxxxxxx"
                                     required
                                     disabled={submitting}
@@ -245,7 +245,7 @@ const UpdateKaryawanPage = ({ params }: PageProps) => {
 
                             {/* Alamat */}
                             <div>
-                                <label className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
+                                <label className="flex items-center gap-2 text-sm font-medium text-text-secondary mb-2">
                                     <MapPin className="w-4 h-4" />
                                     Alamat
                                 </label>
@@ -254,7 +254,7 @@ const UpdateKaryawanPage = ({ params }: PageProps) => {
                                     onChange={(e) =>
                                         setFormData({ ...formData, alamat: e.target.value })
                                     }
-                                    className="w-full px-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                                    className="w-full px-4 py-3 bg-background border border-card-border text-foreground rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                                     placeholder="Masukkan alamat lengkap"
                                     rows={3}
                                     required
@@ -264,7 +264,7 @@ const UpdateKaryawanPage = ({ params }: PageProps) => {
 
                             {/* Gaji */}
                             <div>
-                                <label className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
+                                <label className="flex items-center gap-2 text-sm font-medium text-text-secondary mb-2">
                                     <DollarSign className="w-4 h-4" />
                                     Gaji (Rp)
                                 </label>
@@ -274,7 +274,7 @@ const UpdateKaryawanPage = ({ params }: PageProps) => {
                                     onChange={(e) =>
                                         setFormData({ ...formData, gaji: Number(e.target.value) })
                                     }
-                                    className="w-full px-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                                    className="w-full px-4 py-3 bg-background border border-card-border text-foreground rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                                     placeholder="Masukkan gaji"
                                     min="0"
                                     required
@@ -284,7 +284,7 @@ const UpdateKaryawanPage = ({ params }: PageProps) => {
 
                             {/* Tanggal Masuk */}
                             <div>
-                                <label className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
+                                <label className="flex items-center gap-2 text-sm font-medium text-text-secondary mb-2">
                                     <Calendar className="w-4 h-4" />
                                     Tanggal Masuk
                                 </label>
@@ -294,7 +294,7 @@ const UpdateKaryawanPage = ({ params }: PageProps) => {
                                     onChange={(e) =>
                                         setFormData({ ...formData, tanggalMasuk: e.target.value })
                                     }
-                                    className="w-full px-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                                    className="w-full px-4 py-3 bg-background border border-card-border text-foreground rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                                     required
                                     disabled={submitting}
                                 />
@@ -302,7 +302,7 @@ const UpdateKaryawanPage = ({ params }: PageProps) => {
 
                             {/* Status */}
                             <div>
-                                <label className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
+                                <label className="flex items-center gap-2 text-sm font-medium text-text-secondary mb-2">
                                     <Building2 className="w-4 h-4" />
                                     Status
                                 </label>
@@ -311,7 +311,7 @@ const UpdateKaryawanPage = ({ params }: PageProps) => {
                                     onChange={(e) =>
                                         setFormData({ ...formData, status: e.target.value })
                                     }
-                                    className="w-full px-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                                    className="w-full px-4 py-3 bg-background border border-card-border text-foreground rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                                     required
                                     disabled={submitting}
                                 >
@@ -325,14 +325,14 @@ const UpdateKaryawanPage = ({ params }: PageProps) => {
                                 <button
                                     type="button"
                                     onClick={() => router.back()}
-                                    className="flex-1 px-6 py-3 border border-gray-300 text-gray-700 rounded-full hover:bg-gray-50 transition font-medium"
+                                    className="flex-1 px-6 py-3 border border-card-border text-text-secondary rounded-full hover:bg-background transition font-medium"
                                     disabled={submitting}
                                 >
                                     Batal
                                 </button>
                                 <button
                                     type="submit"
-                                    className="flex-1 px-6 py-3 bg-primary text-white rounded-full hover:bg-yellow-600 transition font-medium disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                                    className="flex-1 px-6 py-3 bg-primary text-foreground rounded-full hover:opacity-90 transition font-medium disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                                     disabled={
                                         submitting ||
                                         !formData.nama ||
@@ -345,7 +345,7 @@ const UpdateKaryawanPage = ({ params }: PageProps) => {
                                 >
                                     {submitting ? (
                                         <>
-                                            <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></div>
+                                            <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-foreground"></div>
                                             Menyimpan...
                                         </>
                                     ) : (

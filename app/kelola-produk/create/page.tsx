@@ -88,7 +88,7 @@ const CreateKelolaProdukPage = () => {
                     <div className="mb-6">
                         <button
                             onClick={() => router.back()}
-                            className="flex items-center gap-2 text-gray-600 hover:text-gray-900 mb-4 transition"
+                            className="flex items-center gap-2 text-text-secondary hover:text-foreground mb-4 transition"
                         >
                             <ArrowLeft className="w-5 h-5" />
                             Kembali
@@ -101,7 +101,7 @@ const CreateKelolaProdukPage = () => {
                                 <h1 className="text-3xl font-bold text-foreground">
                                     Tambah Produk Baru
                                 </h1>
-                                <p className="text-gray-600 mt-1">
+                                <p className="text-text-secondary mt-1">
                                     Buat produk material baru
                                 </p>
                             </div>
@@ -110,32 +110,32 @@ const CreateKelolaProdukPage = () => {
 
                     {/* Success Message */}
                     {success && (
-                        <div className="mb-6 bg-green-50 border border-green-200 rounded-2xl p-4 flex items-center gap-3">
-                            <CheckCircle className="w-6 h-6 text-green-600" />
+                        <div className="mb-6 bg-green-500/10 border border-green-500/30 rounded-2xl p-4 flex items-center gap-3">
+                            <CheckCircle className="w-6 h-6 text-green-600 dark:text-green-400" />
                             <div>
-                                <p className="font-semibold text-green-900">Produk berhasil dibuat!</p>
-                                <p className="text-sm text-green-700">Mengalihkan ke halaman daftar produk...</p>
+                                <p className="font-semibold text-green-900 dark:text-green-100">Produk berhasil dibuat!</p>
+                                <p className="text-sm text-green-700 dark:text-green-300">Mengalihkan ke halaman daftar produk...</p>
                             </div>
                         </div>
                     )}
 
                     {/* Error Message */}
                     {error && (
-                        <div className="mb-6 bg-red-50 border border-red-200 rounded-2xl p-4 flex items-center gap-3">
-                            <AlertCircle className="w-6 h-6 text-red-600" />
+                        <div className="mb-6 bg-red-500/10 border border-red-500/30 rounded-2xl p-4 flex items-center gap-3">
+                            <AlertCircle className="w-6 h-6 text-red-600 dark:text-red-400" />
                             <div>
-                                <p className="font-semibold text-red-900">Terjadi kesalahan</p>
-                                <p className="text-sm text-red-700">{error}</p>
+                                <p className="font-semibold text-red-900 dark:text-red-100">Terjadi kesalahan</p>
+                                <p className="text-sm text-red-700 dark:text-red-300">{error}</p>
                             </div>
                         </div>
                     )}
 
                     {/* Form */}
                     <form onSubmit={handleSubmit}>
-                        <div className="bg-white rounded-3xl p-6 lg:p-8 space-y-6">
+                        <div className="bg-card-bg border border-card-border rounded-3xl p-6 lg:p-8 space-y-6">
                             {/* Product Name */}
                             <div>
-                                <label className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
+                                <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-2">
                                     <Package className="w-4 h-4" />
                                     Nama Produk
                                 </label>
@@ -145,7 +145,7 @@ const CreateKelolaProdukPage = () => {
                                     onChange={(e) =>
                                         setFormData({ ...formData, nama: e.target.value })
                                     }
-                                    className="w-full px-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                                    className="w-full px-4 py-3 border border-card-border bg-background text-foreground rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                                     placeholder="Contoh: Pasir Halus"
                                     required
                                     disabled={submitting}
@@ -154,7 +154,7 @@ const CreateKelolaProdukPage = () => {
 
                             {/* SKU Code */}
                             <div>
-                                <label className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
+                                <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-2">
                                     <Tag className="w-4 h-4" />
                                     Kode SKU
                                 </label>
@@ -164,7 +164,7 @@ const CreateKelolaProdukPage = () => {
                                     onChange={(e) =>
                                         setFormData({ ...formData, kodeSku: e.target.value })
                                     }
-                                    className="w-full px-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                                    className="w-full px-4 py-3 border border-card-border bg-background text-foreground rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                                     placeholder="Contoh: PSH01"
                                     required
                                     disabled={submitting}
@@ -173,7 +173,7 @@ const CreateKelolaProdukPage = () => {
 
                             {/* Description */}
                             <div>
-                                <label className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
+                                <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-2">
                                     <FileText className="w-4 h-4" />
                                     Deskripsi
                                 </label>
@@ -182,7 +182,7 @@ const CreateKelolaProdukPage = () => {
                                     onChange={(e) =>
                                         setFormData({ ...formData, deskripsi: e.target.value })
                                     }
-                                    className="w-full px-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition resize-none"
+                                    className="w-full px-4 py-3 border border-card-border bg-background text-foreground rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition resize-none"
                                     placeholder="Contoh: Pasir halus untuk plesteran dan pasangan bata"
                                     rows={3}
                                     required
@@ -192,7 +192,7 @@ const CreateKelolaProdukPage = () => {
 
                             {/* Unit */}
                             <div>
-                                <label className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
+                                <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-2">
                                     <Ruler className="w-4 h-4" />
                                     Satuan
                                 </label>
@@ -202,7 +202,7 @@ const CreateKelolaProdukPage = () => {
                                     onChange={(e) =>
                                         setFormData({ ...formData, satuan: e.target.value })
                                     }
-                                    className="w-full px-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                                    className="w-full px-4 py-3 border border-card-border bg-background text-foreground rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                                     placeholder="Contoh: M³, Kg, Ton"
                                     required
                                     disabled={submitting}
@@ -211,7 +211,7 @@ const CreateKelolaProdukPage = () => {
 
                             {/* Selling Price */}
                             <div>
-                                <label className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
+                                <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-2">
                                     <DollarSign className="w-4 h-4" />
                                     Harga Jual
                                 </label>
@@ -221,7 +221,7 @@ const CreateKelolaProdukPage = () => {
                                     onChange={(e) =>
                                         setFormData({ ...formData, hargaJual: Number(e.target.value) })
                                     }
-                                    className="w-full px-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                                    className="w-full px-4 py-3 border border-card-border bg-background text-foreground rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                                     placeholder="Masukkan harga jual"
                                     min="1"
                                     required
@@ -238,10 +238,10 @@ const CreateKelolaProdukPage = () => {
                                     onChange={(e) =>
                                         setFormData({ ...formData, aktif: e.target.checked })
                                     }
-                                    className="w-5 h-5 text-primary border-gray-300 rounded focus:ring-2 focus:ring-primary"
+                                    className="w-5 h-5 text-primary border-card-border rounded focus:ring-2 focus:ring-primary"
                                     disabled={submitting}
                                 />
-                                <label htmlFor="aktif" className="text-sm font-medium text-gray-700">
+                                <label htmlFor="aktif" className="text-sm font-medium text-foreground">
                                     Produk Aktif
                                 </label>
                             </div>
@@ -251,7 +251,7 @@ const CreateKelolaProdukPage = () => {
                                 <button
                                     type="button"
                                     onClick={() => router.back()}
-                                    className="flex-1 px-6 py-3 border border-gray-300 text-gray-700 rounded-full hover:bg-gray-50 transition font-medium"
+                                    className="flex-1 px-6 py-3 border border-card-border text-foreground rounded-full hover:bg-background transition font-medium"
                                     disabled={submitting}
                                 >
                                     Batal

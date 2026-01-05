@@ -127,20 +127,20 @@ const UpdateStatusOrderPage = ({ params }: PageProps) => {
                     <div className="mb-6">
                         <button
                             onClick={() => router.back()}
-                            className="flex items-center gap-2 text-gray-600 hover:text-gray-900 mb-4 transition"
+                            className="flex items-center gap-2 text-text-secondary hover:text-foreground mb-4 transition"
                         >
                             <ArrowLeft className="w-5 h-5" />
                             Kembali
                         </button>
                         <div className="flex items-center gap-3">
-                            <div className="p-3 bg-primary/10 rounded-2xl">
+                            <div className="p-3 bg-primary/20 rounded-2xl">
                                 <Truck className="w-8 h-8 text-primary" />
                             </div>
                             <div>
                                 <h1 className="text-3xl font-bold text-foreground">
                                     Update Status Order
                                 </h1>
-                                <p className="text-gray-600 mt-1">
+                                <p className="text-text-secondary mt-1">
                                     Perbarui status pengiriman material
                                 </p>
                             </div>
@@ -149,28 +149,28 @@ const UpdateStatusOrderPage = ({ params }: PageProps) => {
 
                     {/* Order Info Summary */}
                     {order && (
-                        <div className="bg-blue-50 border border-blue-200 rounded-2xl p-4 mb-6">
+                        <div className="bg-primary/10 border border-primary/30 rounded-2xl p-4 mb-6 shadow-sm">
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                                 <div>
-                                    <div className="flex items-center gap-2 text-xs text-blue-600 mb-1">
+                                    <div className="flex items-center gap-2 text-xs text-primary mb-1">
                                         <Hash className="w-3 h-3" />
                                         <span>Order ID</span>
                                     </div>
-                                    <p className="font-semibold text-blue-900">{order.orderId}</p>
+                                    <p className="font-semibold text-foreground">{order.orderId}</p>
                                 </div>
                                 <div>
-                                    <div className="flex items-center gap-2 text-xs text-blue-600 mb-1">
+                                    <div className="flex items-center gap-2 text-xs text-primary mb-1">
                                         <User className="w-3 h-3" />
                                         <span>Pelanggan</span>
                                     </div>
-                                    <p className="font-semibold text-blue-900">{order.customerId.nama}</p>
+                                    <p className="font-semibold text-foreground">{order.customerId.nama}</p>
                                 </div>
                                 <div>
-                                    <div className="flex items-center gap-2 text-xs text-blue-600 mb-1">
+                                    <div className="flex items-center gap-2 text-xs text-primary mb-1">
                                         <Package className="w-3 h-3" />
                                         <span>Produk</span>
                                     </div>
-                                    <p className="font-semibold text-blue-900">{order.productId.nama}</p>
+                                    <p className="font-semibold text-foreground">{order.productId.nama}</p>
                                 </div>
                             </div>
                         </div>
@@ -178,18 +178,18 @@ const UpdateStatusOrderPage = ({ params }: PageProps) => {
 
                     {/* Success Message */}
                     {success && (
-                        <div className="mb-6 bg-green-50 border border-green-200 rounded-2xl p-4 flex items-center gap-3">
-                            <CheckCircle className="w-6 h-6 text-green-600" />
+                        <div className="mb-6 bg-primary/20 border border-primary rounded-2xl p-4 flex items-center gap-3 shadow-sm">
+                            <CheckCircle className="w-6 h-6 text-primary" />
                             <div>
-                                <p className="font-semibold text-green-900">Status order berhasil diperbarui!</p>
-                                <p className="text-sm text-green-700">Mengalihkan ke halaman daftar order...</p>
+                                <p className="font-semibold text-foreground">Status order berhasil diperbarui!</p>
+                                <p className="text-sm text-text-secondary">Mengalihkan ke halaman daftar order...</p>
                             </div>
                         </div>
                     )}
 
                     {/* Error Message */}
                     {error && (
-                        <div className="mb-6 bg-red-50 border border-red-200 rounded-2xl p-4 flex items-center gap-3">
+                        <div className="mb-6 bg-red-50 border border-red-200 rounded-2xl p-4 flex items-center gap-3 shadow-sm">
                             <AlertCircle className="w-6 h-6 text-red-600" />
                             <div>
                                 <p className="font-semibold text-red-900">Terjadi kesalahan</p>
@@ -200,11 +200,11 @@ const UpdateStatusOrderPage = ({ params }: PageProps) => {
 
                     {/* Form */}
                     <form onSubmit={handleSubmit}>
-                        <div className="bg-white rounded-3xl p-6 lg:p-8 space-y-6">
+                        <div className="bg-card-bg rounded-3xl p-6 lg:p-8 space-y-6 border border-card-border shadow-md">
                             {/* Status Order */}
                             <div>
-                                <label className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
-                                    <Truck className="w-4 h-4" />
+                                <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-2">
+                                    <Truck className="w-4 h-4 text-primary" />
                                     Status Pengiriman
                                 </label>
                                 <select
@@ -212,7 +212,7 @@ const UpdateStatusOrderPage = ({ params }: PageProps) => {
                                     onChange={(e) =>
                                         setOrderStatus(e.target.value as OrderStatus)
                                     }
-                                    className="w-full px-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                                    className="w-full px-4 py-3 border border-card-border bg-card-bg text-foreground rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                                     required
                                     disabled={submitting}
                                 >
@@ -223,23 +223,23 @@ const UpdateStatusOrderPage = ({ params }: PageProps) => {
                                     <option value="sedang_dibongkar">🏗️ Sedang Dibongkar</option>
                                     <option value="selesai">✅ Selesai</option>
                                 </select>
-                                <p className="text-xs text-gray-500 mt-2">
+                                <p className="text-xs text-text-muted mt-2">
                                     {getStatusDescription(orderStatus)}
                                 </p>
                             </div>
 
                             {/* Status Preview */}
-                            <div className="bg-gradient-to-br from-primary/10 to-yellow-100 rounded-2xl p-6 border border-primary/20">
-                                <h3 className="text-sm font-medium text-gray-700 mb-3">Preview Status</h3>
+                            <div className="bg-primary/10 rounded-2xl p-6 border border-primary/30">
+                                <h3 className="text-sm font-medium text-foreground mb-3">Preview Status</h3>
                                 <div className="flex items-center gap-3">
-                                    <div className="p-3 bg-white rounded-xl shadow-sm">
+                                    <div className="p-3 bg-card-bg rounded-xl shadow-sm">
                                         <Truck className="w-6 h-6 text-primary" />
                                     </div>
                                     <div>
                                         <p className="font-semibold text-foreground text-lg">
                                             {getStatusLabel(orderStatus)}
                                         </p>
-                                        <p className="text-sm text-gray-600">
+                                        <p className="text-sm text-text-secondary">
                                             {getStatusDescription(orderStatus)}
                                         </p>
                                     </div>
@@ -251,19 +251,19 @@ const UpdateStatusOrderPage = ({ params }: PageProps) => {
                                 <button
                                     type="button"
                                     onClick={() => router.back()}
-                                    className="flex-1 px-6 py-3 border border-gray-300 text-gray-700 rounded-full hover:bg-gray-50 transition font-medium"
+                                    className="flex-1 px-6 py-3 border border-card-border bg-background text-foreground rounded-full hover:bg-background/80 transition font-medium"
                                     disabled={submitting}
                                 >
                                     Batal
                                 </button>
                                 <button
                                     type="submit"
-                                    className="flex-1 px-6 py-3 bg-primary text-white rounded-full hover:bg-yellow-600 transition font-medium disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                                    className="flex-1 px-6 py-3 bg-primary text-black rounded-full hover:bg-primary/90 transition font-medium disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 shadow-md"
                                     disabled={submitting}
                                 >
                                     {submitting ? (
                                         <>
-                                            <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></div>
+                                            <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-black"></div>
                                             Menyimpan...
                                         </>
                                     ) : (

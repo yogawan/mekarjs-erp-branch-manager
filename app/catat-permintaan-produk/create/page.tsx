@@ -110,7 +110,7 @@ const CreatePermintaanPage = () => {
                 <main className="flex-1 lg:ml-64 p-4 lg:p-8 flex items-center justify-center min-h-screen">
                     <div className="text-center">
                         <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto"></div>
-                        <p className="text-gray-600 mt-4">Memuat data...</p>
+                        <p className="text-text-secondary mt-4">Memuat data...</p>
                     </div>
                 </main>
             </div>
@@ -126,7 +126,7 @@ const CreatePermintaanPage = () => {
                     <div className="mb-6">
                         <button
                             onClick={() => router.back()}
-                            className="flex items-center gap-2 text-gray-600 hover:text-gray-900 mb-4 transition"
+                            className="flex items-center gap-2 text-text-secondary hover:text-foreground mb-4 transition"
                         >
                             <ArrowLeft className="w-5 h-5" />
                             Kembali
@@ -139,7 +139,7 @@ const CreatePermintaanPage = () => {
                                 <h1 className="text-3xl font-bold text-foreground">
                                     Catat Permintaan Produk Baru
                                 </h1>
-                                <p className="text-gray-600 mt-1">
+                                <p className="text-text-secondary mt-1">
                                     Catat permintaan produk berdasarkan prediksi
                                 </p>
                             </div>
@@ -176,10 +176,10 @@ const CreatePermintaanPage = () => {
 
                     {/* Form */}
                     <form onSubmit={handleSubmit}>
-                        <div className="bg-white rounded-3xl p-6 lg:p-8 space-y-6">
+                        <div className="bg-card-bg border border-card-border rounded-3xl p-6 lg:p-8 space-y-6 shadow-sm">
                             {/* Product Selection */}
                             <div>
-                                <label className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
+                                <label className="flex items-center gap-2 text-sm font-medium text-text-secondary mb-2">
                                     <Package className="w-4 h-4" />
                                     Produk
                                 </label>
@@ -191,7 +191,7 @@ const CreatePermintaanPage = () => {
                                             produkId: e.target.value,
                                         })
                                     }
-                                    className="w-full px-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                                    className="w-full px-4 py-3 bg-card-bg text-foreground border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                                     required
                                     disabled={submitting}
                                 >
@@ -206,7 +206,7 @@ const CreatePermintaanPage = () => {
 
                             {/* Warehouse Selection */}
                             <div>
-                                <label className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
+                                <label className="flex items-center gap-2 text-sm font-medium text-text-secondary mb-2">
                                     <Warehouse className="w-4 h-4" />
                                     Gudang
                                 </label>
@@ -218,7 +218,7 @@ const CreatePermintaanPage = () => {
                                             gudangId: e.target.value,
                                         })
                                     }
-                                    className="w-full px-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                                    className="w-full px-4 py-3 bg-card-bg text-foreground border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                                     required
                                     disabled={submitting}
                                 >
@@ -233,7 +233,7 @@ const CreatePermintaanPage = () => {
 
                             {/* Stok Saat Ini */}
                             <div>
-                                <label className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
+                                <label className="flex items-center gap-2 text-sm font-medium text-text-secondary mb-2">
                                     <Hash className="w-4 h-4" />
                                     Stok Saat Ini
                                 </label>
@@ -246,7 +246,7 @@ const CreatePermintaanPage = () => {
                                             stokSaatIni: Number(e.target.value),
                                         })
                                     }
-                                    className="w-full px-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                                    className="w-full px-4 py-3 bg-card-bg text-foreground border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                                     placeholder="Masukkan stok saat ini"
                                     min="0"
                                     required
@@ -256,7 +256,7 @@ const CreatePermintaanPage = () => {
 
                             {/* Permintaan Diprediksi */}
                             <div>
-                                <label className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
+                                <label className="flex items-center gap-2 text-sm font-medium text-text-secondary mb-2">
                                     <BarChart3 className="w-4 h-4" />
                                     Permintaan Diprediksi
                                 </label>
@@ -269,20 +269,20 @@ const CreatePermintaanPage = () => {
                                             permintaanDiprediksi: Number(e.target.value),
                                         })
                                     }
-                                    className="w-full px-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                                    className="w-full px-4 py-3 bg-card-bg text-foreground border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                                     placeholder="Masukkan permintaan yang diprediksi"
                                     min="1"
                                     required
                                     disabled={submitting}
                                 />
-                                <p className="text-xs text-gray-500 mt-1">
+                                <p className="text-xs text-text-muted mt-1">
                                     Jumlah permintaan yang diperkirakan untuk periode ini
                                 </p>
                             </div>
 
                             {/* Periode */}
                             <div>
-                                <label className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
+                                <label className="flex items-center gap-2 text-sm font-medium text-text-secondary mb-2">
                                     <Calendar className="w-4 h-4" />
                                     Periode
                                 </label>
@@ -294,7 +294,7 @@ const CreatePermintaanPage = () => {
                                             periode: e.target.value,
                                         })
                                     }
-                                    className="w-full px-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                                    className="w-full px-4 py-3 bg-card-bg text-foreground border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                                     required
                                     disabled={submitting}
                                 >
@@ -307,7 +307,7 @@ const CreatePermintaanPage = () => {
 
                             {/* Tanggal Prediksi */}
                             <div>
-                                <label className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
+                                <label className="flex items-center gap-2 text-sm font-medium text-text-secondary mb-2">
                                     <Calendar className="w-4 h-4" />
                                     Tanggal Prediksi
                                 </label>
@@ -320,11 +320,11 @@ const CreatePermintaanPage = () => {
                                             tanggalPrediksi: e.target.value,
                                         })
                                     }
-                                    className="w-full px-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                                    className="w-full px-4 py-3 bg-card-bg text-foreground border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                                     required
                                     disabled={submitting}
                                 />
-                                <p className="text-xs text-gray-500 mt-1">
+                                <p className="text-xs text-text-muted mt-1">
                                     Tanggal untuk prediksi permintaan ini
                                 </p>
                             </div>
@@ -334,14 +334,14 @@ const CreatePermintaanPage = () => {
                                 <button
                                     type="button"
                                     onClick={() => router.back()}
-                                    className="flex-1 px-6 py-3 border border-gray-300 text-gray-700 rounded-full hover:bg-gray-50 transition font-medium"
+                                    className="flex-1 px-6 py-3 border border-card-border text-foreground rounded-full hover:bg-background transition font-medium"
                                     disabled={submitting}
                                 >
                                     Batal
                                 </button>
                                 <button
                                     type="submit"
-                                    className="flex-1 px-6 py-3 bg-primary text-white rounded-full hover:bg-primary/90 transition font-medium disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                                    className="flex-1 px-6 py-3 bg-primary text-foreground rounded-full hover:bg-primary/90 transition font-medium disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                                     disabled={
                                         submitting ||
                                         !formData.produkId ||

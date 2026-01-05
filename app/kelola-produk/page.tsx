@@ -35,7 +35,7 @@ export default async function KelolaProdukPage() {
             <h1 className="text-3xl font-bold text-foreground">
               Kelola Produk
             </h1>
-            <p className="text-gray-600 mt-1">
+            <p className="text-text-secondary mt-1">
               Manajemen data produk stone crusher
             </p>
           </div>
@@ -50,21 +50,21 @@ export default async function KelolaProdukPage() {
 
         {/* Stats */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-          <div className="bg-white p-5 rounded-3xl">
-            <p className="text-gray-600 text-sm">Total Produk</p>
+          <div className="bg-card-bg border border-card-border p-5 rounded-3xl">
+            <p className="text-text-secondary text-sm">Total Produk</p>
             <p className="text-2xl font-bold text-foreground">
               {products.length}
             </p>
           </div>
-          <div className="bg-white p-5 rounded-3xl">
-            <p className="text-gray-600 text-sm">Produk Aktif</p>
-            <p className="text-2xl font-bold text-green-600">
+          <div className="bg-card-bg border border-card-border p-5 rounded-3xl">
+            <p className="text-text-secondary text-sm">Produk Aktif</p>
+            <p className="text-2xl font-bold text-primary">
               {products.filter((p) => p.aktif).length}
             </p>
           </div>
-          <div className="bg-white p-5 rounded-3xl">
-            <p className="text-gray-600 text-sm">Produk Nonaktif</p>
-            <p className="text-2xl font-bold text-red-600">
+          <div className="bg-card-bg border border-card-border p-5 rounded-3xl">
+            <p className="text-text-secondary text-sm">Produk Nonaktif</p>
+            <p className="text-2xl font-bold text-text-secondary">
               {products.filter((p) => !p.aktif).length}
             </p>
           </div>
@@ -75,12 +75,12 @@ export default async function KelolaProdukPage() {
 
         {/* Empty State */}
         {products.length === 0 && (
-          <div className="text-center py-12 bg-white rounded-xl shadow-md">
-            <Package className="w-16 h-16 text-gray-300 mx-auto mb-4" />
-            <h3 className="text-xl font-semibold text-gray-700 mb-2">
+          <div className="text-center py-12 bg-card-bg border border-card-border rounded-xl shadow-md">
+            <Package className="w-16 h-16 text-text-muted mx-auto mb-4" />
+            <h3 className="text-xl font-semibold text-foreground mb-2">
               Belum ada produk
             </h3>
-            <p className="text-gray-500 mb-6">Tambahkan produk pertama Anda</p>
+            <p className="text-text-secondary mb-6">Tambahkan produk pertama Anda</p>
             <Link
               href="/kelola-produk/create"
               className="inline-flex items-center gap-2 bg-primary text-white px-6 py-3 rounded-lg hover:bg-yellow-600 transition"

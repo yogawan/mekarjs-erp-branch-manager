@@ -12,10 +12,13 @@ import {
     ClipboardList,
     ChevronDown,
     ArrowLeft,
+    FileDown,
 } from "lucide-react";
 import { formatDate } from "@/lib/utils/format";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import jsPDF from "jspdf";
+import autoTable from "jspdf-autotable";
 
 type AttendanceStatus = "Hadir" | "Izin" | "Tanpa Keterangan" | "";
 
@@ -62,6 +65,65 @@ export default function PresensiKaryawanPage() {
                 emp._id === employeeId ? { ...emp, attendance: status } : emp
             )
         );
+    };
+
+    const exportToPDF = () => {
+        const doc = new jsPDF();
+        
+        // Title
+        doc.setFontSize(18);
+        doc.setFont("helvetica", "bold");
+        doc.text("Laporan Presensi Karyawan", 14, 20);
+        
+        // Date
+        doc.setFontSize(11);
+        doc.setFont("helvetica", "normal");
+        doc.text(`Tanggal: ${formatDate(selectedDate)}`, 14, 30);
+        
+        // Summary stats
+        doc.setFontSize(10);
+        doc.text(`Total Karyawan: ${totalEmployees}`, 14, 40);
+        doc.text(`Hadir: ${hadirCount}`, 14, 46);
+        doc.text(`Izin: ${izinCount}`, 14, 52);
+        doc.text(`Tanpa Keterangan: ${tanpaKeteranganCount}`, 14, 58);
+        doc.text(`Belum Absen: ${belumAbsenCount}`, 14, 64);
+        
+        // Table data
+        const tableData = employees
+            .filter((e) => e.status === "aktif")
+            .map((emp, index) => [
+                index + 1,
+                emp.nama,
+                emp.cabangId.namaCabang,
+                emp.attendance || "Belum Absen",
+            ]);
+        
+        // Generate table
+        autoTable(doc, {
+            startY: 75,
+            head: [["No", "Nama Karyawan", "Cabang", "Status Kehadiran"]],
+            body: tableData,
+            styles: { fontSize: 9 },
+            headStyles: { fillColor: [59, 130, 246], fontStyle: "bold" },
+            alternateRowStyles: { fillColor: [245, 247, 250] },
+            margin: { top: 75 },
+        });
+        
+        // Footer
+        const pageCount = (doc as any).internal.getNumberOfPages();
+        for (let i = 1; i <= pageCount; i++) {
+            doc.setPage(i);
+            doc.setFontSize(8);
+            doc.text(
+                `Halaman ${i} dari ${pageCount}`,
+                doc.internal.pageSize.getWidth() / 2,
+                doc.internal.pageSize.getHeight() - 10,
+                { align: "center" }
+            );
+        }
+        
+        // Save PDF
+        doc.save(`Presensi_${selectedDate}.pdf`);
     };
 
     // Calculate stats
@@ -124,7 +186,7 @@ export default function PresensiKaryawanPage() {
                 <div className="mb-4">
                     <button
                         onClick={() => router.push("/kelola-karyawan")}
-                        className="flex items-center gap-2 text-gray-600 hover:text-gray-900 transition"
+                        className="flex items-center gap-2 text-text-secondary hover:text-foreground transition"
                     >
                         <ArrowLeft className="w-5 h-5" />
                         Kembali ke Kelola Karyawan
@@ -137,27 +199,36 @@ export default function PresensiKaryawanPage() {
                         <h1 className="text-3xl font-bold text-foreground">
                             Presensi Karyawan
                         </h1>
-                        <p className="text-gray-600 mt-1">
+                        <p className="text-text-secondary mt-1">
                             Kelola kehadiran karyawan harian
                         </p>
                     </div>
-                    <div className="flex items-center gap-2 bg-white px-4 py-2 rounded-2xl border border-gray-200">
-                        <Calendar className="w-5 h-5 text-primary" />
-                        <input
-                            type="date"
-                            value={selectedDate}
-                            onChange={(e) => setSelectedDate(e.target.value)}
-                            className="outline-none text-sm font-medium"
-                        />
+                    <div className="flex items-center gap-3">
+                        <div className="flex items-center gap-2 bg-card-bg border border-card-border px-4 py-2 rounded-2xl">
+                            <Calendar className="w-5 h-5 text-primary" />
+                            <input
+                                type="date"
+                                value={selectedDate}
+                                onChange={(e) => setSelectedDate(e.target.value)}
+                                className="outline-none text-sm font-medium bg-transparent"
+                            />
+                        </div>
+                        <button
+                            onClick={exportToPDF}
+                            className="flex items-center gap-2 bg-primary hover:opacity-90 text-foreground px-4 py-2 rounded-2xl font-medium text-sm transition-all duration-200 shadow-sm hover:shadow-md"
+                        >
+                            <FileDown className="w-5 h-5" />
+                            Export PDF
+                        </button>
                     </div>
                 </div>
 
                 {/* Stats */}
                 <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mb-6">
-                    <div className="bg-white p-5 rounded-3xl border border-gray-100">
+                    <div className="bg-card-bg border border-card-border p-5 rounded-3xl">
                         <div className="flex items-center gap-2 mb-2">
-                            <Users className="w-5 h-5 text-gray-600" />
-                            <p className="text-gray-600 text-sm">Total Karyawan</p>
+                            <Users className="w-5 h-5 text-text-secondary" />
+                            <p className="text-text-secondary text-sm">Total Karyawan</p>
                         </div>
                         <p className="text-2xl font-bold text-foreground">
                             {totalEmployees}
@@ -208,7 +279,7 @@ export default function PresensiKaryawanPage() {
                         .map((employee) => (
                             <div
                                 key={employee._id}
-                                className="bg-white border border-gray-200 rounded-3xl p-6 hover:shadow-lg transition-all duration-300"
+                                className="bg-card-bg border border-card-border rounded-3xl p-6 hover:shadow-lg transition-all duration-300"
                             >
                                 {/* Header */}
                                 <div className="flex items-start gap-3 mb-4">
@@ -219,7 +290,7 @@ export default function PresensiKaryawanPage() {
                                         <h3 className="font-semibold text-lg text-foreground mb-1">
                                             {employee.nama}
                                         </h3>
-                                        <div className="flex items-center gap-2 text-xs text-gray-600">
+                                        <div className="flex items-center gap-2 text-xs text-text-secondary">
                                             <Building2 className="w-3 h-3" />
                                             <span>{employee.cabangId.namaCabang}</span>
                                         </div>
@@ -228,7 +299,7 @@ export default function PresensiKaryawanPage() {
 
                                 {/* Attendance Dropdown */}
                                 <div className="mb-4">
-                                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                                    <label className="block text-sm font-medium text-text-secondary mb-2">
                                         Status Kehadiran
                                     </label>
                                     <div className="relative">
@@ -242,7 +313,7 @@ export default function PresensiKaryawanPage() {
                                             }
                                             className={`w-full px-4 py-3 rounded-2xl border-2 appearance-none cursor-pointer font-medium text-sm transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary/50 ${employee.attendance
                                                 ? getAttendanceBadge(employee.attendance)
-                                                : "border-gray-300 bg-white text-gray-500"
+                                                : "border-card-border bg-background text-text-muted"
                                                 }`}
                                         >
                                             <option value="">Pilih Status</option>
@@ -252,7 +323,7 @@ export default function PresensiKaryawanPage() {
                                                 ✗ Tanpa Keterangan
                                             </option>
                                         </select>
-                                        <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 pointer-events-none" />
+                                        <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-text-muted pointer-events-none" />
                                     </div>
                                 </div>
 
@@ -278,12 +349,12 @@ export default function PresensiKaryawanPage() {
 
                 {/* Empty State */}
                 {employees.filter((e) => e.status === "aktif").length === 0 && (
-                    <div className="text-center py-12 bg-white rounded-3xl border border-gray-200">
-                        <Users className="w-16 h-16 text-gray-300 mx-auto mb-4" />
-                        <h3 className="text-xl font-semibold text-gray-700 mb-2">
+                    <div className="text-center py-12 bg-card-bg border border-card-border rounded-3xl">
+                        <Users className="w-16 h-16 text-text-muted mx-auto mb-4" />
+                        <h3 className="text-xl font-semibold text-foreground mb-2">
                             Belum ada karyawan aktif
                         </h3>
-                        <p className="text-gray-500">
+                        <p className="text-text-secondary">
                             Tidak ada karyawan yang perlu diabsen
                         </p>
                     </div>
@@ -297,7 +368,7 @@ export default function PresensiKaryawanPage() {
                                 // Handle save attendance logic here
                                 alert("Presensi berhasil disimpan!");
                             }}
-                            className="bg-primary hover:bg-yellow-600 text-white px-8 py-4 rounded-full shadow-2xl hover:shadow-3xl transition-all duration-300 font-semibold flex items-center gap-2 group"
+                            className="bg-primary hover:opacity-90 text-foreground px-8 py-4 rounded-full shadow-2xl hover:shadow-3xl transition-all duration-300 font-semibold flex items-center gap-2 group"
                         >
                             <CheckCircle className="w-5 h-5 group-hover:scale-110 transition-transform" />
                             Simpan Presensi

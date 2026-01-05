@@ -71,19 +71,19 @@ export default async function CatatPenjualanPage() {
 
         {/* Stats */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-          <div className="bg-white p-5 rounded-3xl">
-            <p className="text-gray-600 text-sm">Total Penjualan</p>
+          <div className="bg-card-bg p-5 rounded-3xl border border-card-border shadow-sm">
+            <p className="text-text-secondary text-sm">Total Penjualan</p>
             <p className="text-2xl font-bold text-foreground">{totalSales}</p>
           </div>
-          <div className="bg-white p-5 rounded-3xl">
-            <p className="text-gray-600 text-sm">Total Nilai Penjualan</p>
-            <p className="text-2xl font-bold text-green-600">
+          <div className="bg-card-bg p-5 rounded-3xl border border-card-border shadow-sm">
+            <p className="text-text-secondary text-sm">Total Nilai Penjualan</p>
+            <p className="text-2xl font-bold text-primary">
               {formatCurrency(totalValue)}
             </p>
           </div>
-          <div className="bg-white p-5 rounded-3xl">
-            <p className="text-gray-600 text-sm">Total Produk</p>
-            <p className="text-2xl font-bold text-blue-600">{uniqueProducts}</p>
+          <div className="bg-card-bg p-5 rounded-3xl border border-card-border shadow-sm">
+            <p className="text-text-secondary text-sm">Total Produk</p>
+            <p className="text-2xl font-bold text-primary">{uniqueProducts}</p>
           </div>
         </div>
 
@@ -92,7 +92,7 @@ export default async function CatatPenjualanPage() {
           {sales.map((sale) => (
             <div
               key={sale._id}
-              className="bg-background border border-black/10 rounded-4xl p-6 transition"
+              className="bg-card-bg border border-card-border rounded-4xl p-6 transition"
             >
               {/* Header */}
               <div className="flex justify-between items-start mb-4">
@@ -104,7 +104,7 @@ export default async function CatatPenjualanPage() {
                     <h3 className="font-semibold text-lg text-foreground">
                       {sale.productId.nama}
                     </h3>
-                    <span className="inline-flex items-center gap-1 px-2 py-1 bg-purple-100 text-purple-800 rounded-full text-xs font-medium mt-1">
+                    <span className="inline-flex items-center gap-1 px-2 py-1 bg-primary/10 text-foreground rounded-full text-xs font-medium mt-1">
                       <Tag className="w-3 h-3" />
                       {sale.productId.kodeSku}
                     </span>
@@ -113,17 +113,17 @@ export default async function CatatPenjualanPage() {
               </div>
 
               {/* Customer Info */}
-              <div className="bg-gray-50 p-3 rounded-2xl mb-4">
+              <div className="bg-primary/5 p-3 rounded-2xl mb-4">
                 <div className="flex items-center gap-2 mb-2">
-                  <User className="w-4 h-4 text-gray-600" />
-                  <span className="text-sm font-medium text-gray-700">
+                  <User className="w-4 h-4 text-text-secondary" />
+                  <span className="text-sm font-medium text-foreground">
                     Pelanggan
                   </span>
                 </div>
                 <p className="text-sm font-semibold text-foreground">
                   {sale.customerId.nama}
                 </p>
-                <p className="text-xs text-gray-600 mt-1">
+                <p className="text-xs text-text-secondary mt-1">
                   {sale.customerId.email}
                 </p>
               </div>
@@ -131,19 +131,19 @@ export default async function CatatPenjualanPage() {
               {/* Sale Details */}
               <div className="space-y-3 mb-4">
                 <div className="flex justify-between items-center">
-                  <span className="text-sm text-gray-600">Jumlah</span>
+                  <span className="text-sm text-text-secondary">Jumlah</span>
                   <span className="text-sm font-semibold text-foreground">
                     {sale.jumlah} unit
                   </span>
                 </div>
                 <div className="flex justify-between items-center">
-                  <span className="text-sm text-gray-600">Harga Satuan</span>
+                  <span className="text-sm text-text-secondary">Harga Satuan</span>
                   <span className="text-sm font-semibold text-foreground">
                     {formatCurrency(sale.hargaSatuan)}
                   </span>
                 </div>
-                <div className="flex justify-between items-center pt-2 border-t border-gray-200">
-                  <span className="text-sm font-medium text-gray-700 flex items-center gap-1">
+                <div className="flex justify-between items-center pt-2 border-t border-card-border">
+                  <span className="text-sm font-medium text-foreground flex items-center gap-1">
                     <DollarSign className="w-4 h-4" />
                     Total Harga
                   </span>
@@ -154,16 +154,16 @@ export default async function CatatPenjualanPage() {
               </div>
 
               {/* Date */}
-              <div className="flex items-center gap-2 text-xs text-gray-500 mb-4">
+              <div className="flex items-center gap-2 text-xs text-text-muted mb-4">
                 <Calendar className="w-3 h-3" />
                 <span>{formatDate(sale.createdAt)}</span>
               </div>
 
               {/* Actions */}
-              <div className="pt-4 border-t border-gray-200 flex gap-2">
+              <div className="pt-4 border-t border-card-border flex gap-2">
                 <Link
                   href={`/catat-penjualan/${sale._id}/detail`}
-                  className="flex-1 text-center px-4 py-2 bg-gray-100 text-foreground rounded-full hover:bg-gray-200 transition text-sm font-medium"
+                  className="flex-1 text-center px-4 py-2 bg-background text-foreground rounded-full hover:bg-primary/10 transition text-sm font-medium"
                 >
                   Detail
                 </Link>
@@ -180,7 +180,7 @@ export default async function CatatPenjualanPage() {
 
         {/* Empty State */}
         {sales.length === 0 && (
-          <div className="text-center py-12 bg-white rounded-xl shadow-md">
+          <div className="text-center py-12 bg-card-bg rounded-xl border border-card-border shadow-sm">
             <ShoppingBag className="w-16 h-16 text-gray-300 mx-auto mb-4" />
             <h3 className="text-xl font-semibold text-gray-700 mb-2">
               Belum ada penjualan

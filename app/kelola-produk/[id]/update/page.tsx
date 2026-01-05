@@ -122,7 +122,7 @@ const UpdateKelolaProdukPage = ({ params }: PageProps) => {
                     <div className="mb-6">
                         <button
                             onClick={() => router.back()}
-                            className="flex items-center gap-2 text-gray-600 hover:text-gray-900 mb-4 transition"
+                            className="flex items-center gap-2 text-text-secondary hover:text-foreground mb-4 transition"
                         >
                             <ArrowLeft className="w-5 h-5" />
                             Kembali
@@ -135,7 +135,7 @@ const UpdateKelolaProdukPage = ({ params }: PageProps) => {
                                 <h1 className="text-3xl font-bold text-foreground">
                                     Edit Produk
                                 </h1>
-                                <p className="text-gray-600 mt-1">
+                                <p className="text-text-secondary mt-1">
                                     Perbarui data produk material
                                 </p>
                             </div>
@@ -166,10 +166,10 @@ const UpdateKelolaProdukPage = ({ params }: PageProps) => {
 
                     {/* Form */}
                     <form onSubmit={handleSubmit}>
-                        <div className="bg-white rounded-3xl p-6 lg:p-8 space-y-6">
+                        <div className="bg-card-bg border border-card-border rounded-3xl p-6 lg:p-8 space-y-6">
                             {/* Product Name */}
                             <div>
-                                <label className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
+                                <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-2">
                                     <Package className="w-4 h-4" />
                                     Nama Produk
                                 </label>
@@ -179,7 +179,7 @@ const UpdateKelolaProdukPage = ({ params }: PageProps) => {
                                     onChange={(e) =>
                                         setFormData({ ...formData, nama: e.target.value })
                                     }
-                                    className="w-full px-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                                    className="w-full px-4 py-3 border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                                     placeholder="Contoh: Pasir Halus"
                                     required
                                     disabled={submitting}
@@ -188,7 +188,7 @@ const UpdateKelolaProdukPage = ({ params }: PageProps) => {
 
                             {/* SKU Code */}
                             <div>
-                                <label className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
+                                <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-2">
                                     <Tag className="w-4 h-4" />
                                     Kode SKU
                                 </label>
@@ -198,7 +198,7 @@ const UpdateKelolaProdukPage = ({ params }: PageProps) => {
                                     onChange={(e) =>
                                         setFormData({ ...formData, kodeSku: e.target.value })
                                     }
-                                    className="w-full px-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                                    className="w-full px-4 py-3 border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                                     placeholder="Contoh: PSH01"
                                     required
                                     disabled={submitting}
@@ -207,7 +207,7 @@ const UpdateKelolaProdukPage = ({ params }: PageProps) => {
 
                             {/* Description */}
                             <div>
-                                <label className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
+                                <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-2">
                                     <FileText className="w-4 h-4" />
                                     Deskripsi
                                 </label>
@@ -216,7 +216,7 @@ const UpdateKelolaProdukPage = ({ params }: PageProps) => {
                                     onChange={(e) =>
                                         setFormData({ ...formData, deskripsi: e.target.value })
                                     }
-                                    className="w-full px-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition resize-none"
+                                    className="w-full px-4 py-3 border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition resize-none"
                                     placeholder="Contoh: Pasir halus untuk plesteran dan pasangan bata"
                                     rows={3}
                                     required
@@ -226,7 +226,7 @@ const UpdateKelolaProdukPage = ({ params }: PageProps) => {
 
                             {/* Unit */}
                             <div>
-                                <label className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
+                                <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-2">
                                     <Ruler className="w-4 h-4" />
                                     Satuan
                                 </label>
@@ -236,7 +236,7 @@ const UpdateKelolaProdukPage = ({ params }: PageProps) => {
                                     onChange={(e) =>
                                         setFormData({ ...formData, satuan: e.target.value })
                                     }
-                                    className="w-full px-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                                    className="w-full px-4 py-3 border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                                     placeholder="Contoh: M³, Kg, Ton"
                                     required
                                     disabled={submitting}
@@ -245,7 +245,7 @@ const UpdateKelolaProdukPage = ({ params }: PageProps) => {
 
                             {/* Selling Price */}
                             <div>
-                                <label className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
+                                <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-2">
                                     <DollarSign className="w-4 h-4" />
                                     Harga Jual
                                 </label>
@@ -255,7 +255,7 @@ const UpdateKelolaProdukPage = ({ params }: PageProps) => {
                                     onChange={(e) =>
                                         setFormData({ ...formData, hargaJual: Number(e.target.value) })
                                     }
-                                    className="w-full px-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                                    className="w-full px-4 py-3 border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                                     placeholder="Masukkan harga jual"
                                     min="1"
                                     required
@@ -272,10 +272,10 @@ const UpdateKelolaProdukPage = ({ params }: PageProps) => {
                                     onChange={(e) =>
                                         setFormData({ ...formData, aktif: e.target.checked })
                                     }
-                                    className="w-5 h-5 text-primary border-gray-300 rounded focus:ring-2 focus:ring-primary"
+                                    className="w-5 h-5 text-primary border-card-border rounded focus:ring-2 focus:ring-primary"
                                     disabled={submitting}
                                 />
-                                <label htmlFor="aktif" className="text-sm font-medium text-gray-700">
+                                <label htmlFor="aktif" className="text-sm font-medium text-foreground">
                                     Produk Aktif
                                 </label>
                             </div>
@@ -285,7 +285,7 @@ const UpdateKelolaProdukPage = ({ params }: PageProps) => {
                                 <button
                                     type="button"
                                     onClick={() => router.back()}
-                                    className="flex-1 px-6 py-3 border border-gray-300 text-gray-700 rounded-full hover:bg-gray-50 transition font-medium"
+                                    className="flex-1 px-6 py-3 border border-card-border text-foreground rounded-full hover:bg-background transition font-medium"
                                     disabled={submitting}
                                 >
                                     Batal

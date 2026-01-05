@@ -104,7 +104,7 @@ export default function DetailKaryawanPage({ params }: PageProps) {
                 <div className="mb-6">
                     <Link
                         href="/kelola-karyawan"
-                        className="inline-flex items-center gap-2 text-gray-600 hover:text-gray-900 mb-4 transition"
+                        className="inline-flex items-center gap-2 text-text-secondary hover:text-foreground mb-4 transition"
                     >
                         <ArrowLeft className="w-4 h-4" />
                         <span>Kembali ke Daftar Karyawan</span>
@@ -112,7 +112,7 @@ export default function DetailKaryawanPage({ params }: PageProps) {
                     <h1 className="text-3xl font-bold text-foreground">
                         Detail Karyawan
                     </h1>
-                    <p className="text-gray-600 mt-1">
+                    <p className="text-text-secondary mt-1">
                         Informasi lengkap data karyawan
                     </p>
                 </div>
@@ -121,7 +121,7 @@ export default function DetailKaryawanPage({ params }: PageProps) {
                     {/* Main Info */}
                     <div className="lg:col-span-2 space-y-6">
                         {/* Personal Info Card */}
-                        <div className="bg-white rounded-3xl p-6 border border-black/10">
+                        <div className="bg-card-bg border border-card-border rounded-3xl p-6">
                             <div className="flex items-center gap-2 mb-4">
                                 <User className="w-5 h-5 text-primary" />
                                 <h2 className="text-xl font-semibold text-foreground">
@@ -130,36 +130,36 @@ export default function DetailKaryawanPage({ params }: PageProps) {
                             </div>
                             <div className="space-y-4">
                                 <div>
-                                    <label className="text-sm text-gray-600">Nama Lengkap</label>
+                                    <label className="text-sm text-text-secondary">Nama Lengkap</label>
                                     <p className="text-lg font-semibold text-foreground mt-1">
                                         {employee.nama}
                                     </p>
                                 </div>
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     <div>
-                                        <label className="text-sm text-gray-600">Email</label>
+                                        <label className="text-sm text-text-secondary">Email</label>
                                         <div className="flex items-center gap-2 mt-1">
-                                            <Mail className="w-4 h-4 text-gray-500" />
-                                            <p className="text-sm font-medium text-gray-700">
+                                            <Mail className="w-4 h-4 text-text-muted" />
+                                            <p className="text-sm font-medium text-text-secondary">
                                                 {employee.email}
                                             </p>
                                         </div>
                                     </div>
                                     <div>
-                                        <label className="text-sm text-gray-600">Telepon</label>
+                                        <label className="text-sm text-text-secondary">Telepon</label>
                                         <div className="flex items-center gap-2 mt-1">
-                                            <Phone className="w-4 h-4 text-gray-500" />
-                                            <p className="text-sm font-medium text-gray-700">
+                                            <Phone className="w-4 h-4 text-text-muted" />
+                                            <p className="text-sm font-medium text-text-secondary">
                                                 {employee.telepon}
                                             </p>
                                         </div>
                                     </div>
                                 </div>
                                 <div>
-                                    <label className="text-sm text-gray-600">Alamat</label>
+                                    <label className="text-sm text-text-secondary">Alamat</label>
                                     <div className="flex items-start gap-2 mt-1">
-                                        <MapPin className="w-4 h-4 text-gray-500 mt-1" />
-                                        <p className="text-sm text-gray-700">
+                                        <MapPin className="w-4 h-4 text-text-muted mt-1" />
+                                        <p className="text-sm text-text-secondary">
                                             {employee.alamat}
                                         </p>
                                     </div>
@@ -168,7 +168,7 @@ export default function DetailKaryawanPage({ params }: PageProps) {
                         </div>
 
                         {/* Employment Info Card */}
-                        <div className="bg-white rounded-3xl p-6 border border-black/10">
+                        <div className="bg-card-bg border border-card-border rounded-3xl p-6">
                             <div className="flex items-center gap-2 mb-4">
                                 <Building2 className="w-5 h-5 text-primary" />
                                 <h2 className="text-xl font-semibold text-foreground">
@@ -177,26 +177,26 @@ export default function DetailKaryawanPage({ params }: PageProps) {
                             </div>
                             <div className="space-y-4">
                                 <div>
-                                    <label className="text-sm text-gray-600">Cabang</label>
+                                    <label className="text-sm text-text-secondary">Cabang</label>
                                     <p className="text-base font-medium text-foreground mt-1">
                                         {employee.cabangId.namaCabang}
                                     </p>
-                                    <p className="text-sm text-gray-600 mt-1">
+                                    <p className="text-sm text-text-secondary mt-1">
                                         Kode: {employee.cabangId.kodeCabang}
                                     </p>
                                 </div>
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     <div>
-                                        <label className="text-sm text-gray-600">Tanggal Masuk</label>
+                                        <label className="text-sm text-text-secondary">Tanggal Masuk</label>
                                         <div className="flex items-center gap-2 mt-1">
-                                            <Calendar className="w-4 h-4 text-gray-500" />
-                                            <p className="text-sm font-medium text-gray-700">
+                                            <Calendar className="w-4 h-4 text-text-muted" />
+                                            <p className="text-sm font-medium text-text-secondary">
                                                 {formatDate(employee.tanggalMasuk)}
                                             </p>
                                         </div>
                                     </div>
                                     <div>
-                                        <label className="text-sm text-gray-600">Status</label>
+                                        <label className="text-sm text-text-secondary">Status</label>
                                         <div className="mt-1">
                                             <span
                                                 className={`inline-flex items-center gap-1 px-3 py-1 rounded-full text-sm font-medium ${employee.status === "aktif"
@@ -221,7 +221,7 @@ export default function DetailKaryawanPage({ params }: PageProps) {
                     {/* Sidebar Info */}
                     <div className="space-y-6">
                         {/* Salary Card */}
-                        <div className="bg-gradient-to-br from-primary to-yellow-600 rounded-3xl p-6 text-white">
+                        <div className="bg-primary rounded-3xl p-6 text-foreground">
                             <div className="flex items-center gap-2 mb-4">
                                 <DollarSign className="w-5 h-5" />
                                 <h2 className="text-lg font-semibold">Gaji</h2>
@@ -229,13 +229,13 @@ export default function DetailKaryawanPage({ params }: PageProps) {
                             <p className="text-3xl font-bold mb-2">
                                 {formatCurrency(employee.gaji)}
                             </p>
-                            <p className="text-yellow-100 text-sm">
+                            <p className="text-foreground/80 text-sm">
                                 Per bulan
                             </p>
                         </div>
 
                         {/* Timeline Card */}
-                        <div className="bg-white rounded-3xl p-6 border border-black/10">
+                        <div className="bg-card-bg border border-card-border rounded-3xl p-6">
                             <div className="flex items-center gap-2 mb-4">
                                 <Calendar className="w-5 h-5 text-primary" />
                                 <h2 className="text-lg font-semibold text-foreground">
@@ -244,7 +244,7 @@ export default function DetailKaryawanPage({ params }: PageProps) {
                             </div>
                             <div className="space-y-4">
                                 <div>
-                                    <label className="text-xs text-gray-500 uppercase tracking-wide">
+                                    <label className="text-xs text-text-muted uppercase tracking-wide">
                                         Dibuat
                                     </label>
                                     <p className="text-sm font-medium text-foreground mt-1">
@@ -252,7 +252,7 @@ export default function DetailKaryawanPage({ params }: PageProps) {
                                     </p>
                                 </div>
                                 <div>
-                                    <label className="text-xs text-gray-500 uppercase tracking-wide">
+                                    <label className="text-xs text-text-muted uppercase tracking-wide">
                                         Terakhir Diperbarui
                                     </label>
                                     <p className="text-sm font-medium text-foreground mt-1">
@@ -266,7 +266,7 @@ export default function DetailKaryawanPage({ params }: PageProps) {
                         <div className="space-y-3">
                             <Link
                                 href={`/kelola-karyawan/${employee._id}/update`}
-                                className="w-full px-4 py-3 bg-primary text-white rounded-full hover:bg-yellow-600 transition font-medium flex items-center justify-center gap-2"
+                                className="w-full px-4 py-3 bg-primary text-foreground rounded-full hover:opacity-90 transition font-medium flex items-center justify-center gap-2"
                             >
                                 Edit Karyawan
                             </Link>
@@ -285,7 +285,7 @@ export default function DetailKaryawanPage({ params }: PageProps) {
             {/* Delete Confirmation Modal */}
             {showDeleteModal && (
                 <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-                    <div className="bg-white rounded-3xl p-6 max-w-md w-full">
+                    <div className="bg-card-bg border border-card-border rounded-3xl p-6 max-w-md w-full">
                         <div className="flex items-center justify-between mb-4">
                             <h3 className="text-xl font-semibold text-foreground">
                                 Konfirmasi Hapus
@@ -295,7 +295,7 @@ export default function DetailKaryawanPage({ params }: PageProps) {
                                     setShowDeleteModal(false);
                                     setDeleteError(null);
                                 }}
-                                className="text-gray-400 hover:text-gray-600 transition"
+                                className="text-text-muted hover:text-text-secondary transition"
                                 disabled={isDeleting}
                             >
                                 <X className="w-5 h-5" />
@@ -308,10 +308,10 @@ export default function DetailKaryawanPage({ params }: PageProps) {
                                     <Trash2 className="w-6 h-6 text-red-600" />
                                 </div>
                                 <div>
-                                    <p className="text-gray-700">
+                                    <p className="text-text-secondary">
                                         Apakah Anda yakin ingin menghapus karyawan <strong>{employee?.nama}</strong>?
                                     </p>
-                                    <p className="text-sm text-gray-500 mt-1">
+                                    <p className="text-sm text-text-muted mt-1">
                                         Tindakan ini tidak dapat dibatalkan.
                                     </p>
                                 </div>
@@ -330,7 +330,7 @@ export default function DetailKaryawanPage({ params }: PageProps) {
                                     setShowDeleteModal(false);
                                     setDeleteError(null);
                                 }}
-                                className="flex-1 px-4 py-3 bg-gray-100 text-gray-700 rounded-full hover:bg-gray-200 transition font-medium"
+                                className="flex-1 px-4 py-3 bg-background text-text-secondary rounded-full hover:opacity-80 transition font-medium"
                                 disabled={isDeleting}
                             >
                                 Batal

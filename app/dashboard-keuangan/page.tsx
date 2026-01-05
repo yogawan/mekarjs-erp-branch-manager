@@ -165,7 +165,7 @@ export default function DashboardKeuanganPage() {
                     <h1 className="text-3xl font-bold text-foreground">
                         Dashboard Keuangan
                     </h1>
-                    <p className="text-gray-600 mt-1">
+                    <p className="text-text-secondary mt-1">
                         Ringkasan lengkap keuangan cabang Anda
                     </p>
                 </div>
@@ -179,13 +179,13 @@ export default function DashboardKeuanganPage() {
                             </h2>
                             <button
                                 onClick={() => setShowCurrency(!showCurrency)}
-                                className="p-3 hover:bg-gray-100 rounded-full transition-colors"
+                                className="p-3 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-full transition-colors"
                                 title={showCurrency ? "Sembunyikan angka" : "Tampilkan angka"}
                             >
                                 {showCurrency ? (
-                                    <Eye className="w-8 h-8 text-gray-600" />
+                                    <Eye className="w-8 h-8 text-text-secondary" />
                                 ) : (
-                                    <EyeOff className="w-8 h-8 text-gray-600" />
+                                    <EyeOff className="w-8 h-8 text-text-secondary" />
                                 )}
                             </button>
                         </div>
@@ -395,38 +395,38 @@ export default function DashboardKeuanganPage() {
 
                     {/* Key Metrics */}
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
-                        <div className="bg-white p-5 rounded-3xl border border-black/10">
+                        <div className="bg-card-bg p-5 rounded-3xl border border-card-border">
                             <div className="flex items-center gap-3 mb-2">
-                                <div className="p-2 bg-green-100 rounded-lg">
-                                    <ArrowUpCircle className="w-6 h-6 text-green-600" />
+                                <div className="p-2 bg-green-100 dark:bg-green-900/30 rounded-lg">
+                                    <ArrowUpCircle className="w-6 h-6 text-green-600 dark:text-green-400" />
                                 </div>
-                                <p className="text-gray-600 text-sm">Total Pemasukan</p>
+                                <p className="text-text-secondary text-sm">Total Pemasukan</p>
                             </div>
-                            <p className="text-2xl font-bold text-green-600">
+                            <p className="text-2xl font-bold text-green-600 dark:text-green-400">
                                 {formatCurrency(overview.totalIncome)}
                             </p>
                         </div>
 
-                        <div className="bg-white p-5 rounded-3xl border border-black/10">
+                        <div className="bg-card-bg p-5 rounded-3xl border border-card-border">
                             <div className="flex items-center gap-3 mb-2">
-                                <div className="p-2 bg-red-100 rounded-lg">
-                                    <ArrowDownCircle className="w-6 h-6 text-red-600" />
+                                <div className="p-2 bg-red-100 dark:bg-red-900/30 rounded-lg">
+                                    <ArrowDownCircle className="w-6 h-6 text-red-600 dark:text-red-400" />
                                 </div>
-                                <p className="text-gray-600 text-sm">Total Pengeluaran</p>
+                                <p className="text-text-secondary text-sm">Total Pengeluaran</p>
                             </div>
-                            <p className="text-2xl font-bold text-red-600">
+                            <p className="text-2xl font-bold text-red-600 dark:text-red-400">
                                 {formatCurrency(overview.totalIncome)}
                             </p>
                         </div>
 
-                        <div className="bg-white p-5 rounded-3xl border border-black/10">
+                        <div className="bg-card-bg p-5 rounded-3xl border border-card-border">
                             <div className="flex items-center gap-3 mb-2">
-                                <div className="p-2 bg-purple-100 rounded-lg">
-                                    <Percent className="w-6 h-6 text-purple-600" />
+                                <div className="p-2 bg-purple-100 dark:bg-purple-900/30 rounded-lg">
+                                    <Percent className="w-6 h-6 text-purple-600 dark:text-purple-400" />
                                 </div>
-                                <p className="text-gray-600 text-sm">Margin Keuntungan</p>
+                                <p className="text-text-secondary text-sm">Margin Keuntungan</p>
                             </div>
-                            <p className="text-2xl font-bold text-purple-600">
+                            <p className="text-2xl font-bold text-purple-600 dark:text-purple-400">
                                 {overview.profitMargin}%
                             </p>
                         </div>
@@ -435,7 +435,7 @@ export default function DashboardKeuanganPage() {
                     {/* Income & Expense Sources */}
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
                         {/* Income Sources */}
-                        <div className="bg-white p-6 rounded-3xl border border-black/10">
+                        <div className="bg-card-bg p-6 rounded-3xl border border-card-border">
                             <h3 className="text-lg font-bold text-foreground mb-4">
                                 Sumber Pemasukan
                             </h3>
@@ -443,20 +443,20 @@ export default function DashboardKeuanganPage() {
                                 {overview.incomeSources.map((source: any, index: number) => (
                                     <div key={index} className="space-y-2">
                                         <div className="flex justify-between items-center">
-                                            <span className="text-sm text-gray-700">
+                                            <span className="text-sm text-text-secondary">
                                                 {source.source}
                                             </span>
                                             <span className="text-sm font-semibold text-foreground">
                                                 {source.percentage}%
                                             </span>
                                         </div>
-                                        <div className="w-full bg-gray-200 rounded-full h-2">
+                                        <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
                                             <div
-                                                className="bg-green-500 h-2 rounded-full"
+                                                className="bg-green-500 dark:bg-green-400 h-2 rounded-full"
                                                 style={{ width: `${source.percentage}%` }}
                                             />
                                         </div>
-                                        <div className="flex justify-between items-center text-xs text-gray-600">
+                                        <div className="flex justify-between items-center text-xs text-text-secondary">
                                             <span>{source.count} transaksi</span>
                                             <span>{formatCurrency(source.amount)}</span>
                                         </div>
@@ -466,7 +466,7 @@ export default function DashboardKeuanganPage() {
                         </div>
 
                         {/* Expense Sources */}
-                        <div className="bg-white p-6 rounded-3xl border border-black/10">
+                        <div className="bg-card-bg p-6 rounded-3xl border border-card-border">
                             <h3 className="text-lg font-bold text-foreground mb-4">
                                 Sumber Pengeluaran
                             </h3>
@@ -474,20 +474,20 @@ export default function DashboardKeuanganPage() {
                                 {overview.expenseSources.map((source: any, index: number) => (
                                     <div key={index} className="space-y-2">
                                         <div className="flex justify-between items-center">
-                                            <span className="text-sm text-gray-700">
+                                            <span className="text-sm text-text-secondary">
                                                 {source.source}
                                             </span>
                                             <span className="text-sm font-semibold text-foreground">
                                                 {source.percentage}%
                                             </span>
                                         </div>
-                                        <div className="w-full bg-gray-200 rounded-full h-2">
+                                        <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
                                             <div
-                                                className="bg-red-500 h-2 rounded-full"
+                                                className="bg-red-500 dark:bg-red-400 h-2 rounded-full"
                                                 style={{ width: `${source.percentage}%` }}
                                             />
                                         </div>
-                                        <div className="flex justify-between items-center text-xs text-gray-600">
+                                        <div className="flex justify-between items-center text-xs text-text-secondary">
                                             <span>{source.count} transaksi</span>
                                             <span>{formatCurrency(source.amount)}</span>
                                         </div>
@@ -498,62 +498,62 @@ export default function DashboardKeuanganPage() {
                     </div>
 
                     {/* Payment Analysis */}
-                    <div className="bg-white p-6 rounded-3xl border border-black/10">
+                    <div className="bg-card-bg p-6 rounded-3xl border border-card-border">
                         <h3 className="text-lg font-bold text-foreground mb-4">
                             Analisis Status Pembayaran
                         </h3>
                         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
                             <div className="text-center">
-                                <p className="text-xs text-gray-600 mb-1">Pending</p>
-                                <p className="text-lg font-bold text-yellow-600">
+                                <p className="text-xs text-text-secondary mb-1">Pending</p>
+                                <p className="text-lg font-bold text-yellow-600 dark:text-yellow-400">
                                     {overview.paymentAnalysis.pending.count}
                                 </p>
-                                <p className="text-xs text-gray-500">
+                                <p className="text-xs text-text-muted">
                                     {formatCurrency(overview.paymentAnalysis.pending.amount)}
                                 </p>
                             </div>
                             <div className="text-center">
-                                <p className="text-xs text-gray-600 mb-1">Settlement</p>
-                                <p className="text-lg font-bold text-green-600">
+                                <p className="text-xs text-text-secondary mb-1">Settlement</p>
+                                <p className="text-lg font-bold text-green-600 dark:text-green-400">
                                     {overview.paymentAnalysis.settlement.count}
                                 </p>
-                                <p className="text-xs text-gray-500">
+                                <p className="text-xs text-text-muted">
                                     {formatCurrency(overview.paymentAnalysis.settlement.amount)}
                                 </p>
                             </div>
                             <div className="text-center">
-                                <p className="text-xs text-gray-600 mb-1">Cancel</p>
-                                <p className="text-lg font-bold text-gray-600">
+                                <p className="text-xs text-text-secondary mb-1">Cancel</p>
+                                <p className="text-lg font-bold text-text-secondary">
                                     {overview.paymentAnalysis.cancel.count}
                                 </p>
-                                <p className="text-xs text-gray-500">
+                                <p className="text-xs text-text-muted">
                                     {formatCurrency(overview.paymentAnalysis.cancel.amount)}
                                 </p>
                             </div>
                             <div className="text-center">
-                                <p className="text-xs text-gray-600 mb-1">Deny</p>
-                                <p className="text-lg font-bold text-gray-600">
+                                <p className="text-xs text-text-secondary mb-1">Deny</p>
+                                <p className="text-lg font-bold text-text-secondary">
                                     {overview.paymentAnalysis.deny.count}
                                 </p>
-                                <p className="text-xs text-gray-500">
+                                <p className="text-xs text-text-muted">
                                     {formatCurrency(overview.paymentAnalysis.deny.amount)}
                                 </p>
                             </div>
                             <div className="text-center">
-                                <p className="text-xs text-gray-600 mb-1">Expire</p>
-                                <p className="text-lg font-bold text-gray-600">
+                                <p className="text-xs text-text-secondary mb-1">Expire</p>
+                                <p className="text-lg font-bold text-text-secondary">
                                     {overview.paymentAnalysis.expire.count}
                                 </p>
-                                <p className="text-xs text-gray-500">
+                                <p className="text-xs text-text-muted">
                                     {formatCurrency(overview.paymentAnalysis.expire.amount)}
                                 </p>
                             </div>
                             <div className="text-center">
-                                <p className="text-xs text-gray-600 mb-1">Failure</p>
-                                <p className="text-lg font-bold text-red-600">
+                                <p className="text-xs text-text-secondary mb-1">Failure</p>
+                                <p className="text-lg font-bold text-red-600 dark:text-red-400">
                                     {overview.paymentAnalysis.failure.count}
                                 </p>
-                                <p className="text-xs text-gray-500">
+                                <p className="text-xs text-text-muted">
                                     {formatCurrency(overview.paymentAnalysis.failure.amount)}
                                 </p>
                             </div>
@@ -566,35 +566,35 @@ export default function DashboardKeuanganPage() {
                     <h2 className="text-2xl font-bold text-foreground mb-4">
                         Arus Kas (Cashflow)
                     </h2>
-                    <div className="bg-white rounded-3xl border border-black/10 overflow-hidden">
-                        <div className="p-6 bg-gradient-to-r from-blue-50 to-purple-50 border-b border-black/10">
-                            <p className="text-sm text-gray-600">Saldo Akhir</p>
+                    <div className="bg-card-bg rounded-3xl border border-card-border overflow-hidden">
+                        <div className="p-6 bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20 border-b border-card-border">
+                            <p className="text-sm text-text-secondary">Saldo Akhir</p>
                             <p className="text-3xl font-bold text-foreground">
                                 {formatCurrency(cashflow.finalBalance)}
                             </p>
                         </div>
                         <div className="overflow-x-auto">
                             <table className="w-full">
-                                <thead className="bg-gray-50">
+                                <thead className="bg-background">
                                     <tr>
-                                        <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                        <th className="px-6 py-3 text-left text-xs font-medium text-text-muted uppercase tracking-wider">
                                             Tanggal
                                         </th>
-                                        <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                        <th className="px-6 py-3 text-left text-xs font-medium text-text-muted uppercase tracking-wider">
                                             Tipe Transaksi
                                         </th>
-                                        <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                        <th className="px-6 py-3 text-right text-xs font-medium text-text-muted uppercase tracking-wider">
                                             Jumlah
                                         </th>
-                                        <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                        <th className="px-6 py-3 text-right text-xs font-medium text-text-muted uppercase tracking-wider">
                                             Saldo
                                         </th>
                                     </tr>
                                 </thead>
-                                <tbody className="divide-y divide-gray-200">
+                                <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
                                     {cashflow.cashflow.map((transaction: any, index: number) => (
-                                        <tr key={index} className="hover:bg-gray-50">
-                                            <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                                        <tr key={index} className="hover:bg-gray-50 dark:hover:bg-gray-700">
+                                            <td className="px-6 py-4 whitespace-nowrap text-sm text-foreground">
                                                 {formatDateTime(transaction.date)}
                                             </td>
                                             <td className="px-6 py-4 whitespace-nowrap">
@@ -640,33 +640,33 @@ export default function DashboardKeuanganPage() {
 
                     {/* Payment Summary */}
                     <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-6">
-                        <div className="bg-white p-4 rounded-3xl border border-black/10">
-                            <p className="text-xs text-gray-600 mb-1">Total</p>
+                        <div className="bg-card-bg p-4 rounded-3xl border border-card-border">
+                            <p className="text-xs text-text-secondary mb-1">Total</p>
                             <p className="text-xl font-bold text-foreground">
                                 {payments.summary.total}
                             </p>
                         </div>
-                        <div className="bg-white p-4 rounded-3xl border border-black/10">
-                            <p className="text-xs text-gray-600 mb-1">Pending</p>
-                            <p className="text-xl font-bold text-yellow-600">
+                        <div className="bg-card-bg p-4 rounded-3xl border border-card-border">
+                            <p className="text-xs text-text-secondary mb-1">Pending</p>
+                            <p className="text-xl font-bold text-yellow-600 dark:text-yellow-400">
                                 {payments.summary.pending}
                             </p>
-                            <p className="text-xs text-gray-500 mt-1">
+                            <p className="text-xs text-text-muted mt-1">
                                 {formatCurrency(payments.summary.totalPendingAmount)}
                             </p>
                         </div>
-                        <div className="bg-white p-4 rounded-3xl border border-black/10">
-                            <p className="text-xs text-gray-600 mb-1">Settlement</p>
-                            <p className="text-xl font-bold text-green-600">
+                        <div className="bg-card-bg p-4 rounded-3xl border border-card-border">
+                            <p className="text-xs text-text-secondary mb-1">Settlement</p>
+                            <p className="text-xl font-bold text-green-600 dark:text-green-400">
                                 {payments.summary.settlement}
                             </p>
-                            <p className="text-xs text-gray-500 mt-1">
+                            <p className="text-xs text-text-muted mt-1">
                                 {formatCurrency(payments.summary.totalSettledAmount)}
                             </p>
                         </div>
-                        <div className="bg-white p-4 rounded-3xl border border-black/10">
-                            <p className="text-xs text-gray-600 mb-1">Failed</p>
-                            <p className="text-xl font-bold text-red-600">
+                        <div className="bg-card-bg p-4 rounded-3xl border border-card-border">
+                            <p className="text-xs text-text-secondary mb-1">Failed</p>
+                            <p className="text-xl font-bold text-red-600 dark:text-red-400">
                                 {payments.summary.failed}
                             </p>
                         </div>
@@ -677,18 +677,18 @@ export default function DashboardKeuanganPage() {
                         {payments.transactions.map((transaction: any) => (
                             <div
                                 key={transaction._id}
-                                className="bg-white border border-black/10 rounded-3xl p-6"
+                                className="bg-card-bg border border-card-border rounded-3xl p-6"
                             >
                                 <div className="flex justify-between items-start mb-4">
                                     <div className="flex items-start gap-3">
-                                        <div className="p-2 bg-blue-100 rounded-lg">
-                                            <CreditCard className="w-6 h-6 text-blue-600" />
+                                        <div className="p-2 bg-blue-100 dark:bg-blue-900/30 rounded-lg">
+                                            <CreditCard className="w-6 h-6 text-blue-600 dark:text-blue-400" />
                                         </div>
                                         <div>
                                             <p className="font-semibold text-foreground text-sm">
                                                 {transaction.orderId}
                                             </p>
-                                            <p className="text-xs text-gray-600">
+                                            <p className="text-xs text-text-secondary">
                                                 {transaction.customer}
                                             </p>
                                         </div>
@@ -704,14 +704,14 @@ export default function DashboardKeuanganPage() {
 
                                 <div className="space-y-2 mb-4">
                                     <div className="flex justify-between items-center">
-                                        <span className="text-sm text-gray-600">Jumlah</span>
+                                        <span className="text-sm text-text-secondary">Jumlah</span>
                                         <span className="text-lg font-bold text-primary">
                                             {formatCurrency(transaction.amount)}
                                         </span>
                                     </div>
                                     {transaction.paymentType && (
                                         <div className="flex justify-between items-center">
-                                            <span className="text-sm text-gray-600">
+                                            <span className="text-sm text-text-secondary">
                                                 Metode Pembayaran
                                             </span>
                                             <span className="text-sm font-medium text-foreground">
@@ -720,7 +720,7 @@ export default function DashboardKeuanganPage() {
                                         </div>
                                     )}
                                     <div className="flex justify-between items-center">
-                                        <span className="text-sm text-gray-600">
+                                        <span className="text-sm text-text-secondary">
                                             Status Order
                                         </span>
                                         <span className="text-sm font-medium text-foreground">
@@ -729,13 +729,13 @@ export default function DashboardKeuanganPage() {
                                     </div>
                                 </div>
 
-                                <div className="pt-3 border-t border-gray-200 space-y-1">
-                                    <div className="flex items-center gap-2 text-xs text-gray-500">
+                                <div className="pt-3 border-t border-card-border space-y-1">
+                                    <div className="flex items-center gap-2 text-xs text-text-muted">
                                         <Calendar className="w-3 h-3" />
                                         <span>Order: {formatDateTime(transaction.date)}</span>
                                     </div>
                                     {transaction.settlementTime && (
-                                        <div className="flex items-center gap-2 text-xs text-green-600">
+                                        <div className="flex items-center gap-2 text-xs text-green-600 dark:text-green-400">
                                             <CheckCircle className="w-3 h-3" />
                                             <span>
                                                 Settled: {formatDateTime(transaction.settlementTime)}
@@ -756,27 +756,27 @@ export default function DashboardKeuanganPage() {
 
                     {/* Income Summary */}
                     <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
-                        <div className="bg-white p-5 rounded-3xl border border-black/10">
-                            <p className="text-gray-600 text-sm mb-1">Total Pemasukan</p>
-                            <p className="text-2xl font-bold text-green-600">
+                        <div className="bg-card-bg p-5 rounded-3xl border border-card-border">
+                            <p className="text-text-secondary text-sm mb-1">Total Pemasukan</p>
+                            <p className="text-2xl font-bold text-green-600 dark:text-green-400">
                                 {formatCurrency(income.summary.totalIncome)}
                             </p>
                         </div>
-                        <div className="bg-white p-5 rounded-3xl border border-black/10">
-                            <p className="text-gray-600 text-sm mb-1">Dari Penjualan</p>
+                        <div className="bg-card-bg p-5 rounded-3xl border border-card-border">
+                            <p className="text-text-secondary text-sm mb-1">Dari Penjualan</p>
                             <p className="text-2xl font-bold text-foreground">
                                 {formatCurrency(income.summary.totalFromSales)}
                             </p>
-                            <p className="text-xs text-gray-500 mt-1">
+                            <p className="text-xs text-text-muted mt-1">
                                 {income.summary.salesCount} transaksi
                             </p>
                         </div>
-                        <div className="bg-white p-5 rounded-3xl border border-black/10">
-                            <p className="text-gray-600 text-sm mb-1">Dari Order</p>
+                        <div className="bg-card-bg p-5 rounded-3xl border border-card-border">
+                            <p className="text-text-secondary text-sm mb-1">Dari Order</p>
                             <p className="text-2xl font-bold text-foreground">
                                 {formatCurrency(income.summary.totalFromOrders)}
                             </p>
-                            <p className="text-xs text-gray-500 mt-1">
+                            <p className="text-xs text-text-muted mt-1">
                                 {income.summary.ordersCount} transaksi
                             </p>
                         </div>
@@ -791,17 +791,17 @@ export default function DashboardKeuanganPage() {
                             {income.sales.map((sale: any) => (
                                 <div
                                     key={sale._id}
-                                    className="bg-white border border-black/10 rounded-3xl p-6"
+                                    className="bg-card-bg border border-card-border rounded-3xl p-6"
                                 >
                                     <div className="flex items-start gap-3 mb-4">
-                                        <div className="p-2 bg-green-100 rounded-lg">
-                                            <ShoppingBag className="w-6 h-6 text-green-600" />
+                                        <div className="p-2 bg-green-100 dark:bg-green-900/30 rounded-lg">
+                                            <ShoppingBag className="w-6 h-6 text-green-600 dark:text-green-400" />
                                         </div>
                                         <div className="flex-1">
                                             <p className="font-semibold text-foreground">
                                                 {sale.customer}
                                             </p>
-                                            <p className="text-xs text-gray-600">
+                                            <p className="text-xs text-text-secondary">
                                                 {formatDateTime(sale.date)}
                                             </p>
                                         </div>
@@ -809,24 +809,24 @@ export default function DashboardKeuanganPage() {
 
                                     <div className="space-y-2">
                                         <div className="flex justify-between items-center">
-                                            <span className="text-sm text-gray-600">Jumlah</span>
+                                            <span className="text-sm text-text-secondary">Jumlah</span>
                                             <span className="text-sm font-semibold text-foreground">
                                                 {sale.quantity} unit
                                             </span>
                                         </div>
                                         <div className="flex justify-between items-center">
-                                            <span className="text-sm text-gray-600">
+                                            <span className="text-sm text-text-secondary">
                                                 Harga per Unit
                                             </span>
                                             <span className="text-sm font-semibold text-foreground">
                                                 {formatCurrency(sale.unitPrice)}
                                             </span>
                                         </div>
-                                        <div className="flex justify-between items-center pt-2 border-t border-gray-200">
-                                            <span className="text-sm font-medium text-gray-700">
+                                        <div className="flex justify-between items-center pt-2 border-t border-card-border">
+                                            <span className="text-sm font-medium text-text-secondary">
                                                 Total
                                             </span>
-                                            <span className="text-lg font-bold text-green-600">
+                                            <span className="text-lg font-bold text-green-600 dark:text-green-400">
                                                 {formatCurrency(sale.totalAmount)}
                                             </span>
                                         </div>
@@ -845,18 +845,18 @@ export default function DashboardKeuanganPage() {
                             {income.orders.map((order: any) => (
                                 <div
                                     key={order._id}
-                                    className="bg-white border border-black/10 rounded-3xl p-6"
+                                    className="bg-card-bg border border-card-border rounded-3xl p-6"
                                 >
                                     <div className="flex items-start gap-3 mb-4">
-                                        <div className="p-2 bg-blue-100 rounded-lg">
-                                            <Package className="w-6 h-6 text-blue-600" />
+                                        <div className="p-2 bg-blue-100 dark:bg-blue-900/30 rounded-lg">
+                                            <Package className="w-6 h-6 text-blue-600 dark:text-blue-400" />
                                         </div>
                                         <div className="flex-1">
                                             <p className="font-semibold text-foreground text-sm">
                                                 {order.orderId}
                                             </p>
-                                            <p className="text-xs text-gray-600">{order.customer}</p>
-                                            <p className="text-xs text-gray-500 mt-1">
+                                            <p className="text-xs text-text-secondary">{order.customer}</p>
+                                            <p className="text-xs text-text-muted mt-1">
                                                 {formatDateTime(order.date)}
                                             </p>
                                         </div>
@@ -864,24 +864,24 @@ export default function DashboardKeuanganPage() {
 
                                     <div className="space-y-2">
                                         <div className="flex justify-between items-center">
-                                            <span className="text-sm text-gray-600">Jumlah</span>
+                                            <span className="text-sm text-text-secondary">Jumlah</span>
                                             <span className="text-sm font-semibold text-foreground">
                                                 {order.quantity} unit
                                             </span>
                                         </div>
                                         <div className="flex justify-between items-center">
-                                            <span className="text-sm text-gray-600">
+                                            <span className="text-sm text-text-secondary">
                                                 Metode Pembayaran
                                             </span>
                                             <span className="text-sm font-semibold text-foreground">
                                                 {order.paymentType}
                                             </span>
                                         </div>
-                                        <div className="flex justify-between items-center pt-2 border-t border-gray-200">
-                                            <span className="text-sm font-medium text-gray-700">
+                                        <div className="flex justify-between items-center pt-2 border-t border-card-border">
+                                            <span className="text-sm font-medium text-text-secondary">
                                                 Total
                                             </span>
-                                            <span className="text-lg font-bold text-green-600">
+                                            <span className="text-lg font-bold text-green-600 dark:text-green-400">
                                                 {formatCurrency(order.totalAmount)}
                                             </span>
                                         </div>
@@ -900,18 +900,18 @@ export default function DashboardKeuanganPage() {
 
                     {/* Expense Summary */}
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-                        <div className="bg-white p-5 rounded-3xl border border-black/10">
-                            <p className="text-gray-600 text-sm mb-1">Total Pengeluaran</p>
-                            <p className="text-2xl font-bold text-red-600">
+                        <div className="bg-card-bg p-5 rounded-3xl border border-card-border">
+                            <p className="text-text-secondary text-sm mb-1">Total Pengeluaran</p>
+                            <p className="text-2xl font-bold text-red-600 dark:text-red-400">
                                 {formatCurrency(expenses.summary.totalExpenses)}
                             </p>
                         </div>
-                        <div className="bg-white p-5 rounded-3xl border border-black/10">
-                            <p className="text-gray-600 text-sm mb-1">Dari Pembelian</p>
+                        <div className="bg-card-bg p-5 rounded-3xl border border-card-border">
+                            <p className="text-text-secondary text-sm mb-1">Dari Pembelian</p>
                             <p className="text-2xl font-bold text-foreground">
                                 {formatCurrency(expenses.summary.totalFromPurchases)}
                             </p>
-                            <p className="text-xs text-gray-500 mt-1">
+                            <p className="text-xs text-text-muted mt-1">
                                 {expenses.summary.purchasesCount} transaksi
                             </p>
                         </div>
@@ -922,20 +922,20 @@ export default function DashboardKeuanganPage() {
                         {expenses.purchases.map((purchase: any) => (
                             <div
                                 key={purchase._id}
-                                className="bg-white border border-black/10 rounded-3xl p-6"
+                                className="bg-card-bg border border-card-border rounded-3xl p-6"
                             >
                                 <div className="flex items-start gap-3 mb-4">
-                                    <div className="p-2 bg-red-100 rounded-lg">
-                                        <Package className="w-6 h-6 text-red-600" />
+                                    <div className="p-2 bg-red-100 dark:bg-red-900/30 rounded-lg">
+                                        <Package className="w-6 h-6 text-red-600 dark:text-red-400" />
                                     </div>
                                     <div className="flex-1">
                                         <p className="font-semibold text-foreground">
                                             {purchase.material}
                                         </p>
-                                        <p className="text-xs text-gray-600">
+                                        <p className="text-xs text-text-secondary">
                                             Supplier: {purchase.supplier}
                                         </p>
-                                        <p className="text-xs text-gray-500 mt-1">
+                                        <p className="text-xs text-text-muted mt-1">
                                             {formatDateTime(purchase.date)}
                                         </p>
                                     </div>
@@ -943,24 +943,24 @@ export default function DashboardKeuanganPage() {
 
                                 <div className="space-y-2">
                                     <div className="flex justify-between items-center">
-                                        <span className="text-sm text-gray-600">Jumlah</span>
+                                        <span className="text-sm text-text-secondary">Jumlah</span>
                                         <span className="text-sm font-semibold text-foreground">
                                             {purchase.quantity} {purchase.unit}
                                         </span>
                                     </div>
                                     <div className="flex justify-between items-center">
-                                        <span className="text-sm text-gray-600">
+                                        <span className="text-sm text-text-secondary">
                                             Harga per {purchase.unit}
                                         </span>
                                         <span className="text-sm font-semibold text-foreground">
                                             {formatCurrency(purchase.unitPrice)}
                                         </span>
                                     </div>
-                                    <div className="flex justify-between items-center pt-2 border-t border-gray-200">
-                                        <span className="text-sm font-medium text-gray-700">
+                                    <div className="flex justify-between items-center pt-2 border-t border-card-border">
+                                        <span className="text-sm font-medium text-text-secondary">
                                             Total
                                         </span>
-                                        <span className="text-lg font-bold text-red-600">
+                                        <span className="text-lg font-bold text-red-600 dark:text-red-400">
                                             {formatCurrency(purchase.totalAmount)}
                                         </span>
                                     </div>
@@ -973,7 +973,7 @@ export default function DashboardKeuanganPage() {
                 {/* Modal */}
                 {showModal && (
                     <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-                        <div className="bg-white rounded-3xl shadow-2xl max-w-md w-full overflow-hidden animate-in fade-in zoom-in duration-200">
+                        <div className="bg-card-bg rounded-3xl shadow-2xl max-w-md w-full overflow-hidden animate-in fade-in zoom-in duration-200">
                             {/* Modal Header */}
                             <div className="bg-gradient-to-r from-green-600 to-green-700 p-6 text-white">
                                 <div className="flex items-center justify-between">
@@ -999,16 +999,16 @@ export default function DashboardKeuanganPage() {
                             {/* Modal Body */}
                             <div className="p-6 space-y-5">
                                 {/* Available Balance */}
-                                <div className="bg-gradient-to-br from-green-50 to-green-100 p-4 rounded-2xl border border-green-200">
-                                    <p className="text-sm text-green-700 mb-1">Saldo Tersedia</p>
-                                    <p className="text-2xl font-bold text-green-800">
+                                <div className="bg-gradient-to-br from-green-50 to-green-100 dark:from-green-900/30 dark:to-emerald-900/30 p-4 rounded-2xl border border-green-200 dark:border-green-800">
+                                    <p className="text-sm text-green-700 dark:text-green-400 mb-1">Saldo Tersedia</p>
+                                    <p className="text-2xl font-bold text-green-800 dark:text-green-300">
                                         {formatCurrency(overview?.netProfit || 0)}
                                     </p>
                                 </div>
 
                                 {/* Account Number Input */}
                                 <div>
-                                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                                    <label className="block text-sm font-medium text-text-secondary mb-2">
                                         Nomor Rekening Tujuan
                                     </label>
                                     <input
@@ -1016,21 +1016,21 @@ export default function DashboardKeuanganPage() {
                                         value={accountNumber}
                                         onChange={(e) => setAccountNumber(e.target.value.replace(/\D/g, ""))}
                                         placeholder="Masukkan nomor rekening"
-                                        className="w-full px-4 py-3 border-2 border-gray-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition"
+                                        className="w-full px-4 py-3 border-2 border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 rounded-2xl focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition"
                                         maxLength={20}
                                     />
-                                    <p className="text-xs text-gray-500 mt-1">
+                                    <p className="text-xs text-text-muted mt-1">
                                         Hanya angka, maksimal 20 digit
                                     </p>
                                 </div>
 
                                 {/* Amount Input */}
                                 <div>
-                                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                                    <label className="block text-sm font-medium text-text-secondary mb-2">
                                         Jumlah Penarikan
                                     </label>
                                     <div className="relative">
-                                        <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 font-medium">
+                                        <span className="absolute left-4 top-1/2 -translate-y-1/2 text-text-muted font-medium">
                                             Rp
                                         </span>
                                         <input
@@ -1038,19 +1038,19 @@ export default function DashboardKeuanganPage() {
                                             value={withdrawalAmount}
                                             onChange={(e) => setWithdrawalAmount(e.target.value.replace(/\D/g, ""))}
                                             placeholder="0"
-                                            className="w-full pl-12 pr-4 py-3 border-2 border-gray-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition"
+                                            className="w-full pl-12 pr-4 py-3 border-2 border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 rounded-2xl focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition"
                                         />
                                     </div>
                                     {withdrawalAmount && (
-                                        <p className="text-xs text-gray-600 mt-1">
+                                        <p className="text-xs text-text-secondary mt-1">
                                             {formatCurrency(Number(withdrawalAmount))}
                                         </p>
                                     )}
                                 </div>
 
                                 {/* Info Box */}
-                                <div className="bg-blue-50 border border-blue-200 rounded-2xl p-4">
-                                    <p className="text-xs text-blue-800">
+                                <div className="bg-blue-50 dark:bg-blue-900/30 border border-blue-200 dark:border-blue-800 rounded-2xl p-4">
+                                    <p className="text-xs text-blue-800 dark:text-blue-300">
                                         <strong>Catatan:</strong> Ini adalah fitur dummy untuk demonstrasi.
                                         Tidak ada transaksi yang sebenarnya akan diproses.
                                     </p>
@@ -1058,14 +1058,14 @@ export default function DashboardKeuanganPage() {
                             </div>
 
                             {/* Modal Footer */}
-                            <div className="p-6 bg-gray-50 flex gap-3">
+                            <div className="p-6 bg-background flex gap-3">
                                 <button
                                     onClick={() => {
                                         setShowModal(false);
                                         setAccountNumber("");
                                         setWithdrawalAmount("");
                                     }}
-                                    className="flex-1 px-6 py-3 bg-gray-200 text-gray-700 rounded-2xl hover:bg-gray-300 transition font-medium"
+                                    className="flex-1 px-6 py-3 bg-gray-200 dark:bg-gray-700 text-foreground rounded-2xl hover:bg-gray-300 dark:hover:bg-gray-600 transition font-medium"
                                 >
                                     Batal
                                 </button>

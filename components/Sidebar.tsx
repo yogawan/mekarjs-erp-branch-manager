@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { useTheme } from "@/contexts/ThemeContext";
 import {
   MessageCircleQuestion,
   LayoutDashboard,
@@ -21,6 +22,8 @@ import {
   User,
   Menu,
   X,
+  Sun,
+  Moon,
 } from "lucide-react";
 
 interface MenuItem {
@@ -57,6 +60,7 @@ const toHref = (label: string) =>
 export default function Sidebar() {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
+  const { theme, toggleTheme } = useTheme();
 
   return (
     <>
@@ -85,9 +89,22 @@ export default function Sidebar() {
           lg:translate-x-0
         `}
       >
-        {/* <h2 className="text-xl font-normal mb-6 mt-12 lg:mt-0">Menu</h2> */}
+        {/* Dark Mode Toggle */}
+        <div className="flex justify-end mb-4 mt-12 lg:mt-0">
+          <button
+            onClick={toggleTheme}
+            className="p-2 rounded-full hover:bg-gray-300 dark:hover:bg-gray-700 transition-colors"
+            aria-label="Toggle theme"
+          >
+            {theme === "light" ? (
+              <Moon className="w-5 h-5 text-text-secondary" />
+            ) : (
+              <Sun className="w-5 h-5 text-yellow-500" />
+            )}
+          </button>
+        </div>
 
-        <nav className="mt-5 flex flex-col gap-2">
+        <nav className="flex flex-col gap-2">
           {menuItems.map((item) => {
             const href = toHref(item.label);
             const isActive = pathname === href || pathname.startsWith(href + "/");
@@ -97,8 +114,11 @@ export default function Sidebar() {
                 key={href}
                 href={href}
                 onClick={() => setIsOpen(false)}
-                className={`text-black/50 flex items-center gap-3 px-4 py-2 rounded-3xl transition ${isActive ? "bg-primary text-white font-medium" : "hover:bg-gray-300"
-                  }`}
+                className={`flex items-center gap-3 px-4 py-2 rounded-3xl transition ${
+                  isActive 
+                    ? "bg-primary text-white font-medium" 
+                    : "text-text-secondary hover:bg-gray-300 dark:hover:bg-gray-700"
+                }`}
               >
                 <item.icon className="w-5 h-5 shrink-0" />
                 {item.label}

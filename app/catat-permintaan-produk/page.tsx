@@ -64,13 +64,13 @@ export default async function PrediksiPenjualanPage() {
             <h1 className="text-3xl font-bold text-foreground">
               Catat Permintaan Produk
             </h1>
-            <p className="text-gray-600 mt-1">
+            <p className="text-text-secondary mt-1">
               Catat permintaan produk berdasarkan data historis
             </p>
           </div>
           <Link
             href="/catat-permintaan-produk/create"
-            className="inline-flex items-center gap-2 px-4 py-2.5 bg-primary text-white rounded-full hover:bg-primary/90 transition font-medium whitespace-nowrap"
+            className="inline-flex items-center gap-2 px-4 py-2.5 bg-primary text-foreground rounded-full hover:bg-primary/90 transition font-medium whitespace-nowrap"
           >
             <Plus className="w-5 h-5" />
             Catat Permintaan Produk Baru
@@ -79,27 +79,27 @@ export default async function PrediksiPenjualanPage() {
 
         {/* Stats */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
-          <div className="bg-white p-5 rounded-3xl">
-            <p className="text-gray-600 text-sm">Total Permintaan</p>
+          <div className="bg-card-bg border border-card-border p-5 rounded-3xl shadow-sm">
+            <p className="text-text-secondary text-sm">Total Permintaan</p>
             <p className="text-2xl font-bold text-foreground">
               {totalForecasts}
             </p>
           </div>
-          <div className="bg-white p-5 rounded-3xl">
-            <p className="text-gray-600 text-sm">Total Stok Saat Ini</p>
-            <p className="text-2xl font-bold text-blue-600">
+          <div className="bg-card-bg border border-card-border p-5 rounded-3xl shadow-sm">
+            <p className="text-text-secondary text-sm">Total Stok Saat Ini</p>
+            <p className="text-2xl font-bold text-primary">
               {totalCurrentStock}
             </p>
           </div>
-          <div className="bg-white p-5 rounded-3xl">
-            <p className="text-gray-600 text-sm">Total Permintaan</p>
-            <p className="text-2xl font-bold text-orange-600">
+          <div className="bg-card-bg border border-card-border p-5 rounded-3xl shadow-sm">
+            <p className="text-text-secondary text-sm">Total Permintaan</p>
+            <p className="text-2xl font-bold text-primary">
               {totalPredictedDemand}
             </p>
           </div>
-          <div className="bg-white p-5 rounded-3xl">
-            <p className="text-gray-600 text-sm">Rata-rata Permintaan</p>
-            <p className="text-2xl font-bold text-green-600">{avgDemand}</p>
+          <div className="bg-card-bg border border-card-border p-5 rounded-3xl shadow-sm">
+            <p className="text-text-secondary text-sm">Rata-rata Permintaan</p>
+            <p className="text-2xl font-bold text-primary">{avgDemand}</p>
           </div>
         </div>
 
@@ -108,7 +108,7 @@ export default async function PrediksiPenjualanPage() {
           {forecasts.map((forecast) => (
             <div
               key={forecast._id}
-              className="bg-background border border-black/10 rounded-4xl p-6 transition"
+              className="bg-card-bg border border-card-border rounded-4xl p-6 transition hover:shadow-lg"
             >
               {/* Header */}
               <div className="flex justify-between items-start mb-4">
@@ -121,7 +121,7 @@ export default async function PrediksiPenjualanPage() {
                       {forecast.produkId?.nama || "Produk Umum"}
                     </h3>
                     {forecast.produkId?.kodeSku && (
-                      <p className="text-xs text-gray-500 mt-0.5">
+                      <p className="text-xs text-text-muted mt-0.5">
                         {forecast.produkId.kodeSku}
                       </p>
                     )}
@@ -137,17 +137,17 @@ export default async function PrediksiPenjualanPage() {
 
               {/* Warehouse Info */}
               {forecast.gudangId && (
-                <div className="bg-gray-50 p-3 rounded-2xl mb-4">
+                <div className="bg-background p-3 rounded-2xl mb-4">
                   <div className="flex items-center gap-2 mb-2">
-                    <Warehouse className="w-4 h-4 text-gray-600" />
-                    <span className="text-sm font-medium text-gray-700">
+                    <Warehouse className="w-4 h-4 text-text-secondary" />
+                    <span className="text-sm font-medium text-text-secondary">
                       Gudang
                     </span>
                   </div>
                   <p className="text-sm font-semibold text-foreground">
                     {forecast.gudangId.nama}
                   </p>
-                  <p className="text-xs text-gray-600 mt-1">
+                  <p className="text-xs text-text-secondary mt-1">
                     {forecast.gudangId.kode}
                   </p>
                 </div>
@@ -156,7 +156,7 @@ export default async function PrediksiPenjualanPage() {
               {/* Stock & Demand Info */}
               <div className="space-y-3 mb-4">
                 <div className="flex justify-between items-center">
-                  <span className="text-sm text-gray-600 flex items-center gap-1">
+                  <span className="text-sm text-text-secondary flex items-center gap-1">
                     <Package className="w-4 h-4" />
                     Stok Saat Ini
                   </span>
@@ -164,12 +164,12 @@ export default async function PrediksiPenjualanPage() {
                     {forecast.stokSaatIni}
                   </span>
                 </div>
-                <div className="flex justify-between items-center pt-2 border-t border-gray-200">
-                  <span className="text-sm font-medium text-gray-700 flex items-center gap-1">
+                <div className="flex justify-between items-center pt-2 border-t border-card-border">
+                  <span className="text-sm font-medium text-text-secondary flex items-center gap-1">
                     <BarChart3 className="w-4 h-4" />
                     Permintaan Diprediksi
                   </span>
-                  <span className="text-lg font-bold text-orange-600">
+                  <span className="text-lg font-bold text-primary">
                     {forecast.permintaanDiprediksi}
                   </span>
                 </div>
@@ -181,7 +181,7 @@ export default async function PrediksiPenjualanPage() {
                   forecast.stokSaatIni,
                   forecast.permintaanDiprediksi,
                 ) ? (
-                  <div className="flex items-center gap-2 p-2 bg-green-50 rounded-lg">
+                  <div className="flex items-center gap-2 p-2 bg-green-50 dark:bg-card-bg rounded-lg">
                     <Package className="w-4 h-4 text-green-600" />
                     <span className="text-sm text-green-800 font-medium">
                       Stok mencukupi
@@ -200,8 +200,8 @@ export default async function PrediksiPenjualanPage() {
               </div>
 
               {/* Prediction Date */}
-              <div className="pt-3 border-t border-gray-200 mb-4">
-                <div className="flex items-center gap-2 text-sm text-gray-600">
+              <div className="pt-3 border-t border-card-border mb-4">
+                <div className="flex items-center gap-2 text-sm text-text-secondary">
                   <Calendar className="w-4 h-4" />
                   <span>
                     Prediksi untuk: {formatDate(forecast.tanggalPrediksi)}
@@ -210,16 +210,16 @@ export default async function PrediksiPenjualanPage() {
               </div>
 
               {/* Actions */}
-              <div className="pt-4 border-t border-gray-200 flex gap-2">
+              <div className="pt-4 border-t border-card-border flex gap-2">
                 <Link
                   href={`/catat-permintaan-produk/${forecast._id}/detail`}
-                  className="flex-1 text-center px-4 py-2 bg-gray-100 text-foreground rounded-full hover:bg-gray-200 transition text-sm font-medium"
+                  className="flex-1 text-center px-4 py-2 bg-background text-foreground rounded-full hover:shadow-md transition text-sm font-medium"
                 >
                   Detail
                 </Link>
                 <Link
                   href={`/catat-permintaan-produk/${forecast._id}/update`}
-                  className="flex-1 text-center px-4 py-2 bg-primary text-white rounded-full hover:bg-yellow-600 transition text-sm font-medium"
+                  className="flex-1 text-center px-4 py-2 bg-primary text-foreground rounded-full hover:bg-primary/90 transition text-sm font-medium"
                 >
                   Ubah
                 </Link>
@@ -231,12 +231,12 @@ export default async function PrediksiPenjualanPage() {
 
         {/* Empty State */}
         {forecasts.length === 0 && (
-          <div className="text-center py-12 bg-white rounded-xl shadow-md">
-            <TrendingUp className="w-16 h-16 text-gray-300 mx-auto mb-4" />
-            <h3 className="text-xl font-semibold text-gray-700 mb-2">
+          <div className="text-center py-12 bg-card-bg border border-card-border rounded-xl shadow-sm">
+            <TrendingUp className="w-16 h-16 text-text-muted mx-auto mb-4" />
+            <h3 className="text-xl font-semibold text-foreground mb-2">
               Belum ada prediksi
             </h3>
-            <p className="text-gray-500 mb-6">
+            <p className="text-text-secondary mb-6">
               Data prediksi penjualan akan muncul di sini
             </p>
           </div>

@@ -36,7 +36,7 @@ export default async function ProfilKepalaCabangPage() {
             <h1 className="text-3xl font-bold text-foreground">
               Profil Kepala Cabang
             </h1>
-            <p className="text-gray-600 mt-1">
+            <p className="text-text-secondary mt-1">
               Informasi akun dan cabang yang Anda kelola
             </p>
           </div>
@@ -45,7 +45,7 @@ export default async function ProfilKepalaCabangPage() {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Personal Information Card */}
-          <div className="bg-white rounded-4xl p-6 border border-black/10">
+          <div className="bg-card-bg rounded-4xl p-6 border border-card-border shadow-sm">
             <div className="flex items-center gap-3 mb-6">
               <div className="p-3 bg-primary/10 rounded-xl">
                 <User className="w-6 h-6 text-primary" />
@@ -54,14 +54,14 @@ export default async function ProfilKepalaCabangPage() {
                 <h2 className="text-xl font-bold text-foreground">
                   Informasi Pribadi
                 </h2>
-                <p className="text-sm text-gray-600">Data kepala cabang</p>
+                <p className="text-sm text-text-secondary">Data kepala cabang</p>
               </div>
             </div>
 
             <div className="space-y-4">
               {/* Name */}
               <div>
-                <label className="text-sm font-medium text-gray-600 block mb-1">
+                <label className="text-sm font-medium text-text-secondary block mb-1">
                   Nama Lengkap
                 </label>
                 <p className="text-base font-semibold text-foreground">
@@ -71,18 +71,18 @@ export default async function ProfilKepalaCabangPage() {
 
               {/* Email */}
               <div>
-                <label className="text-sm font-medium text-gray-600 block mb-1">
+                <label className="text-sm font-medium text-text-secondary block mb-1">
                   Email
                 </label>
                 <div className="flex items-center gap-2">
-                  <Mail className="w-4 h-4 text-gray-500" />
+                  <Mail className="w-4 h-4 text-text-muted" />
                   <p className="text-base text-foreground">{profile.email}</p>
                 </div>
               </div>
 
               {/* Status */}
               <div>
-                <label className="text-sm font-medium text-gray-600 block mb-1">
+                <label className="text-sm font-medium text-text-secondary block mb-1">
                   Status Akun
                 </label>
                 <div className="flex items-center gap-2">
@@ -106,11 +106,11 @@ export default async function ProfilKepalaCabangPage() {
 
               {/* Created Date */}
               <div>
-                <label className="text-sm font-medium text-gray-600 block mb-1">
+                <label className="text-sm font-medium text-text-secondary block mb-1">
                   Tanggal Bergabung
                 </label>
                 <div className="flex items-center gap-2">
-                  <Calendar className="w-4 h-4 text-gray-500" />
+                  <Calendar className="w-4 h-4 text-text-muted" />
                   <p className="text-base text-foreground">
                     {formatDate(profile.createdAt)}
                   </p>
@@ -120,23 +120,23 @@ export default async function ProfilKepalaCabangPage() {
           </div>
 
           {/* Branch Information Card */}
-          <div className="bg-white rounded-4xl p-6 border border-black/10">
+          <div className="bg-card-bg rounded-4xl p-6 border border-card-border shadow-sm">
             <div className="flex items-center gap-3 mb-6">
-              <div className="p-3 bg-blue-100 rounded-xl">
-                <Building2 className="w-6 h-6 text-blue-600" />
+              <div className="p-3 bg-primary/10 rounded-xl">
+                <Building2 className="w-6 h-6 text-primary" />
               </div>
               <div>
                 <h2 className="text-xl font-bold text-foreground">
                   Informasi Cabang
                 </h2>
-                <p className="text-sm text-gray-600">Cabang yang Anda kelola</p>
+                <p className="text-sm text-text-secondary">Cabang yang Anda kelola</p>
               </div>
             </div>
 
             <div className="space-y-4">
               {/* Branch Name */}
               <div>
-                <label className="text-sm font-medium text-gray-600 block mb-1">
+                <label className="text-sm font-medium text-text-secondary block mb-1">
                   Nama Cabang
                 </label>
                 <p className="text-base font-semibold text-foreground">
@@ -146,21 +146,21 @@ export default async function ProfilKepalaCabangPage() {
 
               {/* Branch Code */}
               <div>
-                <label className="text-sm font-medium text-gray-600 block mb-1">
+                <label className="text-sm font-medium text-text-secondary block mb-1">
                   Kode Cabang
                 </label>
-                <span className="inline-block px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm font-medium">
+                <span className="inline-block px-3 py-1 bg-primary/20 text-foreground rounded-full text-sm font-medium">
                   {profile.cabangId.kodeCabang}
                 </span>
               </div>
 
               {/* Address */}
               <div>
-                <label className="text-sm font-medium text-gray-600 block mb-1">
+                <label className="text-sm font-medium text-text-secondary block mb-1">
                   Alamat
                 </label>
                 <div className="flex items-start gap-2">
-                  <MapPin className="w-4 h-4 text-gray-500 mt-0.5 shrink-0" />
+                  <MapPin className="w-4 h-4 text-text-muted mt-0.5 shrink-0" />
                   <p className="text-base text-foreground">
                     {profile.cabangId.alamat}
                   </p>
@@ -169,11 +169,11 @@ export default async function ProfilKepalaCabangPage() {
 
               {/* Contact */}
               <div>
-                <label className="text-sm font-medium text-gray-600 block mb-1">
+                <label className="text-sm font-medium text-text-secondary block mb-1">
                   Kontak
                 </label>
                 <div className="flex items-center gap-2">
-                  <Phone className="w-4 h-4 text-gray-500" />
+                  <Phone className="w-4 h-4 text-text-muted" />
                   <p className="text-base text-foreground">
                     {profile.cabangId.kontak}
                   </p>
@@ -182,14 +182,14 @@ export default async function ProfilKepalaCabangPage() {
 
               {/* Google Maps Link */}
               <div>
-                <label className="text-sm font-medium text-gray-600 block mb-1">
+                <label className="text-sm font-medium text-text-secondary block mb-1">
                   Lokasi Maps
                 </label>
                 <a
                   href={profile.cabangId.googleMapsLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-blue-600 hover:text-blue-800 text-sm font-medium"
+                  className="inline-flex items-center gap-2 text-primary hover:text-primary/80 text-sm font-medium transition-colors"
                 >
                   <ExternalLink className="w-4 h-4" />
                   Buka di Google Maps
@@ -198,7 +198,7 @@ export default async function ProfilKepalaCabangPage() {
 
               {/* Branch Status */}
               <div>
-                <label className="text-sm font-medium text-gray-600 block mb-1">
+                <label className="text-sm font-medium text-text-secondary block mb-1">
                   Status Cabang
                 </label>
                 <div className="flex items-center gap-2">
@@ -224,8 +224,8 @@ export default async function ProfilKepalaCabangPage() {
         </div>
 
         {/* Additional Info */}
-        <div className="mt-6 bg-blue-50 border border-blue-200 rounded-3xl p-4">
-          <p className="text-sm text-blue-800">
+        <div className="mt-6 bg-primary/10 border border-primary/30 rounded-3xl p-4">
+          <p className="text-sm text-foreground">
             <strong>Catatan:</strong> Jika ada perubahan data yang diperlukan,
             silakan hubungi administrator sistem.
           </p>

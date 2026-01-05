@@ -234,7 +234,7 @@ export default function UpdateSistemManajemenWebsitePage() {
                     <h1 className="text-3xl font-bold text-foreground">
                         Edit Landing Page
                     </h1>
-                    <p className="text-gray-600 mt-1">
+                    <p className="text-text-secondary mt-1">
                         Perbarui konten website Anda
                     </p>
                 </div>
@@ -242,10 +242,11 @@ export default function UpdateSistemManajemenWebsitePage() {
                 {/* Message */}
                 {message && (
                     <div
-                        className={`mb-6 p-4 rounded-2xl ${message.type === "success"
-                                ? "bg-green-100 text-green-800"
-                                : "bg-red-100 text-red-800"
-                            }`}
+                        className={`mb-6 p-4 rounded-2xl ${
+                            message.type === "success"
+                                ? "bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300"
+                                : "bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300"
+                        }`}
                     >
                         {message.text}
                     </div>
@@ -253,11 +254,11 @@ export default function UpdateSistemManajemenWebsitePage() {
 
                 <form onSubmit={handleSubmit} className="space-y-6">
                     {/* Navbar Section */}
-                    <section className="bg-white p-6 rounded-3xl border border-black/10">
+                    <section className="bg-card-bg p-6 rounded-3xl border border-card-border shadow-sm">
                         <h2 className="text-xl font-bold text-foreground mb-4">Navbar</h2>
                         <div className="space-y-4">
                             <div>
-                                <label className="block text-sm font-medium text-gray-700 mb-2">
+                                <label className="block text-sm font-medium text-text-secondary mb-2">
                                     Logo URL
                                 </label>
                                 <input
@@ -269,20 +270,20 @@ export default function UpdateSistemManajemenWebsitePage() {
                                             navbar: { ...formData.navbar, logo: e.target.value },
                                         })
                                     }
-                                    className="w-full px-4 py-2 border border-gray-300 rounded-2xl focus:ring-2 focus:ring-primary focus:border-transparent"
+                                    className="w-full px-4 py-2 bg-background border border-card-border text-foreground rounded-2xl focus:ring-2 focus:ring-primary focus:border-transparent"
                                     required
                                 />
                             </div>
 
                             <div>
                                 <div className="flex justify-between items-center mb-2">
-                                    <label className="block text-sm font-medium text-gray-700">
+                                    <label className="block text-sm font-medium text-text-secondary">
                                         Menu Items
                                     </label>
                                     <button
                                         type="button"
                                         onClick={addMenu}
-                                        className="flex items-center gap-1 text-sm text-primary hover:text-yellow-600"
+                                        className="flex items-center gap-1 text-sm text-primary hover:text-primary/80 transition-colors"
                                     >
                                         <Plus className="w-4 h-4" />
                                         Tambah Menu
@@ -292,7 +293,7 @@ export default function UpdateSistemManajemenWebsitePage() {
                                     {formData.navbar.menus.map((menu, index) => (
                                         <div
                                             key={index}
-                                            className="flex gap-2 items-start bg-gray-50 p-3 rounded-2xl"
+                                            className="flex gap-2 items-start bg-background p-3 rounded-2xl border border-card-border"
                                         >
                                             <div className="flex-1 space-y-2">
                                                 <input
@@ -302,7 +303,7 @@ export default function UpdateSistemManajemenWebsitePage() {
                                                     onChange={(e) =>
                                                         updateMenu(index, "label", e.target.value)
                                                     }
-                                                    className="w-full px-3 py-2 border border-gray-300 rounded-xl text-sm"
+                                                    className="w-full px-3 py-2 bg-card-bg border border-card-border text-foreground rounded-xl text-sm focus:ring-2 focus:ring-primary focus:border-transparent"
                                                     required
                                                 />
                                                 <input
@@ -312,7 +313,7 @@ export default function UpdateSistemManajemenWebsitePage() {
                                                     onChange={(e) =>
                                                         updateMenu(index, "link", e.target.value)
                                                     }
-                                                    className="w-full px-3 py-2 border border-gray-300 rounded-xl text-sm"
+                                                    className="w-full px-3 py-2 bg-card-bg border border-card-border text-foreground rounded-xl text-sm focus:ring-2 focus:ring-primary focus:border-transparent"
                                                     required
                                                 />
                                             </div>
@@ -331,11 +332,11 @@ export default function UpdateSistemManajemenWebsitePage() {
                     </section>
 
                     {/* Hero Section */}
-                    <section className="bg-white p-6 rounded-3xl border border-black/10">
+                    <section className="bg-card-bg p-6 rounded-3xl border border-card-border shadow-sm">
                         <h2 className="text-xl font-bold text-foreground mb-4">Hero Section</h2>
                         <div className="space-y-4">
                             <div>
-                                <label className="block text-sm font-medium text-gray-700 mb-2">
+                                <label className="block text-sm font-medium text-text-secondary mb-2">
                                     Title
                                 </label>
                                 <input
@@ -347,12 +348,12 @@ export default function UpdateSistemManajemenWebsitePage() {
                                             hero: { ...formData.hero, title: e.target.value },
                                         })
                                     }
-                                    className="w-full px-4 py-2 border border-gray-300 rounded-2xl"
+                                    className="w-full px-4 py-2 bg-background border border-card-border text-foreground rounded-2xl focus:ring-2 focus:ring-primary focus:border-transparent"
                                     required
                                 />
                             </div>
                             <div>
-                                <label className="block text-sm font-medium text-gray-700 mb-2">
+                                <label className="block text-sm font-medium text-text-secondary mb-2">
                                     Subtitle
                                 </label>
                                 <input
@@ -364,12 +365,12 @@ export default function UpdateSistemManajemenWebsitePage() {
                                             hero: { ...formData.hero, subtitle: e.target.value },
                                         })
                                     }
-                                    className="w-full px-4 py-2 border border-gray-300 rounded-2xl"
+                                    className="w-full px-4 py-2 bg-background border border-card-border text-foreground rounded-2xl focus:ring-2 focus:ring-primary focus:border-transparent"
                                     required
                                 />
                             </div>
                             <div>
-                                <label className="block text-sm font-medium text-gray-700 mb-2">
+                                <label className="block text-sm font-medium text-text-secondary mb-2">
                                     Description
                                 </label>
                                 <textarea
@@ -380,13 +381,13 @@ export default function UpdateSistemManajemenWebsitePage() {
                                             hero: { ...formData.hero, description: e.target.value },
                                         })
                                     }
-                                    className="w-full px-4 py-2 border border-gray-300 rounded-2xl"
+                                    className="w-full px-4 py-2 bg-background border border-card-border text-foreground rounded-2xl focus:ring-2 focus:ring-primary focus:border-transparent"
                                     rows={3}
                                     required
                                 />
                             </div>
                             <div>
-                                <label className="block text-sm font-medium text-gray-700 mb-2">
+                                <label className="block text-sm font-medium text-text-secondary mb-2">
                                     Background Image URL
                                 </label>
                                 <input
@@ -401,13 +402,13 @@ export default function UpdateSistemManajemenWebsitePage() {
                                             },
                                         })
                                     }
-                                    className="w-full px-4 py-2 border border-gray-300 rounded-2xl"
+                                    className="w-full px-4 py-2 bg-background border border-card-border text-foreground rounded-2xl focus:ring-2 focus:ring-primary focus:border-transparent"
                                     required
                                 />
                             </div>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div>
-                                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                                    <label className="block text-sm font-medium text-text-secondary mb-2">
                                         CTA Label
                                     </label>
                                     <input
@@ -422,12 +423,12 @@ export default function UpdateSistemManajemenWebsitePage() {
                                                 },
                                             })
                                         }
-                                        className="w-full px-4 py-2 border border-gray-300 rounded-2xl"
+                                        className="w-full px-4 py-2 bg-background border border-card-border text-foreground rounded-2xl focus:ring-2 focus:ring-primary focus:border-transparent"
                                         required
                                     />
                                 </div>
                                 <div>
-                                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                                    <label className="block text-sm font-medium text-text-secondary mb-2">
                                         CTA Link
                                     </label>
                                     <input
@@ -442,7 +443,7 @@ export default function UpdateSistemManajemenWebsitePage() {
                                                 },
                                             })
                                         }
-                                        className="w-full px-4 py-2 border border-gray-300 rounded-2xl"
+                                        className="w-full px-4 py-2 bg-background border border-card-border text-foreground rounded-2xl focus:ring-2 focus:ring-primary focus:border-transparent"
                                         required
                                     />
                                 </div>
@@ -451,11 +452,11 @@ export default function UpdateSistemManajemenWebsitePage() {
                     </section>
 
                     {/* About Section */}
-                    <section className="bg-white p-6 rounded-3xl border border-black/10">
+                    <section className="bg-card-bg p-6 rounded-3xl border border-card-border shadow-sm">
                         <h2 className="text-xl font-bold text-foreground mb-4">About Section</h2>
                         <div className="space-y-4">
                             <div>
-                                <label className="block text-sm font-medium text-gray-700 mb-2">
+                                <label className="block text-sm font-medium text-text-secondary mb-2">
                                     Title
                                 </label>
                                 <input
@@ -467,12 +468,12 @@ export default function UpdateSistemManajemenWebsitePage() {
                                             about: { ...formData.about, title: e.target.value },
                                         })
                                     }
-                                    className="w-full px-4 py-2 border border-gray-300 rounded-2xl"
+                                    className="w-full px-4 py-2 bg-background border border-card-border text-foreground rounded-2xl focus:ring-2 focus:ring-primary focus:border-transparent"
                                     required
                                 />
                             </div>
                             <div>
-                                <label className="block text-sm font-medium text-gray-700 mb-2">
+                                <label className="block text-sm font-medium text-text-secondary mb-2">
                                     Description
                                 </label>
                                 <textarea
@@ -483,13 +484,13 @@ export default function UpdateSistemManajemenWebsitePage() {
                                             about: { ...formData.about, description: e.target.value },
                                         })
                                     }
-                                    className="w-full px-4 py-2 border border-gray-300 rounded-2xl"
+                                    className="w-full px-4 py-2 bg-background border border-card-border text-foreground rounded-2xl focus:ring-2 focus:ring-primary focus:border-transparent"
                                     rows={3}
                                     required
                                 />
                             </div>
                             <div>
-                                <label className="block text-sm font-medium text-gray-700 mb-2">
+                                <label className="block text-sm font-medium text-text-secondary mb-2">
                                     Image URL
                                 </label>
                                 <input
@@ -501,7 +502,7 @@ export default function UpdateSistemManajemenWebsitePage() {
                                             about: { ...formData.about, image: e.target.value },
                                         })
                                     }
-                                    className="w-full px-4 py-2 border border-gray-300 rounded-2xl"
+                                    className="w-full px-4 py-2 bg-background border border-card-border text-foreground rounded-2xl focus:ring-2 focus:ring-primary focus:border-transparent"
                                     required
                                 />
                             </div>
@@ -509,11 +510,11 @@ export default function UpdateSistemManajemenWebsitePage() {
                     </section>
 
                     {/* Products Section */}
-                    <section className="bg-white p-6 rounded-3xl border border-black/10">
+                    <section className="bg-card-bg p-6 rounded-3xl border border-card-border shadow-sm">
                         <h2 className="text-xl font-bold text-foreground mb-4">Products Section</h2>
                         <div className="space-y-4">
                             <div>
-                                <label className="block text-sm font-medium text-gray-700 mb-2">
+                                <label className="block text-sm font-medium text-text-secondary mb-2">
                                     Title
                                 </label>
                                 <input
@@ -525,12 +526,12 @@ export default function UpdateSistemManajemenWebsitePage() {
                                             products: { ...formData.products, title: e.target.value },
                                         })
                                     }
-                                    className="w-full px-4 py-2 border border-gray-300 rounded-2xl"
+                                    className="w-full px-4 py-2 bg-background border border-card-border text-foreground rounded-2xl focus:ring-2 focus:ring-primary focus:border-transparent"
                                     required
                                 />
                             </div>
                             <div>
-                                <label className="block text-sm font-medium text-gray-700 mb-2">
+                                <label className="block text-sm font-medium text-text-secondary mb-2">
                                     Description
                                 </label>
                                 <textarea
@@ -544,7 +545,7 @@ export default function UpdateSistemManajemenWebsitePage() {
                                             },
                                         })
                                     }
-                                    className="w-full px-4 py-2 border border-gray-300 rounded-2xl"
+                                    className="w-full px-4 py-2 bg-background border border-card-border text-foreground rounded-2xl focus:ring-2 focus:ring-primary focus:border-transparent"
                                     rows={2}
                                     required
                                 />
@@ -552,13 +553,13 @@ export default function UpdateSistemManajemenWebsitePage() {
 
                             <div>
                                 <div className="flex justify-between items-center mb-2">
-                                    <label className="block text-sm font-medium text-gray-700">
+                                    <label className="block text-sm font-medium text-text-secondary">
                                         Product Items
                                     </label>
                                     <button
                                         type="button"
                                         onClick={addProduct}
-                                        className="flex items-center gap-1 text-sm text-primary hover:text-yellow-600"
+                                        className="flex items-center gap-1 text-sm text-primary hover:text-primary/80 transition-colors"
                                     >
                                         <Plus className="w-4 h-4" />
                                         Tambah Produk
@@ -568,10 +569,10 @@ export default function UpdateSistemManajemenWebsitePage() {
                                     {formData.products.items.map((product, index) => (
                                         <div
                                             key={index}
-                                            className="bg-gray-50 p-4 rounded-2xl space-y-3"
+                                            className="bg-background p-4 rounded-2xl border border-card-border space-y-3"
                                         >
                                             <div className="flex justify-between items-center">
-                                                <p className="text-sm font-medium text-gray-700">
+                                                <p className="text-sm font-medium text-text-secondary">
                                                     Produk #{index + 1}
                                                 </p>
                                                 <button
@@ -589,7 +590,7 @@ export default function UpdateSistemManajemenWebsitePage() {
                                                 onChange={(e) =>
                                                     updateProduct(index, "name", e.target.value)
                                                 }
-                                                className="w-full px-3 py-2 border border-gray-300 rounded-xl text-sm"
+                                                className="w-full px-3 py-2 bg-card-bg border border-card-border text-foreground rounded-xl text-sm focus:ring-2 focus:ring-primary focus:border-transparent"
                                                 required
                                             />
                                             <textarea
@@ -598,7 +599,7 @@ export default function UpdateSistemManajemenWebsitePage() {
                                                 onChange={(e) =>
                                                     updateProduct(index, "description", e.target.value)
                                                 }
-                                                className="w-full px-3 py-2 border border-gray-300 rounded-xl text-sm"
+                                                className="w-full px-3 py-2 bg-card-bg border border-card-border text-foreground rounded-xl text-sm focus:ring-2 focus:ring-primary focus:border-transparent"
                                                 rows={2}
                                                 required
                                             />
@@ -613,7 +614,7 @@ export default function UpdateSistemManajemenWebsitePage() {
                                                         Number.parseInt(e.target.value)
                                                     )
                                                 }
-                                                className="w-full px-3 py-2 border border-gray-300 rounded-xl text-sm"
+                                                className="w-full px-3 py-2 bg-card-bg border border-card-border text-foreground rounded-xl text-sm focus:ring-2 focus:ring-primary focus:border-transparent"
                                                 required
                                             />
                                             <input
@@ -623,7 +624,7 @@ export default function UpdateSistemManajemenWebsitePage() {
                                                 onChange={(e) =>
                                                     updateProduct(index, "image", e.target.value)
                                                 }
-                                                className="w-full px-3 py-2 border border-gray-300 rounded-xl text-sm"
+                                                className="w-full px-3 py-2 bg-card-bg border border-card-border text-foreground rounded-xl text-sm focus:ring-2 focus:ring-primary focus:border-transparent"
                                                 required
                                             />
                                         </div>
@@ -634,11 +635,11 @@ export default function UpdateSistemManajemenWebsitePage() {
                     </section>
 
                     {/* Footer Section */}
-                    <section className="bg-white p-6 rounded-3xl border border-black/10">
+                    <section className="bg-card-bg p-6 rounded-3xl border border-card-border shadow-sm">
                         <h2 className="text-xl font-bold text-foreground mb-4">Footer</h2>
                         <div className="space-y-4">
                             <div>
-                                <label className="block text-sm font-medium text-gray-700 mb-2">
+                                <label className="block text-sm font-medium text-text-secondary mb-2">
                                     Description
                                 </label>
                                 <textarea
@@ -649,7 +650,7 @@ export default function UpdateSistemManajemenWebsitePage() {
                                             footer: { ...formData.footer, description: e.target.value },
                                         })
                                     }
-                                    className="w-full px-4 py-2 border border-gray-300 rounded-2xl"
+                                    className="w-full px-4 py-2 bg-background border border-card-border text-foreground rounded-2xl focus:ring-2 focus:ring-primary focus:border-transparent"
                                     rows={2}
                                     required
                                 />
@@ -657,13 +658,13 @@ export default function UpdateSistemManajemenWebsitePage() {
 
                             <div>
                                 <div className="flex justify-between items-center mb-2">
-                                    <label className="block text-sm font-medium text-gray-700">
+                                    <label className="block text-sm font-medium text-text-secondary">
                                         Social Links
                                     </label>
                                     <button
                                         type="button"
                                         onClick={addSocialLink}
-                                        className="flex items-center gap-1 text-sm text-primary hover:text-yellow-600"
+                                        className="flex items-center gap-1 text-sm text-primary hover:text-primary/80 transition-colors"
                                     >
                                         <Plus className="w-4 h-4" />
                                         Tambah Link
@@ -673,7 +674,7 @@ export default function UpdateSistemManajemenWebsitePage() {
                                     {formData.footer.socialLinks.map((link, index) => (
                                         <div
                                             key={index}
-                                            className="flex gap-2 items-start bg-gray-50 p-3 rounded-2xl"
+                                            className="flex gap-2 items-start bg-background p-3 rounded-2xl border border-card-border"
                                         >
                                             <div className="flex-1 space-y-2">
                                                 <input
@@ -683,7 +684,7 @@ export default function UpdateSistemManajemenWebsitePage() {
                                                     onChange={(e) =>
                                                         updateSocialLink(index, "platform", e.target.value)
                                                     }
-                                                    className="w-full px-3 py-2 border border-gray-300 rounded-xl text-sm"
+                                                    className="w-full px-3 py-2 bg-card-bg border border-card-border text-foreground rounded-xl text-sm focus:ring-2 focus:ring-primary focus:border-transparent"
                                                     required
                                                 />
                                                 <input
@@ -693,7 +694,7 @@ export default function UpdateSistemManajemenWebsitePage() {
                                                     onChange={(e) =>
                                                         updateSocialLink(index, "url", e.target.value)
                                                     }
-                                                    className="w-full px-3 py-2 border border-gray-300 rounded-xl text-sm"
+                                                    className="w-full px-3 py-2 bg-card-bg border border-card-border text-foreground rounded-xl text-sm focus:ring-2 focus:ring-primary focus:border-transparent"
                                                     required
                                                 />
                                             </div>
@@ -710,7 +711,7 @@ export default function UpdateSistemManajemenWebsitePage() {
                             </div>
 
                             <div>
-                                <label className="block text-sm font-medium text-gray-700 mb-2">
+                                <label className="block text-sm font-medium text-text-secondary mb-2">
                                     Copyright
                                 </label>
                                 <input
@@ -722,7 +723,7 @@ export default function UpdateSistemManajemenWebsitePage() {
                                             footer: { ...formData.footer, copyright: e.target.value },
                                         })
                                     }
-                                    className="w-full px-4 py-2 border border-gray-300 rounded-2xl"
+                                    className="w-full px-4 py-2 bg-background border border-card-border text-foreground rounded-2xl focus:ring-2 focus:ring-primary focus:border-transparent"
                                     required
                                 />
                             </div>
@@ -734,7 +735,7 @@ export default function UpdateSistemManajemenWebsitePage() {
                         <button
                             type="submit"
                             disabled={submitting}
-                            className="flex items-center gap-2 bg-primary text-white px-6 py-3 rounded-full hover:bg-yellow-600 transition disabled:opacity-50 disabled:cursor-not-allowed"
+                            className="flex items-center gap-2 bg-primary text-white px-6 py-3 rounded-full hover:bg-primary/80 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                         >
                             {submitting ? (
                                 <>
@@ -751,7 +752,7 @@ export default function UpdateSistemManajemenWebsitePage() {
                         <button
                             type="button"
                             onClick={() => router.push("/sistem-manajemen-website")}
-                            className="px-6 py-3 border border-gray-300 rounded-full hover:bg-gray-50 transition"
+                            className="px-6 py-3 bg-card-bg border border-card-border text-foreground rounded-full hover:bg-background transition-colors"
                         >
                             Batal
                         </button>

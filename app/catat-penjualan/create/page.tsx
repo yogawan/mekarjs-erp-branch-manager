@@ -240,7 +240,7 @@ const CreateCatatPenjualanPage = () => {
 
                     {/* Form */}
                     <form onSubmit={handleSubmit}>
-                        <div className="bg-white rounded-3xl p-6 lg:p-8 space-y-6">
+                        <div className="bg-card-bg rounded-3xl p-6 lg:p-8 space-y-6 border border-card-border shadow-sm">
                             {/* Customer Selection */}
                             <div>
                                 <label className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
@@ -250,7 +250,7 @@ const CreateCatatPenjualanPage = () => {
                                 <button
                                     type="button"
                                     onClick={() => setShowCustomerModal(true)}
-                                    className="w-full px-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition text-left flex items-center justify-between hover:bg-gray-50"
+                                    className="w-full px-4 py-3 border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition text-left flex items-center justify-between hover:bg-primary/5"
                                     disabled={submitting}
                                 >
                                     <span className={selectedCustomer ? "text-foreground" : "text-gray-400"}>
@@ -259,12 +259,12 @@ const CreateCatatPenjualanPage = () => {
                                     <User className="w-5 h-5 text-gray-400" />
                                 </button>
                                 {selectedCustomer && (
-                                    <div className="mt-2 p-3 bg-gray-50 rounded-xl space-y-1">
-                                        <div className="flex items-center gap-2 text-sm text-gray-600">
+                                    <div className="mt-2 p-3 bg-primary/5 rounded-xl space-y-1">
+                                        <div className="flex items-center gap-2 text-sm text-text-secondary">
                                             <Mail className="w-3.5 h-3.5" />
                                             <span>{selectedCustomer.email}</span>
                                         </div>
-                                        <div className="flex items-start gap-2 text-sm text-gray-600">
+                                        <div className="flex items-start gap-2 text-sm text-text-secondary">
                                             <MapPin className="w-3.5 h-3.5 mt-0.5" />
                                             <span>{selectedCustomer.alamat}</span>
                                         </div>
@@ -281,7 +281,7 @@ const CreateCatatPenjualanPage = () => {
                                 <button
                                     type="button"
                                     onClick={() => setShowProductModal(true)}
-                                    className="w-full px-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition text-left flex items-center justify-between hover:bg-gray-50"
+                                    className="w-full px-4 py-3 border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition text-left flex items-center justify-between hover:bg-primary/5"
                                     disabled={submitting}
                                 >
                                     <span className={selectedProduct ? "text-foreground" : "text-gray-400"}>
@@ -290,14 +290,14 @@ const CreateCatatPenjualanPage = () => {
                                     <Package className="w-5 h-5 text-gray-400" />
                                 </button>
                                 {selectedProduct && (
-                                    <div className="mt-2 p-3 bg-blue-50 rounded-xl">
+                                    <div className="mt-2 p-3 bg-primary/5 rounded-xl">
                                         <div className="flex items-center gap-2 mb-2">
-                                            <Tag className="w-3.5 h-3.5 text-blue-600" />
-                                            <span className="text-sm font-medium text-blue-900">{selectedProduct.kodeSku}</span>
+                                            <Tag className="w-3.5 h-3.5 text-primary" />
+                                            <span className="text-sm font-medium text-foreground">{selectedProduct.kodeSku}</span>
                                         </div>
                                         <div className="flex justify-between items-center">
-                                            <span className="text-sm text-gray-600">Harga Satuan:</span>
-                                            <span className="text-sm font-semibold text-blue-900">
+                                            <span className="text-sm text-text-secondary">Harga Satuan:</span>
+                                            <span className="text-sm font-semibold text-foreground">
                                                 {formatCurrency(selectedProduct.hargaJual)} / {selectedProduct.satuan}
                                             </span>
                                         </div>
@@ -317,7 +317,7 @@ const CreateCatatPenjualanPage = () => {
                                     onChange={(e) =>
                                         setFormData({ ...formData, jumlah: Number(e.target.value) })
                                     }
-                                    className="w-full px-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                                    className="w-full px-4 py-3 border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                                     placeholder="Masukkan jumlah"
                                     min="1"
                                     required
@@ -331,7 +331,7 @@ const CreateCatatPenjualanPage = () => {
                                     <div className="flex items-center justify-between">
                                         <div className="flex items-center gap-2">
                                             <DollarSign className="w-6 h-6 text-primary" />
-                                            <span className="text-lg font-medium text-gray-700">
+                                            <span className="text-lg font-medium text-foreground">
                                                 Total Harga
                                             </span>
                                         </div>
@@ -339,7 +339,7 @@ const CreateCatatPenjualanPage = () => {
                                             <p className="text-3xl font-bold text-primary">
                                                 {formatCurrency(calculateTotal())}
                                             </p>
-                                            <p className="text-sm text-gray-600 mt-1">
+                                            <p className="text-sm text-text-secondary mt-1">
                                                 {formData.jumlah} {selectedProduct.satuan} × {formatCurrency(selectedProduct.hargaJual)}
                                             </p>
                                         </div>
@@ -352,7 +352,7 @@ const CreateCatatPenjualanPage = () => {
                                 <button
                                     type="button"
                                     onClick={() => router.back()}
-                                    className="flex-1 px-6 py-3 border border-gray-300 text-gray-700 rounded-full hover:bg-gray-50 transition font-medium"
+                                    className="flex-1 px-6 py-3 border border-card-border text-foreground rounded-full hover:bg-primary/5 transition font-medium"
                                     disabled={submitting}
                                 >
                                     Batal
@@ -382,9 +382,9 @@ const CreateCatatPenjualanPage = () => {
                 {/* Customer Modal */}
                 {showCustomerModal && (
                     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-                        <div className="bg-white rounded-3xl w-full max-w-2xl max-h-[80vh] flex flex-col">
+                        <div className="bg-card-bg rounded-3xl w-full max-w-2xl max-h-[80vh] flex flex-col border border-card-border shadow-lg">
                             {/* Modal Header */}
-                            <div className="p-6 border-b border-gray-200">
+                            <div className="p-6 border-b border-card-border">
                                 <div className="flex items-center justify-between mb-4">
                                     <h2 className="text-2xl font-bold text-foreground flex items-center gap-2">
                                         <User className="w-6 h-6 text-primary" />
@@ -395,7 +395,7 @@ const CreateCatatPenjualanPage = () => {
                                             setShowCustomerModal(false);
                                             setCustomerSearch("");
                                         }}
-                                        className="p-2 hover:bg-gray-100 rounded-full transition"
+                                        className="p-2 hover:bg-primary/10 rounded-full transition"
                                     >
                                         <X className="w-5 h-5" />
                                     </button>
@@ -408,7 +408,7 @@ const CreateCatatPenjualanPage = () => {
                                         value={customerSearch}
                                         onChange={(e) => setCustomerSearch(e.target.value)}
                                         placeholder="Cari nama atau email pelanggan..."
-                                        className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                                        className="w-full pl-10 pr-4 py-3 border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
                                         autoFocus
                                     />
                                 </div>
@@ -418,8 +418,8 @@ const CreateCatatPenjualanPage = () => {
                             <div className="flex-1 overflow-y-auto p-6">
                                 {filteredCustomers.length === 0 ? (
                                     <div className="text-center py-12">
-                                        <User className="w-16 h-16 text-gray-300 mx-auto mb-4" />
-                                        <p className="text-gray-500">Tidak ada pelanggan ditemukan</p>
+                                        <User className="w-16 h-16 text-text-muted mx-auto mb-4" />
+                                        <p className="text-text-secondary">Tidak ada pelanggan ditemukan</p>
                                     </div>
                                 ) : (
                                     <div className="grid gap-3">
@@ -430,15 +430,15 @@ const CreateCatatPenjualanPage = () => {
                                                 onClick={() => handleSelectCustomer(customer)}
                                                 className={`p-4 border rounded-2xl text-left transition hover:border-primary hover:bg-primary/5 ${formData.customerId === customer._id
                                                         ? "border-primary bg-primary/5"
-                                                        : "border-gray-200"
+                                                        : "border-card-border"
                                                     }`}
                                             >
                                                 <h3 className="font-semibold text-foreground mb-1">{customer.nama}</h3>
-                                                <div className="flex items-center gap-2 text-sm text-gray-600 mb-1">
+                                                <div className="flex items-center gap-2 text-sm text-text-secondary mb-1">
                                                     <Mail className="w-3.5 h-3.5" />
                                                     <span>{customer.email}</span>
                                                 </div>
-                                                <div className="flex items-start gap-2 text-sm text-gray-600">
+                                                <div className="flex items-start gap-2 text-sm text-text-secondary">
                                                     <MapPin className="w-3.5 h-3.5 mt-0.5" />
                                                     <span>{customer.alamat}</span>
                                                 </div>
@@ -454,9 +454,9 @@ const CreateCatatPenjualanPage = () => {
                 {/* Product Modal */}
                 {showProductModal && (
                     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-                        <div className="bg-white rounded-3xl w-full max-w-2xl max-h-[80vh] flex flex-col">
+                        <div className="bg-card-bg rounded-3xl w-full max-w-2xl max-h-[80vh] flex flex-col border border-card-border shadow-lg">
                             {/* Modal Header */}
-                            <div className="p-6 border-b border-gray-200">
+                            <div className="p-6 border-b border-card-border">
                                 <div className="flex items-center justify-between mb-4">
                                     <h2 className="text-2xl font-bold text-foreground flex items-center gap-2">
                                         <Package className="w-6 h-6 text-primary" />
@@ -467,7 +467,7 @@ const CreateCatatPenjualanPage = () => {
                                             setShowProductModal(false);
                                             setProductSearch("");
                                         }}
-                                        className="p-2 hover:bg-gray-100 rounded-full transition"
+                                        className="p-2 hover:bg-primary/10 rounded-full transition"
                                     >
                                         <X className="w-5 h-5" />
                                     </button>
@@ -480,7 +480,7 @@ const CreateCatatPenjualanPage = () => {
                                         value={productSearch}
                                         onChange={(e) => setProductSearch(e.target.value)}
                                         placeholder="Cari nama atau kode SKU produk..."
-                                        className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                                        className="w-full pl-10 pr-4 py-3 border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
                                         autoFocus
                                     />
                                 </div>
@@ -490,8 +490,8 @@ const CreateCatatPenjualanPage = () => {
                             <div className="flex-1 overflow-y-auto p-6">
                                 {filteredProducts.length === 0 ? (
                                     <div className="text-center py-12">
-                                        <Package className="w-16 h-16 text-gray-300 mx-auto mb-4" />
-                                        <p className="text-gray-500">Tidak ada produk ditemukan</p>
+                                        <Package className="w-16 h-16 text-text-muted mx-auto mb-4" />
+                                        <p className="text-text-secondary">Tidak ada produk ditemukan</p>
                                     </div>
                                 ) : (
                                     <div className="grid gap-3">
@@ -502,18 +502,18 @@ const CreateCatatPenjualanPage = () => {
                                                 onClick={() => handleSelectProduct(product)}
                                                 className={`p-4 border rounded-2xl text-left transition hover:border-primary hover:bg-primary/5 ${formData.productId === product._id
                                                         ? "border-primary bg-primary/5"
-                                                        : "border-gray-200"
+                                                        : "border-card-border"
                                                     }`}
                                             >
                                                 <div className="flex items-start justify-between mb-2">
                                                     <h3 className="font-semibold text-foreground">{product.nama}</h3>
-                                                    <span className="inline-flex items-center gap-1 px-2 py-1 bg-purple-100 text-purple-800 rounded-full text-xs font-medium">
+                                                    <span className="inline-flex items-center gap-1 px-2 py-1 bg-primary/10 text-foreground rounded-full text-xs font-medium">
                                                         <Tag className="w-3 h-3" />
                                                         {product.kodeSku}
                                                     </span>
                                                 </div>
                                                 <div className="flex items-center justify-between">
-                                                    <span className="text-sm text-gray-600">Harga</span>
+                                                    <span className="text-sm text-text-secondary">Harga</span>
                                                     <span className="text-sm font-semibold text-primary">
                                                         {formatCurrency(product.hargaJual)} / {product.satuan}
                                                     </span>

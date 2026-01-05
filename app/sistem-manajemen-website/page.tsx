@@ -41,13 +41,13 @@ export default async function SistemManajemenWebsitePage() {
             <h1 className="text-3xl font-bold text-foreground">
               Sistem Manajemen Website
             </h1>
-            <p className="text-gray-600 mt-1">
+            <p className="text-text-secondary mt-1">
               Kelola konten landing page website Anda
             </p>
           </div>
           <Link
             href={`/sistem-manajemen-website/${landingPage._id}/update`}
-            className="flex items-center gap-2 bg-primary text-white px-4 py-2 rounded-full hover:bg-yellow-600 transition"
+            className="flex items-center gap-2 bg-primary text-white px-4 py-2 rounded-full hover:bg-primary/80 transition-colors"
           >
             <Edit className="w-5 h-5" />
             Edit Website
@@ -57,38 +57,38 @@ export default async function SistemManajemenWebsitePage() {
         {/* Preview Sections */}
         <div className="space-y-6">
           {/* Navbar Section */}
-          <section className="bg-white p-6 rounded-3xl border border-black/10">
+          <section className="bg-card-bg p-6 rounded-3xl border border-card-border shadow-sm">
             <div className="flex items-center gap-3 mb-4">
-              <div className="p-2 bg-blue-100 rounded-lg">
-                <Menu className="w-6 h-6 text-blue-600" />
+              <div className="p-2 bg-primary/10 rounded-lg">
+                <Menu className="w-6 h-6 text-primary" />
               </div>
               <h2 className="text-xl font-bold text-foreground">Navbar</h2>
             </div>
             <div className="space-y-3">
               <div>
-                <p className="text-sm text-gray-600 mb-1">Logo</p>
+                <p className="text-sm text-text-secondary mb-1">Logo</p>
                 <div className="flex items-center gap-3">
                   <img
                     src={landingPage.navbar.logo}
                     alt="Logo"
-                    className="w-12 h-12 object-contain bg-gray-100 rounded-lg p-2"
+                    className="w-12 h-12 object-contain bg-background rounded-lg p-2"
                   />
-                  <p className="text-sm text-gray-700 font-mono break-all">
+                  <p className="text-sm text-foreground font-mono break-all">
                     {landingPage.navbar.logo}
                   </p>
                 </div>
               </div>
               <div>
-                <p className="text-sm text-gray-600 mb-2">
+                <p className="text-sm text-text-secondary mb-2">
                   Menu Items ({landingPage.navbar.menus.length})
                 </p>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
                   {landingPage.navbar.menus.map((menu, index) => (
-                    <div key={index} className="bg-gray-50 p-3 rounded-2xl">
+                    <div key={index} className="bg-background p-3 rounded-2xl">
                       <p className="font-semibold text-sm text-foreground">
                         {menu.label}
                       </p>
-                      <p className="text-xs text-gray-600 font-mono">
+                      <p className="text-xs text-text-muted font-mono">
                         {menu.link}
                       </p>
                     </div>
@@ -99,10 +99,10 @@ export default async function SistemManajemenWebsitePage() {
           </section>
 
           {/* Hero Section */}
-          <section className="bg-white p-6 rounded-3xl border border-black/10">
+          <section className="bg-card-bg p-6 rounded-3xl border border-card-border shadow-sm">
             <div className="flex items-center gap-3 mb-4">
-              <div className="p-2 bg-purple-100 rounded-lg">
-                <Globe className="w-6 h-6 text-purple-600" />
+              <div className="p-2 bg-primary/10 rounded-lg">
+                <Globe className="w-6 h-6 text-primary" />
               </div>
               <h2 className="text-xl font-bold text-foreground">
                 Hero Section
@@ -110,36 +110,36 @@ export default async function SistemManajemenWebsitePage() {
             </div>
             <div className="space-y-3">
               <div>
-                <p className="text-sm text-gray-600 mb-1">Title</p>
+                <p className="text-sm text-text-secondary mb-1">Title</p>
                 <p className="text-lg font-bold text-foreground">
                   {landingPage.hero.title}
                 </p>
               </div>
               <div>
-                <p className="text-sm text-gray-600 mb-1">Subtitle</p>
+                <p className="text-sm text-text-secondary mb-1">Subtitle</p>
                 <p className="text-base text-foreground">
                   {landingPage.hero.subtitle}
                 </p>
               </div>
               <div>
-                <p className="text-sm text-gray-600 mb-1">Description</p>
-                <p className="text-sm text-gray-700">
+                <p className="text-sm text-text-secondary mb-1">Description</p>
+                <p className="text-sm text-foreground">
                   {landingPage.hero.description}
                 </p>
               </div>
               <div>
-                <p className="text-sm text-gray-600 mb-1">Background Image</p>
-                <p className="text-sm text-gray-700 font-mono break-all">
+                <p className="text-sm text-text-secondary mb-1">Background Image</p>
+                <p className="text-sm text-foreground font-mono break-all">
                   {landingPage.hero.backgroundImage}
                 </p>
               </div>
               <div>
-                <p className="text-sm text-gray-600 mb-1">Call to Action</p>
-                <div className="bg-gray-50 p-3 rounded-2xl inline-block">
+                <p className="text-sm text-text-secondary mb-1">Call to Action</p>
+                <div className="bg-background p-3 rounded-2xl inline-block">
                   <p className="font-semibold text-sm text-foreground">
                     {landingPage.hero.cta.label}
                   </p>
-                  <p className="text-xs text-gray-600 font-mono">
+                  <p className="text-xs text-text-muted font-mono">
                     {landingPage.hero.cta.link}
                   </p>
                 </div>
@@ -148,10 +148,10 @@ export default async function SistemManajemenWebsitePage() {
           </section>
 
           {/* About Section */}
-          <section className="bg-white p-6 rounded-3xl border border-black/10">
+          <section className="bg-card-bg p-6 rounded-3xl border border-card-border shadow-sm">
             <div className="flex items-center gap-3 mb-4">
-              <div className="p-2 bg-green-100 rounded-lg">
-                <MessageSquare className="w-6 h-6 text-green-600" />
+              <div className="p-2 bg-primary/10 rounded-lg">
+                <MessageSquare className="w-6 h-6 text-primary" />
               </div>
               <h2 className="text-xl font-bold text-foreground">
                 About Section
@@ -159,26 +159,26 @@ export default async function SistemManajemenWebsitePage() {
             </div>
             <div className="space-y-3">
               <div>
-                <p className="text-sm text-gray-600 mb-1">Title</p>
+                <p className="text-sm text-text-secondary mb-1">Title</p>
                 <p className="text-lg font-bold text-foreground">
                   {landingPage.about.title}
                 </p>
               </div>
               <div>
-                <p className="text-sm text-gray-600 mb-1">Description</p>
-                <p className="text-sm text-gray-700">
+                <p className="text-sm text-text-secondary mb-1">Description</p>
+                <p className="text-sm text-foreground">
                   {landingPage.about.description}
                 </p>
               </div>
               <div>
-                <p className="text-sm text-gray-600 mb-1">Image</p>
+                <p className="text-sm text-text-secondary mb-1">Image</p>
                 <div className="flex items-center gap-3">
                   <img
                     src={landingPage.about.image}
                     alt="About"
-                    className="w-12 h-12 object-contain bg-gray-100 rounded-lg p-2"
+                    className="w-12 h-12 object-contain bg-background rounded-lg p-2"
                   />
-                  <p className="text-sm text-gray-700 font-mono break-all">
+                  <p className="text-sm text-foreground font-mono break-all">
                     {landingPage.about.image}
                   </p>
                 </div>
@@ -187,10 +187,10 @@ export default async function SistemManajemenWebsitePage() {
           </section>
 
           {/* Products Section */}
-          <section className="bg-white p-6 rounded-3xl border border-black/10">
+          <section className="bg-card-bg p-6 rounded-3xl border border-card-border shadow-sm">
             <div className="flex items-center gap-3 mb-4">
-              <div className="p-2 bg-orange-100 rounded-lg">
-                <ShoppingBag className="w-6 h-6 text-orange-600" />
+              <div className="p-2 bg-primary/10 rounded-lg">
+                <ShoppingBag className="w-6 h-6 text-primary" />
               </div>
               <h2 className="text-xl font-bold text-foreground">
                 Products Section
@@ -198,33 +198,33 @@ export default async function SistemManajemenWebsitePage() {
             </div>
             <div className="space-y-4">
               <div>
-                <p className="text-sm text-gray-600 mb-1">Title</p>
+                <p className="text-sm text-text-secondary mb-1">Title</p>
                 <p className="text-lg font-bold text-foreground">
                   {landingPage.products.title}
                 </p>
               </div>
               <div>
-                <p className="text-sm text-gray-600 mb-1">Description</p>
-                <p className="text-sm text-gray-700">
+                <p className="text-sm text-text-secondary mb-1">Description</p>
+                <p className="text-sm text-foreground">
                   {landingPage.products.description}
                 </p>
               </div>
               <div>
-                <p className="text-sm text-gray-600 mb-2">
+                <p className="text-sm text-text-secondary mb-2">
                   Products ({landingPage.products.items.length})
                 </p>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                   {landingPage.products.items.map((product, index) => (
-                    <div key={index} className="bg-gray-50 p-4 rounded-2xl">
+                    <div key={index} className="bg-background p-4 rounded-2xl border border-card-border">
                       <img
                         src={product.image}
                         alt={product.name}
-                        className="w-full h-32 object-contain bg-white rounded-lg mb-3"
+                        className="w-full h-32 object-contain bg-card-bg rounded-lg mb-3"
                       />
                       <p className="font-semibold text-foreground">
                         {product.name}
                       </p>
-                      <p className="text-xs text-gray-600 mt-1">
+                      <p className="text-xs text-text-secondary mt-1">
                         {product.description}
                       </p>
                       <p className="text-sm font-bold text-primary mt-2">
@@ -238,31 +238,31 @@ export default async function SistemManajemenWebsitePage() {
           </section>
 
           {/* Footer Section */}
-          <section className="bg-white p-6 rounded-3xl border border-black/10">
+          <section className="bg-card-bg p-6 rounded-3xl border border-card-border shadow-sm">
             <div className="flex items-center gap-3 mb-4">
-              <div className="p-2 bg-gray-100 rounded-lg">
-                <Image className="w-6 h-6 text-gray-600" />
+              <div className="p-2 bg-primary/10 rounded-lg">
+                <Image className="w-6 h-6 text-primary" />
               </div>
               <h2 className="text-xl font-bold text-foreground">Footer</h2>
             </div>
             <div className="space-y-3">
               <div>
-                <p className="text-sm text-gray-600 mb-1">Description</p>
-                <p className="text-sm text-gray-700">
+                <p className="text-sm text-text-secondary mb-1">Description</p>
+                <p className="text-sm text-foreground">
                   {landingPage.footer.description}
                 </p>
               </div>
               <div>
-                <p className="text-sm text-gray-600 mb-2">
+                <p className="text-sm text-text-secondary mb-2">
                   Social Links ({landingPage.footer.socialLinks.length})
                 </p>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
                   {landingPage.footer.socialLinks.map((link, index) => (
-                    <div key={index} className="bg-gray-50 p-3 rounded-2xl">
+                    <div key={index} className="bg-background p-3 rounded-2xl">
                       <p className="font-semibold text-sm text-foreground">
                         {link.platform}
                       </p>
-                      <p className="text-xs text-gray-600 font-mono break-all">
+                      <p className="text-xs text-text-muted font-mono break-all">
                         {link.url}
                       </p>
                     </div>
@@ -270,8 +270,8 @@ export default async function SistemManajemenWebsitePage() {
                 </div>
               </div>
               <div>
-                <p className="text-sm text-gray-600 mb-1">Copyright</p>
-                <p className="text-sm text-gray-700">
+                <p className="text-sm text-text-secondary mb-1">Copyright</p>
+                <p className="text-sm text-foreground">
                   {landingPage.footer.copyright}
                 </p>
               </div>

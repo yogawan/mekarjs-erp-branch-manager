@@ -116,7 +116,7 @@ const UpdateKelolaWarehousePage = ({ params }: PageProps) => {
                     <div className="mb-6">
                         <button
                             onClick={() => router.back()}
-                            className="flex items-center gap-2 text-gray-600 hover:text-gray-900 mb-4 transition"
+                            className="flex items-center gap-2 text-text-secondary hover:text-foreground mb-4 transition"
                         >
                             <ArrowLeft className="w-5 h-5" />
                             Kembali
@@ -129,7 +129,7 @@ const UpdateKelolaWarehousePage = ({ params }: PageProps) => {
                                 <h1 className="text-3xl font-bold text-foreground">
                                     Edit Warehouse
                                 </h1>
-                                <p className="text-gray-600 mt-1">
+                                <p className="text-text-secondary mt-1">
                                     Perbarui data warehouse
                                 </p>
                             </div>
@@ -160,10 +160,10 @@ const UpdateKelolaWarehousePage = ({ params }: PageProps) => {
 
                     {/* Form */}
                     <form onSubmit={handleSubmit}>
-                        <div className="bg-white rounded-3xl p-6 lg:p-8 space-y-6">
+                        <div className="bg-card-bg border border-card-border rounded-3xl p-6 lg:p-8 space-y-6">
                             {/* Warehouse Name */}
                             <div>
-                                <label className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
+                                <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-2">
                                     <Warehouse className="w-4 h-4" />
                                     Nama Warehouse
                                 </label>
@@ -173,7 +173,7 @@ const UpdateKelolaWarehousePage = ({ params }: PageProps) => {
                                     onChange={(e) =>
                                         setFormData({ ...formData, nama: e.target.value })
                                     }
-                                    className="w-full px-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                                    className="w-full px-4 py-3 border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                                     placeholder="Contoh: Gudang 1"
                                     required
                                     disabled={submitting}
@@ -182,7 +182,7 @@ const UpdateKelolaWarehousePage = ({ params }: PageProps) => {
 
                             {/* Warehouse Code */}
                             <div>
-                                <label className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
+                                <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-2">
                                     <Tag className="w-4 h-4" />
                                     Kode Warehouse
                                 </label>
@@ -192,7 +192,7 @@ const UpdateKelolaWarehousePage = ({ params }: PageProps) => {
                                     onChange={(e) =>
                                         setFormData({ ...formData, kode: e.target.value })
                                     }
-                                    className="w-full px-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                                    className="w-full px-4 py-3 border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                                     placeholder="Contoh: GD001"
                                     required
                                     disabled={submitting}
@@ -201,7 +201,7 @@ const UpdateKelolaWarehousePage = ({ params }: PageProps) => {
 
                             {/* Address */}
                             <div>
-                                <label className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
+                                <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-2">
                                     <MapPin className="w-4 h-4" />
                                     Alamat
                                 </label>
@@ -210,7 +210,7 @@ const UpdateKelolaWarehousePage = ({ params }: PageProps) => {
                                     onChange={(e) =>
                                         setFormData({ ...formData, alamat: e.target.value })
                                     }
-                                    className="w-full px-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition resize-none"
+                                    className="w-full px-4 py-3 border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition resize-none"
                                     placeholder="Contoh: Jl. Raya Wonosari KM 7"
                                     rows={3}
                                     required
@@ -220,7 +220,7 @@ const UpdateKelolaWarehousePage = ({ params }: PageProps) => {
 
                             {/* Description */}
                             <div>
-                                <label className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
+                                <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-2">
                                     <FileText className="w-4 h-4" />
                                     Deskripsi
                                 </label>
@@ -229,7 +229,7 @@ const UpdateKelolaWarehousePage = ({ params }: PageProps) => {
                                     onChange={(e) =>
                                         setFormData({ ...formData, deskripsi: e.target.value })
                                     }
-                                    className="w-full px-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition resize-none"
+                                    className="w-full px-4 py-3 border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition resize-none"
                                     placeholder="Contoh: Gudang pusat untuk bahan jadi"
                                     rows={3}
                                     required
@@ -242,14 +242,14 @@ const UpdateKelolaWarehousePage = ({ params }: PageProps) => {
                                 <button
                                     type="button"
                                     onClick={() => router.back()}
-                                    className="flex-1 px-6 py-3 border border-gray-300 text-gray-700 rounded-full hover:bg-gray-50 transition font-medium"
+                                    className="flex-1 px-6 py-3 border border-card-border text-foreground rounded-full hover:bg-background transition font-medium"
                                     disabled={submitting}
                                 >
                                     Batal
                                 </button>
                                 <button
                                     type="submit"
-                                    className="flex-1 px-6 py-3 bg-primary text-white rounded-full hover:bg-yellow-600 transition font-medium disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                                    className="flex-1 px-6 py-3 bg-primary text-foreground rounded-full hover:opacity-90 transition font-medium disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                                     disabled={
                                         submitting ||
                                         !formData.nama ||

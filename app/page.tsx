@@ -1,13 +1,15 @@
 // @/app/page.tsx
 "use client";
-
 import LoginForm from "@/components/LoginForm";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { Sparkles, Eye, EyeOff, TrendingUp, TrendingDown } from "lucide-react";
+import { Sparkles, Eye, EyeOff, TrendingUp, TrendingDown, Sun, Moon } from "lucide-react";
 import { useState, useEffect } from "react";
+import { useTheme } from "@/contexts/ThemeContext";
 
 export default function LoginPage() {
+  const { theme, toggleTheme } = useTheme();
+  
   const branches = [
     {
       name: "Cabang 1",
@@ -35,7 +37,7 @@ export default function LoginPage() {
 
   const [currentBranchIndex, setCurrentBranchIndex] = useState(0);
   const [showProfit, setShowProfit] = useState(true);
-  const [selectedCurrency, setSelectedCurrency] = useState("SGD");
+  const [selectedCurrency, setSelectedCurrency] = useState("IDR");
   const [exchangeRates, setExchangeRates] = useState<Record<string, number>>({
     IDR: 1,
     SGD: 0.000086,
@@ -97,6 +99,28 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-screen grid md:grid-cols-2 overflow-hidden">
+      {/* Dark Mode Toggle - Fixed Position */}
+      <motion.div
+        initial={{ opacity: 0, scale: 0.8 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.5, delay: 0.3 }}
+        className="fixed top-6 right-6 z-50"
+      >
+        <motion.button
+          whileHover={{ scale: 1.1 }}
+          whileTap={{ scale: 0.95 }}
+          onClick={toggleTheme}
+          className="p-3 bg-card-bg rounded-full shadow-lg hover:shadow-xl transition-all border border-card-border"
+          aria-label="Toggle theme"
+        >
+          {theme === "light" ? (
+            <Moon className="w-6 h-6 text-text-secondary" />
+          ) : (
+            <Sun className="w-6 h-6 text-yellow-500" />
+          )}
+        </motion.button>
+      </motion.div>
+
       {/* Left - Login Form */}
       <motion.div
         initial={{ opacity: 0, x: -50 }}
@@ -129,7 +153,7 @@ export default function LoginPage() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.5 }}
-              className="text-gray-600 text-lg mb-3"
+              className="text-text-secondary text-lg mb-3"
             >
               <i>MekarJS ERP System</i>
             </motion.p>
@@ -138,7 +162,7 @@ export default function LoginPage() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.4 }}
-              className="text-4xl font-medium text-foreground mb-1 bg-gradient-to-r from-gray-900 to-gray-600 bg-clip-text text-transparent"
+              className="text-4xl font-medium text-foreground dark:text-foreground mb-1"
             >
               Portal ERP Pengelola Cabang MekarJS - Stone Crusher & Mining
             </motion.h1>
@@ -157,7 +181,7 @@ export default function LoginPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.7 }}
-            className="mt-6 bg-gradient-to-br from-green-50 to-emerald-50 border border-green-200 rounded-2xl p-4"
+            className="mt-6 bg-card-bg border border-card-border dark:bg-card-bg dark:border-card-border rounded-2xl p-4"
           >
             <div className="flex items-center justify-between mb-2">
               <div className="flex items-center gap-2">
@@ -182,12 +206,12 @@ export default function LoginPage() {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: 10 }}
                       transition={{ duration: 0.3 }}
-                      className="text-sm font-bold text-gray-800 block"
+                      className="text-sm font-bold text-foreground block"
                     >
                       {currentBranch.name}
                     </motion.span>
                   </AnimatePresence>
-                  <span className="text-xs text-gray-600">
+                  <span className="text-xs text-text-secondary">
                     Net Profit Bulan Ini
                   </span>
                 </div>
@@ -197,7 +221,7 @@ export default function LoginPage() {
                 <select
                   value={selectedCurrency}
                   onChange={(e) => setSelectedCurrency(e.target.value)}
-                  className="px-2 py-1 text-xs font-medium bg-white border border-green-300 rounded-lg hover:bg-green-50 transition cursor-pointer focus:outline-none focus:ring-2 focus:ring-green-500"
+                  className="px-2 py-1 text-xs font-medium bg-card-bg border border-green-300 dark:border-green-700 rounded-lg hover:bg-green-50 dark:hover:bg-gray-700 transition cursor-pointer focus:outline-none focus:ring-2 focus:ring-green-500 text-foreground"
                 >
                   {currencies.map((currency) => (
                     <option key={currency.code} value={currency.code}>
@@ -210,12 +234,12 @@ export default function LoginPage() {
                   whileHover={{ scale: 1.1 }}
                   whileTap={{ scale: 0.95 }}
                   onClick={() => setShowProfit(!showProfit)}
-                  className="p-1 hover:bg-green-100 rounded-lg transition"
+                  className="p-1 hover:bg-green-100 rounded-lg transition dark:hover:bg-green-900/30"
                 >
                   {showProfit ? (
-                    <Eye className="w-5 h-5 text-gray-600" />
+                    <Eye className="w-5 h-5 text-text-secondary" />
                   ) : (
-                    <EyeOff className="w-5 h-5 text-gray-600" />
+                    <EyeOff className="w-5 h-5 text-text-secondary" />
                   )}
                 </motion.button>
               </div>
@@ -228,7 +252,7 @@ export default function LoginPage() {
                 exit={{ opacity: 0, x: -20 }}
                 transition={{ duration: 0.3 }}
               >
-                <div className="text-4xl font-medium text-green-700 mb-3">
+                <div className="text-4xl font-medium text-green-700 mb-3 dark:text-green-400">
                   {showProfit
                     ? formatCurrency(currentBranch.profit)
                     : "Rp. ***.***.***"}
@@ -242,12 +266,12 @@ export default function LoginPage() {
                       ? formatCurrency(Math.abs(currentBranch.dailyChange))
                       : "Rp. **.***.***"}
                   </span>
-                  <span className="text-gray-600">hari ini</span>
+                  <span className="text-text-secondary">hari ini</span>
                 </div>
               </motion.div>
             </AnimatePresence>
             <div className="flex items-center justify-between mt-2">
-              <p className="text-xs text-gray-500">Update setiap 3 detik</p>
+              <p className="text-xs text-text-muted">Update setiap 3 detik</p>
               <div className="flex gap-1">
                 {branches.map((_, index) => (
                   <div
@@ -268,7 +292,7 @@ export default function LoginPage() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.8 }}
-            className="mt-8 text-center text-sm text-gray-500"
+            className="mt-8 text-center text-sm text-text-muted"
           >
             <motion.p
               whileHover={{ scale: 1.05 }}

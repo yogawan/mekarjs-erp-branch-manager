@@ -157,7 +157,7 @@ const UpdatePerpindahanPage = ({ params }: PageProps) => {
                 <main className="flex-1 lg:ml-64 p-4 lg:p-8 flex items-center justify-center min-h-screen">
                     <div className="text-center">
                         <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto"></div>
-                        <p className="text-gray-600 mt-4">Memuat data...</p>
+                        <p className="text-text-secondary mt-4">Memuat data...</p>
                     </div>
                 </main>
             </div>
@@ -173,20 +173,20 @@ const UpdatePerpindahanPage = ({ params }: PageProps) => {
                     <div className="mb-6">
                         <button
                             onClick={() => router.back()}
-                            className="flex items-center gap-2 text-gray-600 hover:text-gray-900 mb-4 transition"
+                            className="flex items-center gap-2 text-text-secondary hover:text-foreground mb-4 transition"
                         >
                             <ArrowLeft className="w-5 h-5" />
                             Kembali
                         </button>
                         <div className="flex items-center gap-3">
-                            <div className="p-3 bg-primary/10 rounded-2xl">
+                            <div className="p-3 bg-primary/20 rounded-2xl">
                                 <ArrowRight className="w-8 h-8 text-primary" />
                             </div>
                             <div>
                                 <h1 className="text-3xl font-bold text-foreground">
                                     Update Perpindahan Barang
                                 </h1>
-                                <p className="text-gray-600 mt-1">
+                                <p className="text-text-secondary mt-1">
                                     Perbarui data perpindahan inventory
                                 </p>
                             </div>
@@ -195,13 +195,13 @@ const UpdatePerpindahanPage = ({ params }: PageProps) => {
 
                     {/* Success Message */}
                     {success && (
-                        <div className="mb-6 bg-green-50 border border-green-200 rounded-2xl p-4 flex items-center gap-3">
-                            <CheckCircle className="w-6 h-6 text-green-600" />
+                        <div className="mb-6 bg-primary/20 border border-primary rounded-2xl p-4 flex items-center gap-3 shadow-sm">
+                            <CheckCircle className="w-6 h-6 text-primary" />
                             <div>
-                                <p className="font-semibold text-green-900">
+                                <p className="font-semibold text-foreground">
                                     Perpindahan berhasil diupdate!
                                 </p>
-                                <p className="text-sm text-green-700">
+                                <p className="text-sm text-text-secondary">
                                     Mengalihkan ke halaman detail...
                                 </p>
                             </div>
@@ -210,7 +210,7 @@ const UpdatePerpindahanPage = ({ params }: PageProps) => {
 
                     {/* Error Message */}
                     {error && (
-                        <div className="mb-6 bg-red-50 border border-red-200 rounded-2xl p-4 flex items-center gap-3">
+                        <div className="mb-6 bg-red-50 border border-red-200 rounded-2xl p-4 flex items-center gap-3 shadow-sm">
                             <AlertCircle className="w-6 h-6 text-red-600" />
                             <div>
                                 <p className="font-semibold text-red-900">
@@ -223,11 +223,11 @@ const UpdatePerpindahanPage = ({ params }: PageProps) => {
 
                     {/* Form */}
                     <form onSubmit={handleSubmit}>
-                        <div className="bg-white rounded-3xl p-6 lg:p-8 space-y-6">
+                        <div className="bg-card-bg rounded-3xl p-6 lg:p-8 space-y-6 border border-card-border shadow-md">
                             {/* Product Selection */}
                             <div>
-                                <label className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
-                                    <Package className="w-4 h-4" />
+                                <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-2">
+                                    <Package className="w-4 h-4 text-primary" />
                                     Produk
                                 </label>
                                 <select
@@ -238,7 +238,7 @@ const UpdatePerpindahanPage = ({ params }: PageProps) => {
                                             produkId: e.target.value,
                                         })
                                     }
-                                    className="w-full px-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                                    className="w-full px-4 py-3 border border-card-border bg-card-bg text-foreground rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                                     required
                                     disabled={submitting}
                                 >
@@ -253,8 +253,8 @@ const UpdatePerpindahanPage = ({ params }: PageProps) => {
 
                             {/* Type Selection */}
                             <div>
-                                <label className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
-                                    <ArrowRight className="w-4 h-4" />
+                                <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-2">
+                                    <ArrowRight className="w-4 h-4 text-primary" />
                                     Tipe Perpindahan
                                 </label>
                                 <select
@@ -269,7 +269,7 @@ const UpdatePerpindahanPage = ({ params }: PageProps) => {
                                             gudangTujuanId: "",
                                         })
                                     }
-                                    className="w-full px-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                                    className="w-full px-4 py-3 border border-card-border bg-card-bg text-foreground rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                                     required
                                     disabled={submitting}
                                 >
@@ -278,7 +278,7 @@ const UpdatePerpindahanPage = ({ params }: PageProps) => {
                                     <option value="KELUAR">Keluar</option>
                                     <option value="TRANSFER">Transfer</option>
                                 </select>
-                                <p className="text-xs text-gray-500 mt-1">
+                                <p className="text-xs text-text-muted mt-1">
                                     {formData.tipe === "MASUK" && "Barang masuk ke gudang"}
                                     {formData.tipe === "KELUAR" && "Barang keluar dari gudang"}
                                     {formData.tipe === "TRANSFER" && "Perpindahan barang antar gudang"}
@@ -288,8 +288,8 @@ const UpdatePerpindahanPage = ({ params }: PageProps) => {
                             {/* Conditional Warehouse Fields */}
                             {formData.tipe && formData.tipe !== "TRANSFER" && (
                                 <div>
-                                    <label className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
-                                        <Warehouse className="w-4 h-4" />
+                                    <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-2">
+                                        <Warehouse className="w-4 h-4 text-primary" />
                                         Gudang
                                     </label>
                                     <select
@@ -300,7 +300,7 @@ const UpdatePerpindahanPage = ({ params }: PageProps) => {
                                                 gudangId: e.target.value,
                                             })
                                         }
-                                        className="w-full px-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                                        className="w-full px-4 py-3 border border-card-border bg-card-bg text-foreground rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                                         required
                                         disabled={submitting}
                                     >
@@ -318,8 +318,8 @@ const UpdatePerpindahanPage = ({ params }: PageProps) => {
                                 <>
                                     {/* Source Warehouse */}
                                     <div>
-                                        <label className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
-                                            <Warehouse className="w-4 h-4 text-red-600" />
+                                        <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-2">
+                                            <Warehouse className="w-4 h-4 text-primary" />
                                             Gudang Asal
                                         </label>
                                         <select
@@ -330,7 +330,7 @@ const UpdatePerpindahanPage = ({ params }: PageProps) => {
                                                     gudangAsalId: e.target.value,
                                                 })
                                             }
-                                            className="w-full px-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                                            className="w-full px-4 py-3 border border-card-border bg-card-bg text-foreground rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                                             required
                                             disabled={submitting}
                                         >
@@ -345,8 +345,8 @@ const UpdatePerpindahanPage = ({ params }: PageProps) => {
 
                                     {/* Destination Warehouse */}
                                     <div>
-                                        <label className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
-                                            <Warehouse className="w-4 h-4 text-green-600" />
+                                        <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-2">
+                                            <Warehouse className="w-4 h-4 text-primary" />
                                             Gudang Tujuan
                                         </label>
                                         <select
@@ -357,7 +357,7 @@ const UpdatePerpindahanPage = ({ params }: PageProps) => {
                                                     gudangTujuanId: e.target.value,
                                                 })
                                             }
-                                            className="w-full px-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                                            className="w-full px-4 py-3 border border-card-border bg-card-bg text-foreground rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                                             required
                                             disabled={submitting}
                                         >
@@ -374,8 +374,8 @@ const UpdatePerpindahanPage = ({ params }: PageProps) => {
 
                             {/* Quantity */}
                             <div>
-                                <label className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
-                                    <Hash className="w-4 h-4" />
+                                <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-2">
+                                    <Hash className="w-4 h-4 text-primary" />
                                     Jumlah
                                 </label>
                                 <input
@@ -387,7 +387,7 @@ const UpdatePerpindahanPage = ({ params }: PageProps) => {
                                             jumlah: Number(e.target.value),
                                         })
                                     }
-                                    className="w-full px-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                                    className="w-full px-4 py-3 border border-card-border bg-card-bg text-foreground rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                                     placeholder="Masukkan jumlah"
                                     min="1"
                                     required
@@ -397,8 +397,8 @@ const UpdatePerpindahanPage = ({ params }: PageProps) => {
 
                             {/* Notes */}
                             <div>
-                                <label className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
-                                    <FileText className="w-4 h-4" />
+                                <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-2">
+                                    <FileText className="w-4 h-4 text-primary" />
                                     Catatan (Opsional)
                                 </label>
                                 <textarea
@@ -409,7 +409,7 @@ const UpdatePerpindahanPage = ({ params }: PageProps) => {
                                             catatan: e.target.value,
                                         })
                                     }
-                                    className="w-full px-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition resize-none"
+                                    className="w-full px-4 py-3 border border-card-border bg-card-bg text-foreground rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition resize-none"
                                     placeholder="Tambahkan catatan perpindahan..."
                                     rows={3}
                                     disabled={submitting}
@@ -421,19 +421,19 @@ const UpdatePerpindahanPage = ({ params }: PageProps) => {
                                 <button
                                     type="button"
                                     onClick={() => router.back()}
-                                    className="flex-1 px-6 py-3 border border-gray-300 text-gray-700 rounded-full hover:bg-gray-50 transition font-medium"
+                                    className="flex-1 px-6 py-3 border border-card-border bg-background text-foreground rounded-full hover:bg-background/80 transition font-medium"
                                     disabled={submitting}
                                 >
                                     Batal
                                 </button>
                                 <button
                                     type="submit"
-                                    className="flex-1 px-6 py-3 bg-primary text-white rounded-full hover:bg-primary/90 transition font-medium disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                                    className="flex-1 px-6 py-3 bg-primary text-black rounded-full hover:bg-primary/90 transition font-medium disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 shadow-md"
                                     disabled={submitting}
                                 >
                                     {submitting ? (
                                         <>
-                                            <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></div>
+                                            <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-black"></div>
                                             Menyimpan...
                                         </>
                                     ) : (
