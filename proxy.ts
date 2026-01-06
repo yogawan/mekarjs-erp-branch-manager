@@ -19,7 +19,7 @@ export function proxy(request: NextRequest) {
 
     // If user is authenticated and trying to access login page, redirect to dashboard
     if (authToken && pathname === "/") {
-        const dashboardUrl = new URL("/tanya-ai", request.url);
+        const dashboardUrl = new URL("/dashboard-keuangan", request.url);
         return NextResponse.redirect(dashboardUrl);
     }
 

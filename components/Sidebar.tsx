@@ -1,5 +1,6 @@
 // @/components/Sidebar.tsx
 "use client";
+
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -31,70 +32,86 @@ interface MenuItem {
   icon: React.ElementType;
 }
 
-const menuItems: MenuItem[] = [
-  // { label: "Tanya AI", icon: MessageCircleQuestion },
-  { label: "Dashboard Keuangan", icon: LayoutDashboard },
-  { label: "Kelola Pemasok Material", icon: Truck },
-  { label: "Catat Pembelian", icon: FilePlus2 },
-  { label: "Kelola Pembeli Material", icon: Users },
-  { label: "Catat Penjualan", icon: ShoppingCart },
-  { label: "Kelola Produk", icon: Package },
-  { label: "Kelola Warehouse", icon: Warehouse },
-  { label: "Kelola Inventory", icon: Boxes },
-  { label: "Catat Permintaan Produk", icon: LineChart },
-  { label: "Lacak Perpindahan Inventory", icon: Shuffle },
-  { label: "Kelola Karyawan", icon: UserCog },
-  { label: "Kelola Status Orderan Pembeli Material", icon: ClipboardList },
-  { label: "Sistem Manajemen Website", icon: Settings },
-  { label: "Profil Kepala Cabang", icon: User },
+interface MenuSection {
+  module: string;
+  items: MenuItem[];
+}
+
+const menuSections: MenuSection[] = [
+  {
+    module: "AI & Analitik",
+    items: [{ label: "Tanya AI", icon: MessageCircleQuestion }],
+  },
+  {
+    module: "Keuangan & Akuntansi",
+    items: [{ label: "Dashboard Keuangan", icon: LayoutDashboard }],
+  },
+  {
+    module: "Pengadaan Material",
+    items: [
+      { label: "Kelola Pemasok Material", icon: Truck },
+      { label: "Catat Pembelian Material", icon: FilePlus2 },
+      { label: "Catat Permintaan Produk", icon: LineChart },
+    ],
+  },
+  {
+    module: "Penjualan & Pemesanan",
+    items: [
+      { label: "Kelola Pembeli Material", icon: Users },
+      { label: "Catat Penjualan Material", icon: ShoppingCart },
+      { label: "Kelola Status Orderan", icon: ClipboardList },
+    ],
+  },
+  {
+    module: "Persediaan & Gudang",
+    items: [
+      { label: "Kelola Produk", icon: Package },
+      { label: "Kelola Gudang", icon: Warehouse },
+      { label: "Kelola Persediaan", icon: Boxes },
+      { label: "Lacak Perpindahan Persediaan", icon: Shuffle },
+    ],
+  },
+  {
+    module: "Sumber Daya Manusia",
+    items: [
+      { label: "Kelola Karyawan", icon: UserCog },
+      { label: "Absensi Karyawan", icon: UserCog },
+    ],
+  },
+  {
+    module: "Manajemen Konten",
+    items: [{ label: "Manajemen Website", icon: Settings }],
+  },
+  {
+    module: "Pengguna & Profil",
+    items: [{ label: "Profil Kepala Cabang", icon: User }],
+  },
 ];
 
-// fungsi untuk membuat slug otomatis dari label
+// fungsi slug otomatis
 const toHref = (label: string) =>
   "/" +
   label
     .toLowerCase()
-    .replace(/[^a-z0-9\s]/g, "")    // hilangkan karakter aneh
-    .replace(/\s+/g, "-");          // spasi → dash
+    .replace(/[^a-z0-9\s]/g, "")
+    .replace(/\s+/g, "-");
 
 export default function Sidebar() {
   const pathname = usePathname();
-  const [isOpen, setIsOpen] = useState(false);
   const { theme, toggleTheme } = useTheme();
+
+  // Flatten all menu items for bottom navbar
+  const allMenuItems = menuSections.flatMap((section) => section.items);
 
   return (
     <>
-      {/* Mobile Menu Button */}
-      <button
-        onClick={() => setIsOpen(!isOpen)}
-        className="lg:hidden fixed top-4 left-4 z-50 p-2 bg-primary text-white rounded-md shadow-lg"
-      >
-        {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-      </button>
-
-      {/* Overlay untuk mobile */}
-      {isOpen && (
-        <div
-          onClick={() => setIsOpen(false)}
-          className="lg:hidden fixed inset-0 bg-black/50 z-30"
-        />
-      )}
-
-      {/* Sidebar */}
-      <aside
-        className={`
-          fixed left-0 top-0 bottom-0 w-64 bg-background text-foreground p-4 flex flex-col z-40 overflow-y-auto scrollbar-hide
-          transition-transform duration-300 ease-in-out
-          ${isOpen ? "translate-x-0" : "-translate-x-full"}
-          lg:translate-x-0
-        `}
-      >
-        {/* Dark Mode Toggle */}
-        <div className="flex justify-end mb-4 mt-12 lg:mt-0">
+      {/* Desktop Sidebar */}
+      <aside className="hidden lg:flex fixed left-0 top-0 bottom-0 w-64 bg-background text-foreground p-4 flex-col z-40 overflow-y-auto">
+        {/* Theme Toggle */}
+        <div className="flex justify-end mb-4">
           <button
             onClick={toggleTheme}
-            className="p-2 rounded-full hover:bg-gray-300 dark:hover:bg-gray-700 transition-colors"
-            aria-label="Toggle theme"
+            className="p-2 rounded-full hover:bg-gray-300 dark:hover:bg-gray-700"
           >
             {theme === "light" ? (
               <Moon className="w-5 h-5 text-text-secondary" />
@@ -104,29 +121,80 @@ export default function Sidebar() {
           </button>
         </div>
 
-        <nav className="flex flex-col gap-2">
-          {menuItems.map((item) => {
+        <nav className="flex flex-col gap-6">
+          {menuSections.map((section) => (
+            <div key={section.module}>
+              <p className="px-4 mb-2 text-xs font-semibold uppercase tracking-wide text-text-secondary">
+                {section.module}
+              </p>
+
+              <div className="flex flex-col gap-1">
+                {section.items.map((item) => {
+                  const href = toHref(item.label);
+                  const isActive =
+                    pathname === href || pathname.startsWith(href + "/");
+
+                  return (
+                    <Link
+                      key={href}
+                      href={href}
+                      className={`flex items-center gap-3 px-4 py-2 rounded-3xl transition ${isActive
+                          ? "bg-primary text-white font-medium"
+                          : "text-text-secondary hover:bg-gray-300 dark:hover:bg-gray-700"
+                        }`}
+                    >
+                      <item.icon className="w-5 h-5 shrink-0" />
+                      {item.label}
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
+        </nav>
+      </aside>
+
+      {/* Mobile Theme Toggle - Fixed Top Right */}
+      <div className="lg:hidden fixed top-4 right-4 z-50">
+        <button
+          onClick={toggleTheme}
+          className="p-2 rounded-full bg-background shadow-lg hover:bg-gray-300 dark:hover:bg-gray-700"
+        >
+          {theme === "light" ? (
+            <Moon className="w-5 h-5 text-text-secondary" />
+          ) : (
+            <Sun className="w-5 h-5 text-yellow-500" />
+          )}
+        </button>
+      </div>
+
+      {/* Mobile Bottom Navbar */}
+      <nav className="lg:hidden fixed bottom-0 left-0 right-0 bg-background border-t border-gray-200 dark:border-gray-700 z-40 overflow-x-auto">
+        <div className="flex items-center gap-2 px-4 py-3 min-w-max">
+          {allMenuItems.map((item) => {
             const href = toHref(item.label);
-            const isActive = pathname === href || pathname.startsWith(href + "/");
+            const isActive =
+              pathname === href || pathname.startsWith(href + "/");
 
             return (
               <Link
                 key={href}
                 href={href}
-                onClick={() => setIsOpen(false)}
-                className={`flex items-center gap-3 px-4 py-2 rounded-3xl transition ${
-                  isActive 
-                    ? "bg-primary text-white font-medium" 
+                className={`flex flex-col items-center justify-center min-w-[60px] px-3 py-2 rounded-2xl transition ${isActive
+                    ? "bg-primary text-white"
                     : "text-text-secondary hover:bg-gray-300 dark:hover:bg-gray-700"
-                }`}
+                  }`}
+                title={item.label}
               >
                 <item.icon className="w-5 h-5 shrink-0" />
-                {item.label}
+                <span className="text-[10px] mt-1 truncate max-w-[60px]">
+                  {item.label.split(" ")[0]}
+                </span>
               </Link>
             );
           })}
-        </nav>
-      </aside>
+        </div>
+      </nav>
     </>
   );
 }
