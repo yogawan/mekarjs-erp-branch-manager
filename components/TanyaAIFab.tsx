@@ -7,8 +7,8 @@ export default function TanyaAIFab() {
     const router = useRouter();
     const pathname = usePathname();
 
-    // Don't show FAB on tanya-ai page
-    if (pathname === "/tanya-ai") {
+    // Don't show FAB on login page and tanya-ai page
+    if (pathname === "/" || pathname === "/tanya-ai") {
         return null;
     }
 
