@@ -142,13 +142,13 @@ export default function ProductList({ products }: ProductListProps) {
                         {/* Actions */}
                         <div className="pt-4 border-t border-card-border flex gap-2">
                             <Link
-                                href={`/kelola-produk/${product._id}/detail`}
+                                href={`/kelola-material/${product._id}/detail`}
                                 className="flex-1 text-center px-4 py-2 bg-background border border-card-border text-foreground rounded-full hover:bg-card-bg transition text-sm font-medium"
                             >
                                 Detail
                             </Link>
                             <Link
-                                href={`/kelola-produk/${product._id}/update`}
+                                href={`/kelola-material/${product._id}/update`}
                                 className="flex-1 text-center px-4 py-2 bg-primary text-white rounded-full hover:bg-yellow-600 transition text-sm font-medium"
                             >
                                 Ubah

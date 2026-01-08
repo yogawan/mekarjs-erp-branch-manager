@@ -1,4 +1,4 @@
-// @/app/kelola-produk/[id]/update/page.tsx
+// @/app/kelola-material/[id]/update/page.tsx
 "use client";
 
 import Sidebar from "@/components/Sidebar";
@@ -12,7 +12,7 @@ interface PageProps {
     params: Promise<{ id: string }>;
 }
 
-const UpdateKelolaProdukPage = ({ params }: PageProps) => {
+const UpdateKelolaMaterialPage = ({ params }: PageProps) => {
     const router = useRouter();
     const [productId, setProductId] = useState<string>("");
     const [loading, setLoading] = useState(true);
@@ -85,7 +85,7 @@ const UpdateKelolaProdukPage = ({ params }: PageProps) => {
 
             // Redirect after 1.5 seconds
             setTimeout(() => {
-                router.push("/kelola-produk");
+                router.push("/kelola-material");
             }, 1500);
         } catch (err: any) {
             setError(err.message || "Gagal mengupdate produk");
@@ -133,10 +133,10 @@ const UpdateKelolaProdukPage = ({ params }: PageProps) => {
                             </div>
                             <div>
                                 <h1 className="text-3xl font-bold text-foreground">
-                                    Edit Produk
+                                    Edit Material
                                 </h1>
                                 <p className="text-text-secondary mt-1">
-                                    Perbarui data produk material
+                                    Perbarui data material stone crusher
                                 </p>
                             </div>
                         </div>
@@ -147,8 +147,8 @@ const UpdateKelolaProdukPage = ({ params }: PageProps) => {
                         <div className="mb-6 bg-green-50 border border-green-200 rounded-2xl p-4 flex items-center gap-3">
                             <CheckCircle className="w-6 h-6 text-green-600" />
                             <div>
-                                <p className="font-semibold text-green-900">Produk berhasil diperbarui!</p>
-                                <p className="text-sm text-green-700">Mengalihkan ke halaman daftar produk...</p>
+                                <p className="font-semibold text-green-900">Material berhasil diperbarui!</p>
+                                <p className="text-sm text-green-700">Mengalihkan ke halaman daftar material...</p>
                             </div>
                         </div>
                     )}
@@ -167,11 +167,11 @@ const UpdateKelolaProdukPage = ({ params }: PageProps) => {
                     {/* Form */}
                     <form onSubmit={handleSubmit}>
                         <div className="bg-card-bg border border-card-border rounded-3xl p-6 lg:p-8 space-y-6">
-                            {/* Product Name */}
+                            {/* Material Name */}
                             <div>
                                 <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-2">
                                     <Package className="w-4 h-4" />
-                                    Nama Produk
+                                    Nama Material
                                 </label>
                                 <input
                                     type="text"
@@ -180,7 +180,7 @@ const UpdateKelolaProdukPage = ({ params }: PageProps) => {
                                         setFormData({ ...formData, nama: e.target.value })
                                     }
                                     className="w-full px-4 py-3 border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
-                                    placeholder="Contoh: Pasir Halus"
+                                    placeholder="Contoh: Batu Split 1/2"
                                     required
                                     disabled={submitting}
                                 />
@@ -276,7 +276,7 @@ const UpdateKelolaProdukPage = ({ params }: PageProps) => {
                                     disabled={submitting}
                                 />
                                 <label htmlFor="aktif" className="text-sm font-medium text-foreground">
-                                    Produk Aktif
+                                    Material Aktif
                                 </label>
                             </div>
 
@@ -323,4 +323,4 @@ const UpdateKelolaProdukPage = ({ params }: PageProps) => {
     );
 };
 
-export default UpdateKelolaProdukPage;
+export default UpdateKelolaMaterialPage;

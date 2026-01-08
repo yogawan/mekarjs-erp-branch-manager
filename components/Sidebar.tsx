@@ -62,7 +62,7 @@ const menuSections: MenuSection[] = [
     items: [
       { label: "Kelola Pembeli Material", icon: Users, href: "/kelola-pembeli-material" },
       { label: "Catat Penjualan Material", icon: ShoppingCart, href: "/catat-penjualan" },
-      { label: "Kelola Status Orderan", icon: ClipboardList, href: "/kelola-status-orderan" },
+      { label: "Kelola Status Orderan", icon: ClipboardList, href: "/kelola-status-orderan-pembeli-material" },
     ],
   },
   {

@@ -177,7 +177,7 @@ export default function LoginPage() {
           </motion.div>
 
           {/* Net Profit Display */}
-          <motion.div
+          {/* <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.7 }}
@@ -217,7 +217,6 @@ export default function LoginPage() {
                 </div>
               </div>
               <div className="flex items-center gap-2">
-                {/* Currency Selector */}
                 <select
                   value={selectedCurrency}
                   onChange={(e) => setSelectedCurrency(e.target.value)}
@@ -285,7 +284,7 @@ export default function LoginPage() {
                 ))}
               </div>
             </div>
-          </motion.div>
+          </motion.div> */}
 
           {/* Footer */}
           <motion.div

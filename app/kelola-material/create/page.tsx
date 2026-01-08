@@ -1,6 +1,5 @@
-// @/app/kelola-produk/create/page.tsx
+// @/app/kelola-material/create/page.tsx
 "use client";
-
 import Sidebar from "@/components/Sidebar";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
@@ -8,7 +7,7 @@ import { Package, ArrowLeft, CheckCircle, AlertCircle, Tag, FileText, Ruler, Dol
 import { createProduct } from "@/lib/actions/product";
 import { getBranchManager } from "@/lib/actions/auth";
 
-const CreateKelolaProdukPage = () => {
+const CreateKelolaMaterialPage = () => {
     const router = useRouter();
     const [submitting, setSubmitting] = useState(false);
     const [error, setError] = useState<string | null>(null);
@@ -69,7 +68,7 @@ const CreateKelolaProdukPage = () => {
 
             // Redirect after 1.5 seconds
             setTimeout(() => {
-                router.push("/kelola-produk");
+                router.push("/kelola-material");
             }, 1500);
         } catch (err: any) {
             setError(err.message || "Gagal membuat produk");
@@ -99,10 +98,10 @@ const CreateKelolaProdukPage = () => {
                             </div>
                             <div>
                                 <h1 className="text-3xl font-bold text-foreground">
-                                    Tambah Produk Baru
+                                    Tambah Material Baru
                                 </h1>
                                 <p className="text-text-secondary mt-1">
-                                    Buat produk material baru
+                                    Buat material stone crusher baru
                                 </p>
                             </div>
                         </div>
@@ -113,8 +112,8 @@ const CreateKelolaProdukPage = () => {
                         <div className="mb-6 bg-green-500/10 border border-green-500/30 rounded-2xl p-4 flex items-center gap-3">
                             <CheckCircle className="w-6 h-6 text-green-600 dark:text-green-400" />
                             <div>
-                                <p className="font-semibold text-green-900 dark:text-green-100">Produk berhasil dibuat!</p>
-                                <p className="text-sm text-green-700 dark:text-green-300">Mengalihkan ke halaman daftar produk...</p>
+                                <p className="font-semibold text-green-900 dark:text-green-100">Material berhasil dibuat!</p>
+                                <p className="text-sm text-green-700 dark:text-green-300">Mengalihkan ke halaman daftar material...</p>
                             </div>
                         </div>
                     )}
@@ -133,11 +132,11 @@ const CreateKelolaProdukPage = () => {
                     {/* Form */}
                     <form onSubmit={handleSubmit}>
                         <div className="bg-card-bg border border-card-border rounded-3xl p-6 lg:p-8 space-y-6">
-                            {/* Product Name */}
+                            {/* Material Name */}
                             <div>
                                 <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-2">
                                     <Package className="w-4 h-4" />
-                                    Nama Produk
+                                    Nama Material
                                 </label>
                                 <input
                                     type="text"
@@ -146,7 +145,7 @@ const CreateKelolaProdukPage = () => {
                                         setFormData({ ...formData, nama: e.target.value })
                                     }
                                     className="w-full px-4 py-3 border border-card-border bg-background text-foreground rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
-                                    placeholder="Contoh: Pasir Halus"
+                                    placeholder="Contoh: Batu Split 1/2"
                                     required
                                     disabled={submitting}
                                 />
@@ -242,7 +241,7 @@ const CreateKelolaProdukPage = () => {
                                     disabled={submitting}
                                 />
                                 <label htmlFor="aktif" className="text-sm font-medium text-foreground">
-                                    Produk Aktif
+                                    Material Aktif
                                 </label>
                             </div>
 
@@ -277,7 +276,7 @@ const CreateKelolaProdukPage = () => {
                                     ) : (
                                         <>
                                             <Package className="w-5 h-5" />
-                                            Buat Produk
+                                            Buat Material
                                         </>
                                     )}
                                 </button>
@@ -290,4 +289,4 @@ const CreateKelolaProdukPage = () => {
     );
 };
 
-export default CreateKelolaProdukPage;
+export default CreateKelolaMaterialPage;

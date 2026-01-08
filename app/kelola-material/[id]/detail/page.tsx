@@ -1,4 +1,4 @@
-// @/app/kelola-produk/[id]/detail/page.tsx
+// @/app/kelola-material/[id]/detail/page.tsx
 "use client";
 import Sidebar from "@/components/Sidebar";
 import { getProductById, deleteProduct } from "@/lib/actions/product";
@@ -52,7 +52,7 @@ interface PageProps {
     params: Promise<{ id: string }>;
 }
 
-export default function DetailKelolaProdukPage({ params }: PageProps) {
+export default function DetailKelolaMaterialPage({ params }: PageProps) {
     const router = useRouter();
     const [product, setProduct] = useState<Product | null>(null);
     const [loading, setLoading] = useState(true);
@@ -66,7 +66,7 @@ export default function DetailKelolaProdukPage({ params }: PageProps) {
                 const response = await getProductById(id);
                 setProduct(response.data);
             } catch (error) {
-                router.push("/kelola-produk");
+                router.push("/kelola-material");
             } finally {
                 setLoading(false);
             }
@@ -101,7 +101,7 @@ export default function DetailKelolaProdukPage({ params }: PageProps) {
         try {
             setDeleting(true);
             await deleteProduct(product._id);
-            router.push("/kelola-produk");
+            router.push("/kelola-material");
         } catch (error: any) {
             alert(error.message || "Gagal menghapus produk");
             setDeleting(false);
@@ -136,17 +136,17 @@ export default function DetailKelolaProdukPage({ params }: PageProps) {
                 {/* Header */}
                 <div className="mb-6">
                     <Link
-                        href="/kelola-produk"
+                        href="/kelola-material"
                         className="inline-flex items-center gap-2 text-text-secondary hover:text-foreground mb-4 transition"
                     >
                         <ArrowLeft className="w-4 h-4" />
-                        <span>Kembali ke Daftar Produk</span>
+                        <span>Kembali ke Daftar Material</span>
                     </Link>
                     <h1 className="text-3xl font-bold text-foreground">
-                        Detail Produk
+                        Detail Material
                     </h1>
                     <p className="text-text-secondary mt-1">
-                        Informasi lengkap produk material
+                        Informasi lengkap material stone crusher
                     </p>
                 </div>
 
@@ -158,12 +158,12 @@ export default function DetailKelolaProdukPage({ params }: PageProps) {
                             <div className="flex items-center gap-2 mb-4">
                                 <Package className="w-5 h-5 text-primary" />
                                 <h2 className="text-xl font-semibold text-foreground">
-                                    Informasi Produk
+                                    Informasi Material
                                 </h2>
                             </div>
                             <div className="space-y-4">
                                 <div>
-                                    <label className="text-sm text-text-secondary">Nama Produk</label>
+                                    <label className="text-sm text-text-secondary">Nama Material</label>
                                     <p className="text-lg font-semibold text-foreground mt-1">
                                         {product.nama}
                                     </p>
@@ -294,10 +294,10 @@ export default function DetailKelolaProdukPage({ params }: PageProps) {
                         {/* Actions */}
                         <div className="space-y-3">
                             <Link
-                                href={`/kelola-produk/${product._id}/update`}
+                                href={`/kelola-material/${product._id}/update`}
                                 className="w-full px-4 py-3 bg-primary text-white rounded-full hover:bg-yellow-600 transition font-medium flex items-center justify-center gap-2"
                             >
-                                Edit Produk
+                                Edit Material
                             </Link>
                             <button
                                 type="button"
@@ -305,7 +305,7 @@ export default function DetailKelolaProdukPage({ params }: PageProps) {
                                 className="w-full px-4 py-3 bg-red-600 text-white rounded-full hover:bg-red-700 transition font-medium flex items-center justify-center gap-2"
                             >
                                 <Trash2 className="w-4 h-4" />
-                                Hapus Produk
+                                Hapus Material
                             </button>
                         </div>
                     </div>
@@ -324,7 +324,7 @@ export default function DetailKelolaProdukPage({ params }: PageProps) {
                                 </h2>
                             </div>
                             <p className="text-text-secondary mb-6">
-                                Apakah Anda yakin ingin menghapus produk <span className="font-semibold">{product?.nama}</span>? Tindakan ini tidak dapat dibatalkan.
+                                Apakah Anda yakin ingin menghapus material <span className="font-semibold">{product?.nama}</span>? Tindakan ini tidak dapat dibatalkan.
                             </p>
                             <div className="flex gap-3">
                                 <button
