@@ -785,7 +785,7 @@ export default function DashboardKeuanganPage() {
                                         <div className="p-2 bg-foreground/20 rounded-xl">
                                             <Wallet className="w-6 h-6" />
                                         </div>
-                                        <h3 className="text-xl font-bold">Tarik ke Rekening</h3>
+                                        <h3 className="text-white dark:text-black text-xl font-bold">Tarik ke Rekening</h3>
                                     </div>
                                     <button
                                         onClick={() => {
