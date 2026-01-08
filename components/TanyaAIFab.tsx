@@ -15,7 +15,7 @@ export default function TanyaAIFab() {
     return (
         <button
             onClick={() => router.push("/tanya-ai")}
-            className="fixed bottom-28 right-4 bg-gradient-to-r from-primary to-yellow-600 hover:from-yellow-600 hover:to-primary text-white px-6 py-4 rounded-full transition-all duration-300 flex items-center gap-3 group z-50 hover:scale-105"
+            className="fixed bottom-8 right-8 bg-gradient-to-r from-primary to-yellow-600 hover:from-yellow-600 hover:to-primary text-white px-6 py-4 rounded-full transition-all duration-300 flex items-center gap-3 group z-50 hover:scale-105"
             aria-label="Tanya AI"
         >
             <MessageCircleQuestion className="w-6 h-6 group-hover:rotate-12 transition-transform" />

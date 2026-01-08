@@ -51,7 +51,7 @@ const menuSections: MenuSection[] = [
     items: [
       { label: "Kelola Pemasok Material", icon: Truck },
       { label: "Catat Pembelian Material", icon: FilePlus2 },
-      { label: "Catat Permintaan Produk", icon: LineChart },
+      { label: "Catat Permintaan Material", icon: LineChart },
     ],
   },
   {
@@ -65,7 +65,7 @@ const menuSections: MenuSection[] = [
   {
     module: "Persediaan & Gudang",
     items: [
-      { label: "Kelola Produk", icon: Package },
+      { label: "Kelola Material", icon: Package },
       { label: "Kelola Gudang", icon: Warehouse },
       { label: "Kelola Persediaan", icon: Boxes },
       { label: "Lacak Perpindahan Persediaan", icon: Shuffle },
@@ -106,7 +106,7 @@ export default function Sidebar() {
   return (
     <>
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex fixed left-0 top-0 bottom-0 w-64 bg-background text-foreground p-4 flex-col z-40 overflow-y-auto">
+      <aside className="hidden lg:flex fixed left-0 top-0 bottom-0 w-64 bg-background text-foreground p-4 flex-col z-40 overflow-y-auto scrollbar-hide">
         {/* Theme Toggle */}
         <div className="flex justify-end mb-4">
           <button
@@ -139,8 +139,8 @@ export default function Sidebar() {
                       key={href}
                       href={href}
                       className={`flex items-center gap-3 px-4 py-2 rounded-3xl transition ${isActive
-                          ? "bg-primary text-white font-medium"
-                          : "text-text-secondary hover:bg-gray-300 dark:hover:bg-gray-700"
+                        ? "bg-primary text-white font-medium"
+                        : "text-text-secondary hover:bg-gray-300 dark:hover:bg-gray-700"
                         }`}
                     >
                       <item.icon className="w-5 h-5 shrink-0" />
@@ -169,7 +169,7 @@ export default function Sidebar() {
       </div>
 
       {/* Mobile Bottom Navbar */}
-      <nav className="lg:hidden fixed bottom-0 left-0 right-0 bg-background border-t border-gray-200 dark:border-gray-700 z-40 overflow-x-auto">
+      <nav className="lg:hidden fixed bottom-0 left-0 right-0 bg-background border-t border-gray-200 dark:border-gray-700 z-40 overflow-x-auto scrollbar-hide">
         <div className="flex items-center gap-2 px-4 py-3 min-w-max">
           {allMenuItems.map((item) => {
             const href = toHref(item.label);
@@ -181,8 +181,8 @@ export default function Sidebar() {
                 key={href}
                 href={href}
                 className={`flex flex-col items-center justify-center min-w-[60px] px-3 py-2 rounded-2xl transition ${isActive
-                    ? "bg-primary text-white"
-                    : "text-text-secondary hover:bg-gray-300 dark:hover:bg-gray-700"
+                  ? "bg-primary text-white"
+                  : "text-text-secondary hover:bg-gray-300 dark:hover:bg-gray-700"
                   }`}
                 title={item.label}
               >
