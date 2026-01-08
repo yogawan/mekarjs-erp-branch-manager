@@ -298,7 +298,7 @@ export default function LoginPage() {
               whileHover={{ scale: 1.05 }}
               transition={{ type: "spring", stiffness: 300 }}
             >
-              © 2025 PT. Mekar J*** S******** Mining & Stone Crusher
+              © 2025 PT. Mekar Jaya Sejahtera
             </motion.p>
           </motion.div>
         </div>
@@ -353,7 +353,7 @@ export default function LoginPage() {
               transition={{ duration: 0.6, delay: 0.8 }}
               className="text-lg text-gray-200"
             >
-              Sistem ERP milik PT. Mekar J*** S******** Mining & Stone Crusher
+              Sistem ERP milik PT. Mekar Jaya Sejahtera
               terintegrasi untuk manajemen cabang yang efisien
             </motion.p>
           </motion.div>
