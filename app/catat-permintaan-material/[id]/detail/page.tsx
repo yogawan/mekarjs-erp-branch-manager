@@ -1,4 +1,4 @@
-// @/app/catat-permintaan-produk/[id]/detail/page.tsx
+// @/app/catat-permintaan-material/[id]/detail/page.tsx
 "use client";
 import Sidebar from "@/components/Sidebar";
 import { getInventoryForecastById } from "@/lib/actions/forecast";
@@ -36,7 +36,7 @@ export default function DetailPermintaanPage({ params }: PageProps) {
                 const response = await getInventoryForecastById(id);
                 setForecast(response.data);
             } catch (error) {
-                router.push("/catat-permintaan-produk");
+                router.push("/catat-permintaan-material");
             } finally {
                 setLoading(false);
             }
@@ -86,7 +86,7 @@ export default function DetailPermintaanPage({ params }: PageProps) {
                 {/* Header */}
                 <div className="mb-6">
                     <Link
-                        href="/catat-permintaan-produk"
+                        href="/catat-permintaan-material"
                         className="inline-flex items-center gap-2 text-text-secondary hover:text-foreground mb-4 transition"
                     >
                         <ArrowLeft className="w-4 h-4" />
@@ -312,7 +312,7 @@ export default function DetailPermintaanPage({ params }: PageProps) {
                         {/* Actions */}
                         <div className="space-y-3">
                             <Link
-                                href={`/catat-permintaan-produk/${forecast._id}/update`}
+                                href={`/catat-permintaan-material/${forecast._id}/update`}
                                 className="w-full px-4 py-3 bg-primary text-foreground rounded-full hover:bg-primary/90 transition font-medium flex items-center justify-center gap-2"
                             >
                                 Edit Permintaan

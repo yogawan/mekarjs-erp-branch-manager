@@ -1,6 +1,5 @@
-// @/app/catat-permintaan-produk/create/page.tsx
+// @/app/catat-permintaan-material/create/page.tsx
 "use client";
-
 import Sidebar from "@/components/Sidebar";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
@@ -93,7 +92,7 @@ const CreatePermintaanPage = () => {
 
             // Redirect after 1.5 seconds
             setTimeout(() => {
-                router.push("/catat-permintaan-produk");
+                router.push("/catat-permintaan-material");
             }, 1500);
         } catch (err: any) {
             setError(err.message || "Gagal membuat permintaan produk");

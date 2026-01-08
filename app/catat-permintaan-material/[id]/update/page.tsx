@@ -1,6 +1,5 @@
-// @/app/catat-permintaan-produk/[id]/update/page.tsx
+// @/app/catat-permintaan-material/[id]/update/page.tsx
 "use client";
-
 import Sidebar from "@/components/Sidebar";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
@@ -117,7 +116,7 @@ const UpdatePermintaanPage = ({ params }: PageProps) => {
 
             // Redirect after 1.5 seconds
             setTimeout(() => {
-                router.push(`/catat-permintaan-produk/${forecastId}/detail`);
+                router.push(`/catat-permintaan-material/${forecastId}/detail`);
             }, 1500);
         } catch (err: any) {
             setError(err.message || "Gagal mengupdate permintaan produk");

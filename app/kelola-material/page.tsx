@@ -33,10 +33,10 @@ export default async function KelolaProdukPage() {
         <div className="flex justify-between items-center mb-6">
           <div>
             <h1 className="text-3xl font-bold text-foreground">
-              Kelola Produk
+              Kelola Material
             </h1>
             <p className="text-text-secondary mt-1">
-              Manajemen data produk stone crusher
+              Manajemen data material stone crusher
             </p>
           </div>
           <Link

@@ -1,9 +1,7 @@
 // @/components/Sidebar.tsx
 "use client";
-
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
 import { useTheme } from "@/contexts/ThemeContext";
 import {
   MessageCircleQuestion,
@@ -30,6 +28,7 @@ import {
 interface MenuItem {
   label: string;
   icon: React.ElementType;
+  href: string;
 }
 
 interface MenuSection {
@@ -40,61 +39,61 @@ interface MenuSection {
 const menuSections: MenuSection[] = [
   {
     module: "AI & Analitik",
-    items: [{ label: "Tanya AI", icon: MessageCircleQuestion }],
+    items: [
+      { label: "Tanya AI", icon: MessageCircleQuestion, href: "/tanya-ai" }
+    ],
   },
   {
     module: "Keuangan & Akuntansi",
-    items: [{ label: "Dashboard Keuangan", icon: LayoutDashboard }],
+    items: [
+      { label: "Dashboard Keuangan", icon: LayoutDashboard, href: "/dashboard-keuangan" }
+    ],
   },
   {
     module: "Pengadaan Material",
     items: [
-      { label: "Kelola Pemasok Material", icon: Truck },
-      { label: "Catat Pembelian Material", icon: FilePlus2 },
-      { label: "Catat Permintaan Material", icon: LineChart },
+      { label: "Kelola Pemasok Material", icon: Truck, href: "/kelola-pemasok-material" },
+      { label: "Catat Pembelian Material", icon: FilePlus2, href: "/catat-pembelian" },
+      { label: "Catat Permintaan Material", icon: LineChart, href: "/catat-permintaan-material" },
     ],
   },
   {
     module: "Penjualan & Pemesanan",
     items: [
-      { label: "Kelola Pembeli Material", icon: Users },
-      { label: "Catat Penjualan Material", icon: ShoppingCart },
-      { label: "Kelola Status Orderan", icon: ClipboardList },
+      { label: "Kelola Pembeli Material", icon: Users, href: "/kelola-pembeli-material" },
+      { label: "Catat Penjualan Material", icon: ShoppingCart, href: "/catat-penjualan" },
+      { label: "Kelola Status Orderan", icon: ClipboardList, href: "/kelola-status-orderan" },
     ],
   },
   {
     module: "Persediaan & Gudang",
     items: [
-      { label: "Kelola Material", icon: Package },
-      { label: "Kelola Gudang", icon: Warehouse },
-      { label: "Kelola Persediaan", icon: Boxes },
-      { label: "Lacak Perpindahan Persediaan", icon: Shuffle },
+      { label: "Kelola Material", icon: Package, href: "/kelola-material" },
+      { label: "Kelola Warehouse", icon: Warehouse, href: "/kelola-warehouse" },
+      { label: "Kelola Inventory", icon: Boxes, href: "/kelola-inventory" },
+      { label: "Lacak Perpindahan Inventory", icon: Shuffle, href: "/lacak-perpindahan-inventory" },
     ],
   },
   {
     module: "Sumber Daya Manusia",
     items: [
-      { label: "Kelola Karyawan", icon: UserCog },
-      { label: "Absensi Karyawan", icon: UserCog },
+      { label: "Kelola Karyawan", icon: UserCog, href: "/kelola-karyawan" },
+      { label: "Absensi Karyawan", icon: UserCog, href: "/kelola-karyawan/presensi" },
     ],
   },
   {
     module: "Manajemen Konten",
-    items: [{ label: "Manajemen Website", icon: Settings }],
+    items: [
+      { label: "Manajemen Website", icon: Settings, href: "/sistem-manajemen-website" }
+    ],
   },
   {
     module: "Pengguna & Profil",
-    items: [{ label: "Profil Kepala Cabang", icon: User }],
+    items: [
+      { label: "Profil Kepala Cabang", icon: User, href: "/profil-kepala-cabang" }
+    ],
   },
 ];
-
-// fungsi slug otomatis
-const toHref = (label: string) =>
-  "/" +
-  label
-    .toLowerCase()
-    .replace(/[^a-z0-9\s]/g, "")
-    .replace(/\s+/g, "-");
 
 export default function Sidebar() {
   const pathname = usePathname();
@@ -130,14 +129,13 @@ export default function Sidebar() {
 
               <div className="flex flex-col gap-1">
                 {section.items.map((item) => {
-                  const href = toHref(item.label);
                   const isActive =
-                    pathname === href || pathname.startsWith(href + "/");
+                    pathname === item.href || pathname.startsWith(item.href + "/");
 
                   return (
                     <Link
-                      key={href}
-                      href={href}
+                      key={item.href}
+                      href={item.href}
                       className={`flex items-center gap-3 px-4 py-2 rounded-3xl transition ${isActive
                         ? "bg-primary text-white font-medium"
                         : "text-text-secondary hover:bg-gray-300 dark:hover:bg-gray-700"
@@ -172,14 +170,13 @@ export default function Sidebar() {
       <nav className="lg:hidden fixed bottom-0 left-0 right-0 bg-background border-t border-gray-200 dark:border-gray-700 z-40 overflow-x-auto scrollbar-hide">
         <div className="flex items-center gap-2 px-4 py-3 min-w-max">
           {allMenuItems.map((item) => {
-            const href = toHref(item.label);
             const isActive =
-              pathname === href || pathname.startsWith(href + "/");
+              pathname === item.href || pathname.startsWith(item.href + "/");
 
             return (
               <Link
-                key={href}
-                href={href}
+                key={item.href}
+                href={item.href}
                 className={`flex flex-col items-center justify-center min-w-[60px] px-3 py-2 rounded-2xl transition ${isActive
                   ? "bg-primary text-white"
                   : "text-text-secondary hover:bg-gray-300 dark:hover:bg-gray-700"

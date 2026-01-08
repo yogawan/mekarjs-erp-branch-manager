@@ -1,4 +1,4 @@
-// @/app/catat-permintaan-produk/page.tsx
+// @/app/catat-permintaan-material/page.tsx
 import Sidebar from "@/components/Sidebar";
 import { getInventoryForecasts } from "@/lib/actions/forecast";
 import { redirect } from "next/navigation";
@@ -69,7 +69,7 @@ export default async function PrediksiPenjualanPage() {
             </p>
           </div>
           <Link
-            href="/catat-permintaan-produk/create"
+            href="/catat-permintaan-material/create"
             className="inline-flex items-center gap-2 px-4 py-2.5 bg-primary text-foreground rounded-full hover:bg-primary/90 transition font-medium whitespace-nowrap"
           >
             <Plus className="w-5 h-5" />
@@ -212,13 +212,13 @@ export default async function PrediksiPenjualanPage() {
               {/* Actions */}
               <div className="pt-4 border-t border-card-border flex gap-2">
                 <Link
-                  href={`/catat-permintaan-produk/${forecast._id}/detail`}
+                  href={`/catat-permintaan-material/${forecast._id}/detail`}
                   className="flex-1 text-center px-4 py-2 bg-background text-foreground rounded-full hover:shadow-md transition text-sm font-medium"
                 >
                   Detail
                 </Link>
                 <Link
-                  href={`/catat-permintaan-produk/${forecast._id}/update`}
+                  href={`/catat-permintaan-material/${forecast._id}/update`}
                   className="flex-1 text-center px-4 py-2 bg-primary text-foreground rounded-full hover:bg-primary/90 transition text-sm font-medium"
                 >
                   Ubah
