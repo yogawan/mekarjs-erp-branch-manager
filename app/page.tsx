@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Sparkles, Eye, EyeOff, TrendingUp, TrendingDown, Sun, Moon } from "lucide-react";
 import { useState, useEffect } from "react";
 import { useTheme } from "@/contexts/ThemeContext";
+import Footer from "@/components/organisms/Footer";
 
 export default function LoginPage() {
   const { theme, toggleTheme } = useTheme();
@@ -358,6 +359,8 @@ export default function LoginPage() {
           </motion.div>
         </motion.div>
       </motion.div>
+
+      {/* <Footer /> */}
     </div>
   );
 }
