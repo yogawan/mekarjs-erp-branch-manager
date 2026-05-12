@@ -47,7 +47,7 @@ export async function loginAction(_prevState: unknown, formData: FormData) {
       sameSite: "lax",
       maxAge: 60 * 60 * 24 * 7,
     });
-  } catch (error: unknown) {
+  } catch (_error: unknown) {
     return { error: "Terjadi kesalahan server" };
   }
 
@@ -68,7 +68,7 @@ export async function getAuthToken(): Promise<string | null> {
   return token?.value || null;
 }
 
-export async function getBranchManager(): Promise<any | null> {
+export async function getBranchManager(): Promise<import("@/types/profile").BranchManagerProfile | null> {
   const cookieStore = await cookies();
   const branchManager = cookieStore.get("branch_manager");
   if (!branchManager?.value) return null;

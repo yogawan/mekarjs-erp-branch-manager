@@ -1,29 +1,26 @@
 // @/components/Sidebar.tsx
 "use client";
+import {
+  Boxes,
+  ClipboardList,
+  FilePlus2,
+  LayoutDashboard,
+  LineChart,
+  Moon,
+  Package,
+  Settings,
+  ShoppingCart,
+  Shuffle,
+  Sun,
+  Truck,
+  User,
+  UserCog,
+  Users,
+  Warehouse,
+} from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTheme } from "@/contexts/ThemeContext";
-import {
-  MessageCircleQuestion,
-  LayoutDashboard,
-  Truck,
-  FilePlus2,
-  Users,
-  ShoppingCart,
-  Package,
-  Warehouse,
-  Boxes,
-  LineChart,
-  Shuffle,
-  UserCog,
-  ClipboardList,
-  Settings,
-  User,
-  Menu,
-  X,
-  Sun,
-  Moon,
-} from "lucide-react";
 
 interface MenuItem {
   label: string;
@@ -153,6 +150,7 @@ export default function Sidebar() {
         {/* Theme Toggle */}
         <div className="flex justify-end mb-4">
           <button
+            type="button"
             onClick={toggleTheme}
             className="p-2 rounded-full hover:bg-gray-300 dark:hover:bg-gray-700"
           >
@@ -175,7 +173,7 @@ export default function Sidebar() {
                 {section.items.map((item) => {
                   const isActive =
                     pathname === item.href ||
-                    pathname.startsWith(item.href + "/");
+                    pathname.startsWith(`${item.href}/`);
 
                   return (
                     <Link
@@ -201,6 +199,7 @@ export default function Sidebar() {
       {/* Mobile Theme Toggle - Fixed Top Right */}
       <div className="lg:hidden fixed top-4 right-4 z-50">
         <button
+          type="button"
           onClick={toggleTheme}
           className="p-2 rounded-full bg-background shadow-lg hover:bg-gray-300 dark:hover:bg-gray-700"
         >
@@ -217,7 +216,7 @@ export default function Sidebar() {
         <div className="flex items-center gap-2 px-4 py-3 min-w-max">
           {allMenuItems.map((item) => {
             const isActive =
-              pathname === item.href || pathname.startsWith(item.href + "/");
+              pathname === item.href || pathname.startsWith(`${item.href}/`);
 
             return (
               <Link

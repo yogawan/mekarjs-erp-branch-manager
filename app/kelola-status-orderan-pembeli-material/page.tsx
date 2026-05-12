@@ -1,29 +1,21 @@
 // @/app/kelola-status-orderan-pembeli-material/page.tsx
+
+import { Package, ShoppingCart, User } from "lucide-react";
+import Link from "next/link";
+import { redirect } from "next/navigation";
 import Sidebar from "@/components/Sidebar";
 import { getOrders } from "@/lib/actions/order";
-import { redirect } from "next/navigation";
-import {
-  ShoppingCart,
-  User,
-  Package,
-  CreditCard,
-  Clock,
-  CheckCircle,
-  XCircle,
-  Plus,
-} from "lucide-react";
-import Link from "next/link";
 import { formatCurrency, formatDate } from "@/lib/utils/format";
 
 export default async function KelolaStatusOrderanPembeliMaterialPage() {
-  let orders;
-  let pagination;
+  let orders: import("@/types/order").Order[] = [];
+  let pagination: { total: number; page: number; limit: number; totalPages: number } | undefined;
 
   try {
     const response = await getOrders();
     orders = response.data;
     pagination = response.pagination;
-  } catch (error) {
+  } catch (_error) {
     redirect("/");
   }
 

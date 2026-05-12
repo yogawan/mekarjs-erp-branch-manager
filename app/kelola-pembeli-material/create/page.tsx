@@ -1,19 +1,18 @@
 // @/app/kelola-pembeli-material/create/page.tsx
 "use client";
 
-import Sidebar from "@/components/Sidebar";
-import { useState } from "react";
-import { useRouter } from "next/navigation";
 import {
-  User,
-  Mail,
-  Lock,
-  MapPin,
+  AlertCircle,
   ArrowLeft,
   CheckCircle,
-  AlertCircle,
+  Lock,
+  Mail,
+  MapPin,
+  User,
 } from "lucide-react";
-import { Icon } from "@iconify/react";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import Sidebar from "@/components/Sidebar";
 import { createCustomer } from "@/lib/actions/customer";
 
 const CreateKelolaPembeliMaterialPage = () => {
@@ -73,8 +72,8 @@ const CreateKelolaPembeliMaterialPage = () => {
       setTimeout(() => {
         router.push("/kelola-pembeli-material");
       }, 1500);
-    } catch (err: any) {
-      setError(err.message || "Gagal membuat akun pembeli material");
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : "Gagal membuat akun pembeli material");
       console.error(err);
     } finally {
       setSubmitting(false);
@@ -89,6 +88,7 @@ const CreateKelolaPembeliMaterialPage = () => {
           {/* Header */}
           <div className="mb-6">
             <button
+              type="button"
               onClick={() => router.back()}
               className="flex items-center gap-2 text-text-secondary hover:text-foreground mb-4 transition"
             >
@@ -141,11 +141,15 @@ const CreateKelolaPembeliMaterialPage = () => {
             <div className="bg-card-bg border border-card-border rounded-3xl p-6 lg:p-8 space-y-6">
               {/* Name */}
               <div>
-                <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-2">
+                <label
+                  htmlFor="field-143"
+                  className="flex items-center gap-2 text-sm font-medium text-foreground mb-2"
+                >
                   <User className="w-4 h-4" />
                   Nama Lengkap
                 </label>
                 <input
+                  id="field-143"
                   type="text"
                   value={formData.nama}
                   onChange={(e) =>
@@ -160,11 +164,15 @@ const CreateKelolaPembeliMaterialPage = () => {
 
               {/* Email */}
               <div>
-                <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-2">
+                <label
+                  htmlFor="field-162"
+                  className="flex items-center gap-2 text-sm font-medium text-foreground mb-2"
+                >
                   <Mail className="w-4 h-4" />
                   Email
                 </label>
                 <input
+                  id="field-162"
                   type="email"
                   value={formData.email}
                   onChange={(e) =>
@@ -179,11 +187,15 @@ const CreateKelolaPembeliMaterialPage = () => {
 
               {/* Password */}
               <div>
-                <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-2">
+                <label
+                  htmlFor="field-181"
+                  className="flex items-center gap-2 text-sm font-medium text-foreground mb-2"
+                >
                   <Lock className="w-4 h-4" />
                   Password
                 </label>
                 <input
+                  id="field-181"
                   type="password"
                   value={formData.password}
                   onChange={(e) =>
@@ -202,11 +214,15 @@ const CreateKelolaPembeliMaterialPage = () => {
 
               {/* Address */}
               <div>
-                <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-2">
+                <label
+                  htmlFor="field-204"
+                  className="flex items-center gap-2 text-sm font-medium text-foreground mb-2"
+                >
                   <MapPin className="w-4 h-4" />
                   Alamat
                 </label>
                 <textarea
+                  id="field-204"
                   value={formData.alamat}
                   onChange={(e) =>
                     setFormData({ ...formData, alamat: e.target.value })

@@ -1,17 +1,17 @@
 // @/app/sistem-manajemen-website/[id]/update/page.tsx
 "use client";
 
+import { Loader2, Plus, Save, Trash2 } from "lucide-react";
+import { useParams, useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 import Sidebar from "@/components/Sidebar";
 import { getLandingPage, updateLandingPage } from "@/lib/actions/landingPage";
 import type {
-  UpdateLandingPageData,
   NavbarMenu,
   ProductItem,
   SocialLink,
+  UpdateLandingPageData,
 } from "@/types/landingPage";
-import { useEffect, useState } from "react";
-import { useParams, useRouter } from "next/navigation";
-import { Plus, Trash2, Save, Loader2 } from "lucide-react";
 
 export default function UpdateSistemManajemenWebsitePage() {
   const params = useParams();
@@ -105,7 +105,7 @@ export default function UpdateSistemManajemenWebsitePage() {
           },
         });
         setLoading(false);
-      } catch (error) {
+      } catch (_error) {
         setMessage({ type: "error", text: "Gagal memuat data" });
         setLoading(false);
       }
@@ -128,7 +128,7 @@ export default function UpdateSistemManajemenWebsitePage() {
       setTimeout(() => {
         router.push("/sistem-manajemen-website");
       }, 1500);
-    } catch (error) {
+    } catch (_error) {
       setMessage({ type: "error", text: "Gagal memperbarui landing page" });
     } finally {
       setSubmitting(false);
@@ -287,10 +287,14 @@ export default function UpdateSistemManajemenWebsitePage() {
             <h2 className="text-xl font-bold text-foreground mb-4">Navbar</h2>
             <div className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-text-secondary mb-2">
+                <label
+                  htmlFor="field-289"
+                  className="block text-sm font-medium text-text-secondary mb-2"
+                >
                   Logo URL
                 </label>
                 <input
+                  id="field-289"
                   type="text"
                   value={formData.navbar.logo}
                   onChange={(e) =>
@@ -306,7 +310,10 @@ export default function UpdateSistemManajemenWebsitePage() {
 
               <div>
                 <div className="flex justify-between items-center mb-2">
-                  <label className="block text-sm font-medium text-text-secondary">
+                  <label
+                    htmlFor="field-308"
+                    className="block text-sm font-medium text-text-secondary"
+                  >
                     Menu Items
                   </label>
                   <button
@@ -321,6 +328,7 @@ export default function UpdateSistemManajemenWebsitePage() {
                 <div className="space-y-3">
                   {formData.navbar.menus.map((menu, index) => (
                     <div
+                      // biome-ignore lint/suspicious/noArrayIndexKey: index key is acceptable here
                       key={index}
                       className="flex gap-2 items-start bg-background p-3 rounded-2xl border border-card-border"
                     >
@@ -367,10 +375,14 @@ export default function UpdateSistemManajemenWebsitePage() {
             </h2>
             <div className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-text-secondary mb-2">
+                <label
+                  htmlFor="field-369"
+                  className="block text-sm font-medium text-text-secondary mb-2"
+                >
                   Title
                 </label>
                 <input
+                  id="field-369"
                   type="text"
                   value={formData.hero.title}
                   onChange={(e) =>
@@ -384,10 +396,14 @@ export default function UpdateSistemManajemenWebsitePage() {
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-text-secondary mb-2">
+                <label
+                  htmlFor="field-386"
+                  className="block text-sm font-medium text-text-secondary mb-2"
+                >
                   Subtitle
                 </label>
                 <input
+                  id="field-386"
                   type="text"
                   value={formData.hero.subtitle}
                   onChange={(e) =>
@@ -401,10 +417,14 @@ export default function UpdateSistemManajemenWebsitePage() {
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-text-secondary mb-2">
+                <label
+                  htmlFor="field-403"
+                  className="block text-sm font-medium text-text-secondary mb-2"
+                >
                   Description
                 </label>
                 <textarea
+                  id="field-403"
                   value={formData.hero.description}
                   onChange={(e) =>
                     setFormData({
@@ -418,10 +438,14 @@ export default function UpdateSistemManajemenWebsitePage() {
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-text-secondary mb-2">
+                <label
+                  htmlFor="field-420"
+                  className="block text-sm font-medium text-text-secondary mb-2"
+                >
                   Background Image URL
                 </label>
                 <input
+                  id="field-420"
                   type="text"
                   value={formData.hero.backgroundImage}
                   onChange={(e) =>
@@ -439,10 +463,14 @@ export default function UpdateSistemManajemenWebsitePage() {
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-text-secondary mb-2">
+                  <label
+                    htmlFor="field-441"
+                    className="block text-sm font-medium text-text-secondary mb-2"
+                  >
                     CTA Label
                   </label>
                   <input
+                    id="field-441"
                     type="text"
                     value={formData.hero.cta.label}
                     onChange={(e) =>
@@ -459,10 +487,14 @@ export default function UpdateSistemManajemenWebsitePage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-text-secondary mb-2">
+                  <label
+                    htmlFor="field-461"
+                    className="block text-sm font-medium text-text-secondary mb-2"
+                  >
                     CTA Link
                   </label>
                   <input
+                    id="field-461"
                     type="text"
                     value={formData.hero.cta.link}
                     onChange={(e) =>
@@ -489,10 +521,14 @@ export default function UpdateSistemManajemenWebsitePage() {
             </h2>
             <div className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-text-secondary mb-2">
+                <label
+                  htmlFor="field-491"
+                  className="block text-sm font-medium text-text-secondary mb-2"
+                >
                   Title
                 </label>
                 <input
+                  id="field-491"
                   type="text"
                   value={formData.about.title}
                   onChange={(e) =>
@@ -506,10 +542,14 @@ export default function UpdateSistemManajemenWebsitePage() {
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-text-secondary mb-2">
+                <label
+                  htmlFor="field-508"
+                  className="block text-sm font-medium text-text-secondary mb-2"
+                >
                   Description
                 </label>
                 <textarea
+                  id="field-508"
                   value={formData.about.description}
                   onChange={(e) =>
                     setFormData({
@@ -523,10 +563,14 @@ export default function UpdateSistemManajemenWebsitePage() {
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-text-secondary mb-2">
+                <label
+                  htmlFor="field-525"
+                  className="block text-sm font-medium text-text-secondary mb-2"
+                >
                   Image URL
                 </label>
                 <input
+                  id="field-525"
                   type="text"
                   value={formData.about.image}
                   onChange={(e) =>
@@ -549,10 +593,14 @@ export default function UpdateSistemManajemenWebsitePage() {
             </h2>
             <div className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-text-secondary mb-2">
+                <label
+                  htmlFor="field-551"
+                  className="block text-sm font-medium text-text-secondary mb-2"
+                >
                   Title
                 </label>
                 <input
+                  id="field-551"
                   type="text"
                   value={formData.products.title}
                   onChange={(e) =>
@@ -566,10 +614,14 @@ export default function UpdateSistemManajemenWebsitePage() {
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-text-secondary mb-2">
+                <label
+                  htmlFor="field-568"
+                  className="block text-sm font-medium text-text-secondary mb-2"
+                >
                   Description
                 </label>
                 <textarea
+                  id="field-568"
                   value={formData.products.description}
                   onChange={(e) =>
                     setFormData({
@@ -588,7 +640,10 @@ export default function UpdateSistemManajemenWebsitePage() {
 
               <div>
                 <div className="flex justify-between items-center mb-2">
-                  <label className="block text-sm font-medium text-text-secondary">
+                  <label
+                    htmlFor="field-590"
+                    className="block text-sm font-medium text-text-secondary"
+                  >
                     Product Items
                   </label>
                   <button
@@ -603,6 +658,7 @@ export default function UpdateSistemManajemenWebsitePage() {
                 <div className="space-y-3">
                   {formData.products.items.map((product, index) => (
                     <div
+                      // biome-ignore lint/suspicious/noArrayIndexKey: index key is acceptable here
                       key={index}
                       className="bg-background p-4 rounded-2xl border border-card-border space-y-3"
                     >
@@ -646,7 +702,7 @@ export default function UpdateSistemManajemenWebsitePage() {
                           updateProduct(
                             index,
                             "price",
-                            Number.parseInt(e.target.value),
+                            Number.parseInt(e.target.value, 10),
                           )
                         }
                         className="w-full px-3 py-2 bg-card-bg border border-card-border text-foreground rounded-xl text-sm focus:ring-2 focus:ring-primary focus:border-transparent"
@@ -674,10 +730,14 @@ export default function UpdateSistemManajemenWebsitePage() {
             <h2 className="text-xl font-bold text-foreground mb-4">Footer</h2>
             <div className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-text-secondary mb-2">
+                <label
+                  htmlFor="field-676"
+                  className="block text-sm font-medium text-text-secondary mb-2"
+                >
                   Description
                 </label>
                 <textarea
+                  id="field-676"
                   value={formData.footer.description}
                   onChange={(e) =>
                     setFormData({
@@ -696,7 +756,10 @@ export default function UpdateSistemManajemenWebsitePage() {
 
               <div>
                 <div className="flex justify-between items-center mb-2">
-                  <label className="block text-sm font-medium text-text-secondary">
+                  <label
+                    htmlFor="field-698"
+                    className="block text-sm font-medium text-text-secondary"
+                  >
                     Social Links
                   </label>
                   <button
@@ -711,6 +774,7 @@ export default function UpdateSistemManajemenWebsitePage() {
                 <div className="space-y-3">
                   {formData.footer.socialLinks.map((link, index) => (
                     <div
+                      // biome-ignore lint/suspicious/noArrayIndexKey: index key is acceptable here
                       key={index}
                       className="flex gap-2 items-start bg-background p-3 rounded-2xl border border-card-border"
                     >
@@ -749,10 +813,14 @@ export default function UpdateSistemManajemenWebsitePage() {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-text-secondary mb-2">
+                <label
+                  htmlFor="field-751"
+                  className="block text-sm font-medium text-text-secondary mb-2"
+                >
                   Copyright
                 </label>
                 <input
+                  id="field-751"
                   type="text"
                   value={formData.footer.copyright}
                   onChange={(e) =>

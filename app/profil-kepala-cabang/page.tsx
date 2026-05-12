@@ -1,28 +1,29 @@
 // @/app/profil-kepala-cabang/page.tsx
-import Sidebar from "@/components/Sidebar";
-import LogoutButton from "@/components/LogoutButton";
-import { getProfile } from "@/lib/actions/profile";
-import { redirect } from "next/navigation";
+
 import {
-  User,
   Building2,
-  Mail,
-  Phone,
-  MapPin,
   Calendar,
   CheckCircle,
-  XCircle,
   ExternalLink,
+  Mail,
+  MapPin,
+  Phone,
+  User,
+  XCircle,
 } from "lucide-react";
+import { redirect } from "next/navigation";
+import LogoutButton from "@/components/LogoutButton";
+import Sidebar from "@/components/Sidebar";
+import { getProfile } from "@/lib/actions/profile";
 import { formatDate } from "@/lib/utils/format";
 
 export default async function ProfilKepalaCabangPage() {
-  let profile;
+  let profile: import("@/types/profile").BranchManagerProfile | undefined;
 
   try {
     const response = await getProfile();
     profile = response.branchManager;
-  } catch (error) {
+  } catch (_error) {
     redirect("/");
   }
 
@@ -63,7 +64,10 @@ export default async function ProfilKepalaCabangPage() {
             <div className="space-y-4">
               {/* Name */}
               <div>
-                <label className="text-sm font-medium text-text-secondary block mb-1">
+                <label
+                  htmlFor="field-66"
+                  className="text-sm font-medium text-text-secondary block mb-1"
+                >
                   Nama Lengkap
                 </label>
                 <p className="text-base font-semibold text-foreground">
@@ -73,7 +77,10 @@ export default async function ProfilKepalaCabangPage() {
 
               {/* Email */}
               <div>
-                <label className="text-sm font-medium text-text-secondary block mb-1">
+                <label
+                  htmlFor="field-76"
+                  className="text-sm font-medium text-text-secondary block mb-1"
+                >
                   Email
                 </label>
                 <div className="flex items-center gap-2">
@@ -84,7 +91,10 @@ export default async function ProfilKepalaCabangPage() {
 
               {/* Status */}
               <div>
-                <label className="text-sm font-medium text-text-secondary block mb-1">
+                <label
+                  htmlFor="field-87"
+                  className="text-sm font-medium text-text-secondary block mb-1"
+                >
                   Status Akun
                 </label>
                 <div className="flex items-center gap-2">
@@ -108,7 +118,10 @@ export default async function ProfilKepalaCabangPage() {
 
               {/* Created Date */}
               <div>
-                <label className="text-sm font-medium text-text-secondary block mb-1">
+                <label
+                  htmlFor="field-111"
+                  className="text-sm font-medium text-text-secondary block mb-1"
+                >
                   Tanggal Bergabung
                 </label>
                 <div className="flex items-center gap-2">
@@ -140,7 +153,10 @@ export default async function ProfilKepalaCabangPage() {
             <div className="space-y-4">
               {/* Branch Name */}
               <div>
-                <label className="text-sm font-medium text-text-secondary block mb-1">
+                <label
+                  htmlFor="field-143"
+                  className="text-sm font-medium text-text-secondary block mb-1"
+                >
                   Nama Cabang
                 </label>
                 <p className="text-base font-semibold text-foreground">
@@ -150,7 +166,10 @@ export default async function ProfilKepalaCabangPage() {
 
               {/* Branch Code */}
               <div>
-                <label className="text-sm font-medium text-text-secondary block mb-1">
+                <label
+                  htmlFor="field-153"
+                  className="text-sm font-medium text-text-secondary block mb-1"
+                >
                   Kode Cabang
                 </label>
                 <span className="inline-block px-3 py-1 bg-primary/20 text-foreground rounded-full text-sm font-medium">
@@ -160,7 +179,10 @@ export default async function ProfilKepalaCabangPage() {
 
               {/* Address */}
               <div>
-                <label className="text-sm font-medium text-text-secondary block mb-1">
+                <label
+                  htmlFor="field-163"
+                  className="text-sm font-medium text-text-secondary block mb-1"
+                >
                   Alamat
                 </label>
                 <div className="flex items-start gap-2">
@@ -173,7 +195,10 @@ export default async function ProfilKepalaCabangPage() {
 
               {/* Contact */}
               <div>
-                <label className="text-sm font-medium text-text-secondary block mb-1">
+                <label
+                  htmlFor="field-176"
+                  className="text-sm font-medium text-text-secondary block mb-1"
+                >
                   Kontak
                 </label>
                 <div className="flex items-center gap-2">
@@ -186,7 +211,10 @@ export default async function ProfilKepalaCabangPage() {
 
               {/* Google Maps Link */}
               <div>
-                <label className="text-sm font-medium text-text-secondary block mb-1">
+                <label
+                  htmlFor="field-189"
+                  className="text-sm font-medium text-text-secondary block mb-1"
+                >
                   Lokasi Maps
                 </label>
                 <a
@@ -202,7 +230,10 @@ export default async function ProfilKepalaCabangPage() {
 
               {/* Branch Status */}
               <div>
-                <label className="text-sm font-medium text-text-secondary block mb-1">
+                <label
+                  htmlFor="field-205"
+                  className="text-sm font-medium text-text-secondary block mb-1"
+                >
                   Status Cabang
                 </label>
                 <div className="flex items-center gap-2">

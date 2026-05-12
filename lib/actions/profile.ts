@@ -1,5 +1,5 @@
-import { getAuthToken } from "./auth";
 import { API_BASE_URL } from "@/lib/config/api";
+import { getAuthToken } from "./auth";
 
 export interface ProfileResponse {
   message: string;

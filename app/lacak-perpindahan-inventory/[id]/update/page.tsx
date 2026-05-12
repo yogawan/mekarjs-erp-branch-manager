@@ -1,25 +1,27 @@
 // @/app/lacak-perpindahan-inventory/[id]/update/page.tsx
 "use client";
 
-import Sidebar from "@/components/Sidebar";
-import { useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
 import {
-  ArrowRight,
-  ArrowLeft,
-  CheckCircle,
   AlertCircle,
+  ArrowLeft,
+  ArrowRight,
+  CheckCircle,
+  FileText,
+  Hash,
   Package,
   Warehouse,
-  Hash,
-  FileText,
 } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import Sidebar from "@/components/Sidebar";
 import {
   getInventoryMovementById,
   updateInventoryMovement,
 } from "@/lib/actions/inventoryMovement";
 import { getProducts } from "@/lib/actions/product";
 import { getWarehouses } from "@/lib/actions/warehouse";
+import type { Warehouse as IMWarehouse } from "@/types/inventoryMovement";
+import type { Product as IMProduct } from "@/types/product";
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -33,8 +35,8 @@ const UpdatePerpindahanPage = ({ params }: PageProps) => {
   const [success, setSuccess] = useState(false);
   const [loading, setLoading] = useState(true);
 
-  const [products, setProducts] = useState<any[]>([]);
-  const [warehouses, setWarehouses] = useState<any[]>([]);
+  const [products, setProducts] = useState<IMProduct[]>([]);
+  const [warehouses, setWarehouses] = useState<IMWarehouse[]>([]);
 
   const [formData, setFormData] = useState({
     produkId: "",
@@ -117,10 +119,14 @@ const UpdatePerpindahanPage = ({ params }: PageProps) => {
       setSubmitting(true);
 
       // Prepare data based on type
-      const submitData: any = {
+      const submitData = {
         produkId: formData.produkId,
         tipe: formData.tipe,
         jumlah: formData.jumlah,
+        gudangAsalId: undefined as string | undefined,
+        gudangTujuanId: undefined as string | undefined,
+        gudangId: undefined as string | undefined,
+        catatan: undefined as string | undefined,
       };
 
       if (formData.tipe === "TRANSFER") {
@@ -142,8 +148,8 @@ const UpdatePerpindahanPage = ({ params }: PageProps) => {
       setTimeout(() => {
         router.push(`/lacak-perpindahan-inventory/${movementId}/detail`);
       }, 1500);
-    } catch (err: any) {
-      setError(err.message || "Gagal mengupdate perpindahan inventory");
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : "Gagal mengupdate perpindahan inventory");
       console.error(err);
     } finally {
       setSubmitting(false);
@@ -172,6 +178,7 @@ const UpdatePerpindahanPage = ({ params }: PageProps) => {
           {/* Header */}
           <div className="mb-6">
             <button
+              type="button"
               onClick={() => router.back()}
               className="flex items-center gap-2 text-text-secondary hover:text-foreground mb-4 transition"
             >
@@ -224,11 +231,15 @@ const UpdatePerpindahanPage = ({ params }: PageProps) => {
             <div className="bg-card-bg rounded-3xl p-6 lg:p-8 space-y-6 border border-card-border shadow-md">
               {/* Product Selection */}
               <div>
-                <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-2">
+                <label
+                  htmlFor="field-227"
+                  className="flex items-center gap-2 text-sm font-medium text-foreground mb-2"
+                >
                   <Package className="w-4 h-4 text-primary" />
                   Produk
                 </label>
                 <select
+                  id="field-227"
                   value={formData.produkId}
                   onChange={(e) =>
                     setFormData({
@@ -251,11 +262,15 @@ const UpdatePerpindahanPage = ({ params }: PageProps) => {
 
               {/* Type Selection */}
               <div>
-                <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-2">
+                <label
+                  htmlFor="field-254"
+                  className="flex items-center gap-2 text-sm font-medium text-foreground mb-2"
+                >
                   <ArrowRight className="w-4 h-4 text-primary" />
                   Tipe Perpindahan
                 </label>
                 <select
+                  id="field-254"
                   value={formData.tipe}
                   onChange={(e) =>
                     setFormData({
@@ -287,11 +302,15 @@ const UpdatePerpindahanPage = ({ params }: PageProps) => {
               {/* Conditional Warehouse Fields */}
               {formData.tipe && formData.tipe !== "TRANSFER" && (
                 <div>
-                  <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-2">
+                  <label
+                    htmlFor="field-290"
+                    className="flex items-center gap-2 text-sm font-medium text-foreground mb-2"
+                  >
                     <Warehouse className="w-4 h-4 text-primary" />
                     Gudang
                   </label>
                   <select
+                    id="field-290"
                     value={formData.gudangId}
                     onChange={(e) =>
                       setFormData({
@@ -317,11 +336,15 @@ const UpdatePerpindahanPage = ({ params }: PageProps) => {
                 <>
                   {/* Source Warehouse */}
                   <div>
-                    <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-2">
+                    <label
+                      htmlFor="field-320"
+                      className="flex items-center gap-2 text-sm font-medium text-foreground mb-2"
+                    >
                       <Warehouse className="w-4 h-4 text-primary" />
                       Gudang Asal
                     </label>
                     <select
+                      id="field-320"
                       value={formData.gudangAsalId}
                       onChange={(e) =>
                         setFormData({
@@ -344,11 +367,15 @@ const UpdatePerpindahanPage = ({ params }: PageProps) => {
 
                   {/* Destination Warehouse */}
                   <div>
-                    <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-2">
+                    <label
+                      htmlFor="field-347"
+                      className="flex items-center gap-2 text-sm font-medium text-foreground mb-2"
+                    >
                       <Warehouse className="w-4 h-4 text-primary" />
                       Gudang Tujuan
                     </label>
                     <select
+                      id="field-347"
                       value={formData.gudangTujuanId}
                       onChange={(e) =>
                         setFormData({
@@ -373,11 +400,15 @@ const UpdatePerpindahanPage = ({ params }: PageProps) => {
 
               {/* Quantity */}
               <div>
-                <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-2">
+                <label
+                  htmlFor="field-376"
+                  className="flex items-center gap-2 text-sm font-medium text-foreground mb-2"
+                >
                   <Hash className="w-4 h-4 text-primary" />
                   Jumlah
                 </label>
                 <input
+                  id="field-376"
                   type="number"
                   value={formData.jumlah || ""}
                   onChange={(e) =>
@@ -396,11 +427,15 @@ const UpdatePerpindahanPage = ({ params }: PageProps) => {
 
               {/* Notes */}
               <div>
-                <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-2">
+                <label
+                  htmlFor="field-399"
+                  className="flex items-center gap-2 text-sm font-medium text-foreground mb-2"
+                >
                   <FileText className="w-4 h-4 text-primary" />
                   Catatan (Opsional)
                 </label>
                 <textarea
+                  id="field-399"
                   value={formData.catatan}
                   onChange={(e) =>
                     setFormData({

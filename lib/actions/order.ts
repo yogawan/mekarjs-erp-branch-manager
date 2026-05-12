@@ -1,8 +1,8 @@
 "use server";
 
-import { getAuthToken } from "./auth";
 import { API_BASE_URL } from "@/lib/config/api";
-import type { OrdersResponse, OrderDetailResponse } from "@/types/order";
+import type { OrderDetailResponse, OrdersResponse } from "@/types/order";
+import { getAuthToken } from "./auth";
 
 export async function getOrders(): Promise<OrdersResponse> {
   const token = await getAuthToken();

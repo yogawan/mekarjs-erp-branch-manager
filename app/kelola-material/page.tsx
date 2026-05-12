@@ -1,23 +1,24 @@
 // @/app/kelola-material/page.tsx
-import Sidebar from "@/components/Sidebar";
-import { getProducts } from "@/lib/actions/product";
-import { redirect } from "next/navigation";
+
 import { Package, Plus } from "lucide-react";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import ProductList from "@/components/ProductList";
+import Sidebar from "@/components/Sidebar";
+import { getProducts } from "@/lib/actions/product";
 
 export default async function KelolaMaterialPage() {
-  let products;
+  let products: import("@/types/product").Product[] = [];
 
   try {
     const response = await getProducts();
     products = response.data;
-  } catch (error) {
+  } catch (_error) {
     redirect("/");
   }
 
   // Format currency
-  const formatCurrency = (amount: number) => {
+  const _formatCurrency = (amount: number) => {
     return new Intl.NumberFormat("id-ID", {
       style: "currency",
       currency: "IDR",

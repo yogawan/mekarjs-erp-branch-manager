@@ -1,8 +1,8 @@
 "use server";
 
-import { getAuthToken } from "./auth";
 import { API_BASE_URL } from "@/lib/config/api";
 import type { AIRequest, AIResponse } from "@/types/ai";
+import { getAuthToken } from "./auth";
 
 export async function askGroq(question: string): Promise<AIResponse> {
   const token = await getAuthToken();

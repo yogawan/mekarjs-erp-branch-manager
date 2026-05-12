@@ -1,17 +1,18 @@
 // @/app/kelola-warehouse/page.tsx
+
+import { FileText, MapPin, Plus, Warehouse } from "lucide-react";
+import Link from "next/link";
+import { redirect } from "next/navigation";
 import Sidebar from "@/components/Sidebar";
 import { getWarehouses } from "@/lib/actions/warehouse";
-import { redirect } from "next/navigation";
-import { Warehouse, MapPin, FileText, Plus } from "lucide-react";
-import Link from "next/link";
 
 export default async function KelolaWarehousePage() {
-  let warehouses;
+  let warehouses: import("@/types/warehouse").Warehouse[] = [];
 
   try {
     const response = await getWarehouses();
     warehouses = response.data;
-  } catch (error) {
+  } catch (_error) {
     redirect("/");
   }
 

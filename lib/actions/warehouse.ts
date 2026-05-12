@@ -1,12 +1,12 @@
 "use server";
 
-import { getAuthToken } from "./auth";
 import { API_BASE_URL } from "@/lib/config/api";
 import type {
-  WarehousesResponse,
   WarehouseCreateResponse,
   WarehouseDetailResponse,
+  WarehousesResponse,
 } from "@/types/warehouse";
+import { getAuthToken } from "./auth";
 
 export async function getWarehouses(): Promise<WarehousesResponse> {
   const token = await getAuthToken();

@@ -1,20 +1,11 @@
 // @/app/page.tsx
 "use client";
-import LoginForm from "@/components/LoginForm";
+import { motion } from "framer-motion";
+import { Moon, Sun } from "lucide-react";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
-import {
-  Sparkles,
-  Eye,
-  EyeOff,
-  TrendingUp,
-  TrendingDown,
-  Sun,
-  Moon,
-} from "lucide-react";
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
+import LoginForm from "@/components/LoginForm";
 import { useTheme } from "@/contexts/ThemeContext";
-import Footer from "@/components/organisms/Footer";
 
 export default function LoginPage() {
   const { theme, toggleTheme } = useTheme();
@@ -37,7 +28,7 @@ export default function LoginPage() {
     },
   ];
 
-  const currencies = [
+  const _currencies = [
     { code: "SGD", flag: "🇸🇬", name: "Singapore Dollar" },
     { code: "IDR", flag: "🇮🇩", name: "Indonesian Rupiah" },
     { code: "MYR", flag: "🇲🇾", name: "Malaysian Ringgit" },
@@ -45,8 +36,8 @@ export default function LoginPage() {
   ];
 
   const [currentBranchIndex, setCurrentBranchIndex] = useState(0);
-  const [showProfit, setShowProfit] = useState(true);
-  const [selectedCurrency, setSelectedCurrency] = useState("IDR");
+  const [_showProfit, _setShowProfit] = useState(true);
+  const [selectedCurrency, _setSelectedCurrency] = useState("IDR");
   const [exchangeRates, setExchangeRates] = useState<Record<string, number>>({
     IDR: 1,
     SGD: 0.000086,
@@ -70,7 +61,7 @@ export default function LoginPage() {
         );
         const data = await response.json();
 
-        if (data && data.data) {
+        if (data?.data) {
           setExchangeRates({
             IDR: 1,
             SGD: data.data.SGD || 0.000086,
@@ -90,9 +81,9 @@ export default function LoginPage() {
   }, []);
 
   const currentBranch = branches[currentBranchIndex];
-  const isPositive = currentBranch.dailyChange >= 0;
+  const _isPositive = currentBranch.dailyChange >= 0;
 
-  const formatCurrency = (amount: number) => {
+  const _formatCurrency = (amount: number) => {
     const convertedAmount = amount * (exchangeRates[selectedCurrency] || 1);
 
     return new Intl.NumberFormat(
@@ -283,6 +274,7 @@ export default function LoginPage() {
               <div className="flex gap-1">
                 {branches.map((_, index) => (
                   <div
+                    // biome-ignore lint/suspicious/noArrayIndexKey: index key is acceptable here
                     key={index}
                     className={`h-1.5 rounded-full transition-all ${
                       index === currentBranchIndex

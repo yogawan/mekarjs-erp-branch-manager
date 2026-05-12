@@ -1,18 +1,18 @@
 // @/app/kelola-pembeli-material/[id]/update/page.tsx
 "use client";
-import Sidebar from "@/components/Sidebar";
-import { getCustomerById, updateCustomerStatus } from "@/lib/actions/customer";
-import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+import { Icon } from "@iconify/react";
 import {
-  User,
+  AlertCircle,
   ArrowLeft,
   CheckCircle,
-  AlertCircle,
   ToggleLeft,
   ToggleRight,
+  User,
 } from "lucide-react";
-import { Icon } from "@iconify/react";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import Sidebar from "@/components/Sidebar";
+import { getCustomerById, updateCustomerStatus } from "@/lib/actions/customer";
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -78,8 +78,8 @@ const UpdateKelolaPembeliMaterialPage = ({ params }: PageProps) => {
       setTimeout(() => {
         router.push("/kelola-pembeli-material");
       }, 1500);
-    } catch (err: any) {
-      setError(err.message || "Gagal mengupdate status pembeli");
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : "Gagal mengupdate status pembeli");
       console.error(err);
     } finally {
       setSubmitting(false);
@@ -112,6 +112,7 @@ const UpdateKelolaPembeliMaterialPage = ({ params }: PageProps) => {
           {/* Header */}
           <div className="mb-6">
             <button
+              type="button"
               onClick={() => router.back()}
               className="flex items-center gap-2 text-text-secondary hover:text-foreground mb-4 transition"
             >
@@ -168,7 +169,10 @@ const UpdateKelolaPembeliMaterialPage = ({ params }: PageProps) => {
                   Informasi Pembeli
                 </h3>
                 <div>
-                  <label className="text-sm text-text-secondary">
+                  <label
+                    htmlFor="field-171"
+                    className="text-sm text-text-secondary"
+                  >
                     Nama Lengkap
                   </label>
                   <p className="text-base font-medium text-foreground mt-1">
@@ -176,13 +180,23 @@ const UpdateKelolaPembeliMaterialPage = ({ params }: PageProps) => {
                   </p>
                 </div>
                 <div>
-                  <label className="text-sm text-text-secondary">Email</label>
+                  <label
+                    htmlFor="email"
+                    className="text-sm text-text-secondary"
+                  >
+                    Email
+                  </label>
                   <p className="text-base font-medium text-foreground mt-1">
                     {customerData.email}
                   </p>
                 </div>
                 <div>
-                  <label className="text-sm text-text-secondary">Alamat</label>
+                  <label
+                    htmlFor="alamat"
+                    className="text-sm text-text-secondary"
+                  >
+                    Alamat
+                  </label>
                   <p className="text-base font-medium text-foreground mt-1">
                     {customerData.alamat}
                   </p>
@@ -191,7 +205,10 @@ const UpdateKelolaPembeliMaterialPage = ({ params }: PageProps) => {
 
               {/* Status Toggle */}
               <div className="border-t border-card-border pt-6">
-                <label className="text-sm font-medium text-foreground mb-3 block">
+                <label
+                  htmlFor="field-194"
+                  className="text-sm font-medium text-foreground mb-3 block"
+                >
                   Status Akun
                 </label>
                 <div className="flex items-center gap-4">

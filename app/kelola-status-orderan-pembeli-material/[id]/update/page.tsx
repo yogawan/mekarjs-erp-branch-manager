@@ -1,20 +1,20 @@
 // @/app/kelola-status-orderan-pembeli-material/[id]/update/page.tsx
 "use client";
 
-import Sidebar from "@/components/Sidebar";
-import { useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
+import { Icon } from "@iconify/react";
 import {
-  Truck,
+  AlertCircle,
   ArrowLeft,
   CheckCircle,
-  AlertCircle,
-  Package,
-  User,
   Hash,
+  Package,
+  Truck,
+  User,
 } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import Sidebar from "@/components/Sidebar";
 import { getOrderById, updateOrderStatus } from "@/lib/actions/order";
-import { Icon } from "@iconify/react";
 import type { Order } from "@/types/order";
 
 interface PageProps {
@@ -80,8 +80,8 @@ const UpdateStatusOrderPage = ({ params }: PageProps) => {
       setTimeout(() => {
         router.push("/kelola-status-orderan-pembeli-material");
       }, 1500);
-    } catch (err: any) {
-      setError(err.message || "Gagal memperbarui status order");
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : "Gagal memperbarui status order");
       console.error(err);
     } finally {
       setSubmitting(false);
@@ -140,6 +140,7 @@ const UpdateStatusOrderPage = ({ params }: PageProps) => {
           {/* Header */}
           <div className="mb-6">
             <button
+              type="button"
               onClick={() => router.back()}
               className="flex items-center gap-2 text-text-secondary hover:text-foreground mb-4 transition"
             >
@@ -227,11 +228,15 @@ const UpdateStatusOrderPage = ({ params }: PageProps) => {
             <div className="bg-card-bg rounded-3xl p-6 lg:p-8 space-y-6 border border-card-border shadow-md">
               {/* Status Order */}
               <div>
-                <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-2">
+                <label
+                  htmlFor="field-230"
+                  className="flex items-center gap-2 text-sm font-medium text-foreground mb-2"
+                >
                   <Truck className="w-4 h-4 text-primary" />
                   Status Pengiriman
                 </label>
                 <select
+                  id="field-230"
                   value={orderStatus}
                   onChange={(e) =>
                     setOrderStatus(e.target.value as OrderStatus)

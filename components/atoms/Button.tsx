@@ -1,5 +1,5 @@
 const Button = () => {
-  return <button>Ini Button</button>;
+  return <button type="button">Ini Button</button>;
 };
 
 export default Button;

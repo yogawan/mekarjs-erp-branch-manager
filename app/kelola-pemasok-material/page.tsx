@@ -1,17 +1,18 @@
 // @/app/kelola-pemasok-material/page.tsx
+
+import { Building2, Mail, MapPin, Package, Phone, Plus } from "lucide-react";
+import Link from "next/link";
+import { redirect } from "next/navigation";
 import Sidebar from "@/components/Sidebar";
 import { getSuppliers } from "@/lib/actions/supplier";
-import { redirect } from "next/navigation";
-import { Building2, Mail, Phone, MapPin, Package, Plus } from "lucide-react";
-import Link from "next/link";
 
 export default async function KelolaPemasokMaterialPage() {
-  let suppliers;
+  let suppliers: import("@/types/supplier").Supplier[] = [];
 
   try {
     const response = await getSuppliers();
     suppliers = response.data;
-  } catch (error) {
+  } catch (_error) {
     redirect("/");
   }
 
@@ -119,6 +120,7 @@ export default async function KelolaPemasokMaterialPage() {
                 <div className="flex flex-wrap gap-2">
                   {supplier.materialYangDiSupply.map((material, idx) => (
                     <span
+                      // biome-ignore lint/suspicious/noArrayIndexKey: material strings don't have unique IDs
                       key={idx}
                       className="px-2 py-1 bg-primary/10 text-primary rounded text-xs"
                     >

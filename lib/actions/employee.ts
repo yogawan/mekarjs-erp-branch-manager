@@ -1,11 +1,11 @@
 "use server";
 
-import { getAuthToken } from "./auth";
 import { API_BASE_URL } from "@/lib/config/api";
 import type {
-  EmployeesResponse,
   EmployeeDetailResponse,
+  EmployeesResponse,
 } from "@/types/employee";
+import { getAuthToken } from "./auth";
 
 export async function getEmployees(): Promise<EmployeesResponse> {
   const token = await getAuthToken();

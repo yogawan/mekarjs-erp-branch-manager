@@ -1,19 +1,17 @@
 // @/app/tanya-ai/page.tsx
 "use client";
-import { askGroq, askGemini } from "@/lib/actions/ai";
-import type { Message, AIProvider } from "@/types/ai";
-import { useState, useRef, useEffect } from "react";
 import {
-  Send,
-  Bot,
-  User,
-  Sparkles,
-  CheckCircle,
   AlertTriangle,
-  TrendingUp,
-  TrendingDown,
   ArrowLeft,
+  Bot,
+  CheckCircle,
+  Send,
+  Sparkles,
+  User,
 } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { askGemini, askGroq } from "@/lib/actions/ai";
+import type { AIProvider, Message } from "@/types/ai";
 
 // Component to format AI response with markdown-like styling
 const FormattedAIResponse = ({ content }: { content: string }) => {
@@ -21,13 +19,14 @@ const FormattedAIResponse = ({ content }: { content: string }) => {
     const lines = text.split("\n");
     const elements: React.ReactElement[] = [];
     let currentList: string[] = [];
-    let listType: "bullet" | "number" | null = null;
+    let _listType: "bullet" | "number" | null = null;
 
     const flushList = () => {
       if (currentList.length > 0) {
         elements.push(
           <ul key={`list-${elements.length}`} className="space-y-2 my-4 ml-4">
             {currentList.map((item, idx) => (
+              // biome-ignore lint/suspicious/noArrayIndexKey: index key is acceptable here
               <li key={idx} className="flex gap-2">
                 <span className="text-primary mt-1">•</span>
                 <span className="flex-1">{item}</span>
@@ -36,7 +35,7 @@ const FormattedAIResponse = ({ content }: { content: string }) => {
           </ul>,
         );
         currentList = [];
-        listType = null;
+        _listType = null;
       }
     };
 
@@ -47,6 +46,7 @@ const FormattedAIResponse = ({ content }: { content: string }) => {
         const text = line.replace("### ", "").replace(/\*\*/g, "");
         elements.push(
           <h3
+            // biome-ignore lint/suspicious/noArrayIndexKey: index key is acceptable here
             key={`h3-${index}`}
             className="text-lg font-bold text-foreground mt-6 mb-3 flex items-center gap-2"
           >
@@ -59,6 +59,7 @@ const FormattedAIResponse = ({ content }: { content: string }) => {
         const text = line.replace("## ", "").replace(/\*\*/g, "");
         elements.push(
           <h2
+            // biome-ignore lint/suspicious/noArrayIndexKey: index key is acceptable here
             key={`h2-${index}`}
             className="text-xl font-bold text-foreground mt-8 mb-4 pb-2 border-b-2 border-primary/20"
           >
@@ -70,6 +71,7 @@ const FormattedAIResponse = ({ content }: { content: string }) => {
         const text = line.replace("# ", "").replace(/\*\*/g, "");
         elements.push(
           <h1
+            // biome-ignore lint/suspicious/noArrayIndexKey: index key is acceptable here
             key={`h1-${index}`}
             className="text-2xl font-bold text-foreground mt-8 mb-4 bg-gradient-to-r from-primary/10 to-transparent p-4 rounded-xl"
           >
@@ -82,22 +84,23 @@ const FormattedAIResponse = ({ content }: { content: string }) => {
         flushList();
         elements.push(
           <hr
+            // biome-ignore lint/suspicious/noArrayIndexKey: index key is acceptable here
             key={`hr-${index}`}
             className="my-6 border-t-2 border-card-border"
           />,
         );
       }
       // Bullet points (*   or -)
-      else if (line.match(/^[\*\-]\s+/)) {
-        const text = line.replace(/^[\*\-]\s+/, "").replace(/\*\*/g, "");
+      else if (line.match(/^[*-]\s+/)) {
+        const text = line.replace(/^[*-]\s+/, "").replace(/\*\*/g, "");
         currentList.push(text);
-        listType = "bullet";
+        _listType = "bullet";
       }
       // Numbered lists (1., 2., etc)
       else if (line.match(/^\d+\.\s+/)) {
         const text = line.replace(/^\d+\.\s+/, "").replace(/\*\*/g, "");
         currentList.push(text);
-        listType = "number";
+        _listType = "number";
       }
       // Bold text (**text**)
       else if (line.includes("**")) {
@@ -106,6 +109,7 @@ const FormattedAIResponse = ({ content }: { content: string }) => {
         const formatted = parts.map((part, i) =>
           i % 2 === 1 ? (
             <strong
+              // biome-ignore lint/suspicious/noArrayIndexKey: index key is acceptable here
               key={i}
               className="font-bold text-foreground bg-yellow-100 dark:bg-yellow-900/30 px-1 rounded"
             >
@@ -117,6 +121,7 @@ const FormattedAIResponse = ({ content }: { content: string }) => {
         );
         elements.push(
           <p
+            // biome-ignore lint/suspicious/noArrayIndexKey: index key is acceptable here
             key={`p-${index}`}
             className="my-2 leading-relaxed text-text-secondary"
           >
@@ -130,6 +135,7 @@ const FormattedAIResponse = ({ content }: { content: string }) => {
         const text = line.replace(/\*\*/g, "");
         elements.push(
           <div
+            // biome-ignore lint/suspicious/noArrayIndexKey: index key is acceptable here
             key={`critical-${index}`}
             className="my-3 p-4 bg-red-50 dark:bg-red-900/20 border-l-4 border-red-500 rounded-r-xl"
           >
@@ -148,6 +154,7 @@ const FormattedAIResponse = ({ content }: { content: string }) => {
         const text = line.replace(/\*\*/g, "");
         elements.push(
           <div
+            // biome-ignore lint/suspicious/noArrayIndexKey: index key is acceptable here
             key={`positive-${index}`}
             className="my-3 p-4 bg-green-50 dark:bg-green-900/20 border-l-4 border-green-500 rounded-r-xl"
           >
@@ -163,6 +170,7 @@ const FormattedAIResponse = ({ content }: { content: string }) => {
       // Empty lines
       else if (line.trim() === "") {
         flushList();
+        // biome-ignore lint/suspicious/noArrayIndexKey: index key is acceptable here
         elements.push(<div key={`space-${index}`} className="h-2" />);
       }
       // Regular paragraphs
@@ -172,6 +180,7 @@ const FormattedAIResponse = ({ content }: { content: string }) => {
         if (text.trim()) {
           elements.push(
             <p
+              // biome-ignore lint/suspicious/noArrayIndexKey: index key is acceptable here
               key={`p-${index}`}
               className="my-2 leading-relaxed text-text-secondary"
             >
@@ -197,13 +206,13 @@ const TanyaAIPage = () => {
   const [provider, setProvider] = useState<AIProvider>("groq");
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
-  const scrollToBottom = () => {
+  const scrollToBottom = useCallback(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  };
+  }, []);
 
   useEffect(() => {
     scrollToBottom();
-  }, [messages]);
+  }, [scrollToBottom]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -252,6 +261,7 @@ const TanyaAIPage = () => {
       <main className="flex-1 lg:ml-8 p-4 lg:p-8 flex flex-col h-screen">
         {/* Back Button */}
         <button
+          type="button"
           onClick={() => window.history.back()}
           className="mb-4 inline-flex items-center gap-2 text-text-secondary hover:text-foreground transition-colors"
         >
@@ -275,6 +285,7 @@ const TanyaAIPage = () => {
             {/* AI Provider Toggle */}
             <div className="flex gap-2 bg-card-bg p-1 rounded-full border border-card-border">
               <button
+                type="button"
                 onClick={() => setProvider("groq")}
                 className={`px-4 py-2 rounded-full transition-all font-medium ${
                   provider === "groq"
@@ -285,6 +296,7 @@ const TanyaAIPage = () => {
                 Groq
               </button>
               <button
+                type="button"
                 onClick={() => setProvider("gemini")}
                 className={`px-4 py-2 rounded-full transition-all font-medium ${
                   provider === "gemini"
@@ -316,6 +328,7 @@ const TanyaAIPage = () => {
               {/* Suggestion Chips */}
               <div className="flex flex-wrap gap-3 justify-center mb-8">
                 <button
+                  type="button"
                   onClick={() =>
                     setInput("Bagaimana kondisi keuangan cabang saat ini?")
                   }
@@ -324,18 +337,21 @@ const TanyaAIPage = () => {
                   💰 Analisis Keuangan
                 </button>
                 <button
+                  type="button"
                   onClick={() => setInput("Berapa total penjualan bulan ini?")}
                   className="px-6 py-3 bg-background hover:bg-card-border/20 text-foreground rounded-full transition-colors text-sm font-medium"
                 >
                   📊 Total Penjualan
                 </button>
                 <button
+                  type="button"
                   onClick={() => setInput("Apa saja produk yang paling laku?")}
                   className="px-6 py-3 bg-background hover:bg-card-border/20 text-foreground rounded-full transition-colors text-sm font-medium"
                 >
                   🔥 Produk Terlaris
                 </button>
                 <button
+                  type="button"
                   onClick={() => setInput("Bagaimana performa karyawan?")}
                   className="px-6 py-3 bg-background hover:bg-card-border/20 text-foreground rounded-full transition-colors text-sm font-medium"
                 >

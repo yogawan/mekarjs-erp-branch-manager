@@ -1,11 +1,11 @@
 "use server";
 
-import { getAuthToken } from "./auth";
 import { API_BASE_URL } from "@/lib/config/api";
 import type {
   LandingPageResponse,
   UpdateLandingPageData,
 } from "@/types/landingPage";
+import { getAuthToken } from "./auth";
 
 const BASE_URL = `${API_BASE_URL}/api/branch-manager/landing-page`;
 

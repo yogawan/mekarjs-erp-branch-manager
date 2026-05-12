@@ -1,5 +1,5 @@
-import type { Warehouse } from "./warehouse";
 import type { Product } from "./product";
+import type { Warehouse } from "./warehouse";
 
 export interface InventoryForecast {
   _id: string;

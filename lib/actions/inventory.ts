@@ -1,12 +1,12 @@
 "use server";
 
-import { getAuthToken } from "./auth";
 import { API_BASE_URL } from "@/lib/config/api";
 import type {
   InventoriesResponse,
   InventoryCreateResponse,
   InventoryDetailResponse,
 } from "@/types/inventory";
+import { getAuthToken } from "./auth";
 
 export async function getInventories(): Promise<InventoriesResponse> {
   const token = await getAuthToken();

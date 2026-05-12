@@ -1,24 +1,26 @@
 // @/app/sistem-manajemen-website/page.tsx
+
+import {
+  Edit,
+  Globe,
+  Image,
+  Menu,
+  MessageSquare,
+  ShoppingBag,
+} from "lucide-react";
+import NextImage from "next/image";
+import Link from "next/link";
+import { redirect } from "next/navigation";
 import Sidebar from "@/components/Sidebar";
 import { getLandingPage } from "@/lib/actions/landingPage";
-import { redirect } from "next/navigation";
-import {
-  Globe,
-  Menu,
-  Image,
-  ShoppingBag,
-  MessageSquare,
-  Edit,
-} from "lucide-react";
-import Link from "next/link";
 
 export default async function SistemManajemenWebsitePage() {
-  let landingPage;
+  let landingPage: import("@/types/landingPage").LandingPage | undefined;
 
   try {
     const response = await getLandingPage();
     landingPage = response.data;
-  } catch (error) {
+  } catch (_error) {
     redirect("/");
   }
 
@@ -68,10 +70,13 @@ export default async function SistemManajemenWebsitePage() {
               <div>
                 <p className="text-sm text-text-secondary mb-1">Logo</p>
                 <div className="flex items-center gap-3">
-                  <img
+                  <NextImage
                     src={landingPage.navbar.logo}
                     alt="Logo"
+                    width={48}
+                    height={48}
                     className="w-12 h-12 object-contain bg-background rounded-lg p-2"
+                    unoptimized
                   />
                   <p className="text-sm text-foreground font-mono break-all">
                     {landingPage.navbar.logo}
@@ -84,6 +89,7 @@ export default async function SistemManajemenWebsitePage() {
                 </p>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
                   {landingPage.navbar.menus.map((menu, index) => (
+                    // biome-ignore lint/suspicious/noArrayIndexKey: index key is acceptable here
                     <div key={index} className="bg-background p-3 rounded-2xl">
                       <p className="font-semibold text-sm text-foreground">
                         {menu.label}
@@ -177,10 +183,13 @@ export default async function SistemManajemenWebsitePage() {
               <div>
                 <p className="text-sm text-text-secondary mb-1">Image</p>
                 <div className="flex items-center gap-3">
-                  <img
+                  <NextImage
                     src={landingPage.about.image}
                     alt="About"
+                    width={48}
+                    height={48}
                     className="w-12 h-12 object-contain bg-background rounded-lg p-2"
+                    unoptimized
                   />
                   <p className="text-sm text-foreground font-mono break-all">
                     {landingPage.about.image}
@@ -220,13 +229,17 @@ export default async function SistemManajemenWebsitePage() {
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                   {landingPage.products.items.map((product, index) => (
                     <div
+                      // biome-ignore lint/suspicious/noArrayIndexKey: index key is acceptable here
                       key={index}
                       className="bg-background p-4 rounded-2xl border border-card-border"
                     >
-                      <img
+                      <NextImage
                         src={product.image}
                         alt={product.name}
+                        width={300}
+                        height={128}
                         className="w-full h-32 object-contain bg-card-bg rounded-lg mb-3"
+                        unoptimized
                       />
                       <p className="font-semibold text-foreground">
                         {product.name}
@@ -265,6 +278,7 @@ export default async function SistemManajemenWebsitePage() {
                 </p>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
                   {landingPage.footer.socialLinks.map((link, index) => (
+                    // biome-ignore lint/suspicious/noArrayIndexKey: index key is acceptable here
                     <div key={index} className="bg-background p-3 rounded-2xl">
                       <p className="font-semibold text-sm text-foreground">
                         {link.platform}

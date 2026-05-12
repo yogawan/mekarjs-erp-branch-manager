@@ -1,21 +1,20 @@
 // @/kelola-pemasok-material/create/page.tsx
 "use client";
 
-import Sidebar from "@/components/Sidebar";
-import { useState } from "react";
-import { useRouter } from "next/navigation";
 import {
+  AlertCircle,
+  ArrowLeft,
   Building2,
+  CheckCircle,
   Mail,
-  Phone,
   MapPin,
   Package,
-  ArrowLeft,
-  CheckCircle,
-  AlertCircle,
+  Phone,
   X,
 } from "lucide-react";
-import { Icon } from "@iconify/react";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import Sidebar from "@/components/Sidebar";
 import { createSupplier } from "@/lib/actions/supplier";
 
 const CreateKelolaPemasokMaterialPage = () => {
@@ -103,8 +102,8 @@ const CreateKelolaPemasokMaterialPage = () => {
       setTimeout(() => {
         router.push("/kelola-pemasok-material");
       }, 1500);
-    } catch (err: any) {
-      setError(err.message || "Gagal membuat pemasok material");
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : "Gagal membuat pemasok material");
       console.error(err);
     } finally {
       setSubmitting(false);
@@ -119,6 +118,7 @@ const CreateKelolaPemasokMaterialPage = () => {
           {/* Header */}
           <div className="mb-6">
             <button
+              type="button"
               onClick={() => router.back()}
               className="flex items-center gap-2 text-gray-600 hover:text-gray-900 mb-4 transition"
             >
@@ -171,11 +171,15 @@ const CreateKelolaPemasokMaterialPage = () => {
             <div className="bg-card-bg border border-card-border rounded-3xl p-6 lg:p-8 space-y-6">
               {/* Company Name */}
               <div>
-                <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-2">
+                <label
+                  htmlFor="field-173"
+                  className="flex items-center gap-2 text-sm font-medium text-foreground mb-2"
+                >
                   <Building2 className="w-4 h-4" />
                   Nama Perusahaan
                 </label>
                 <input
+                  id="field-173"
                   type="text"
                   value={formData.namaPerusahaan}
                   onChange={(e) =>
@@ -190,11 +194,15 @@ const CreateKelolaPemasokMaterialPage = () => {
 
               {/* Email */}
               <div>
-                <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-2">
+                <label
+                  htmlFor="field-192"
+                  className="flex items-center gap-2 text-sm font-medium text-foreground mb-2"
+                >
                   <Mail className="w-4 h-4" />
                   Email
                 </label>
                 <input
+                  id="field-192"
                   type="email"
                   value={formData.email}
                   onChange={(e) =>
@@ -209,11 +217,15 @@ const CreateKelolaPemasokMaterialPage = () => {
 
               {/* Contact */}
               <div>
-                <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-2">
+                <label
+                  htmlFor="field-211"
+                  className="flex items-center gap-2 text-sm font-medium text-foreground mb-2"
+                >
                   <Phone className="w-4 h-4" />
                   Kontak
                 </label>
                 <input
+                  id="field-211"
                   type="text"
                   value={formData.kontak}
                   onChange={(e) =>
@@ -228,11 +240,15 @@ const CreateKelolaPemasokMaterialPage = () => {
 
               {/* Address */}
               <div>
-                <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-2">
+                <label
+                  htmlFor="field-230"
+                  className="flex items-center gap-2 text-sm font-medium text-foreground mb-2"
+                >
                   <MapPin className="w-4 h-4" />
                   Alamat Perusahaan
                 </label>
                 <textarea
+                  id="field-230"
                   value={formData.alamatPerusahaan}
                   onChange={(e) =>
                     setFormData({
@@ -250,7 +266,10 @@ const CreateKelolaPemasokMaterialPage = () => {
 
               {/* Materials */}
               <div>
-                <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-2">
+                <label
+                  htmlFor="field-252"
+                  className="flex items-center gap-2 text-sm font-medium text-foreground mb-2"
+                >
                   <Package className="w-4 h-4" />
                   Material yang Di-Supply
                 </label>
@@ -278,6 +297,7 @@ const CreateKelolaPemasokMaterialPage = () => {
                     <div className="flex flex-wrap gap-2">
                       {formData.materialYangDiSupply.map((material, index) => (
                         <div
+                          // biome-ignore lint/suspicious/noArrayIndexKey: index key is acceptable here
                           key={index}
                           className="flex items-center gap-2 px-3 py-2 bg-primary/10 text-primary rounded-full"
                         >

@@ -1,18 +1,18 @@
 // @/app/kelola-warehouse/create/page.tsx
 "use client";
 
-import Sidebar from "@/components/Sidebar";
-import { useState } from "react";
-import { useRouter } from "next/navigation";
 import {
-  Warehouse,
+  AlertCircle,
   ArrowLeft,
   CheckCircle,
-  AlertCircle,
-  Tag,
-  MapPin,
   FileText,
+  MapPin,
+  Tag,
+  Warehouse,
 } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import Sidebar from "@/components/Sidebar";
 import { createWarehouse } from "@/lib/actions/warehouse";
 
 const CreateKelolaWarehousePage = () => {
@@ -59,8 +59,8 @@ const CreateKelolaWarehousePage = () => {
       setTimeout(() => {
         router.push("/kelola-warehouse");
       }, 1500);
-    } catch (err: any) {
-      setError(err.message || "Gagal membuat warehouse");
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : "Gagal membuat warehouse");
       console.error(err);
     } finally {
       setSubmitting(false);
@@ -75,6 +75,7 @@ const CreateKelolaWarehousePage = () => {
           {/* Header */}
           <div className="mb-6">
             <button
+              type="button"
               onClick={() => router.back()}
               className="flex items-center gap-2 text-text-secondary hover:text-foreground mb-4 transition"
             >
@@ -127,11 +128,15 @@ const CreateKelolaWarehousePage = () => {
             <div className="bg-card-bg border border-card-border rounded-3xl p-6 lg:p-8 space-y-6">
               {/* Warehouse Name */}
               <div>
-                <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-2">
+                <label
+                  htmlFor="field-130"
+                  className="flex items-center gap-2 text-sm font-medium text-foreground mb-2"
+                >
                   <Warehouse className="w-4 h-4" />
                   Nama Warehouse
                 </label>
                 <input
+                  id="field-130"
                   type="text"
                   value={formData.nama}
                   onChange={(e) =>
@@ -146,11 +151,15 @@ const CreateKelolaWarehousePage = () => {
 
               {/* Warehouse Code */}
               <div>
-                <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-2">
+                <label
+                  htmlFor="field-149"
+                  className="flex items-center gap-2 text-sm font-medium text-foreground mb-2"
+                >
                   <Tag className="w-4 h-4" />
                   Kode Warehouse
                 </label>
                 <input
+                  id="field-149"
                   type="text"
                   value={formData.kode}
                   onChange={(e) =>
@@ -165,11 +174,15 @@ const CreateKelolaWarehousePage = () => {
 
               {/* Address */}
               <div>
-                <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-2">
+                <label
+                  htmlFor="field-168"
+                  className="flex items-center gap-2 text-sm font-medium text-foreground mb-2"
+                >
                   <MapPin className="w-4 h-4" />
                   Alamat
                 </label>
                 <textarea
+                  id="field-168"
                   value={formData.alamat}
                   onChange={(e) =>
                     setFormData({ ...formData, alamat: e.target.value })
@@ -184,11 +197,15 @@ const CreateKelolaWarehousePage = () => {
 
               {/* Description */}
               <div>
-                <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-2">
+                <label
+                  htmlFor="field-187"
+                  className="flex items-center gap-2 text-sm font-medium text-foreground mb-2"
+                >
                   <FileText className="w-4 h-4" />
                   Deskripsi
                 </label>
                 <textarea
+                  id="field-187"
                   value={formData.deskripsi}
                   onChange={(e) =>
                     setFormData({ ...formData, deskripsi: e.target.value })

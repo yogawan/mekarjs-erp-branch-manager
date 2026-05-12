@@ -1,20 +1,20 @@
 // @/app/kelola-material/create/page.tsx
 "use client";
-import Sidebar from "@/components/Sidebar";
-import { useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
 import {
-  Package,
+  AlertCircle,
   ArrowLeft,
   CheckCircle,
-  AlertCircle,
-  Tag,
-  FileText,
-  Ruler,
   DollarSign,
+  FileText,
+  Package,
+  Ruler,
+  Tag,
 } from "lucide-react";
-import { createProduct } from "@/lib/actions/product";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import Sidebar from "@/components/Sidebar";
 import { getBranchManager } from "@/lib/actions/auth";
+import { createProduct } from "@/lib/actions/product";
 
 const CreateKelolaMaterialPage = () => {
   const router = useRouter();
@@ -85,8 +85,8 @@ const CreateKelolaMaterialPage = () => {
       setTimeout(() => {
         router.push("/kelola-material");
       }, 1500);
-    } catch (err: any) {
-      setError(err.message || "Gagal membuat produk");
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : "Gagal membuat produk");
       console.error(err);
     } finally {
       setSubmitting(false);
@@ -101,6 +101,7 @@ const CreateKelolaMaterialPage = () => {
           {/* Header */}
           <div className="mb-6">
             <button
+              type="button"
               onClick={() => router.back()}
               className="flex items-center gap-2 text-text-secondary hover:text-foreground mb-4 transition"
             >
@@ -157,11 +158,15 @@ const CreateKelolaMaterialPage = () => {
             <div className="bg-card-bg border border-card-border rounded-3xl p-6 lg:p-8 space-y-6">
               {/* Material Name */}
               <div>
-                <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-2">
+                <label
+                  htmlFor="field-160"
+                  className="flex items-center gap-2 text-sm font-medium text-foreground mb-2"
+                >
                   <Package className="w-4 h-4" />
                   Nama Material
                 </label>
                 <input
+                  id="field-160"
                   type="text"
                   value={formData.nama}
                   onChange={(e) =>
@@ -176,11 +181,15 @@ const CreateKelolaMaterialPage = () => {
 
               {/* SKU Code */}
               <div>
-                <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-2">
+                <label
+                  htmlFor="field-179"
+                  className="flex items-center gap-2 text-sm font-medium text-foreground mb-2"
+                >
                   <Tag className="w-4 h-4" />
                   Kode SKU
                 </label>
                 <input
+                  id="field-179"
                   type="text"
                   value={formData.kodeSku}
                   onChange={(e) =>
@@ -195,11 +204,15 @@ const CreateKelolaMaterialPage = () => {
 
               {/* Description */}
               <div>
-                <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-2">
+                <label
+                  htmlFor="field-198"
+                  className="flex items-center gap-2 text-sm font-medium text-foreground mb-2"
+                >
                   <FileText className="w-4 h-4" />
                   Deskripsi
                 </label>
                 <textarea
+                  id="field-198"
                   value={formData.deskripsi}
                   onChange={(e) =>
                     setFormData({ ...formData, deskripsi: e.target.value })
@@ -214,11 +227,15 @@ const CreateKelolaMaterialPage = () => {
 
               {/* Unit */}
               <div>
-                <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-2">
+                <label
+                  htmlFor="field-217"
+                  className="flex items-center gap-2 text-sm font-medium text-foreground mb-2"
+                >
                   <Ruler className="w-4 h-4" />
                   Satuan
                 </label>
                 <input
+                  id="field-217"
                   type="text"
                   value={formData.satuan}
                   onChange={(e) =>
@@ -233,11 +250,15 @@ const CreateKelolaMaterialPage = () => {
 
               {/* Selling Price */}
               <div>
-                <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-2">
+                <label
+                  htmlFor="field-236"
+                  className="flex items-center gap-2 text-sm font-medium text-foreground mb-2"
+                >
                   <DollarSign className="w-4 h-4" />
                   Harga Jual
                 </label>
                 <input
+                  id="field-236"
                   type="number"
                   value={formData.hargaJual || ""}
                   onChange={(e) =>

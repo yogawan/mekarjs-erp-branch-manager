@@ -1,28 +1,28 @@
 // @/app/lacak-perpindahan-inventory/[id]/detail/page.tsx
 "use client";
-import Sidebar from "@/components/Sidebar";
-import {
-  getInventoryMovementById,
-  deleteInventoryMovement,
-} from "@/lib/actions/inventoryMovement";
-import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+import { Icon } from "@iconify/react";
 import {
   ArrowLeft,
   ArrowRight,
-  Package,
-  Warehouse,
-  Hash,
   Calendar,
   FileText,
+  Hash,
+  Package,
   Tag,
   Trash2,
+  Warehouse,
   X,
 } from "lucide-react";
 import Link from "next/link";
-import { Icon } from "@iconify/react";
-import type { InventoryMovement } from "@/types/inventoryMovement";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import Sidebar from "@/components/Sidebar";
+import {
+  deleteInventoryMovement,
+  getInventoryMovementById,
+} from "@/lib/actions/inventoryMovement";
 import { formatDate } from "@/lib/utils/format";
+import type { InventoryMovement } from "@/types/inventoryMovement";
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -42,7 +42,7 @@ export default function DetailPerpindahanPage({ params }: PageProps) {
         const { id } = await params;
         const response = await getInventoryMovementById(id);
         setMovement(response.data);
-      } catch (error) {
+      } catch (_error) {
         router.push("/lacak-perpindahan-inventory");
       } finally {
         setLoading(false);
@@ -138,18 +138,14 @@ export default function DetailPerpindahanPage({ params }: PageProps) {
               </div>
               <div className="space-y-4">
                 <div>
-                  <label className="text-sm text-text-secondary">
-                    Nama Produk
-                  </label>
+                  <p className="text-sm text-text-secondary">Nama Produk</p>
                   <p className="text-lg font-semibold text-foreground mt-1">
                     {movement.produkId.nama}
                   </p>
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="text-sm text-text-secondary">
-                      Kode SKU
-                    </label>
+                    <p className="text-sm text-text-secondary">Kode SKU</p>
                     <div className="flex items-center gap-2 mt-1">
                       <Tag className="w-4 h-4 text-text-muted" />
                       <p className="text-sm font-medium text-foreground">
@@ -158,18 +154,14 @@ export default function DetailPerpindahanPage({ params }: PageProps) {
                     </div>
                   </div>
                   <div>
-                    <label className="text-sm text-text-secondary">
-                      Satuan
-                    </label>
+                    <p className="text-sm text-text-secondary">Satuan</p>
                     <p className="text-sm font-medium text-foreground mt-1">
                       {movement.produkId.satuan}
                     </p>
                   </div>
                 </div>
                 <div>
-                  <label className="text-sm text-text-secondary">
-                    Deskripsi
-                  </label>
+                  <p className="text-sm text-text-secondary">Deskripsi</p>
                   <p className="text-sm text-foreground mt-1">
                     {movement.produkId.deskripsi}
                   </p>
@@ -187,9 +179,9 @@ export default function DetailPerpindahanPage({ params }: PageProps) {
               </div>
               <div className="space-y-4">
                 <div>
-                  <label className="text-sm text-text-secondary">
+                  <p className="text-sm text-text-secondary">
                     Tipe Perpindahan
-                  </label>
+                  </p>
                   <div className="mt-1">
                     <span
                       className={`inline-block px-3 py-1 rounded-full text-sm font-medium ${getTypeBadge(movement.tipe)}`}
@@ -199,7 +191,7 @@ export default function DetailPerpindahanPage({ params }: PageProps) {
                   </div>
                 </div>
                 <div>
-                  <label className="text-sm text-text-secondary">Jumlah</label>
+                  <p className="text-sm text-text-secondary">Jumlah</p>
                   <div className="flex items-center gap-2 mt-1">
                     <Hash className="w-4 h-4 text-text-muted" />
                     <p className="text-lg font-semibold text-foreground">
@@ -225,9 +217,9 @@ export default function DetailPerpindahanPage({ params }: PageProps) {
                   <div className="bg-primary/10 p-4 rounded-2xl border border-primary/30">
                     <div className="flex items-center gap-2 mb-2">
                       <Warehouse className="w-4 h-4 text-primary" />
-                      <label className="text-sm font-medium text-primary">
+                      <p className="text-sm font-medium text-primary">
                         Gudang Asal
-                      </label>
+                      </p>
                     </div>
                     <p className="text-base font-semibold text-foreground">
                       {movement.gudangAsalId.nama}
@@ -249,9 +241,9 @@ export default function DetailPerpindahanPage({ params }: PageProps) {
                   <div className="bg-primary/10 p-4 rounded-2xl border border-primary/30">
                     <div className="flex items-center gap-2 mb-2">
                       <Warehouse className="w-4 h-4 text-primary" />
-                      <label className="text-sm font-medium text-primary">
+                      <p className="text-sm font-medium text-primary">
                         Gudang Tujuan
-                      </label>
+                      </p>
                     </div>
                     <p className="text-base font-semibold text-foreground">
                       {movement.gudangTujuanId.nama}
@@ -267,9 +259,7 @@ export default function DetailPerpindahanPage({ params }: PageProps) {
               ) : (
                 <div className="space-y-4">
                   <div>
-                    <label className="text-sm text-text-secondary">
-                      Nama Gudang
-                    </label>
+                    <p className="text-sm text-text-secondary">Nama Gudang</p>
                     <p className="text-base font-medium text-foreground mt-1">
                       {movement.gudangAsalId?.nama ||
                         movement.gudangTujuanId?.nama ||
@@ -277,9 +267,7 @@ export default function DetailPerpindahanPage({ params }: PageProps) {
                     </p>
                   </div>
                   <div>
-                    <label className="text-sm text-text-secondary">
-                      Kode Gudang
-                    </label>
+                    <p className="text-sm text-text-secondary">Kode Gudang</p>
                     <p className="text-sm text-foreground mt-1">
                       {movement.gudangAsalId?.kode ||
                         movement.gudangTujuanId?.kode ||
@@ -287,9 +275,7 @@ export default function DetailPerpindahanPage({ params }: PageProps) {
                     </p>
                   </div>
                   <div>
-                    <label className="text-sm text-text-secondary">
-                      Alamat
-                    </label>
+                    <p className="text-sm text-text-secondary">Alamat</p>
                     <p className="text-sm text-foreground mt-1">
                       {movement.gudangAsalId?.alamat ||
                         movement.gudangTujuanId?.alamat ||
@@ -338,17 +324,17 @@ export default function DetailPerpindahanPage({ params }: PageProps) {
               </div>
               <div className="space-y-4">
                 <div>
-                  <label className="text-xs text-text-muted uppercase tracking-wide">
+                  <p className="text-xs text-text-muted uppercase tracking-wide">
                     Dibuat
-                  </label>
+                  </p>
                   <p className="text-sm font-medium text-foreground mt-1">
                     {formatDate(movement.createdAt)}
                   </p>
                 </div>
                 <div>
-                  <label className="text-xs text-text-muted uppercase tracking-wide">
+                  <p className="text-xs text-text-muted uppercase tracking-wide">
                     Terakhir Diperbarui
-                  </label>
+                  </p>
                   <p className="text-sm font-medium text-foreground mt-1">
                     {formatDate(movement.updatedAt)}
                   </p>
@@ -365,6 +351,7 @@ export default function DetailPerpindahanPage({ params }: PageProps) {
                 Edit Perpindahan
               </Link>
               <button
+                type="button"
                 onClick={() => setShowDeleteModal(true)}
                 className="w-full px-4 py-3 bg-red-500 text-white rounded-full hover:bg-red-600 transition font-medium flex items-center justify-center gap-2 shadow-md"
               >
@@ -385,6 +372,7 @@ export default function DetailPerpindahanPage({ params }: PageProps) {
                 Konfirmasi Hapus
               </h3>
               <button
+                type="button"
                 onClick={() => {
                   setShowDeleteModal(false);
                   setDeleteError(null);
@@ -420,6 +408,7 @@ export default function DetailPerpindahanPage({ params }: PageProps) {
 
             <div className="flex gap-3">
               <button
+                type="button"
                 onClick={() => {
                   setShowDeleteModal(false);
                   setDeleteError(null);
@@ -430,6 +419,7 @@ export default function DetailPerpindahanPage({ params }: PageProps) {
                 Batal
               </button>
               <button
+                type="button"
                 onClick={handleDelete}
                 className="flex-1 px-4 py-3 bg-red-500 text-white rounded-full hover:bg-red-600 transition font-medium flex items-center justify-center gap-2 shadow-md"
                 disabled={isDeleting}

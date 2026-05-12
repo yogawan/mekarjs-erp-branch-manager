@@ -1,17 +1,18 @@
 // @/app/kelola-pembeli-material/page.tsx
+
+import { Mail, MapPin, Plus, UserCircle, Users } from "lucide-react";
+import Link from "next/link";
+import { redirect } from "next/navigation";
 import Sidebar from "@/components/Sidebar";
 import { getCustomers } from "@/lib/actions/customer";
-import { redirect } from "next/navigation";
-import { Users, Mail, MapPin, Plus, UserCircle } from "lucide-react";
-import Link from "next/link";
 
 export default async function KelolaPembeliMaterialPage() {
-  let customers;
+  let customers: import("@/types/customer").Customer[] = [];
 
   try {
     const response = await getCustomers();
     customers = response.data;
-  } catch (error) {
+  } catch (_error) {
     redirect("/");
   }
 

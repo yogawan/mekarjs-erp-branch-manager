@@ -1,30 +1,27 @@
 // @/app/kelola-status-orderan-pembeli-material/[id]/detail/page.tsx
 "use client";
 
-import Sidebar from "@/components/Sidebar";
-import { getOrderById } from "@/lib/actions/order";
-import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+import { Icon } from "@iconify/react";
 import {
   ArrowLeft,
-  Package,
-  User,
+  Calendar,
+  CreditCard,
+  DollarSign,
+  Hash,
   Mail,
   MapPin,
+  Package,
   ShoppingCart,
-  DollarSign,
-  Calendar,
-  Hash,
-  CreditCard,
   Truck,
-  CheckCircle,
-  Clock,
-  AlertCircle,
+  User,
 } from "lucide-react";
 import Link from "next/link";
-import { Icon } from "@iconify/react";
-import type { Order } from "@/types/order";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import Sidebar from "@/components/Sidebar";
+import { getOrderById } from "@/lib/actions/order";
 import { formatDate } from "@/lib/utils/format";
+import type { Order } from "@/types/order";
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -41,7 +38,7 @@ export default function DetailOrderPage({ params }: PageProps) {
         const { id } = await params;
         const response = await getOrderById(id);
         setOrder(response.data);
-      } catch (error) {
+      } catch (_error) {
         router.push("/kelola-status-orderan-pembeli-material");
       } finally {
         setLoading(false);
@@ -157,9 +154,7 @@ export default function DetailOrderPage({ params }: PageProps) {
               </div>
               <div className="space-y-4">
                 <div>
-                  <label className="text-sm text-text-secondary">
-                    Order ID
-                  </label>
+                  <p className="text-sm text-text-secondary">Order ID</p>
                   <div className="flex items-center gap-2 mt-1">
                     <Hash className="w-4 h-4 text-text-muted" />
                     <p className="text-base font-semibold text-foreground">
@@ -169,9 +164,7 @@ export default function DetailOrderPage({ params }: PageProps) {
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <label className="text-sm text-text-secondary">
-                      Status Order
-                    </label>
+                    <p className="text-sm text-text-secondary">Status Order</p>
                     <div className="mt-1">
                       <span
                         className={`inline-flex items-center gap-1 px-3 py-1 rounded-full text-sm font-medium ${getOrderStatusBadge(order.orderStatus)}`}
@@ -182,9 +175,9 @@ export default function DetailOrderPage({ params }: PageProps) {
                     </div>
                   </div>
                   <div>
-                    <label className="text-sm text-text-secondary">
+                    <p className="text-sm text-text-secondary">
                       Status Pembayaran
-                    </label>
+                    </p>
                     <div className="mt-1">
                       <span
                         className={`inline-flex items-center gap-1 px-3 py-1 rounded-full text-sm font-medium ${getPaymentStatusBadge(order.paymentStatus)}`}
@@ -209,15 +202,13 @@ export default function DetailOrderPage({ params }: PageProps) {
               </div>
               <div className="space-y-4">
                 <div>
-                  <label className="text-sm text-text-secondary">
-                    Nama Pelanggan
-                  </label>
+                  <p className="text-sm text-text-secondary">Nama Pelanggan</p>
                   <p className="text-lg font-semibold text-foreground mt-1">
                     {order.customerId.nama}
                   </p>
                 </div>
                 <div>
-                  <label className="text-sm text-text-secondary">Email</label>
+                  <p className="text-sm text-text-secondary">Email</p>
                   <div className="flex items-center gap-2 mt-1">
                     <Mail className="w-4 h-4 text-text-muted" />
                     <p className="text-sm font-medium text-foreground">
@@ -227,9 +218,9 @@ export default function DetailOrderPage({ params }: PageProps) {
                 </div>
                 {order.customerId.alamat && (
                   <div>
-                    <label className="text-sm text-text-secondary">
+                    <p className="text-sm text-text-secondary">
                       Alamat Pengiriman
-                    </label>
+                    </p>
                     <div className="flex items-start gap-2 mt-1">
                       <MapPin className="w-4 h-4 text-text-muted mt-1" />
                       <p className="text-sm text-foreground">
@@ -251,26 +242,20 @@ export default function DetailOrderPage({ params }: PageProps) {
               </div>
               <div className="space-y-4">
                 <div>
-                  <label className="text-sm text-text-secondary">
-                    Nama Produk
-                  </label>
+                  <p className="text-sm text-text-secondary">Nama Produk</p>
                   <p className="text-lg font-semibold text-foreground mt-1">
                     {order.productId.nama}
                   </p>
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="text-sm text-text-secondary">
-                      Kode SKU
-                    </label>
+                    <p className="text-sm text-text-secondary">Kode SKU</p>
                     <p className="text-sm font-medium text-foreground mt-1">
                       {order.productId.kodeSku}
                     </p>
                   </div>
                   <div>
-                    <label className="text-sm text-text-secondary">
-                      Satuan
-                    </label>
+                    <p className="text-sm text-text-secondary">Satuan</p>
                     <p className="text-sm font-medium text-foreground mt-1">
                       {order.productId.satuan}
                     </p>
@@ -278,9 +263,7 @@ export default function DetailOrderPage({ params }: PageProps) {
                 </div>
                 {order.productId.deskripsi && (
                   <div>
-                    <label className="text-sm text-text-secondary">
-                      Deskripsi
-                    </label>
+                    <p className="text-sm text-text-secondary">Deskripsi</p>
                     <p className="text-sm text-foreground mt-1">
                       {order.productId.deskripsi}
                     </p>
@@ -288,17 +271,13 @@ export default function DetailOrderPage({ params }: PageProps) {
                 )}
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="text-sm text-text-secondary">
-                      Harga Satuan
-                    </label>
+                    <p className="text-sm text-text-secondary">Harga Satuan</p>
                     <p className="text-base font-semibold text-foreground mt-1">
                       {formatCurrency(order.productId.hargaJual)}
                     </p>
                   </div>
                   <div>
-                    <label className="text-sm text-text-secondary">
-                      Jumlah
-                    </label>
+                    <p className="text-sm text-text-secondary">Jumlah</p>
                     <p className="text-base font-semibold text-foreground mt-1">
                       {order.quantity} {order.productId.satuan}
                     </p>
@@ -335,17 +314,17 @@ export default function DetailOrderPage({ params }: PageProps) {
               </div>
               <div className="space-y-4">
                 <div>
-                  <label className="text-xs text-text-muted uppercase tracking-wide">
+                  <p className="text-xs text-text-muted uppercase tracking-wide">
                     Dibuat
-                  </label>
+                  </p>
                   <p className="text-sm font-medium text-foreground mt-1">
                     {formatDate(order.createdAt)}
                   </p>
                 </div>
                 <div>
-                  <label className="text-xs text-text-muted uppercase tracking-wide">
+                  <p className="text-xs text-text-muted uppercase tracking-wide">
                     Terakhir Diperbarui
-                  </label>
+                  </p>
                   <p className="text-sm font-medium text-foreground mt-1">
                     {formatDate(order.updatedAt)}
                   </p>

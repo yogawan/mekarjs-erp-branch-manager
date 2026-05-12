@@ -1,21 +1,21 @@
 // @/app/kelola-karyawan/create/page.tsx
 "use client";
 
-import Sidebar from "@/components/Sidebar";
-import { useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
 import {
-  User,
-  ArrowLeft,
-  CheckCircle,
   AlertCircle,
-  Mail,
-  Phone,
-  MapPin,
-  DollarSign,
-  Calendar,
+  ArrowLeft,
   Building2,
+  Calendar,
+  CheckCircle,
+  DollarSign,
+  Mail,
+  MapPin,
+  Phone,
+  User,
 } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import Sidebar from "@/components/Sidebar";
 import { createEmployee } from "@/lib/actions/employee";
 import { getProfile } from "@/lib/actions/profile";
 
@@ -99,8 +99,8 @@ const CreateKaryawanPage = () => {
       setTimeout(() => {
         router.push("/kelola-karyawan");
       }, 1500);
-    } catch (err: any) {
-      setError(err.message || "Gagal membuat karyawan");
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : "Gagal membuat karyawan");
       console.error(err);
     } finally {
       setSubmitting(false);
@@ -129,6 +129,7 @@ const CreateKaryawanPage = () => {
           {/* Header */}
           <div className="mb-6">
             <button
+              type="button"
               onClick={() => router.back()}
               className="flex items-center gap-2 text-text-secondary hover:text-foreground mb-4 transition"
             >
@@ -181,11 +182,15 @@ const CreateKaryawanPage = () => {
             <div className="bg-card-bg border border-card-border rounded-3xl p-6 lg:p-8 space-y-6">
               {/* Nama */}
               <div>
-                <label className="flex items-center gap-2 text-sm font-medium text-text-secondary mb-2">
+                <label
+                  htmlFor="field-184"
+                  className="flex items-center gap-2 text-sm font-medium text-text-secondary mb-2"
+                >
                   <User className="w-4 h-4" />
                   Nama Lengkap
                 </label>
                 <input
+                  id="field-184"
                   type="text"
                   value={formData.nama}
                   onChange={(e) =>
@@ -200,11 +205,15 @@ const CreateKaryawanPage = () => {
 
               {/* Email */}
               <div>
-                <label className="flex items-center gap-2 text-sm font-medium text-text-secondary mb-2">
+                <label
+                  htmlFor="field-203"
+                  className="flex items-center gap-2 text-sm font-medium text-text-secondary mb-2"
+                >
                   <Mail className="w-4 h-4" />
                   Email
                 </label>
                 <input
+                  id="field-203"
                   type="email"
                   value={formData.email}
                   onChange={(e) =>
@@ -219,11 +228,15 @@ const CreateKaryawanPage = () => {
 
               {/* Telepon */}
               <div>
-                <label className="flex items-center gap-2 text-sm font-medium text-text-secondary mb-2">
+                <label
+                  htmlFor="field-222"
+                  className="flex items-center gap-2 text-sm font-medium text-text-secondary mb-2"
+                >
                   <Phone className="w-4 h-4" />
                   Nomor Telepon
                 </label>
                 <input
+                  id="field-222"
                   type="tel"
                   value={formData.telepon}
                   onChange={(e) =>
@@ -238,11 +251,15 @@ const CreateKaryawanPage = () => {
 
               {/* Alamat */}
               <div>
-                <label className="flex items-center gap-2 text-sm font-medium text-text-secondary mb-2">
+                <label
+                  htmlFor="field-241"
+                  className="flex items-center gap-2 text-sm font-medium text-text-secondary mb-2"
+                >
                   <MapPin className="w-4 h-4" />
                   Alamat
                 </label>
                 <textarea
+                  id="field-241"
                   value={formData.alamat}
                   onChange={(e) =>
                     setFormData({ ...formData, alamat: e.target.value })
@@ -257,11 +274,15 @@ const CreateKaryawanPage = () => {
 
               {/* Gaji */}
               <div>
-                <label className="flex items-center gap-2 text-sm font-medium text-text-secondary mb-2">
+                <label
+                  htmlFor="field-260"
+                  className="flex items-center gap-2 text-sm font-medium text-text-secondary mb-2"
+                >
                   <DollarSign className="w-4 h-4" />
                   Gaji (Rp)
                 </label>
                 <input
+                  id="field-260"
                   type="number"
                   value={formData.gaji || ""}
                   onChange={(e) =>
@@ -277,11 +298,15 @@ const CreateKaryawanPage = () => {
 
               {/* Tanggal Masuk */}
               <div>
-                <label className="flex items-center gap-2 text-sm font-medium text-text-secondary mb-2">
+                <label
+                  htmlFor="field-280"
+                  className="flex items-center gap-2 text-sm font-medium text-text-secondary mb-2"
+                >
                   <Calendar className="w-4 h-4" />
                   Tanggal Masuk
                 </label>
                 <input
+                  id="field-280"
                   type="date"
                   value={formData.tanggalMasuk}
                   onChange={(e) =>
@@ -295,11 +320,15 @@ const CreateKaryawanPage = () => {
 
               {/* Status */}
               <div>
-                <label className="flex items-center gap-2 text-sm font-medium text-text-secondary mb-2">
+                <label
+                  htmlFor="field-298"
+                  className="flex items-center gap-2 text-sm font-medium text-text-secondary mb-2"
+                >
                   <Building2 className="w-4 h-4" />
                   Status
                 </label>
                 <select
+                  id="field-298"
                   value={formData.status}
                   onChange={(e) =>
                     setFormData({ ...formData, status: e.target.value })

@@ -1,19 +1,19 @@
 // @/app/kelola-warehouse/[id]/update/page.tsx
 "use client";
 
-import Sidebar from "@/components/Sidebar";
-import { useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
+import { Icon } from "@iconify/react";
 import {
-  Warehouse,
+  AlertCircle,
   ArrowLeft,
   CheckCircle,
-  AlertCircle,
-  Tag,
-  MapPin,
   FileText,
+  MapPin,
+  Tag,
+  Warehouse,
 } from "lucide-react";
-import { Icon } from "@iconify/react";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import Sidebar from "@/components/Sidebar";
 import { getWarehouseById, updateWarehouse } from "@/lib/actions/warehouse";
 
 interface PageProps {
@@ -94,8 +94,8 @@ const UpdateKelolaWarehousePage = ({ params }: PageProps) => {
       setTimeout(() => {
         router.push("/kelola-warehouse");
       }, 1500);
-    } catch (err: any) {
-      setError(err.message || "Gagal mengupdate warehouse");
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : "Gagal mengupdate warehouse");
       console.error(err);
     } finally {
       setSubmitting(false);
@@ -128,6 +128,7 @@ const UpdateKelolaWarehousePage = ({ params }: PageProps) => {
           {/* Header */}
           <div className="mb-6">
             <button
+              type="button"
               onClick={() => router.back()}
               className="flex items-center gap-2 text-text-secondary hover:text-foreground mb-4 transition"
             >
@@ -180,11 +181,15 @@ const UpdateKelolaWarehousePage = ({ params }: PageProps) => {
             <div className="bg-card-bg border border-card-border rounded-3xl p-6 lg:p-8 space-y-6">
               {/* Warehouse Name */}
               <div>
-                <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-2">
+                <label
+                  htmlFor="field-183"
+                  className="flex items-center gap-2 text-sm font-medium text-foreground mb-2"
+                >
                   <Warehouse className="w-4 h-4" />
                   Nama Warehouse
                 </label>
                 <input
+                  id="field-183"
                   type="text"
                   value={formData.nama}
                   onChange={(e) =>
@@ -199,11 +204,15 @@ const UpdateKelolaWarehousePage = ({ params }: PageProps) => {
 
               {/* Warehouse Code */}
               <div>
-                <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-2">
+                <label
+                  htmlFor="field-202"
+                  className="flex items-center gap-2 text-sm font-medium text-foreground mb-2"
+                >
                   <Tag className="w-4 h-4" />
                   Kode Warehouse
                 </label>
                 <input
+                  id="field-202"
                   type="text"
                   value={formData.kode}
                   onChange={(e) =>
@@ -218,11 +227,15 @@ const UpdateKelolaWarehousePage = ({ params }: PageProps) => {
 
               {/* Address */}
               <div>
-                <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-2">
+                <label
+                  htmlFor="field-221"
+                  className="flex items-center gap-2 text-sm font-medium text-foreground mb-2"
+                >
                   <MapPin className="w-4 h-4" />
                   Alamat
                 </label>
                 <textarea
+                  id="field-221"
                   value={formData.alamat}
                   onChange={(e) =>
                     setFormData({ ...formData, alamat: e.target.value })
@@ -237,11 +250,15 @@ const UpdateKelolaWarehousePage = ({ params }: PageProps) => {
 
               {/* Description */}
               <div>
-                <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-2">
+                <label
+                  htmlFor="field-240"
+                  className="flex items-center gap-2 text-sm font-medium text-foreground mb-2"
+                >
                   <FileText className="w-4 h-4" />
                   Deskripsi
                 </label>
                 <textarea
+                  id="field-240"
                   value={formData.deskripsi}
                   onChange={(e) =>
                     setFormData({ ...formData, deskripsi: e.target.value })

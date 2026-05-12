@@ -1,24 +1,24 @@
 // @/app/kelola-karyawan/presensi/page.tsx
 "use client";
-import Sidebar from "@/components/Sidebar";
-import { getEmployees } from "@/lib/actions/employee";
+import jsPDF from "jspdf";
+import autoTable from "jspdf-autotable";
 import {
-  Users,
+  AlertCircle,
+  ArrowLeft,
   Building2,
   Calendar,
   CheckCircle,
-  XCircle,
-  AlertCircle,
-  ClipboardList,
   ChevronDown,
-  ArrowLeft,
+  ClipboardList,
   FileDown,
+  Users,
+  XCircle,
 } from "lucide-react";
-import { formatDate } from "@/lib/utils/format";
-import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import jsPDF from "jspdf";
-import autoTable from "jspdf-autotable";
+import { useEffect, useState } from "react";
+import Sidebar from "@/components/Sidebar";
+import { getEmployees } from "@/lib/actions/employee";
+import { formatDate } from "@/lib/utils/format";
 
 type AttendanceStatus = "Hadir" | "Izin" | "Tanpa Keterangan" | "";
 
@@ -45,12 +45,14 @@ export default function PresensiKaryawanPage() {
     async function fetchEmployees() {
       try {
         const response = await getEmployees();
-        const employeesWithAttendance = response.data.map((emp: any) => ({
-          ...emp,
-          attendance: "" as AttendanceStatus,
-        }));
+        const employeesWithAttendance = response.data.map(
+          (emp) => ({
+            ...emp,
+            attendance: "" as AttendanceStatus,
+          }),
+        );
         setEmployees(employeesWithAttendance);
-      } catch (error) {
+      } catch (_error) {
         router.push("/");
       } finally {
         setLoading(false);
@@ -113,7 +115,11 @@ export default function PresensiKaryawanPage() {
     });
 
     // Footer
-    const pageCount = (doc as any).internal.getNumberOfPages();
+    const pageCount = (
+      doc as unknown as {
+        internal: { getNumberOfPages: () => number };
+      }
+    ).internal.getNumberOfPages();
     for (let i = 1; i <= pageCount; i++) {
       doc.setPage(i);
       doc.setFontSize(8);
@@ -188,6 +194,7 @@ export default function PresensiKaryawanPage() {
         {/* Back Button */}
         <div className="mb-4">
           <button
+            type="button"
             onClick={() => router.push("/kelola-karyawan")}
             className="flex items-center gap-2 text-text-secondary hover:text-foreground transition"
           >
@@ -217,6 +224,7 @@ export default function PresensiKaryawanPage() {
               />
             </div>
             <button
+              type="button"
               onClick={exportToPDF}
               className="flex items-center gap-2 bg-primary hover:opacity-90 text-foreground px-4 py-2 rounded-2xl font-medium text-sm transition-all duration-200 shadow-sm hover:shadow-md"
             >
@@ -300,7 +308,10 @@ export default function PresensiKaryawanPage() {
 
                 {/* Attendance Dropdown */}
                 <div className="mb-4">
-                  <label className="block text-sm font-medium text-text-secondary mb-2">
+                  <label
+                    htmlFor="field-304"
+                    className="block text-sm font-medium text-text-secondary mb-2"
+                  >
                     Status Kehadiran
                   </label>
                   <div className="relative">
@@ -366,6 +377,7 @@ export default function PresensiKaryawanPage() {
         {employees.some((e) => e.attendance) && (
           <div className="fixed bottom-8 right-8 lg:right-16">
             <button
+              type="button"
               onClick={() => {
                 // Handle save attendance logic here
                 alert("Presensi berhasil disimpan!");

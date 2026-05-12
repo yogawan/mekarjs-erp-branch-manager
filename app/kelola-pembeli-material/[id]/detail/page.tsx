@@ -1,22 +1,22 @@
 // @/app/kelola-pembeli-material/[id]/detail/page.tsx
 "use client";
-import Sidebar from "@/components/Sidebar";
-import { getCustomerById, deleteCustomer } from "@/lib/actions/customer";
-import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+import { Icon } from "@iconify/react";
 import {
+  AlertTriangle,
   ArrowLeft,
-  User,
-  Mail,
-  MapPin,
   Calendar,
   CheckCircle,
-  XCircle,
+  Mail,
+  MapPin,
   Trash2,
-  AlertTriangle,
+  User,
+  XCircle,
 } from "lucide-react";
 import Link from "next/link";
-import { Icon } from "@iconify/react";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import Sidebar from "@/components/Sidebar";
+import { deleteCustomer, getCustomerById } from "@/lib/actions/customer";
 
 interface Customer {
   _id: string;
@@ -46,7 +46,7 @@ export default function DetailKelolaPembeliMaterialPage({ params }: PageProps) {
         const { id } = await params;
         const response = await getCustomerById(id);
         setCustomer(response.data);
-      } catch (error) {
+      } catch (_error) {
         router.push("/kelola-pembeli-material");
       } finally {
         setLoading(false);
@@ -74,8 +74,8 @@ export default function DetailKelolaPembeliMaterialPage({ params }: PageProps) {
       setDeleting(true);
       await deleteCustomer(customer._id);
       router.push("/kelola-pembeli-material");
-    } catch (error: any) {
-      alert(error.message || "Gagal menghapus pembeli");
+    } catch (error: unknown) {
+      alert(error instanceof Error ? error.message : "Gagal menghapus pembeli");
       setDeleting(false);
       setShowDeleteModal(false);
     }
@@ -135,15 +135,13 @@ export default function DetailKelolaPembeliMaterialPage({ params }: PageProps) {
               </div>
               <div className="space-y-4">
                 <div>
-                  <label className="text-sm text-text-secondary">
-                    Nama Lengkap
-                  </label>
+                  <p className="text-sm text-text-secondary">Nama Lengkap</p>
                   <p className="text-lg font-semibold text-foreground mt-1">
                     {customer.nama}
                   </p>
                 </div>
                 <div>
-                  <label className="text-sm text-text-secondary">Status</label>
+                  <p className="text-sm text-text-secondary">Status</p>
                   <div className="mt-1">
                     {customer.isActive ? (
                       <span className="inline-flex items-center gap-1 px-3 py-1.5 bg-primary/10 text-primary rounded-full text-sm font-medium">
@@ -171,14 +169,14 @@ export default function DetailKelolaPembeliMaterialPage({ params }: PageProps) {
               </div>
               <div className="space-y-4">
                 <div>
-                  <label className="text-sm text-text-secondary">Email</label>
+                  <p className="text-sm text-text-secondary">Email</p>
                   <div className="flex items-center gap-2 mt-1">
                     <Mail className="w-4 h-4 text-text-muted" />
                     <p className="text-sm text-foreground">{customer.email}</p>
                   </div>
                 </div>
                 <div>
-                  <label className="text-sm text-text-secondary">Alamat</label>
+                  <p className="text-sm text-text-secondary">Alamat</p>
                   <div className="flex items-start gap-2 mt-1">
                     <MapPin className="w-4 h-4 text-text-muted mt-0.5" />
                     <p className="text-sm text-foreground">{customer.alamat}</p>
@@ -222,17 +220,17 @@ export default function DetailKelolaPembeliMaterialPage({ params }: PageProps) {
               </div>
               <div className="space-y-4">
                 <div>
-                  <label className="text-xs text-text-muted uppercase tracking-wide">
+                  <p className="text-xs text-text-muted uppercase tracking-wide">
                     Dibuat
-                  </label>
+                  </p>
                   <p className="text-sm font-medium text-foreground mt-1">
                     {formatDate(customer.createdAt)}
                   </p>
                 </div>
                 <div>
-                  <label className="text-xs text-text-muted uppercase tracking-wide">
+                  <p className="text-xs text-text-muted uppercase tracking-wide">
                     Terakhir Diperbarui
-                  </label>
+                  </p>
                   <p className="text-sm font-medium text-foreground mt-1">
                     {formatDate(customer.updatedAt)}
                   </p>

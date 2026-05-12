@@ -1,10 +1,9 @@
 // @/components/LoginForm.tsx
 "use client";
-import { useState } from "react";
-import { Eye, EyeOff } from "lucide-react";
-import { loginAction } from "@/lib/actions/auth";
-import { useActionState } from "react";
 import { motion } from "framer-motion";
+import { Eye, EyeOff } from "lucide-react";
+import { useActionState, useState } from "react";
+import { loginAction } from "@/lib/actions/auth";
 
 export default function LoginForm() {
   const [showPassword, setShowPassword] = useState(false);

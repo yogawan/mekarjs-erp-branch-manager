@@ -1,21 +1,21 @@
 // @/app/kelola-warehouse/[id]/detail/page.tsx
 "use client";
-import Sidebar from "@/components/Sidebar";
-import { getWarehouseById, deleteWarehouse } from "@/lib/actions/warehouse";
-import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+import { Icon } from "@iconify/react";
 import {
-  ArrowLeft,
-  Warehouse,
-  Tag,
-  MapPin,
-  FileText,
-  Calendar,
-  Trash2,
   AlertTriangle,
+  ArrowLeft,
+  Calendar,
+  FileText,
+  MapPin,
+  Tag,
+  Trash2,
+  Warehouse,
 } from "lucide-react";
 import Link from "next/link";
-import { Icon } from "@iconify/react";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import Sidebar from "@/components/Sidebar";
+import { deleteWarehouse, getWarehouseById } from "@/lib/actions/warehouse";
 
 interface WarehouseData {
   _id: string;
@@ -45,7 +45,7 @@ export default function DetailKelolaWarehousePage({ params }: PageProps) {
         const { id } = await params;
         const response = await getWarehouseById(id);
         setWarehouse(response.data);
-      } catch (error) {
+      } catch (_error) {
         router.push("/kelola-warehouse");
       } finally {
         setLoading(false);
@@ -73,8 +73,8 @@ export default function DetailKelolaWarehousePage({ params }: PageProps) {
       setDeleting(true);
       await deleteWarehouse(warehouse._id);
       router.push("/kelola-warehouse");
-    } catch (error: any) {
-      alert(error.message || "Gagal menghapus warehouse");
+    } catch (error: unknown) {
+      alert(error instanceof Error ? error.message : "Gagal menghapus warehouse");
       setDeleting(false);
       setShowDeleteModal(false);
     }
@@ -134,17 +134,13 @@ export default function DetailKelolaWarehousePage({ params }: PageProps) {
               </div>
               <div className="space-y-4">
                 <div>
-                  <label className="text-sm text-text-secondary">
-                    Nama Warehouse
-                  </label>
+                  <p className="text-sm text-text-secondary">Nama Warehouse</p>
                   <p className="text-lg font-semibold text-foreground mt-1">
                     {warehouse.nama}
                   </p>
                 </div>
                 <div>
-                  <label className="text-sm text-text-secondary">
-                    Kode Warehouse
-                  </label>
+                  <p className="text-sm text-text-secondary">Kode Warehouse</p>
                   <div className="flex items-center gap-2 mt-1">
                     <Tag className="w-4 h-4 text-text-muted" />
                     <p className="text-sm font-medium text-foreground">
@@ -153,7 +149,7 @@ export default function DetailKelolaWarehousePage({ params }: PageProps) {
                   </div>
                 </div>
                 <div>
-                  <label className="text-sm text-text-secondary">Alamat</label>
+                  <p className="text-sm text-text-secondary">Alamat</p>
                   <div className="flex items-start gap-2 mt-1">
                     <MapPin className="w-4 h-4 text-text-muted mt-0.5" />
                     <p className="text-sm text-foreground">
@@ -162,9 +158,7 @@ export default function DetailKelolaWarehousePage({ params }: PageProps) {
                   </div>
                 </div>
                 <div>
-                  <label className="text-sm text-text-secondary">
-                    Deskripsi
-                  </label>
+                  <p className="text-sm text-text-secondary">Deskripsi</p>
                   <div className="flex items-start gap-2 mt-1">
                     <FileText className="w-4 h-4 text-text-muted mt-0.5" />
                     <p className="text-sm text-foreground">
@@ -208,17 +202,17 @@ export default function DetailKelolaWarehousePage({ params }: PageProps) {
               </div>
               <div className="space-y-4">
                 <div>
-                  <label className="text-xs text-text-muted uppercase tracking-wide">
+                  <p className="text-xs text-text-muted uppercase tracking-wide">
                     Dibuat
-                  </label>
+                  </p>
                   <p className="text-sm font-medium text-foreground mt-1">
                     {formatDate(warehouse.createdAt)}
                   </p>
                 </div>
                 <div>
-                  <label className="text-xs text-gray-500 uppercase tracking-wide">
+                  <p className="text-xs text-gray-500 uppercase tracking-wide">
                     Terakhir Diperbarui
-                  </label>
+                  </p>
                   <p className="text-sm font-medium text-foreground mt-1">
                     {formatDate(warehouse.updatedAt)}
                   </p>

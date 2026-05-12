@@ -1,25 +1,25 @@
 // @/app/kelola-material/[id]/detail/page.tsx
 "use client";
-import Sidebar from "@/components/Sidebar";
-import { getProductById, deleteProduct } from "@/lib/actions/product";
-import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+import { Icon } from "@iconify/react";
 import {
+  AlertTriangle,
   ArrowLeft,
-  Package,
-  Tag,
-  FileText,
-  Ruler,
-  DollarSign,
+  Building2,
   Calendar,
   CheckCircle,
-  XCircle,
-  Building2,
+  DollarSign,
+  FileText,
+  Package,
+  Ruler,
+  Tag,
   Trash2,
-  AlertTriangle,
+  XCircle,
 } from "lucide-react";
 import Link from "next/link";
-import { Icon } from "@iconify/react";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import Sidebar from "@/components/Sidebar";
+import { deleteProduct, getProductById } from "@/lib/actions/product";
 
 interface Branch {
   _id: string;
@@ -65,7 +65,7 @@ export default function DetailKelolaMaterialPage({ params }: PageProps) {
         const { id } = await params;
         const response = await getProductById(id);
         setProduct(response.data);
-      } catch (error) {
+      } catch (_error) {
         router.push("/kelola-material");
       } finally {
         setLoading(false);
@@ -102,8 +102,8 @@ export default function DetailKelolaMaterialPage({ params }: PageProps) {
       setDeleting(true);
       await deleteProduct(product._id);
       router.push("/kelola-material");
-    } catch (error: any) {
-      alert(error.message || "Gagal menghapus produk");
+    } catch (error: unknown) {
+      alert(error instanceof Error ? error.message : "Gagal menghapus produk");
       setDeleting(false);
       setShowDeleteModal(false);
     }
@@ -163,18 +163,14 @@ export default function DetailKelolaMaterialPage({ params }: PageProps) {
               </div>
               <div className="space-y-4">
                 <div>
-                  <label className="text-sm text-text-secondary">
-                    Nama Material
-                  </label>
+                  <p className="text-sm text-text-secondary">Nama Material</p>
                   <p className="text-lg font-semibold text-foreground mt-1">
                     {product.nama}
                   </p>
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="text-sm text-text-secondary">
-                      Kode SKU
-                    </label>
+                    <p className="text-sm text-text-secondary">Kode SKU</p>
                     <div className="flex items-center gap-2 mt-1">
                       <Tag className="w-4 h-4 text-text-muted" />
                       <p className="text-sm font-medium text-foreground">
@@ -183,9 +179,7 @@ export default function DetailKelolaMaterialPage({ params }: PageProps) {
                     </div>
                   </div>
                   <div>
-                    <label className="text-sm text-text-secondary">
-                      Satuan
-                    </label>
+                    <p className="text-sm text-text-secondary">Satuan</p>
                     <div className="flex items-center gap-2 mt-1">
                       <Ruler className="w-4 h-4 text-text-muted" />
                       <p className="text-sm font-medium text-foreground">
@@ -195,9 +189,7 @@ export default function DetailKelolaMaterialPage({ params }: PageProps) {
                   </div>
                 </div>
                 <div>
-                  <label className="text-sm text-text-secondary">
-                    Deskripsi
-                  </label>
+                  <p className="text-sm text-text-secondary">Deskripsi</p>
                   <div className="flex items-start gap-2 mt-1">
                     <FileText className="w-4 h-4 text-text-muted mt-0.5" />
                     <p className="text-sm text-foreground">
@@ -206,7 +198,7 @@ export default function DetailKelolaMaterialPage({ params }: PageProps) {
                   </div>
                 </div>
                 <div>
-                  <label className="text-sm text-text-secondary">Status</label>
+                  <p className="text-sm text-text-secondary">Status</p>
                   <div className="mt-1">
                     {product.aktif ? (
                       <span className="inline-flex items-center gap-1 px-3 py-1.5 bg-primary/10 text-primary rounded-full text-sm font-medium">
@@ -234,23 +226,19 @@ export default function DetailKelolaMaterialPage({ params }: PageProps) {
               </div>
               <div className="space-y-4">
                 <div>
-                  <label className="text-sm text-text-secondary">
-                    Nama Cabang
-                  </label>
+                  <p className="text-sm text-text-secondary">Nama Cabang</p>
                   <p className="text-base font-medium text-foreground mt-1">
                     {product.cabangId.namaCabang}
                   </p>
                 </div>
                 <div>
-                  <label className="text-sm text-text-secondary">
-                    Kode Cabang
-                  </label>
+                  <p className="text-sm text-text-secondary">Kode Cabang</p>
                   <p className="text-sm text-foreground mt-1">
                     {product.cabangId.kodeCabang}
                   </p>
                 </div>
                 <div>
-                  <label className="text-sm text-text-secondary">Alamat</label>
+                  <p className="text-sm text-text-secondary">Alamat</p>
                   <p className="text-sm text-foreground mt-1">
                     {product.cabangId.alamat}
                   </p>
@@ -285,17 +273,17 @@ export default function DetailKelolaMaterialPage({ params }: PageProps) {
               </div>
               <div className="space-y-4">
                 <div>
-                  <label className="text-xs text-text-muted uppercase tracking-wide">
+                  <p className="text-xs text-text-muted uppercase tracking-wide">
                     Dibuat
-                  </label>
+                  </p>
                   <p className="text-sm font-medium text-foreground mt-1">
                     {formatDate(product.createdAt)}
                   </p>
                 </div>
                 <div>
-                  <label className="text-xs text-text-muted uppercase tracking-wide">
+                  <p className="text-xs text-text-muted uppercase tracking-wide">
                     Terakhir Diperbarui
-                  </label>
+                  </p>
                   <p className="text-sm font-medium text-foreground mt-1">
                     {formatDate(product.updatedAt)}
                   </p>

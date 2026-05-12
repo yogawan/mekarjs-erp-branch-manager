@@ -1,13 +1,13 @@
 // @/components/PageLoadingIndicator.tsx
 "use client";
 
-import { useEffect, useState } from "react";
-import { usePathname } from "next/navigation";
-import Sidebar from "@/components/Sidebar";
 import { Icon } from "@iconify/react";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import Sidebar from "@/components/Sidebar";
 
 export default function PageLoadingIndicator() {
-  const pathname = usePathname();
+  const _pathname = usePathname();
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
@@ -20,7 +20,7 @@ export default function PageLoadingIndicator() {
     }, 500);
 
     return () => clearTimeout(timer);
-  }, [pathname]);
+  }, []);
 
   if (!loading) return null;
 

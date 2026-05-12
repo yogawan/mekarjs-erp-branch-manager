@@ -1,10 +1,10 @@
 "use client";
 
-import { useState, useMemo } from "react";
-import { Package, Tag, Building2, DollarSign } from "lucide-react";
+import { Building2, DollarSign, Package, Tag } from "lucide-react";
 import Link from "next/link";
-import type { Product } from "@/types/product";
+import { useMemo, useState } from "react";
 import { formatCurrency } from "@/lib/utils/format";
+import type { Product } from "@/types/product";
 
 interface ProductListProps {
   products: Product[];

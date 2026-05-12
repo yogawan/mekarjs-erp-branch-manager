@@ -1,26 +1,25 @@
 // @/app/kelola-pemasok-material/[id]/detail/page.tsx
 "use client";
-import Sidebar from "@/components/Sidebar";
-import { getSupplierById, deleteSupplier } from "@/lib/actions/supplier";
-import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+import { Icon } from "@iconify/react";
 import {
+  AlertTriangle,
   ArrowLeft,
   Building2,
-  Mail,
-  Phone,
-  MapPin,
-  Package,
   Calendar,
   CheckCircle,
-  XCircle,
+  Mail,
+  MapPin,
+  Package,
+  Phone,
   Tag,
   Trash2,
-  AlertTriangle,
-  X,
+  XCircle,
 } from "lucide-react";
 import Link from "next/link";
-import { Icon } from "@iconify/react";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import Sidebar from "@/components/Sidebar";
+import { deleteSupplier, getSupplierById } from "@/lib/actions/supplier";
 
 interface Supplier {
   _id: string;
@@ -52,7 +51,7 @@ export default function DetailKelolaPemasokMaterialPage({ params }: PageProps) {
         const { id } = await params;
         const response = await getSupplierById(id);
         setSupplier(response.data);
-      } catch (error) {
+      } catch (_error) {
         router.push("/kelola-pemasok-material");
       } finally {
         setLoading(false);
@@ -80,8 +79,8 @@ export default function DetailKelolaPemasokMaterialPage({ params }: PageProps) {
       setDeleting(true);
       await deleteSupplier(supplier._id);
       router.push("/kelola-pemasok-material");
-    } catch (error: any) {
-      alert(error.message || "Gagal menghapus pemasok");
+    } catch (error: unknown) {
+      alert(error instanceof Error ? error.message : "Gagal menghapus pemasok");
       setDeleting(false);
       setShowDeleteModal(false);
     }
@@ -141,15 +140,13 @@ export default function DetailKelolaPemasokMaterialPage({ params }: PageProps) {
               </div>
               <div className="space-y-4">
                 <div>
-                  <label className="text-sm text-text-secondary">
-                    Nama Perusahaan
-                  </label>
+                  <p className="text-sm text-text-secondary">Nama Perusahaan</p>
                   <p className="text-lg font-semibold text-foreground mt-1">
                     {supplier.namaPerusahaan}
                   </p>
                 </div>
                 <div>
-                  <label className="text-sm text-text-secondary">Status</label>
+                  <p className="text-sm text-text-secondary">Status</p>
                   <div className="mt-1">
                     {supplier.isActive ? (
                       <span className="inline-flex items-center gap-1 px-3 py-1.5 bg-primary/10 text-primary rounded-full text-sm font-medium">
@@ -177,21 +174,21 @@ export default function DetailKelolaPemasokMaterialPage({ params }: PageProps) {
               </div>
               <div className="space-y-4">
                 <div>
-                  <label className="text-sm text-text-secondary">Email</label>
+                  <p className="text-sm text-text-secondary">Email</p>
                   <div className="flex items-center gap-2 mt-1">
                     <Mail className="w-4 h-4 text-text-muted" />
                     <p className="text-sm text-foreground">{supplier.email}</p>
                   </div>
                 </div>
                 <div>
-                  <label className="text-sm text-text-secondary">Kontak</label>
+                  <p className="text-sm text-text-secondary">Kontak</p>
                   <div className="flex items-center gap-2 mt-1">
                     <Phone className="w-4 h-4 text-text-muted" />
                     <p className="text-sm text-foreground">{supplier.kontak}</p>
                   </div>
                 </div>
                 <div>
-                  <label className="text-sm text-text-secondary">Alamat</label>
+                  <p className="text-sm text-text-secondary">Alamat</p>
                   <div className="flex items-start gap-2 mt-1">
                     <MapPin className="w-4 h-4 text-text-muted mt-0.5" />
                     <p className="text-sm text-foreground">
@@ -214,6 +211,7 @@ export default function DetailKelolaPemasokMaterialPage({ params }: PageProps) {
                 <div className="flex flex-wrap gap-2">
                   {supplier.materialYangDiSupply.map((material, index) => (
                     <span
+                      // biome-ignore lint/suspicious/noArrayIndexKey: index key is acceptable here
                       key={index}
                       className="inline-flex items-center gap-1 px-3 py-2 bg-primary/10 text-primary rounded-full text-sm font-medium"
                     >
@@ -264,17 +262,17 @@ export default function DetailKelolaPemasokMaterialPage({ params }: PageProps) {
               </div>
               <div className="space-y-4">
                 <div>
-                  <label className="text-xs text-text-muted uppercase tracking-wide">
+                  <p className="text-xs text-text-muted uppercase tracking-wide">
                     Dibuat
-                  </label>
+                  </p>
                   <p className="text-sm font-medium text-foreground mt-1">
                     {formatDate(supplier.createdAt)}
                   </p>
                 </div>
                 <div>
-                  <label className="text-xs text-text-muted uppercase tracking-wide">
+                  <p className="text-xs text-text-muted uppercase tracking-wide">
                     Terakhir Diperbarui
-                  </label>
+                  </p>
                   <p className="text-sm font-medium text-foreground mt-1">
                     {formatDate(supplier.updatedAt)}
                   </p>

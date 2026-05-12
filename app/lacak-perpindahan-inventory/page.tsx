@@ -1,24 +1,25 @@
 // @/app/lacak-perpindahan-inventory/page.tsx
-import Sidebar from "@/components/Sidebar";
-import { getInventoryMovements } from "@/lib/actions/inventoryMovement";
-import { redirect } from "next/navigation";
-import Link from "next/link";
+
 import {
   ArrowRight,
-  Package,
-  Warehouse,
   Calendar,
   FileText,
+  Package,
   Plus,
+  Warehouse,
 } from "lucide-react";
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import Sidebar from "@/components/Sidebar";
+import { getInventoryMovements } from "@/lib/actions/inventoryMovement";
 
 export default async function LacakPerpindahanInventoryPage() {
-  let movements;
+  let movements: import("@/types/inventoryMovement").InventoryMovement[] = [];
 
   try {
     const response = await getInventoryMovements();
     movements = response.data;
-  } catch (error) {
+  } catch (_error) {
     redirect("/");
   }
 

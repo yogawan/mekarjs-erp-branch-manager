@@ -1,30 +1,29 @@
 // @/app/kelola-karyawan/page.tsx
-import Sidebar from "@/components/Sidebar";
-import { getEmployees } from "@/lib/actions/employee";
-import { redirect } from "next/navigation";
+
 import {
-  Users,
   Building2,
-  Mail,
-  Phone,
-  MapPin,
   Calendar,
-  DollarSign,
-  CheckCircle,
-  XCircle,
-  Plus,
   ClipboardList,
+  DollarSign,
+  Mail,
+  MapPin,
+  Phone,
+  Plus,
+  Users,
 } from "lucide-react";
 import Link from "next/link";
+import { redirect } from "next/navigation";
+import Sidebar from "@/components/Sidebar";
+import { getEmployees } from "@/lib/actions/employee";
 import { formatCurrency, formatDate } from "@/lib/utils/format";
 
 export default async function KelolaKaryawanPage() {
-  let employees;
+  let employees: import("@/types/employee").Employee[] = [];
 
   try {
     const response = await getEmployees();
     employees = response.data;
-  } catch (error) {
+  } catch (_error) {
     redirect("/");
   }
 
