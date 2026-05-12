@@ -124,7 +124,11 @@ const CreatePerpindahanPage = () => {
         router.push("/lacak-perpindahan-inventory");
       }, 1500);
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : "Gagal mencatat perpindahan inventory");
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Gagal mencatat perpindahan inventory",
+      );
       console.error(err);
     } finally {
       setSubmitting(false);

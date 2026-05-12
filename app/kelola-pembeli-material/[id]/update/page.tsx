@@ -79,7 +79,9 @@ const UpdateKelolaPembeliMaterialPage = ({ params }: PageProps) => {
         router.push("/kelola-pembeli-material");
       }, 1500);
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : "Gagal mengupdate status pembeli");
+      setError(
+        err instanceof Error ? err.message : "Gagal mengupdate status pembeli",
+      );
       console.error(err);
     } finally {
       setSubmitting(false);

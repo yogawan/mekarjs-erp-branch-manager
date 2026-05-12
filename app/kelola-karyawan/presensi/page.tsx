@@ -45,12 +45,10 @@ export default function PresensiKaryawanPage() {
     async function fetchEmployees() {
       try {
         const response = await getEmployees();
-        const employeesWithAttendance = response.data.map(
-          (emp) => ({
-            ...emp,
-            attendance: "" as AttendanceStatus,
-          }),
-        );
+        const employeesWithAttendance = response.data.map((emp) => ({
+          ...emp,
+          attendance: "" as AttendanceStatus,
+        }));
         setEmployees(employeesWithAttendance);
       } catch (_error) {
         router.push("/");

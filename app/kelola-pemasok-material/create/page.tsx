@@ -103,7 +103,9 @@ const CreateKelolaPemasokMaterialPage = () => {
         router.push("/kelola-pemasok-material");
       }, 1500);
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : "Gagal membuat pemasok material");
+      setError(
+        err instanceof Error ? err.message : "Gagal membuat pemasok material",
+      );
       console.error(err);
     } finally {
       setSubmitting(false);

@@ -9,7 +9,9 @@ import { formatCurrency, formatDate } from "@/lib/utils/format";
 
 export default async function KelolaStatusOrderanPembeliMaterialPage() {
   let orders: import("@/types/order").Order[] = [];
-  let pagination: { total: number; page: number; limit: number; totalPages: number } | undefined;
+  let pagination:
+    | { total: number; page: number; limit: number; totalPages: number }
+    | undefined;
 
   try {
     const response = await getOrders();

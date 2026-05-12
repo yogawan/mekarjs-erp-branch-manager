@@ -68,7 +68,9 @@ export async function getAuthToken(): Promise<string | null> {
   return token?.value || null;
 }
 
-export async function getBranchManager(): Promise<import("@/types/profile").BranchManagerProfile | null> {
+export async function getBranchManager(): Promise<
+  import("@/types/profile").BranchManagerProfile | null
+> {
   const cookieStore = await cookies();
   const branchManager = cookieStore.get("branch_manager");
   if (!branchManager?.value) return null;

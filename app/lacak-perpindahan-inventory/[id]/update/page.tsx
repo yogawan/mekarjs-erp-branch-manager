@@ -149,7 +149,11 @@ const UpdatePerpindahanPage = ({ params }: PageProps) => {
         router.push(`/lacak-perpindahan-inventory/${movementId}/detail`);
       }, 1500);
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : "Gagal mengupdate perpindahan inventory");
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Gagal mengupdate perpindahan inventory",
+      );
       console.error(err);
     } finally {
       setSubmitting(false);

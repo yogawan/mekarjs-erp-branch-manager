@@ -95,7 +95,9 @@ const UpdateKelolaWarehousePage = ({ params }: PageProps) => {
         router.push("/kelola-warehouse");
       }, 1500);
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : "Gagal mengupdate warehouse");
+      setError(
+        err instanceof Error ? err.message : "Gagal mengupdate warehouse",
+      );
       console.error(err);
     } finally {
       setSubmitting(false);

@@ -81,7 +81,9 @@ const UpdateStatusOrderPage = ({ params }: PageProps) => {
         router.push("/kelola-status-orderan-pembeli-material");
       }, 1500);
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : "Gagal memperbarui status order");
+      setError(
+        err instanceof Error ? err.message : "Gagal memperbarui status order",
+      );
       console.error(err);
     } finally {
       setSubmitting(false);

@@ -140,7 +140,11 @@ const UpdateKelolaPemasokMaterialPage = ({ params }: PageProps) => {
         router.push("/kelola-pemasok-material");
       }, 1500);
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : "Gagal mengupdate pemasok material");
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Gagal mengupdate pemasok material",
+      );
       console.error(err);
     } finally {
       setSubmitting(false);

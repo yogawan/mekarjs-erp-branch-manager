@@ -74,7 +74,9 @@ export default function DetailKelolaWarehousePage({ params }: PageProps) {
       await deleteWarehouse(warehouse._id);
       router.push("/kelola-warehouse");
     } catch (error: unknown) {
-      alert(error instanceof Error ? error.message : "Gagal menghapus warehouse");
+      alert(
+        error instanceof Error ? error.message : "Gagal menghapus warehouse",
+      );
       setDeleting(false);
       setShowDeleteModal(false);
     }

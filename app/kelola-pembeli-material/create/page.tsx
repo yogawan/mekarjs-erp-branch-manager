@@ -73,7 +73,11 @@ const CreateKelolaPembeliMaterialPage = () => {
         router.push("/kelola-pembeli-material");
       }, 1500);
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : "Gagal membuat akun pembeli material");
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Gagal membuat akun pembeli material",
+      );
       console.error(err);
     } finally {
       setSubmitting(false);

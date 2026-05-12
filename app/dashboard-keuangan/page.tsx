@@ -251,31 +251,29 @@ export default function DashboardKeuanganPage() {
                 Sumber Pemasukan
               </h3>
               <div className="space-y-3">
-                {overview.incomeSources.map(
-                  (source, index) => (
-                    // biome-ignore lint/suspicious/noArrayIndexKey: index key is acceptable here
-                    <div key={index} className="space-y-2">
-                      <div className="flex justify-between items-center">
-                        <span className="text-sm text-text-secondary">
-                          {source.source}
-                        </span>
-                        <span className="text-sm font-semibold text-foreground">
-                          {source.percentage}%
-                        </span>
-                      </div>
-                      <div className="w-full bg-background rounded-full h-2">
-                        <div
-                          className="bg-primary h-2 rounded-full"
-                          style={{ width: `${source.percentage}%` }}
-                        />
-                      </div>
-                      <div className="flex justify-between items-center text-xs text-text-secondary">
-                        <span>{source.count} transaksi</span>
-                        <span>{formatCurrency(source.amount)}</span>
-                      </div>
+                {overview.incomeSources.map((source, index) => (
+                  // biome-ignore lint/suspicious/noArrayIndexKey: index key is acceptable here
+                  <div key={index} className="space-y-2">
+                    <div className="flex justify-between items-center">
+                      <span className="text-sm text-text-secondary">
+                        {source.source}
+                      </span>
+                      <span className="text-sm font-semibold text-foreground">
+                        {source.percentage}%
+                      </span>
                     </div>
-                  ),
-                )}
+                    <div className="w-full bg-background rounded-full h-2">
+                      <div
+                        className="bg-primary h-2 rounded-full"
+                        style={{ width: `${source.percentage}%` }}
+                      />
+                    </div>
+                    <div className="flex justify-between items-center text-xs text-text-secondary">
+                      <span>{source.count} transaksi</span>
+                      <span>{formatCurrency(source.amount)}</span>
+                    </div>
+                  </div>
+                ))}
               </div>
             </div>
 
@@ -285,31 +283,29 @@ export default function DashboardKeuanganPage() {
                 Sumber Pengeluaran
               </h3>
               <div className="space-y-3">
-                {overview.expenseSources.map(
-                  (source, index) => (
-                    // biome-ignore lint/suspicious/noArrayIndexKey: index key is acceptable here
-                    <div key={index} className="space-y-2">
-                      <div className="flex justify-between items-center">
-                        <span className="text-sm text-text-secondary">
-                          {source.source}
-                        </span>
-                        <span className="text-sm font-semibold text-foreground">
-                          {source.percentage}%
-                        </span>
-                      </div>
-                      <div className="w-full bg-background rounded-full h-2">
-                        <div
-                          className="bg-primary h-2 rounded-full"
-                          style={{ width: `${source.percentage}%` }}
-                        />
-                      </div>
-                      <div className="flex justify-between items-center text-xs text-text-secondary">
-                        <span>{source.count} transaksi</span>
-                        <span>{formatCurrency(source.amount)}</span>
-                      </div>
+                {overview.expenseSources.map((source, index) => (
+                  // biome-ignore lint/suspicious/noArrayIndexKey: index key is acceptable here
+                  <div key={index} className="space-y-2">
+                    <div className="flex justify-between items-center">
+                      <span className="text-sm text-text-secondary">
+                        {source.source}
+                      </span>
+                      <span className="text-sm font-semibold text-foreground">
+                        {source.percentage}%
+                      </span>
                     </div>
-                  ),
-                )}
+                    <div className="w-full bg-background rounded-full h-2">
+                      <div
+                        className="bg-primary h-2 rounded-full"
+                        style={{ width: `${source.percentage}%` }}
+                      />
+                    </div>
+                    <div className="flex justify-between items-center text-xs text-text-secondary">
+                      <span>{source.count} transaksi</span>
+                      <span>{formatCurrency(source.amount)}</span>
+                    </div>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
@@ -409,41 +405,39 @@ export default function DashboardKeuanganPage() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-card-border">
-                  {cashflow.cashflow.map(
-                    (transaction, index) => (
-                      // biome-ignore lint/suspicious/noArrayIndexKey: index key is acceptable here
-                      <tr key={index} className="hover:bg-background">
-                        <td className="px-6 py-4 whitespace-nowrap text-sm text-foreground">
-                          {formatDateTime(transaction.date)}
-                        </td>
-                        <td className="px-6 py-4 whitespace-nowrap">
-                          <span
-                            className={`inline-flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium ${
-                              transaction.type.startsWith("PEMASUKAN")
-                                ? "bg-primary/10 text-primary"
-                                : "bg-primary/10 text-primary"
-                            }`}
-                          >
-                            {transaction.type.startsWith("PEMASUKAN") ? (
-                              <ArrowUpCircle className="w-3 h-3" />
-                            ) : (
-                              <ArrowDownCircle className="w-3 h-3" />
-                            )}
-                            {transaction.type}
-                          </span>
-                        </td>
-                        <td
-                          className={`px-6 py-4 whitespace-nowrap text-sm text-right font-semibold text-primary`}
+                  {cashflow.cashflow.map((transaction, index) => (
+                    // biome-ignore lint/suspicious/noArrayIndexKey: index key is acceptable here
+                    <tr key={index} className="hover:bg-background">
+                      <td className="px-6 py-4 whitespace-nowrap text-sm text-foreground">
+                        {formatDateTime(transaction.date)}
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        <span
+                          className={`inline-flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium ${
+                            transaction.type.startsWith("PEMASUKAN")
+                              ? "bg-primary/10 text-primary"
+                              : "bg-primary/10 text-primary"
+                          }`}
                         >
-                          {transaction.type.startsWith("PEMASUKAN") ? "+" : "-"}
-                          {formatCurrency(transaction.amount)}
-                        </td>
-                        <td className="px-6 py-4 whitespace-nowrap text-sm text-right font-bold text-foreground">
-                          {formatCurrency(transaction.balance)}
-                        </td>
-                      </tr>
-                    ),
-                  )}
+                          {transaction.type.startsWith("PEMASUKAN") ? (
+                            <ArrowUpCircle className="w-3 h-3" />
+                          ) : (
+                            <ArrowDownCircle className="w-3 h-3" />
+                          )}
+                          {transaction.type}
+                        </span>
+                      </td>
+                      <td
+                        className={`px-6 py-4 whitespace-nowrap text-sm text-right font-semibold text-primary`}
+                      >
+                        {transaction.type.startsWith("PEMASUKAN") ? "+" : "-"}
+                        {formatCurrency(transaction.amount)}
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap text-sm text-right font-bold text-foreground">
+                        {formatCurrency(transaction.balance)}
+                      </td>
+                    </tr>
+                  ))}
                 </tbody>
               </table>
             </div>
@@ -492,81 +486,77 @@ export default function DashboardKeuanganPage() {
 
           {/* Payment Transactions */}
           <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
-            {payments.transactions.map(
-              (transaction) => (
-                <div
-                  key={transaction._id}
-                  className="bg-card-bg border border-card-border rounded-3xl p-6"
-                >
-                  <div className="flex justify-between items-start mb-4">
-                    <div className="flex items-start gap-3">
-                      <div className="p-2 bg-primary/10 rounded-lg">
-                        <CreditCard className="w-6 h-6 text-primary" />
-                      </div>
-                      <div>
-                        <p className="font-semibold text-foreground text-sm">
-                          {transaction.orderId}
-                        </p>
-                        <p className="text-xs text-text-secondary">
-                          {transaction.customer}
-                        </p>
-                      </div>
+            {payments.transactions.map((transaction) => (
+              <div
+                key={transaction._id}
+                className="bg-card-bg border border-card-border rounded-3xl p-6"
+              >
+                <div className="flex justify-between items-start mb-4">
+                  <div className="flex items-start gap-3">
+                    <div className="p-2 bg-primary/10 rounded-lg">
+                      <CreditCard className="w-6 h-6 text-primary" />
                     </div>
-                    <span
-                      className={`px-2 py-1 rounded-full text-xs font-medium ${getPaymentStatusColor(
-                        transaction.paymentStatus,
-                      )}`}
-                    >
-                      {transaction.paymentStatus}
+                    <div>
+                      <p className="font-semibold text-foreground text-sm">
+                        {transaction.orderId}
+                      </p>
+                      <p className="text-xs text-text-secondary">
+                        {transaction.customer}
+                      </p>
+                    </div>
+                  </div>
+                  <span
+                    className={`px-2 py-1 rounded-full text-xs font-medium ${getPaymentStatusColor(
+                      transaction.paymentStatus,
+                    )}`}
+                  >
+                    {transaction.paymentStatus}
+                  </span>
+                </div>
+
+                <div className="space-y-2 mb-4">
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm text-text-secondary">Jumlah</span>
+                    <span className="text-lg font-bold text-primary">
+                      {formatCurrency(transaction.amount)}
                     </span>
                   </div>
-
-                  <div className="space-y-2 mb-4">
+                  {transaction.paymentType && (
                     <div className="flex justify-between items-center">
                       <span className="text-sm text-text-secondary">
-                        Jumlah
-                      </span>
-                      <span className="text-lg font-bold text-primary">
-                        {formatCurrency(transaction.amount)}
-                      </span>
-                    </div>
-                    {transaction.paymentType && (
-                      <div className="flex justify-between items-center">
-                        <span className="text-sm text-text-secondary">
-                          Metode Pembayaran
-                        </span>
-                        <span className="text-sm font-medium text-foreground">
-                          {transaction.paymentType}
-                        </span>
-                      </div>
-                    )}
-                    <div className="flex justify-between items-center">
-                      <span className="text-sm text-text-secondary">
-                        Status Order
+                        Metode Pembayaran
                       </span>
                       <span className="text-sm font-medium text-foreground">
-                        {transaction.orderStatus}
+                        {transaction.paymentType}
                       </span>
                     </div>
-                  </div>
-
-                  <div className="pt-3 border-t border-card-border space-y-1">
-                    <div className="flex items-center gap-2 text-xs text-text-muted">
-                      <Calendar className="w-3 h-3" />
-                      <span>Order: {formatDateTime(transaction.date)}</span>
-                    </div>
-                    {transaction.settlementTime && (
-                      <div className="flex items-center gap-2 text-xs text-primary">
-                        <CheckCircle className="w-3 h-3" />
-                        <span>
-                          Settled: {formatDateTime(transaction.settlementTime)}
-                        </span>
-                      </div>
-                    )}
+                  )}
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm text-text-secondary">
+                      Status Order
+                    </span>
+                    <span className="text-sm font-medium text-foreground">
+                      {transaction.orderStatus}
+                    </span>
                   </div>
                 </div>
-              ),
-            )}
+
+                <div className="pt-3 border-t border-card-border space-y-1">
+                  <div className="flex items-center gap-2 text-xs text-text-muted">
+                    <Calendar className="w-3 h-3" />
+                    <span>Order: {formatDateTime(transaction.date)}</span>
+                  </div>
+                  {transaction.settlementTime && (
+                    <div className="flex items-center gap-2 text-xs text-primary">
+                      <CheckCircle className="w-3 h-3" />
+                      <span>
+                        Settled: {formatDateTime(transaction.settlementTime)}
+                      </span>
+                    </div>
+                  )}
+                </div>
+              </div>
+            ))}
           </div>
         </section>
 
