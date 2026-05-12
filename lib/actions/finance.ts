@@ -3,126 +3,126 @@
 import { getAuthToken } from "./auth";
 import { API_BASE_URL } from "@/lib/config/api";
 import type {
-    FinanceOverviewResponse,
-    FinanceCashflowResponse,
-    FinancePaymentsResponse,
-    FinanceIncomeResponse,
-    FinanceExpensesResponse,
+  FinanceOverviewResponse,
+  FinanceCashflowResponse,
+  FinancePaymentsResponse,
+  FinanceIncomeResponse,
+  FinanceExpensesResponse,
 } from "@/types/finance";
 
 const BASE_URL = `${API_BASE_URL}/api/branch-manager/finance`;
 
 export async function getFinanceOverview(): Promise<FinanceOverviewResponse> {
-    const token = await getAuthToken();
+  const token = await getAuthToken();
 
-    if (!token) {
-        throw new Error("Unauthorized");
-    }
+  if (!token) {
+    throw new Error("Unauthorized");
+  }
 
-    const response = await fetch(`${BASE_URL}?type=overview`, {
-        method: "GET",
-        headers: {
-            Authorization: `Bearer ${token}`,
-            "Content-Type": "application/json",
-        },
-        cache: "no-store",
-    });
+  const response = await fetch(`${BASE_URL}?type=overview`, {
+    method: "GET",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json",
+    },
+    cache: "no-store",
+  });
 
-    if (!response.ok) {
-        throw new Error("Failed to fetch finance overview");
-    }
+  if (!response.ok) {
+    throw new Error("Failed to fetch finance overview");
+  }
 
-    return response.json();
+  return response.json();
 }
 
 export async function getFinanceCashflow(): Promise<FinanceCashflowResponse> {
-    const token = await getAuthToken();
+  const token = await getAuthToken();
 
-    if (!token) {
-        throw new Error("Unauthorized");
-    }
+  if (!token) {
+    throw new Error("Unauthorized");
+  }
 
-    const response = await fetch(`${BASE_URL}?type=cashflow`, {
-        method: "GET",
-        headers: {
-            Authorization: `Bearer ${token}`,
-            "Content-Type": "application/json",
-        },
-        cache: "no-store",
-    });
+  const response = await fetch(`${BASE_URL}?type=cashflow`, {
+    method: "GET",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json",
+    },
+    cache: "no-store",
+  });
 
-    if (!response.ok) {
-        throw new Error("Failed to fetch finance cashflow");
-    }
+  if (!response.ok) {
+    throw new Error("Failed to fetch finance cashflow");
+  }
 
-    return response.json();
+  return response.json();
 }
 
 export async function getFinancePayments(): Promise<FinancePaymentsResponse> {
-    const token = await getAuthToken();
+  const token = await getAuthToken();
 
-    if (!token) {
-        throw new Error("Unauthorized");
-    }
+  if (!token) {
+    throw new Error("Unauthorized");
+  }
 
-    const response = await fetch(`${BASE_URL}?type=payments`, {
-        method: "GET",
-        headers: {
-            Authorization: `Bearer ${token}`,
-            "Content-Type": "application/json",
-        },
-        cache: "no-store",
-    });
+  const response = await fetch(`${BASE_URL}?type=payments`, {
+    method: "GET",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json",
+    },
+    cache: "no-store",
+  });
 
-    if (!response.ok) {
-        throw new Error("Failed to fetch finance payments");
-    }
+  if (!response.ok) {
+    throw new Error("Failed to fetch finance payments");
+  }
 
-    return response.json();
+  return response.json();
 }
 
 export async function getFinanceIncome(): Promise<FinanceIncomeResponse> {
-    const token = await getAuthToken();
+  const token = await getAuthToken();
 
-    if (!token) {
-        throw new Error("Unauthorized");
-    }
+  if (!token) {
+    throw new Error("Unauthorized");
+  }
 
-    const response = await fetch(`${BASE_URL}?type=income`, {
-        method: "GET",
-        headers: {
-            Authorization: `Bearer ${token}`,
-            "Content-Type": "application/json",
-        },
-        cache: "no-store",
-    });
+  const response = await fetch(`${BASE_URL}?type=income`, {
+    method: "GET",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json",
+    },
+    cache: "no-store",
+  });
 
-    if (!response.ok) {
-        throw new Error("Failed to fetch finance income");
-    }
+  if (!response.ok) {
+    throw new Error("Failed to fetch finance income");
+  }
 
-    return response.json();
+  return response.json();
 }
 
 export async function getFinanceExpenses(): Promise<FinanceExpensesResponse> {
-    const token = await getAuthToken();
+  const token = await getAuthToken();
 
-    if (!token) {
-        throw new Error("Unauthorized");
-    }
+  if (!token) {
+    throw new Error("Unauthorized");
+  }
 
-    const response = await fetch(`${BASE_URL}?type=expenses`, {
-        method: "GET",
-        headers: {
-            Authorization: `Bearer ${token}`,
-            "Content-Type": "application/json",
-        },
-        cache: "no-store",
-    });
+  const response = await fetch(`${BASE_URL}?type=expenses`, {
+    method: "GET",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json",
+    },
+    cache: "no-store",
+  });
 
-    if (!response.ok) {
-        throw new Error("Failed to fetch finance expenses");
-    }
+  if (!response.ok) {
+    throw new Error("Failed to fetch finance expenses");
+  }
 
-    return response.json();
+  return response.json();
 }

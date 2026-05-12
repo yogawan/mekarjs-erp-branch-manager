@@ -78,10 +78,11 @@ export default async function KelolaPembeliMaterialPage() {
                       {customer.nama}
                     </h3>
                     <span
-                      className={`inline-block px-2 py-1 rounded-full text-xs font-medium mt-1 ${customer.isActive
-                        ? "bg-primary/10 text-primary"
-                        : "bg-primary/5 text-text-muted"
-                        }`}
+                      className={`inline-block px-2 py-1 rounded-full text-xs font-medium mt-1 ${
+                        customer.isActive
+                          ? "bg-primary/10 text-primary"
+                          : "bg-primary/5 text-text-muted"
+                      }`}
                     >
                       {customer.isActive ? "Aktif" : "Nonaktif"}
                     </span>

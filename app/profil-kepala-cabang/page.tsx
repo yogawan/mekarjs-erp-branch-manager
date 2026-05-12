@@ -54,7 +54,9 @@ export default async function ProfilKepalaCabangPage() {
                 <h2 className="text-xl font-bold text-foreground">
                   Informasi Pribadi
                 </h2>
-                <p className="text-sm text-text-secondary">Data kepala cabang</p>
+                <p className="text-sm text-text-secondary">
+                  Data kepala cabang
+                </p>
               </div>
             </div>
 
@@ -129,7 +131,9 @@ export default async function ProfilKepalaCabangPage() {
                 <h2 className="text-xl font-bold text-foreground">
                   Informasi Cabang
                 </h2>
-                <p className="text-sm text-text-secondary">Cabang yang Anda kelola</p>
+                <p className="text-sm text-text-secondary">
+                  Cabang yang Anda kelola
+                </p>
               </div>
             </div>
 

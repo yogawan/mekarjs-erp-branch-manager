@@ -78,10 +78,11 @@ export default async function KelolaPemasokMaterialPage() {
                       {supplier.namaPerusahaan}
                     </h3>
                     <span
-                      className={`inline-block px-2 py-1 rounded-full text-xs font-medium mt-1 ${supplier.isActive
-                        ? "bg-primary/10 text-primary"
-                        : "bg-primary/5 text-text-muted"
-                        }`}
+                      className={`inline-block px-2 py-1 rounded-full text-xs font-medium mt-1 ${
+                        supplier.isActive
+                          ? "bg-primary/10 text-primary"
+                          : "bg-primary/5 text-text-muted"
+                      }`}
                     >
                       {supplier.isActive ? "Aktif" : "Nonaktif"}
                     </span>

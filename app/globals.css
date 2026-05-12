@@ -1,10 +1,10 @@
 @import "tailwindcss";
 
 :root {
-  --background: #EEEEEE;
+  --background: #eeeeee;
   --foreground: #171717;
-  --primary: #FFBB00;
-  --card-bg: #FFFFFF;
+  --primary: #ffbb00;
+  --card-bg: #ffffff;
   --card-border: rgba(0, 0, 0, 0.1);
   --text-secondary: #666666;
   --text-muted: #999999;
@@ -13,7 +13,7 @@
 .dark {
   --background: #171717;
   --foreground: #f5f5f5;
-  --primary: #FFBB00;
+  --primary: #ffbb00;
   --card-bg: #000000;
   --card-border: #000000;
   --text-secondary: #9ca3af;
@@ -43,6 +43,6 @@ body {
 
 /* Hide scrollbar for IE, Edge and Firefox */
 .scrollbar-hide {
-  -ms-overflow-style: none;  /* IE and Edge */
-  scrollbar-width: none;  /* Firefox */
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
 }

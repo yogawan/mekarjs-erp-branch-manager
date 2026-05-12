@@ -1,9 +1,5 @@
 const Label = () => {
-    return (
-        <label>
-            Sample Label
-        </label>
-    )
-}
+  return <label>Sample Label</label>;
+};
 
-export default Label
+export default Label;

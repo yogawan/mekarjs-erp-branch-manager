@@ -1,25 +1,26 @@
 // @/app/catat-penjualan/page.tsx
-import Sidebar from "@/components/Sidebar";
-import { getSales } from "@/lib/actions/sale";
-import { redirect } from "next/navigation";
+
 import {
-  ShoppingBag,
-  User,
-  Package,
-  DollarSign,
   Calendar,
+  DollarSign,
+  Package,
   Plus,
+  ShoppingBag,
   Tag,
+  User,
 } from "lucide-react";
 import Link from "next/link";
+import { redirect } from "next/navigation";
+import Sidebar from "@/components/Sidebar";
+import { getSales } from "@/lib/actions/sale";
 
 export default async function CatatPenjualanPage() {
-  let sales;
+  let sales = [];
 
   try {
     const response = await getSales();
     sales = response.data;
-  } catch (error) {
+  } catch (_error) {
     redirect("/");
   }
 
@@ -137,7 +138,9 @@ export default async function CatatPenjualanPage() {
                   </span>
                 </div>
                 <div className="flex justify-between items-center">
-                  <span className="text-sm text-text-secondary">Harga Satuan</span>
+                  <span className="text-sm text-text-secondary">
+                    Harga Satuan
+                  </span>
                   <span className="text-sm font-semibold text-foreground">
                     {formatCurrency(sale.hargaSatuan)}
                   </span>

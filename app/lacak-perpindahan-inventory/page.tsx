@@ -68,7 +68,9 @@ export default async function LacakPerpindahanInventoryPage() {
         {/* Stats */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
           <div className="bg-card-bg p-5 rounded-3xl border border-card-border shadow-sm">
-            <p className="text-text-secondary text-sm mb-1">Total Perpindahan</p>
+            <p className="text-text-secondary text-sm mb-1">
+              Total Perpindahan
+            </p>
             <p className="text-2xl font-bold text-foreground">
               {totalMovements}
             </p>
@@ -79,9 +81,7 @@ export default async function LacakPerpindahanInventoryPage() {
           </div>
           <div className="bg-card-bg p-5 rounded-3xl border border-card-border shadow-sm">
             <p className="text-text-secondary text-sm mb-1">Produk Berbeda</p>
-            <p className="text-2xl font-bold text-primary">
-              {uniqueProducts}
-            </p>
+            <p className="text-2xl font-bold text-primary">{uniqueProducts}</p>
           </div>
           <div className="bg-card-bg p-5 rounded-3xl border border-card-border shadow-sm">
             <p className="text-text-secondary text-sm mb-1">Gudang Terlibat</p>
@@ -169,7 +169,9 @@ export default async function LacakPerpindahanInventoryPage() {
                 <div className="bg-background p-3 rounded-2xl mb-4 border border-card-border">
                   <div className="flex items-center gap-2 mb-1">
                     <FileText className="w-4 h-4 text-text-secondary" />
-                    <p className="text-xs text-text-secondary font-medium">Catatan</p>
+                    <p className="text-xs text-text-secondary font-medium">
+                      Catatan
+                    </p>
                   </div>
                   <p className="text-sm text-foreground">{movement.catatan}</p>
                 </div>

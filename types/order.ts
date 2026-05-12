@@ -1,51 +1,51 @@
 export interface OrderCustomer {
-    _id: string;
-    nama: string;
-    email: string;
-    alamat?: string;
+  _id: string;
+  nama: string;
+  email: string;
+  alamat?: string;
 }
 
 export interface OrderProduct {
-    _id: string;
-    nama: string;
-    kodeSku: string;
-    satuan: string;
-    hargaJual: number;
-    deskripsi?: string;
+  _id: string;
+  nama: string;
+  kodeSku: string;
+  satuan: string;
+  hargaJual: number;
+  deskripsi?: string;
 }
 
 export interface Order {
-    _id: string;
-    orderId: string;
-    customerId: OrderCustomer;
-    productId: OrderProduct;
-    quantity: number;
-    grossAmount: number;
-    paymentStatus: string;
-    orderStatus: string;
-    createdAt: string;
-    updatedAt: string;
-    __v: number;
-    paymentUrl?: string;
-    paymentType?: string;
-    transactionId?: string;
-    transactionStatus?: string;
-    transactionTime?: string;
-    settlementTime?: string;
+  _id: string;
+  orderId: string;
+  customerId: OrderCustomer;
+  productId: OrderProduct;
+  quantity: number;
+  grossAmount: number;
+  paymentStatus: string;
+  orderStatus: string;
+  createdAt: string;
+  updatedAt: string;
+  __v: number;
+  paymentUrl?: string;
+  paymentType?: string;
+  transactionId?: string;
+  transactionStatus?: string;
+  transactionTime?: string;
+  settlementTime?: string;
 }
 
 export interface OrdersResponse {
-    success: boolean;
-    data: Order[];
-    pagination: {
-        total: number;
-        page: number;
-        limit: number;
-        totalPages: number;
-    };
+  success: boolean;
+  data: Order[];
+  pagination: {
+    total: number;
+    page: number;
+    limit: number;
+    totalPages: number;
+  };
 }
 
 export interface OrderDetailResponse {
-    success: boolean;
-    data: Order;
+  success: boolean;
+  data: Order;
 }

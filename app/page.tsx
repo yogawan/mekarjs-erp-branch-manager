@@ -3,14 +3,22 @@
 import LoginForm from "@/components/LoginForm";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { Sparkles, Eye, EyeOff, TrendingUp, TrendingDown, Sun, Moon } from "lucide-react";
+import {
+  Sparkles,
+  Eye,
+  EyeOff,
+  TrendingUp,
+  TrendingDown,
+  Sun,
+  Moon,
+} from "lucide-react";
 import { useState, useEffect } from "react";
 import { useTheme } from "@/contexts/ThemeContext";
 import Footer from "@/components/organisms/Footer";
 
 export default function LoginPage() {
   const { theme, toggleTheme } = useTheme();
-  
+
   const branches = [
     {
       name: "Cabang 1",
@@ -353,8 +361,8 @@ export default function LoginPage() {
               transition={{ duration: 0.6, delay: 0.8 }}
               className="text-lg text-gray-200"
             >
-              Sistem ERP milik PT. Mekar Jaya Sejahtera
-              terintegrasi untuk manajemen cabang yang efisien
+              Sistem ERP milik PT. Mekar Jaya Sejahtera terintegrasi untuk
+              manajemen cabang yang efisien
             </motion.p>
           </motion.div>
         </motion.div>

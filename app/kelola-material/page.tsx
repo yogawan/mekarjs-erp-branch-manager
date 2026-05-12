@@ -80,7 +80,9 @@ export default async function KelolaMaterialPage() {
             <h3 className="text-xl font-semibold text-foreground mb-2">
               Belum ada material
             </h3>
-            <p className="text-text-secondary mb-6">Tambahkan material pertama Anda</p>
+            <p className="text-text-secondary mb-6">
+              Tambahkan material pertama Anda
+            </p>
             <Link
               href="/kelola-material/create"
               className="inline-flex items-center gap-2 bg-primary text-white px-6 py-3 rounded-lg hover:bg-yellow-600 transition"

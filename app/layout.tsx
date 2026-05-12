@@ -24,9 +24,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${lora.variable} antialiased`}
-      >
+      <body className={`${lora.variable} antialiased`}>
         <ThemeProvider>
           <PageLoadingIndicator />
           {children}

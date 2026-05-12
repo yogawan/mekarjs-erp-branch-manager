@@ -2,125 +2,124 @@
 
 import { getAuthToken } from "./auth";
 import { API_BASE_URL } from "@/lib/config/api";
-import type { PurchasesResponse, PurchaseDetailResponse } from "@/types/purchase";
+import type {
+  PurchasesResponse,
+  PurchaseDetailResponse,
+} from "@/types/purchase";
 
 export async function getPurchases(): Promise<PurchasesResponse> {
-    const token = await getAuthToken();
+  const token = await getAuthToken();
 
-    if (!token) {
-        throw new Error("Unauthorized");
-    }
+  if (!token) {
+    throw new Error("Unauthorized");
+  }
 
-    const response = await fetch(
-        `${API_BASE_URL}/api/branch-manager/purchase`,
-        {
-            method: "GET",
-            headers: {
-                Authorization: `Bearer ${token}`,
-                "Content-Type": "application/json",
-            },
-            cache: "no-store",
-        },
-    );
+  const response = await fetch(`${API_BASE_URL}/api/branch-manager/purchase`, {
+    method: "GET",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json",
+    },
+    cache: "no-store",
+  });
 
-    if (!response.ok) {
-        throw new Error("Failed to fetch purchases");
-    }
+  if (!response.ok) {
+    throw new Error("Failed to fetch purchases");
+  }
 
-    return response.json();
+  return response.json();
 }
 
-export async function getPurchaseById(id: string): Promise<PurchaseDetailResponse> {
-    const token = await getAuthToken();
+export async function getPurchaseById(
+  id: string,
+): Promise<PurchaseDetailResponse> {
+  const token = await getAuthToken();
 
-    if (!token) {
-        throw new Error("Unauthorized");
-    }
+  if (!token) {
+    throw new Error("Unauthorized");
+  }
 
-    const response = await fetch(
-        `${API_BASE_URL}/api/branch-manager/purchase/${id}`,
-        {
-            method: "GET",
-            headers: {
-                Authorization: `Bearer ${token}`,
-                "Content-Type": "application/json",
-            },
-            cache: "no-store",
-        },
-    );
+  const response = await fetch(
+    `${API_BASE_URL}/api/branch-manager/purchase/${id}`,
+    {
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+      },
+      cache: "no-store",
+    },
+  );
 
-    if (!response.ok) {
-        throw new Error("Failed to fetch purchase details");
-    }
+  if (!response.ok) {
+    throw new Error("Failed to fetch purchase details");
+  }
 
-    return response.json();
+  return response.json();
 }
 
 export async function createPurchase(data: {
+  supplierId: string;
+  namaMaterial: string;
+  unit: string;
+  hargaPerUnit: number;
+  jumlah: number;
+}): Promise<PurchaseDetailResponse> {
+  const token = await getAuthToken();
+
+  if (!token) {
+    throw new Error("Unauthorized");
+  }
+
+  const response = await fetch(`${API_BASE_URL}/api/branch-manager/purchase`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(data),
+  });
+
+  if (!response.ok) {
+    const errorData = await response.json();
+    throw new Error(errorData.message || "Failed to create purchase");
+  }
+
+  return response.json();
+}
+
+export async function updatePurchase(
+  id: string,
+  data: {
     supplierId: string;
     namaMaterial: string;
     unit: string;
     hargaPerUnit: number;
     jumlah: number;
-}): Promise<PurchaseDetailResponse> {
-    const token = await getAuthToken();
-
-    if (!token) {
-        throw new Error("Unauthorized");
-    }
-
-    const response = await fetch(
-        `${API_BASE_URL}/api/branch-manager/purchase`,
-        {
-            method: "POST",
-            headers: {
-                Authorization: `Bearer ${token}`,
-                "Content-Type": "application/json",
-            },
-            body: JSON.stringify(data),
-        },
-    );
-
-    if (!response.ok) {
-        const errorData = await response.json();
-        throw new Error(errorData.message || "Failed to create purchase");
-    }
-
-    return response.json();
-}
-
-export async function updatePurchase(
-    id: string,
-    data: {
-        supplierId: string;
-        namaMaterial: string;
-        unit: string;
-        hargaPerUnit: number;
-        jumlah: number;
-    }
+  },
 ): Promise<PurchaseDetailResponse> {
-    const token = await getAuthToken();
+  const token = await getAuthToken();
 
-    if (!token) {
-        throw new Error("Unauthorized");
-    }
+  if (!token) {
+    throw new Error("Unauthorized");
+  }
 
-    const response = await fetch(
-        `${API_BASE_URL}/api/branch-manager/purchase/${id}`,
-        {
-            method: "PUT",
-            headers: {
-                Authorization: `Bearer ${token}`,
-                "Content-Type": "application/json",
-            },
-            body: JSON.stringify(data),
-        },
-    );
+  const response = await fetch(
+    `${API_BASE_URL}/api/branch-manager/purchase/${id}`,
+    {
+      method: "PUT",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(data),
+    },
+  );
 
-    if (!response.ok) {
-        const errorData = await response.json();
-        throw new Error(errorData.message || "Failed to update purchase");
-    }
+  if (!response.ok) {
+    const errorData = await response.json();
+    throw new Error(errorData.message || "Failed to update purchase");
+  }
 
-    return response.json();
+  return response.json();
 }

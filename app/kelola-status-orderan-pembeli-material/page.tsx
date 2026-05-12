@@ -47,7 +47,10 @@ export default async function KelolaStatusOrderanPembeliMaterialPage() {
       expire: "bg-red-100 text-red-800 border border-red-200",
       cancel: "bg-background text-text-secondary border border-card-border",
     };
-    return badges[status as keyof typeof badges] || "bg-background text-text-secondary border border-card-border";
+    return (
+      badges[status as keyof typeof badges] ||
+      "bg-background text-text-secondary border border-card-border"
+    );
   };
 
   // Order status badge
@@ -57,7 +60,10 @@ export default async function KelolaStatusOrderanPembeliMaterialPage() {
       selesai: "bg-primary/30 text-foreground border border-primary/40",
       dibatalkan: "bg-red-100 text-red-800 border border-red-200",
     };
-    return badges[status as keyof typeof badges] || "bg-background text-text-secondary border border-card-border";
+    return (
+      badges[status as keyof typeof badges] ||
+      "bg-background text-text-secondary border border-card-border"
+    );
   };
 
   return (
@@ -84,15 +90,11 @@ export default async function KelolaStatusOrderanPembeliMaterialPage() {
           </div>
           <div className="bg-card-bg p-5 rounded-3xl border border-card-border shadow-sm">
             <p className="text-text-secondary text-sm">Pending Payment</p>
-            <p className="text-2xl font-bold text-primary">
-              {pendingPayment}
-            </p>
+            <p className="text-2xl font-bold text-primary">{pendingPayment}</p>
           </div>
           <div className="bg-card-bg p-5 rounded-3xl border border-card-border shadow-sm">
             <p className="text-text-secondary text-sm">Paid</p>
-            <p className="text-2xl font-bold text-primary">
-              {settledPayment}
-            </p>
+            <p className="text-2xl font-bold text-primary">{settledPayment}</p>
           </div>
           <div className="bg-card-bg p-5 rounded-3xl border border-card-border shadow-sm">
             <p className="text-text-secondary text-sm">Total Revenue</p>
@@ -176,7 +178,9 @@ export default async function KelolaStatusOrderanPembeliMaterialPage() {
               {/* Price Details */}
               <div className="space-y-2 mb-4 pt-3 border-t border-card-border">
                 <div className="flex justify-between items-center">
-                  <span className="text-sm text-text-secondary">Harga Satuan</span>
+                  <span className="text-sm text-text-secondary">
+                    Harga Satuan
+                  </span>
                   <span className="text-sm font-semibold text-foreground">
                     {formatCurrency(order.productId.hargaJual)}
                   </span>

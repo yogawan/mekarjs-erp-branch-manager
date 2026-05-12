@@ -1,26 +1,26 @@
-// @/app/catat-permintaan-material/page.tsx
+import {
+  AlertCircle,
+  BarChart3,
+  Calendar,
+  Package,
+  Plus,
+  TrendingUp,
+  Warehouse,
+} from "lucide-react";
+import Link from "next/link";
+import { redirect } from "next/navigation";
 import Sidebar from "@/components/Sidebar";
 import { getInventoryForecasts } from "@/lib/actions/forecast";
-import { redirect } from "next/navigation";
-import Link from "next/link";
-import {
-  TrendingUp,
-  Package,
-  Warehouse,
-  Calendar,
-  BarChart3,
-  AlertCircle,
-  Plus,
-} from "lucide-react";
 import { formatDate } from "@/lib/utils/format";
+import type { InventoryForecast } from "@/types/forecast";
 
 export default async function PrediksiPenjualanPage() {
-  let forecasts;
+  let forecasts: InventoryForecast[] = [];
 
   try {
     const response = await getInventoryForecasts();
     forecasts = response.data;
-  } catch (error) {
+  } catch (_error) {
     redirect("/");
   }
 
@@ -224,7 +224,6 @@ export default async function PrediksiPenjualanPage() {
                   Ubah
                 </Link>
               </div>
-
             </div>
           ))}
         </div>

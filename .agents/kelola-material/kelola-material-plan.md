@@ -1,0 +1,255 @@
+# Planning: Status Code Handling & Query Parameters untuk `/api/branch-manager/product` di `/app/kelola-material`
+
+## Tujuan
+Menambahkan handling status code yang spesifik dan mengimplementasikan query parameters untuk operasi product (material) pada halaman `/app/kelola-material`, sesuai kontrak MekarJS ERP Core Service API.
+
+## Scope
+- Entry point: `app/kelola-material/page.tsx`
+- Server actions: `lib/actions/product.ts`
+- Types: `types/product.ts`
+- API target: `GET /api/branch-manager/product`, `GET /api/branch-manager/product/{id}`, `DELETE /api/branch-manager/product/{id}`
+
+## Endpoint Details (dari OpenAPI Spec)
+
+### GET /api/branch-manager/product (List with Filter)
+- **Description**: Mengambil daftar product untuk branch manager dengan opsi filter cabangId.
+- **Method**: GET
+- **Authentication**: Required (Bearer token)
+- **Query Parameters** (optional):
+  - `cabangId` (string): Filter product berdasarkan cabang id.
+- **Response**: 
+  ```json
+  {
+    "success": true,
+    "data": [
+      {
+        "_id": "680d7f6c0ac2524a877c7001",
+        "cabangId": {
+          "_id": "680b8f1e0ac2524a877c1001",
+          "namaCabang": "Cabang Jakarta Barat",
+          "kodeCabang": "JKT-BRT",
+          "alamat": "Jl. Merdeka No. 1, Jakarta Barat",
+          "kontak": "021-5551234",
+          "googleMapsLink": "https://maps.google.com/?q=-6.2,106.8",
+          "isActive": true
+        },
+        "nama": "Semen Portland 50kg",
+        "kodeSku": "SKU-SEMEN-50",
+        "deskripsi": "Semen untuk konstruksi umum",
+        "satuan": "sak",
+        "hargaJual": 75000,
+        "aktif": true,
+        "createdAt": "2026-04-25T10:30:00.000Z",
+        "updatedAt": "2026-04-25T10:30:00.000Z"
+      }
+    ]
+  }
+  ```
+- **Status Codes**: 200 (success), 401 (unauthorized), 405 (method not allowed), 500 (server error)
+
+### GET /api/branch-manager/product/{id} (Detail)
+- **Description**: Mengambil detail product berdasarkan id.
+- **Method**: GET
+- **Authentication**: Required (Bearer token)
+- **Path Parameter**: `id` (string) - Id product
+- **Response**: Product object dengan struktur sama seperti GET list
+- **Status Codes**: 200 (success), 400 (invalid id), 401 (unauthorized), 404 (not found), 405 (method not allowed)
+
+### DELETE /api/branch-manager/product/{id} (Delete)
+- **Description**: Menghapus product berdasarkan id.
+- **Method**: DELETE
+- **Authentication**: Required (Bearer token)
+- **Path Parameter**: `id` (string) - Id product
+- **Response**: 
+  ```json
+  {
+    "success": true,
+    "message": "Product deleted successfully"
+  }
+  ```
+- **Status Codes**: 200 (success), 400 (invalid id), 401 (unauthorized), 404 (not found), 405 (method not allowed)
+
+## ⚠️ CRITICAL Issues Ditemukan dari Audit
+
+### Issue 1: **CRITICAL** - POST & PUT Endpoints Tidak di API Spec!
+- **Lokasi**: `lib/actions/product.ts` lines 33-57 (`createProduct()`), lines 107-133 (`updateProduct()`)
+- **Problem**: 
+  - Kode implement `createProduct()` (POST) dan `updateProduct()` (PUT)
+  - Tapi API spec **HANYA** menunjukkan: GET list, GET by id, DELETE
+  - **POST dan PUT endpoint tidak ada di OpenAPI spec**
+  - Mungkin endpoint POST/PUT tidak exist di Core Service API
+- **Impact**: 
+  - CRITICAL: POST dan PUT calls akan gagal dengan 405 Method Not Allowed
+  - Create dan update product functionality NOT WORKING
+  - UI mungkin sudah ada UI untuk create/update, tapi endpoint tidak support
+  - Need to clarify dengan API owner: apakah ada endpoint POST/PUT untuk product?
+
+### Issue 2: Query Parameter `cabangId` Tidak Diimplementasi
+- **Lokasi**: `lib/actions/product.ts` line 7-28 (`getProducts()`)
+- **Problem**: 
+  - API support query parameter `cabangId` untuk filter
+  - Kode tidak accept parameter, selalu GET semua product
+- **Impact**: 
+  - UI tidak bisa filter product by cabang
+  - Jika data product banyak, fetch semua inefficient
+
+### Issue 3: Generic Error Messages Across All Status Codes
+- **Lokasi**: `lib/actions/product.ts` lines 27, 54, 86, 131
+- **Problem**: 
+  - Semua error masuk `if (!response.ok)` dengan throw generic messages:
+    - "Failed to fetch products" (bisa 401, 405, 500)
+    - "Failed to fetch product details" (bisa 400, 401, 404, 405, 500)
+    - "Failed to update product" (tapi endpoint tidak exist!)
+    - "Failed to delete product" (bisa 400, 401, 404, 405, 500)
+- **Impact**: 
+  - User tidak tahu perbedaan antara unauthorized (401), not found (404), vs server error (500)
+
+### Issue 4: Response JSON Parsing Not Safe
+- **Lokasi**: `lib/actions/product.ts` lines 28, 55, 86, 132
+- **Problem**: 
+  - Beberapa `response.json()` di-wrap try-catch (lines 55, 86, 132)
+  - Tapi line 28 (getProducts) tidak di-wrap
+  - Jika server return non-JSON, bisa crash
+- **Impact**: 
+  - Unhandled promise rejection jika response invalid
+
+### Issue 5: POST Status 201 Not Explicit
+- **Lokasi**: `lib/actions/product.ts` line 49 (IF POST endpoint exists)
+- **Problem**: 
+  - Hanya cek `response.ok`, tidak explicit check 201
+- **Impact**: 
+  - Tidak bisa membedakan 201 vs 200
+
+### Issue 6: PUT Status 200 Not Explicit
+- **Lokasi**: `lib/actions/product.ts` line 115 (IF PUT endpoint exists)
+- **Problem**: 
+  - Hanya cek `response.ok`
+- **Impact**: 
+  - Tidak bisa membedakan expected status
+
+### Issue 7: Type `ProductCreateResponse` Mungkin Mismatch
+- **Lokasi**: `types/product.ts` lines 32-37
+- **Problem**: 
+  - Jika POST endpoint tidak exist, type ini tidak digunakan
+  - Jika POST endpoint exist di API, response structure mungkin berbeda
+- **Impact**: 
+  - Type tidak match actual response
+
+### Issue 8: Type `ProductUpdateResponse` Tidak Ada
+- **Lokasi**: `types/product.ts`
+- **Problem**: 
+  - Tidak ada interface untuk PUT response
+  - `updateProduct()` tidak return typed response
+- **Impact**: 
+  - Type safety untuk update endpoint lost
+
+## Action Items
+
+### Bagian 1: **URGENT** - Clarify POST & PUT Endpoint Existence
+- [ ] **Cek dengan API owner**:
+  - Apakah ada endpoint POST `/api/branch-manager/product` untuk create product?
+  - Apakah ada endpoint PUT `/api/branch-manager/product/{id}` untuk update product?
+  - Jika tidak ada, apakah ada endpoint alternative untuk create/update?
+- [ ] Based on answer:
+  - **Pilihan A (endpoints exist)**: Update OpenAPI spec, implement proper handlers
+  - **Pilihan B (endpoints tidak exist)**: Remove `createProduct()` dan `updateProduct()` dari code
+- [ ] Document decision di planning ini
+
+### Bagian 2: Query Parameter Implementation untuk `getProducts()`
+- [ ] Update function signature: `getProducts(filters?: { cabangId?: string }): Promise<ProductsResponse>`
+- [ ] Build query string dari parameters:
+  ```typescript
+  const params = new URLSearchParams();
+  if (filters?.cabangId) params.append("cabangId", filters.cabangId);
+  const queryString = params.toString();
+  const url = `${API_BASE_URL}/api/branch-manager/product${queryString ? '?' + queryString : ''}`;
+  ```
+- [ ] Update JSDoc dengan parameter documentation
+- [ ] Test filtering by `cabangId`
+
+### Bagian 3: Explicit Status Code Handling
+- [ ] Buat helper function `mapProductErrorMessage(status: number, errorBody?: any, context?: string): string`
+- [ ] Mapping untuk setiap status code:
+  - `200` (GET list): Success, return data
+  - `200` (GET by id): Success, return data
+  - `200` (DELETE): Success, product deleted
+  - `400` (GET by id, DELETE): "ID product tidak valid"
+  - `401`: "Session Anda telah berakhir, silakan login kembali"
+  - `404` (GET by id, DELETE): "Product tidak ditemukan"
+  - `405`: "Method tidak diizinkan"
+  - `500`: "Kesalahan server, coba lagi nanti"
+- [ ] Update setiap function untuk handle status code dan throw dengan helper
+
+### Bagian 4: Safe Response JSON Parsing
+- [ ] Wrap semua `response.json()` dalam try-catch:
+  ```typescript
+  let errorData;
+  try {
+    errorData = await response.json();
+  } catch (e) {
+    errorData = { message: "Response format tidak valid dari server" };
+  }
+  ```
+- [ ] Update error handling untuk fallback ke generic message jika JSON parsing fail
+
+### Bagian 5: Fix atau Remove Create/Update Functions
+- Based on decision dari Bagian 1:
+
+**If POST/PUT endpoints exist:**
+- [ ] Update `createProduct()` dengan explicit 201 check
+- [ ] Update `updateProduct()` dengan explicit 200 check
+- [ ] Add `ProductUpdateResponse` type di `types/product.ts`
+- [ ] Update return type untuk `updateProduct()`
+
+**If POST/PUT endpoints tidak exist:**
+- [ ] Remove `createProduct()` function
+- [ ] Remove `updateProduct()` function
+- [ ] Remove `ProductCreateResponse` type dari `types/product.ts`
+- [ ] Remove atau disable create/update UI di `app/kelola-material`
+- [ ] Update JSDoc untuk clarify product management read-only
+
+### Bagian 6: Type Consistency & Response Validation
+- [ ] Validate response structure:
+  - Check `success` field is boolean
+  - Check `data` array exists (GET list)
+  - Check `data` object exists (GET by id)
+  - Check required fields dalam each product entity
+- [ ] Type guard function untuk validate `Product` entity
+- [ ] Update JSDoc untuk explain response structure
+
+### Bagian 7: UI Integration & Testing
+- [ ] Halaman `/app/kelola-material` harus:
+  - Fetch product list dengan optional cabangId filter
+  - Display products dengan detail lengkap
+  - If POST/PUT exists: show create/update forms
+  - If POST/PUT tidak exists: show read-only view
+  - Delete button dengan confirm dialog
+- [ ] Test skenario:
+  - Fetch semua products (no filter) (200)
+  - Fetch products by cabangId filter (200)
+  - Get product detail (200, 404)
+  - Delete product (200, 404)
+  - Error handling: 401 (logout & redirect to login), 405, 500
+
+### Bagian 8: Documentation & Cleanup
+- [ ] Update JSDoc untuk semua functions di `lib/actions/product.ts`
+- [ ] Document endpoint status (POST/PUT available atau tidak)
+- [ ] Document filter parameters dan response structure
+- [ ] Update `types/product.ts` comments untuk explain branch populated data
+- [ ] Catat decision tentang POST/PUT endpoints di file ini
+
+## Acceptance Criteria
+- ✅ POST & PUT endpoint existence clarified dengan API owner
+- ✅ Query parameter `cabangId` diimplementasi di `getProducts()`
+- ✅ Error messages spesifik per status code (400, 401, 404, 405, 500)
+- ✅ Response JSON parsing di-wrap try-catch untuk safety
+- ✅ Create/update functions handled based on endpoint availability (remove atau implement)
+- ✅ Type consistency dan response validation implemented
+- ✅ UI reflect actual API capabilities (read-only jika POST/PUT tidak ada)
+- ✅ Test all scenarios pass (200, 400, 401, 404, 405, 500)
+- ✅ Tidak ada regresi pada other pages (inventory, sales, dll yang pakai product data)
+
+## Catatan Penting
+
+**CRITICAL DECISION PENDING**: 
+POST dan PUT endpoints yang di-code tidak ada di OpenAPI spec. Perlu immediate clarification dengan API owner sebelum lanjut implementation. Ini menentukan apakah product management adalah read-only atau full CRUD.

@@ -1,23 +1,25 @@
 // @/app/kelola-inventory/page.tsx
-import Sidebar from "@/components/Sidebar";
-import { getInventories } from "@/lib/actions/inventory";
-import { redirect } from "next/navigation";
+
 import {
-  Package,
-  Warehouse,
   AlertTriangle,
+  Package,
   Plus,
   TrendingDown,
+  Warehouse,
 } from "lucide-react";
 import Link from "next/link";
+import { redirect } from "next/navigation";
+import Sidebar from "@/components/Sidebar";
+import { getInventories } from "@/lib/actions/inventory";
+import type { Inventory } from "@/types/inventory";
 
 export default async function KelolaInventoryPage() {
-  let inventories;
+  let inventories: Inventory[] = [];
 
   try {
     const response = await getInventories();
     inventories = response.data;
-  } catch (error) {
+  } catch (_error) {
     redirect("/");
   }
 
@@ -26,7 +28,7 @@ export default async function KelolaInventoryPage() {
   const lowStockItems = inventories.filter(
     (inv) => inv.jumlah <= inv.stokMinimum,
   ).length;
-  const uniqueWarehouses = new Set(inventories.map((inv) => inv.gudangId._id))
+  const _uniqueWarehouses = new Set(inventories.map((inv) => inv.gudangId._id))
     .size;
 
   return (
@@ -119,7 +121,9 @@ export default async function KelolaInventoryPage() {
               {/* Stock Details */}
               <div className="space-y-3 mb-4">
                 <div className="flex justify-between items-center">
-                  <span className="text-sm text-text-secondary">Jumlah Stok</span>
+                  <span className="text-sm text-text-secondary">
+                    Jumlah Stok
+                  </span>
                   <span className="text-lg font-bold text-foreground">
                     {inventory.jumlah}
                   </span>
@@ -139,12 +143,13 @@ export default async function KelolaInventoryPage() {
               <div className="mb-4">
                 <div className="w-full bg-background rounded-full h-2">
                   <div
-                    className={`h-2 rounded-full ${inventory.jumlah <= inventory.stokMinimum
-                      ? "bg-red-500"
-                      : inventory.jumlah <= inventory.stokMinimum * 2
-                        ? "bg-orange-500"
-                        : "bg-green-500"
-                      }`}
+                    className={`h-2 rounded-full ${
+                      inventory.jumlah <= inventory.stokMinimum
+                        ? "bg-red-500"
+                        : inventory.jumlah <= inventory.stokMinimum * 2
+                          ? "bg-orange-500"
+                          : "bg-green-500"
+                    }`}
                     style={{
                       width: `${Math.min((inventory.jumlah / (inventory.stokMinimum * 3)) * 100, 100)}%`,
                     }}

@@ -1,24 +1,25 @@
 // @/app/catat-pembelian/page.tsx
-import Sidebar from "@/components/Sidebar";
-import { getPurchases } from "@/lib/actions/purchase";
-import { redirect } from "next/navigation";
 import {
-  ShoppingCart,
   Building2,
-  Package,
-  DollarSign,
   Calendar,
+  DollarSign,
+  Package,
   Plus,
+  ShoppingCart,
 } from "lucide-react";
 import Link from "next/link";
+import { redirect } from "next/navigation";
+import Sidebar from "@/components/Sidebar";
+import { getPurchases } from "@/lib/actions/purchase";
+import type { Purchase } from "@/types/purchase";
 
 export default async function CatatPembelianPage() {
-  let purchases;
+  let purchases: Purchase[] = [];
 
   try {
     const response = await getPurchases();
     purchases = response.data;
-  } catch (error) {
+  } catch (_error) {
     redirect("/");
   }
 
@@ -87,9 +88,7 @@ export default async function CatatPembelianPage() {
           </div>
           <div className="bg-card-bg p-5 rounded-3xl border border-card-border shadow-sm">
             <p className="text-text-secondary text-sm">Total Material</p>
-            <p className="text-2xl font-bold text-primary">
-              {uniqueMaterials}
-            </p>
+            <p className="text-2xl font-bold text-primary">{uniqueMaterials}</p>
           </div>
         </div>
 
@@ -142,7 +141,9 @@ export default async function CatatPembelianPage() {
                   </span>
                 </div>
                 <div className="flex justify-between items-center">
-                  <span className="text-sm text-text-secondary">Harga per Unit</span>
+                  <span className="text-sm text-text-secondary">
+                    Harga per Unit
+                  </span>
                   <span className="text-sm font-semibold text-foreground">
                     {formatCurrency(purchase.hargaPerUnit)}
                   </span>

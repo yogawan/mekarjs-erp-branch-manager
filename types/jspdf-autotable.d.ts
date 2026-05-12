@@ -2,9 +2,9 @@
 import "jspdf";
 
 declare module "jspdf" {
-    interface jsPDF {
-        lastAutoTable: {
-            finalY: number;
-        };
-    }
+  interface jsPDF {
+    lastAutoTable: {
+      finalY: number;
+    };
+  }
 }

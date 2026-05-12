@@ -128,13 +128,17 @@ export default async function SistemManajemenWebsitePage() {
                 </p>
               </div>
               <div>
-                <p className="text-sm text-text-secondary mb-1">Background Image</p>
+                <p className="text-sm text-text-secondary mb-1">
+                  Background Image
+                </p>
                 <p className="text-sm text-foreground font-mono break-all">
                   {landingPage.hero.backgroundImage}
                 </p>
               </div>
               <div>
-                <p className="text-sm text-text-secondary mb-1">Call to Action</p>
+                <p className="text-sm text-text-secondary mb-1">
+                  Call to Action
+                </p>
                 <div className="bg-background p-3 rounded-2xl inline-block">
                   <p className="font-semibold text-sm text-foreground">
                     {landingPage.hero.cta.label}
@@ -215,7 +219,10 @@ export default async function SistemManajemenWebsitePage() {
                 </p>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                   {landingPage.products.items.map((product, index) => (
-                    <div key={index} className="bg-background p-4 rounded-2xl border border-card-border">
+                    <div
+                      key={index}
+                      className="bg-background p-4 rounded-2xl border border-card-border"
+                    >
                       <img
                         src={product.image}
                         alt={product.name}
