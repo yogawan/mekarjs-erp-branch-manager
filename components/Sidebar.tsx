@@ -34,12 +34,6 @@ interface MenuSection {
 }
 
 const menuSections: MenuSection[] = [
-  // {
-  //   module: "AI & Analitik",
-  //   items: [
-  //     { label: "Tanya AI", icon: MessageCircleQuestion, href: "/tanya-ai" }
-  //   ],
-  // },
   {
     module: "Keuangan & Akuntansi",
     items: [
@@ -140,7 +134,6 @@ export default function Sidebar() {
   const pathname = usePathname();
   const { theme, toggleTheme } = useTheme();
 
-  // Flatten all menu items for bottom navbar
   const allMenuItems = menuSections.flatMap((section) => section.items);
 
   return (
@@ -152,12 +145,12 @@ export default function Sidebar() {
           <button
             type="button"
             onClick={toggleTheme}
-            className="p-2 rounded-full hover:bg-gray-300 dark:hover:bg-gray-700"
+            className="p-2 rounded-full transition-colors hover:bg-primary/5"
           >
             {theme === "light" ? (
-              <Moon className="w-5 h-5 text-text-secondary" />
+              <Moon className="w-5 h-5 text-text-secondary hover:text-primary" />
             ) : (
-              <Sun className="w-5 h-5 text-yellow-500" />
+              <Sun className="w-5 h-5 text-yellow-500 hover:text-yellow-600" />
             )}
           </button>
         </div>
@@ -179,11 +172,10 @@ export default function Sidebar() {
                     <Link
                       key={item.href}
                       href={item.href}
-                      className={`flex items-center gap-3 px-4 py-2 rounded-3xl transition ${
-                        isActive
-                          ? "bg-primary text-white font-medium"
-                          : "text-text-secondary hover:bg-gray-300 dark:hover:bg-gray-700"
-                      }`}
+                      className={`flex items-center gap-3 px-4 py-2 rounded-3xl transition-colors ${isActive
+                        ? "bg-primary text-white font-medium"
+                        : "text-text-secondary hover:bg-primary/5 hover:text-primary"
+                        }`}
                     >
                       <item.icon className="w-5 h-5 shrink-0" />
                       {item.label}
@@ -196,12 +188,12 @@ export default function Sidebar() {
         </nav>
       </aside>
 
-      {/* Mobile Theme Toggle - Fixed Top Right */}
+      {/* Mobile Theme Toggle */}
       <div className="lg:hidden fixed top-4 right-4 z-50">
         <button
           type="button"
           onClick={toggleTheme}
-          className="p-2 rounded-full bg-background shadow-lg hover:bg-gray-300 dark:hover:bg-gray-700"
+          className="p-2 rounded-full bg-background shadow-lg transition-colors hover:bg-primary/5"
         >
           {theme === "light" ? (
             <Moon className="w-5 h-5 text-text-secondary" />
@@ -222,11 +214,10 @@ export default function Sidebar() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`flex flex-col items-center justify-center min-w-[60px] px-3 py-2 rounded-2xl transition ${
-                  isActive
-                    ? "bg-primary text-white"
-                    : "text-text-secondary hover:bg-gray-300 dark:hover:bg-gray-700"
-                }`}
+                className={`flex flex-col items-center justify-center min-w-[60px] px-3 py-2 rounded-2xl transition-colors ${isActive
+                  ? "bg-primary text-white"
+                  : "text-text-secondary hover:bg-primary/5 hover:text-primary"
+                  }`}
                 title={item.label}
               >
                 <item.icon className="w-5 h-5 shrink-0" />
