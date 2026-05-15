@@ -162,9 +162,9 @@ export default function LoginPage() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.4 }}
-              className="text-4xl font-medium text-foreground dark:text-foreground mb-1"
+              className="text-5xl font-medium text-foreground dark:text-foreground mb-1"
             >
-              Portal ERP Pengelola Cabang MekarJS - Stone Crusher & Mining
+              Masuk dan kelola bisnis anda dengan mudah
             </motion.h1>
           </motion.div>
 
@@ -318,7 +318,7 @@ export default function LoginPage() {
           className="relative w-full h-full"
         >
           <Image
-            src="https://res.cloudinary.com/dy4hqxkv1/image/upload/v1765321241/anatol-rurac-uSRLqYkS2w0-unsplash_tska4y.jpg"
+            src="/assets/exacavator.webp"
             alt="MekarJS ERP"
             fill
             className="object-cover"

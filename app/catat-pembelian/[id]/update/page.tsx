@@ -258,7 +258,7 @@ const UpdateCatatPembelianPage = ({ params }: PageProps) => {
 
           {/* Form */}
           <form onSubmit={handleSubmit}>
-            <div className="bg-card-bg rounded-3xl p-6 lg:p-8 space-y-6 border border-card-border shadow-sm">
+            <div className="bg-background rounded-3xl p-6 lg:p-8 space-y-6 border border-card-border">
               {/* Supplier Selection */}
               <div>
                 <p className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
@@ -268,7 +268,7 @@ const UpdateCatatPembelianPage = ({ params }: PageProps) => {
                 <button
                   type="button"
                   onClick={() => setShowSupplierModal(true)}
-                  className="w-full px-4 py-3 border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition text-left flex items-center justify-between hover:bg-primary/5"
+                  className="w-full px-4 py-3 border-2 border-card-border bg-background rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition text-left flex items-center justify-between hover:bg-primary/5"
                   disabled={submitting}
                 >
                   <span
@@ -312,7 +312,7 @@ const UpdateCatatPembelianPage = ({ params }: PageProps) => {
                   onChange={(e) =>
                     setFormData({ ...formData, namaMaterial: e.target.value })
                   }
-                  className="w-full px-4 py-3 border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                  className="w-full px-4 py-3 border-2 border-card-border bg-background rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                   placeholder="Contoh: Abu Batu, Pasir, Semen"
                   required
                   disabled={submitting}
@@ -331,7 +331,7 @@ const UpdateCatatPembelianPage = ({ params }: PageProps) => {
                   onChange={(e) =>
                     setFormData({ ...formData, unit: e.target.value })
                   }
-                  className="w-full px-4 py-3 border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                  className="w-full px-4 py-3 border-2 border-card-border bg-background rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                   placeholder="Contoh: m3, kg, ton"
                   required
                   disabled={submitting}
@@ -353,7 +353,7 @@ const UpdateCatatPembelianPage = ({ params }: PageProps) => {
                       hargaPerUnit: Number(e.target.value),
                     })
                   }
-                  className="w-full px-4 py-3 border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                  className="w-full px-4 py-3 border-2 border-card-border bg-background rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                   placeholder="Masukkan harga per unit"
                   min="1"
                   required
@@ -373,7 +373,7 @@ const UpdateCatatPembelianPage = ({ params }: PageProps) => {
                   onChange={(e) =>
                     setFormData({ ...formData, jumlah: Number(e.target.value) })
                   }
-                  className="w-full px-4 py-3 border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                  className="w-full px-4 py-3 border-2 border-card-border bg-background rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                   placeholder="Masukkan jumlah"
                   min="1"
                   required
@@ -409,7 +409,7 @@ const UpdateCatatPembelianPage = ({ params }: PageProps) => {
                 <button
                   type="button"
                   onClick={() => router.back()}
-                  className="flex-1 px-6 py-3 border border-card-border text-foreground rounded-full hover:bg-primary/5 transition font-medium"
+                  className="flex-1 px-6 py-3 border-2 border-card-border text-foreground rounded-full hover:bg-primary/5 transition font-medium"
                   disabled={submitting}
                 >
                   Batal
@@ -446,7 +446,7 @@ const UpdateCatatPembelianPage = ({ params }: PageProps) => {
         {/* Supplier Modal */}
         {showSupplierModal && (
           <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-            <div className="bg-card-bg rounded-3xl w-full max-w-2xl max-h-[80vh] flex flex-col border border-card-border shadow-lg">
+            <div className="bg-background rounded-3xl w-full max-w-2xl max-h-[80vh] flex flex-col border border-card-border shadow-lg">
               {/* Modal Header */}
               <div className="p-6 border-b border-card-border">
                 <div className="flex items-center justify-between mb-4">
@@ -473,7 +473,7 @@ const UpdateCatatPembelianPage = ({ params }: PageProps) => {
                     value={supplierSearch}
                     onChange={(e) => setSupplierSearch(e.target.value)}
                     placeholder="Cari nama atau email supplier..."
-                    className="w-full pl-10 pr-4 py-3 border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                    className="w-full pl-10 pr-4 py-3 border-2 border-card-border bg-background rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
                   />
                 </div>
               </div>

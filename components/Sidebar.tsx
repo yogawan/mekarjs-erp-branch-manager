@@ -172,10 +172,11 @@ export default function Sidebar() {
                     <Link
                       key={item.href}
                       href={item.href}
-                      className={`flex items-center gap-3 px-4 py-2 rounded-3xl transition-colors ${isActive
-                        ? "bg-primary text-white font-medium"
-                        : "text-text-secondary hover:bg-primary/5 hover:text-primary"
-                        }`}
+                      className={`flex items-center gap-3 px-4 py-2 rounded-3xl transition-colors ${
+                        isActive
+                          ? "bg-primary text-white font-medium"
+                          : "text-text-secondary hover:bg-primary/5 hover:text-primary"
+                      }`}
                     >
                       <item.icon className="w-5 h-5 shrink-0" />
                       {item.label}
@@ -214,10 +215,11 @@ export default function Sidebar() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`flex flex-col items-center justify-center min-w-[60px] px-3 py-2 rounded-2xl transition-colors ${isActive
-                  ? "bg-primary text-white"
-                  : "text-text-secondary hover:bg-primary/5 hover:text-primary"
-                  }`}
+                className={`flex flex-col items-center justify-center min-w-[60px] px-3 py-2 rounded-2xl transition-colors ${
+                  isActive
+                    ? "bg-primary text-white"
+                    : "text-text-secondary hover:bg-primary/5 hover:text-primary"
+                }`}
                 title={item.label}
               >
                 <item.icon className="w-5 h-5 shrink-0" />

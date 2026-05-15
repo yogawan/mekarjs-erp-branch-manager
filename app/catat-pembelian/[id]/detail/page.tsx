@@ -216,7 +216,7 @@ export default function DetailCatatPembelianPage({ params }: PageProps) {
           {/* Main Info */}
           <div className="lg:col-span-2 space-y-6">
             {/* Material Card */}
-            <div className="bg-card-bg rounded-3xl p-6 border border-card-border shadow-sm">
+            <div className="bg-background rounded-3xl p-6 border border-card-border">
               <div className="flex items-center gap-2 mb-4">
                 <Package className="w-5 h-5 text-primary" />
                 <h2 className="text-xl font-semibold text-foreground">
@@ -243,7 +243,7 @@ export default function DetailCatatPembelianPage({ params }: PageProps) {
             </div>
 
             {/* Supplier Card */}
-            <div className="bg-card-bg rounded-3xl p-6 border border-card-border shadow-sm">
+            <div className="bg-background rounded-3xl p-6 border border-card-border">
               <div className="flex items-center gap-2 mb-4">
                 <Building2 className="w-5 h-5 text-primary" />
                 <h2 className="text-xl font-semibold text-foreground">
@@ -305,7 +305,7 @@ export default function DetailCatatPembelianPage({ params }: PageProps) {
             </div>
 
             {/* Transaction Details */}
-            <div className="bg-card-bg rounded-3xl p-6 border border-card-border shadow-sm">
+            <div className="bg-background rounded-3xl p-6 border border-card-border">
               <div className="flex items-center gap-2 mb-4">
                 <ShoppingCart className="w-5 h-5 text-primary" />
                 <h2 className="text-xl font-semibold text-foreground">
@@ -363,7 +363,7 @@ export default function DetailCatatPembelianPage({ params }: PageProps) {
             </div>
 
             {/* Timeline Card */}
-            <div className="bg-card-bg rounded-3xl p-6 border border-card-border shadow-sm">
+            <div className="bg-background rounded-3xl p-6 border border-card-border">
               <div className="flex items-center gap-2 mb-4">
                 <Calendar className="w-5 h-5 text-primary" />
                 <h2 className="text-lg font-semibold text-foreground">

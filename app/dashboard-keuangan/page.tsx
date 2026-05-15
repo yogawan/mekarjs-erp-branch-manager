@@ -182,7 +182,7 @@ export default function DashboardKeuanganPage() {
               <button
                 type="button"
                 onClick={() => setShowCurrency(!showCurrency)}
-                className="p-3 hover:bg-card-bg hover:opacity-80 rounded-full transition-colors"
+                className="p-3 hover:bg-background hover:opacity-80 rounded-full transition-colors"
                 title={showCurrency ? "Sembunyikan angka" : "Tampilkan angka"}
               >
                 {showCurrency ? (
@@ -206,7 +206,7 @@ export default function DashboardKeuanganPage() {
 
           {/* Key Metrics */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
-            <div className="bg-card-bg p-5 rounded-3xl border border-card-border">
+            <div className="bg-background p-5 rounded-3xl border border-card-border">
               <div className="flex items-center gap-3 mb-2">
                 <div className="p-2 bg-primary/10 rounded-lg">
                   <ArrowUpCircle className="w-6 h-6 text-primary" />
@@ -218,7 +218,7 @@ export default function DashboardKeuanganPage() {
               </p>
             </div>
 
-            <div className="bg-card-bg p-5 rounded-3xl border border-card-border">
+            <div className="bg-background p-5 rounded-3xl border border-card-border">
               <div className="flex items-center gap-3 mb-2">
                 <div className="p-2 bg-primary/10 rounded-lg">
                   <ArrowDownCircle className="w-6 h-6 text-primary" />
@@ -226,11 +226,11 @@ export default function DashboardKeuanganPage() {
                 <p className="text-text-secondary text-sm">Total Pengeluaran</p>
               </div>
               <p className="text-2xl font-bold text-primary">
-                {formatCurrency(overview.totalIncome)}
+                {formatCurrency(overview.totalExpenses)}
               </p>
             </div>
 
-            <div className="bg-card-bg p-5 rounded-3xl border border-card-border">
+            <div className="bg-background p-5 rounded-3xl border border-card-border">
               <div className="flex items-center gap-3 mb-2">
                 <div className="p-2 bg-primary/10 rounded-lg">
                   <Percent className="w-6 h-6 text-primary" />
@@ -246,7 +246,7 @@ export default function DashboardKeuanganPage() {
           {/* Income & Expense Sources */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
             {/* Income Sources */}
-            <div className="bg-card-bg p-6 rounded-3xl border border-card-border">
+            <div className="bg-background p-6 rounded-3xl border border-card-border">
               <h3 className="text-lg font-bold text-foreground mb-4">
                 Sumber Pemasukan
               </h3>
@@ -278,7 +278,7 @@ export default function DashboardKeuanganPage() {
             </div>
 
             {/* Expense Sources */}
-            <div className="bg-card-bg p-6 rounded-3xl border border-card-border">
+            <div className="bg-background p-6 rounded-3xl border border-card-border">
               <h3 className="text-lg font-bold text-foreground mb-4">
                 Sumber Pengeluaran
               </h3>
@@ -311,7 +311,7 @@ export default function DashboardKeuanganPage() {
           </div>
 
           {/* Payment Analysis */}
-          <div className="bg-card-bg p-6 rounded-3xl border border-card-border">
+          <div className="bg-background p-6 rounded-3xl border border-card-border">
             <h3 className="text-lg font-bold text-foreground mb-4">
               Analisis Status Pembayaran
             </h3>
@@ -379,7 +379,7 @@ export default function DashboardKeuanganPage() {
           <h2 className="text-2xl font-bold text-foreground mb-4">
             Arus Kas (Cashflow)
           </h2>
-          <div className="bg-card-bg rounded-3xl border border-card-border overflow-hidden">
+          <div className="bg-background rounded-3xl border border-card-border overflow-hidden">
             <div className="p-6 bg-primary/5 border-b border-card-border">
               <p className="text-sm text-text-secondary">Saldo Akhir</p>
               <p className="text-3xl font-bold text-foreground">
@@ -451,14 +451,14 @@ export default function DashboardKeuanganPage() {
           </h2>
 
           {/* Payment Summary */}
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-6">
-            <div className="bg-card-bg p-4 rounded-3xl border border-card-border">
+          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-4 gap-4 mb-6">
+            <div className="bg-background p-4 rounded-3xl border border-card-border">
               <p className="text-xs text-text-secondary mb-1">Total</p>
               <p className="text-xl font-bold text-foreground">
                 {payments.summary.total}
               </p>
             </div>
-            <div className="bg-card-bg p-4 rounded-3xl border border-card-border">
+            <div className="bg-background p-4 rounded-3xl border border-card-border">
               <p className="text-xs text-text-secondary mb-1">Pending</p>
               <p className="text-xl font-bold text-primary">
                 {payments.summary.pending}
@@ -467,7 +467,7 @@ export default function DashboardKeuanganPage() {
                 {formatCurrency(payments.summary.totalPendingAmount)}
               </p>
             </div>
-            <div className="bg-card-bg p-4 rounded-3xl border border-card-border">
+            <div className="bg-background p-4 rounded-3xl border border-card-border">
               <p className="text-xs text-text-secondary mb-1">Settlement</p>
               <p className="text-xl font-bold text-primary">
                 {payments.summary.settlement}
@@ -476,7 +476,7 @@ export default function DashboardKeuanganPage() {
                 {formatCurrency(payments.summary.totalSettledAmount)}
               </p>
             </div>
-            <div className="bg-card-bg p-4 rounded-3xl border border-card-border">
+            <div className="bg-background p-4 rounded-3xl border border-card-border">
               <p className="text-xs text-text-secondary mb-1">Failed</p>
               <p className="text-xl font-bold text-primary">
                 {payments.summary.failed}
@@ -489,7 +489,7 @@ export default function DashboardKeuanganPage() {
             {payments.transactions.map((transaction) => (
               <div
                 key={transaction._id}
-                className="bg-card-bg border border-card-border rounded-3xl p-6"
+                className="bg-background border border-card-border rounded-3xl p-6"
               >
                 <div className="flex justify-between items-start mb-4">
                   <div className="flex items-start gap-3">
@@ -567,8 +567,8 @@ export default function DashboardKeuanganPage() {
           </h2>
 
           {/* Income Summary */}
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
-            <div className="bg-card-bg p-5 rounded-3xl border border-card-border">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+            <div className="bg-background p-5 rounded-3xl border border-card-border">
               <p className="text-text-secondary text-sm mb-1">
                 Total Pemasukan
               </p>
@@ -576,7 +576,7 @@ export default function DashboardKeuanganPage() {
                 {formatCurrency(income.summary.totalIncome)}
               </p>
             </div>
-            <div className="bg-card-bg p-5 rounded-3xl border border-card-border">
+            <div className="bg-background p-5 rounded-3xl border border-card-border">
               <p className="text-text-secondary text-sm mb-1">Dari Penjualan</p>
               <p className="text-2xl font-bold text-foreground">
                 {formatCurrency(income.summary.totalFromSales)}
@@ -585,7 +585,7 @@ export default function DashboardKeuanganPage() {
                 {income.summary.salesCount} transaksi
               </p>
             </div>
-            <div className="bg-card-bg p-5 rounded-3xl border border-card-border">
+            <div className="bg-background p-5 rounded-3xl border border-card-border">
               <p className="text-text-secondary text-sm mb-1">Dari Order</p>
               <p className="text-2xl font-bold text-foreground">
                 {formatCurrency(income.summary.totalFromOrders)}
@@ -605,7 +605,7 @@ export default function DashboardKeuanganPage() {
               {income.sales.map((sale) => (
                 <div
                   key={sale._id}
-                  className="bg-card-bg border border-card-border rounded-3xl p-6"
+                  className="bg-background border border-card-border rounded-3xl p-6"
                 >
                   <div className="flex items-start gap-3 mb-4">
                     <div className="p-2 bg-primary/10 rounded-lg">
@@ -661,7 +661,7 @@ export default function DashboardKeuanganPage() {
               {income.orders.map((order) => (
                 <div
                   key={order._id}
-                  className="bg-card-bg border border-card-border rounded-3xl p-6"
+                  className="bg-background border border-card-border rounded-3xl p-6"
                 >
                   <div className="flex items-start gap-3 mb-4">
                     <div className="p-2 bg-primary/10 rounded-lg">
@@ -720,7 +720,7 @@ export default function DashboardKeuanganPage() {
 
           {/* Expense Summary */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-            <div className="bg-card-bg p-5 rounded-3xl border border-card-border">
+            <div className="bg-background p-5 rounded-3xl border border-card-border">
               <p className="text-text-secondary text-sm mb-1">
                 Total Pengeluaran
               </p>
@@ -728,7 +728,7 @@ export default function DashboardKeuanganPage() {
                 {formatCurrency(expenses.summary.totalExpenses)}
               </p>
             </div>
-            <div className="bg-card-bg p-5 rounded-3xl border border-card-border">
+            <div className="bg-background p-5 rounded-3xl border border-card-border">
               <p className="text-text-secondary text-sm mb-1">Dari Pembelian</p>
               <p className="text-2xl font-bold text-foreground">
                 {formatCurrency(expenses.summary.totalFromPurchases)}
@@ -744,7 +744,7 @@ export default function DashboardKeuanganPage() {
             {expenses.purchases.map((purchase) => (
               <div
                 key={purchase._id}
-                className="bg-card-bg border border-card-border rounded-3xl p-6"
+                className="bg-background border border-card-border rounded-3xl p-6"
               >
                 <div className="flex items-start gap-3 mb-4">
                   <div className="p-2 bg-primary/10 rounded-lg">
@@ -795,7 +795,7 @@ export default function DashboardKeuanganPage() {
         {/* Modal */}
         {showModal && (
           <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-            <div className="bg-card-bg rounded-3xl shadow-2xl max-w-md w-full overflow-hidden animate-in fade-in zoom-in duration-200">
+            <div className="bg-background rounded-3xl shadow-2xl max-w-md w-full overflow-hidden animate-in fade-in zoom-in duration-200">
               {/* Modal Header */}
               <div className="bg-primary p-6 text-foreground">
                 <div className="flex items-center justify-between">
@@ -847,7 +847,7 @@ export default function DashboardKeuanganPage() {
                       setAccountNumber(e.target.value.replace(/\D/g, ""))
                     }
                     placeholder="Masukkan nomor rekening"
-                    className="w-full px-4 py-3 border-2 border-card-border bg-card-bg text-foreground rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                    className="w-full px-4 py-3 border-2 border-card-border bg-background text-foreground rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                     maxLength={20}
                   />
                   <p className="text-xs text-text-muted mt-1">
@@ -874,7 +874,7 @@ export default function DashboardKeuanganPage() {
                         setWithdrawalAmount(e.target.value.replace(/\D/g, ""))
                       }
                       placeholder="0"
-                      className="w-full pl-12 pr-4 py-3 border-2 border-card-border bg-card-bg text-foreground rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                      className="w-full pl-12 pr-4 py-3 border-2 border-card-border bg-background text-foreground rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                     />
                   </div>
                   {withdrawalAmount && (
