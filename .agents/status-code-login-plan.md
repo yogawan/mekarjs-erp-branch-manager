@@ -17,13 +17,13 @@ Menambahkan handling status code yang lebih spesifik untuk proses login branch m
 - `500`: kesalahan internal server
 
 ## Action Items
-- [ ] Audit server action `loginAction` untuk membaca `response.status` selain `response.ok`.
-- [ ] Pemetaan status code ke pesan error yang spesifik dan konsisten dengan respons Core Service API.
-- [ ] Pastikan error response di-parse dari body JSON ketika tersedia, lalu fallback ke pesan default jika body tidak valid.
-- [ ] Pertahankan behavior sukses untuk `200`: set cookie `auth_token` dan `branch_manager`, lalu redirect ke `/dashboard-keuangan`.
-- [ ] Tambahkan handling eksplisit untuk `400`, `404`, `405`, dan `500` agar user mendapat pesan yang lebih jelas.
-- [ ] Cek ulang bahwa request tetap memakai `Content-Type: application/json` dan body `{ email, password }`.
-- [ ] Validasi bahwa halaman `/` tetap hanya menjadi entry point visual, sedangkan logika login tetap berada di server action.
+- [x] Audit server action `loginAction` untuk membaca `response.status` selain `response.ok`.
+- [x] Pemetaan status code ke pesan error yang spesifik dan konsisten dengan respons Core Service API.
+- [x] Pastikan error response di-parse dari body JSON ketika tersedia, lalu fallback ke pesan default jika body tidak valid.
+- [x] Pertahankan behavior sukses untuk `200`: set cookie `auth_token` dan `branch_manager`, lalu redirect ke `/dashboard-keuangan`.
+- [x] Tambahkan handling eksplisit untuk `400`, `404`, `405`, dan `500` agar user mendapat pesan yang lebih jelas.
+- [x] Cek ulang bahwa request tetap memakai `Content-Type: application/json` dan body `{ email, password }`.
+- [x] Validasi bahwa halaman `/` tetap hanya menjadi entry point visual, sedangkan logika login tetap berada di server action.
 - [ ] Uji manual skenario login sukses, password salah, akun tidak ditemukan, dan error server.
 
 ## Acceptance Criteria

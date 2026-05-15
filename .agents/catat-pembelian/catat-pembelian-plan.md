@@ -87,39 +87,39 @@ Menambahkan handling status code yang lebih spesifik untuk operasi purchase (GET
 ## Action Items
 
 ### Bagian 1: Implementasi DELETE Function
-- [ ] Tambahkan fungsi `deletePurchase(id: string)` di `lib/actions/purchase.ts`.
-- [ ] Gunakan method DELETE ke endpoint `/api/branch-manager/purchase/{id}`.
-- [ ] Handle status 200 untuk success, 400/401/404/405 untuk error.
-- [ ] Return response body (API return `{ success: true, message: "Purchase deleted successfully" }`).
+- [x] Tambahkan fungsi `deletePurchase(id: string)` di `lib/actions/purchase.ts`.
+- [x] Gunakan method DELETE ke endpoint `/api/branch-manager/purchase/{id}`.
+- [x] Handle status 200 untuk success, 400/401/404/405 untuk error.
+- [x] Return response body (API return `{ success: true, message: "Purchase deleted successfully" }`).
 
 ### Bagian 2: Status Code Specific Error Handling
-- [ ] Buat helper function `mapPurchaseErrorMessage(status: number, errorBody?: any): string`.
-- [ ] Mapping untuk setiap status:
+- [x] Buat helper function `mapPurchaseErrorMessage(status: number, errorBody?: any): string`.
+- [x] Mapping untuk setiap status:
   - `401`: "Session Anda telah berakhir, silakan login kembali"
   - `404`: "Purchase tidak ditemukan"
   - `400`: `errorBody.message` atau "Data tidak valid"
   - `405`: "Method tidak diizinkan"
   - `500`: "Kesalahan server, coba lagi nanti"
-- [ ] Update `getPurchases()` untuk handle 401, 405, 500 dengan pesan spesifik.
-- [ ] Update `getPurchaseById()` untuk handle 400, 401, 404, 405.
-- [ ] Update `createPurchase()` untuk explicit cek 201 atau handle 400, 401, 405.
-- [ ] Update `updatePurchase()` untuk explicit cek 200 dan handle 400, 401, 404, 405.
-- [ ] Update `deletePurchase()` untuk explicit cek 200 dan handle 400, 401, 404, 405.
+- [x] Update `getPurchases()` untuk handle 401, 405, 500 dengan pesan spesifik.
+- [x] Update `getPurchaseById()` untuk handle 400, 401, 404, 405.
+- [x] Update `createPurchase()` untuk explicit cek 201 atau handle 400, 401, 405.
+- [x] Update `updatePurchase()` untuk explicit cek 200 dan handle 400, 401, 404, 405.
+- [x] Update `deletePurchase()` untuk explicit cek 200 dan handle 400, 401, 404, 405.
 
 ### Bagian 3: Response Body Validation & Parsing
-- [ ] Wrap semua `response.json()` dalam try-catch untuk JSON parse error.
-- [ ] Jika parse gagal, throw error dengan pesan "Response format tidak valid dari server".
-- [ ] Dokumentasi bahwa `totalHarga` auto-calculated oleh backend, jangan kirim dari frontend.
+- [x] Wrap semua `response.json()` dalam try-catch untuk JSON parse error.
+- [x] Jika parse gagal, throw error dengan pesan "Response format tidak valid dari server".
+- [x] Dokumentasi bahwa `totalHarga` auto-calculated oleh backend, jangan kirim dari frontend.
 
 ### Bagian 4: Request Body Validation
-- [ ] Validasi tipe data sebelum send:
+- [x] Validasi tipe data sebelum send:
   - `supplierId` string (ID supplier valid)
   - `namaMaterial` string (tidak kosong)
   - `hargaPerUnit` number (> 0)
   - `jumlah` number (> 0)
   - `unit` string (optional, contoh: "m3", "kg", "box")
-- [ ] Pastikan tidak ada extra field di request body.
-- [ ] Untuk PUT update, hanya send field yang berubah atau semua? (Spec bilang all optional, ambil saja yang user isi).
+- [x] Pastikan tidak ada extra field di request body.
+- [x] Untuk PUT update, hanya send field yang berubah atau semua? (Spec bilang all optional, ambil saja yang user isi).
 
 ### Bagian 5: Testing dan Integrasi UI
 - [ ] Test skenario: token expired (401), purchase not found (404), validasi error (400).
@@ -129,10 +129,10 @@ Menambahkan handling status code yang lebih spesifik untuk operasi purchase (GET
 - [ ] Form update perlu allow partial update atau require semua field?
 
 ### Bagian 6: Documentation & Type Safety
-- [ ] Update JSDoc untuk setiap fungsi dengan parameter, return type, error handling.
-- [ ] Catat mapping status code -> error message di file atau komentar.
-- [ ] Pastikan TypeScript interface `PurchaseDetailResponse` sesuai dengan response API.
-- [ ] Dokumentasi bahwa response dari API untuk GET detail/create/update include `supplierId` populated dengan supplier data (not just ID).
+- [x] Update JSDoc untuk setiap fungsi dengan parameter, return type, error handling.
+- [x] Catat mapping status code -> error message di file atau komentar.
+- [x] Pastikan TypeScript interface `PurchaseDetailResponse` sesuai dengan response API.
+- [x] Dokumentasi bahwa response dari API untuk GET detail/create/update include `supplierId` populated dengan supplier data (not just ID).
 
 ## Acceptance Criteria
 - ✅ Fungsi DELETE `deletePurchase(id)` sudah diimplementasikan.

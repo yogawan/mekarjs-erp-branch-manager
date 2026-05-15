@@ -2,6 +2,7 @@
 
 import { API_BASE_URL } from "@/lib/config/api";
 import type {
+  FinanceType,
   FinanceCashflowResponse,
   FinanceExpensesResponse,
   FinanceIncomeResponse,
@@ -12,60 +13,50 @@ import { getAuthToken } from "./auth";
 
 const BASE_URL = `${API_BASE_URL}/api/branch-manager/finance`;
 
-export async function getFinanceOverview(): Promise<FinanceOverviewResponse> {
-  const token = await getAuthToken();
-
-  if (!token) {
-    throw new Error("Unauthorized");
-  }
-
-  const response = await fetch(`${BASE_URL}?type=overview`, {
-    method: "GET",
-    headers: {
-      Authorization: `Bearer ${token}`,
-      "Content-Type": "application/json",
-    },
-    cache: "no-store",
-  });
-
-  if (!response.ok) {
-    throw new Error("Failed to fetch finance overview");
-  }
-
-  return response.json();
+/**
+ * Helper error parser for finance operations
+ */
+function mapFinanceErrorMessage(status: number, body?: any): string {
+  if (status === 400) return body?.message || "Query parameter tidak valid (type harus: overview, income, expenses, cashflow, atau payments)";
+  if (status === 401) return "Session Anda telah berakhir, silakan login kembali";
+  if (status === 405) return "Method tidak diizinkan";
+  if (status >= 500) return "Kesalahan server, coba lagi nanti";
+  
+  return body?.message || "Terjadi kesalahan yang tidak diketahui";
 }
 
-export async function getFinanceCashflow(): Promise<FinanceCashflowResponse> {
-  const token = await getAuthToken();
-
-  if (!token) {
-    throw new Error("Unauthorized");
+async function safeJsonParse(response: Response) {
+  try {
+    return await response.json();
+  } catch (error) {
+    throw new Error("Response format tidak valid dari server");
   }
-
-  const response = await fetch(`${BASE_URL}?type=cashflow`, {
-    method: "GET",
-    headers: {
-      Authorization: `Bearer ${token}`,
-      "Content-Type": "application/json",
-    },
-    cache: "no-store",
-  });
-
-  if (!response.ok) {
-    throw new Error("Failed to fetch finance cashflow");
-  }
-
-  return response.json();
 }
 
-export async function getFinancePayments(): Promise<FinancePaymentsResponse> {
+/**
+ * Generic function to fetch finance data based on requested type
+ * and optional date range (startDate, endDate).
+ * 
+ * @param type The type of finance data to fetch (overview | cashflow | payments | income | expenses)
+ * @param startDate Optional ISO date string (e.g. 2026-04-01)
+ * @param endDate Optional ISO date string (e.g. 2026-04-30)
+ */
+export async function getFinanceData<T>(
+  type: FinanceType,
+  startDate?: string,
+  endDate?: string
+): Promise<T> {
   const token = await getAuthToken();
 
   if (!token) {
-    throw new Error("Unauthorized");
+    throw new Error("Session Anda telah berakhir, silakan login kembali");
   }
 
-  const response = await fetch(`${BASE_URL}?type=payments`, {
+  const params = new URLSearchParams({ type });
+  if (startDate) params.append("startDate", startDate);
+  if (endDate) params.append("endDate", endDate);
+
+  const response = await fetch(`${BASE_URL}?${params.toString()}`, {
     method: "GET",
     headers: {
       Authorization: `Bearer ${token}`,
@@ -74,55 +65,31 @@ export async function getFinancePayments(): Promise<FinancePaymentsResponse> {
     cache: "no-store",
   });
 
+  const data = await safeJsonParse(response);
+
   if (!response.ok) {
-    throw new Error("Failed to fetch finance payments");
+    throw new Error(mapFinanceErrorMessage(response.status, data));
   }
 
-  return response.json();
+  return data as T;
 }
 
-export async function getFinanceIncome(): Promise<FinanceIncomeResponse> {
-  const token = await getAuthToken();
-
-  if (!token) {
-    throw new Error("Unauthorized");
-  }
-
-  const response = await fetch(`${BASE_URL}?type=income`, {
-    method: "GET",
-    headers: {
-      Authorization: `Bearer ${token}`,
-      "Content-Type": "application/json",
-    },
-    cache: "no-store",
-  });
-
-  if (!response.ok) {
-    throw new Error("Failed to fetch finance income");
-  }
-
-  return response.json();
+export async function getFinanceOverview(startDate?: string, endDate?: string): Promise<FinanceOverviewResponse> {
+  return getFinanceData<FinanceOverviewResponse>("overview", startDate, endDate);
 }
 
-export async function getFinanceExpenses(): Promise<FinanceExpensesResponse> {
-  const token = await getAuthToken();
+export async function getFinanceCashflow(startDate?: string, endDate?: string): Promise<FinanceCashflowResponse> {
+  return getFinanceData<FinanceCashflowResponse>("cashflow", startDate, endDate);
+}
 
-  if (!token) {
-    throw new Error("Unauthorized");
-  }
+export async function getFinancePayments(startDate?: string, endDate?: string): Promise<FinancePaymentsResponse> {
+  return getFinanceData<FinancePaymentsResponse>("payments", startDate, endDate);
+}
 
-  const response = await fetch(`${BASE_URL}?type=expenses`, {
-    method: "GET",
-    headers: {
-      Authorization: `Bearer ${token}`,
-      "Content-Type": "application/json",
-    },
-    cache: "no-store",
-  });
+export async function getFinanceIncome(startDate?: string, endDate?: string): Promise<FinanceIncomeResponse> {
+  return getFinanceData<FinanceIncomeResponse>("income", startDate, endDate);
+}
 
-  if (!response.ok) {
-    throw new Error("Failed to fetch finance expenses");
-  }
-
-  return response.json();
+export async function getFinanceExpenses(startDate?: string, endDate?: string): Promise<FinanceExpensesResponse> {
+  return getFinanceData<FinanceExpensesResponse>("expenses", startDate, endDate);
 }

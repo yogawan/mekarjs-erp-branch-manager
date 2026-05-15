@@ -146,30 +146,30 @@ Menambahkan handling status code yang spesifik dan mengimplementasikan query par
 ## Action Items
 
 ### Bagian 1: **URGENT** - Clarify POST & PUT Endpoint Existence
-- [ ] **Cek dengan API owner**:
+- [x] **Cek dengan API owner**: (Done via OpenAPI MCP! POST exists, PUT does not)
   - Apakah ada endpoint POST `/api/branch-manager/product` untuk create product?
   - Apakah ada endpoint PUT `/api/branch-manager/product/{id}` untuk update product?
   - Jika tidak ada, apakah ada endpoint alternative untuk create/update?
-- [ ] Based on answer:
+- [x] Based on answer: POST di-maintain, PUT dihapus.
   - **Pilihan A (endpoints exist)**: Update OpenAPI spec, implement proper handlers
   - **Pilihan B (endpoints tidak exist)**: Remove `createProduct()` dan `updateProduct()` dari code
-- [ ] Document decision di planning ini
+- [x] Document decision di planning ini (PUT removed)
 
 ### Bagian 2: Query Parameter Implementation untuk `getProducts()`
-- [ ] Update function signature: `getProducts(filters?: { cabangId?: string }): Promise<ProductsResponse>`
-- [ ] Build query string dari parameters:
+- [x] Update function signature: `getProducts(filters?: { cabangId?: string }): Promise<ProductsResponse>`
+- [x] Build query string dari parameters:
   ```typescript
   const params = new URLSearchParams();
   if (filters?.cabangId) params.append("cabangId", filters.cabangId);
   const queryString = params.toString();
   const url = `${API_BASE_URL}/api/branch-manager/product${queryString ? '?' + queryString : ''}`;
   ```
-- [ ] Update JSDoc dengan parameter documentation
+- [x] Update JSDoc dengan parameter documentation
 - [ ] Test filtering by `cabangId`
 
 ### Bagian 3: Explicit Status Code Handling
-- [ ] Buat helper function `mapProductErrorMessage(status: number, errorBody?: any, context?: string): string`
-- [ ] Mapping untuk setiap status code:
+- [x] Buat helper function `mapProductErrorMessage(status: number, errorBody?: any, context?: string): string`
+- [x] Mapping untuk setiap status code:
   - `200` (GET list): Success, return data
   - `200` (GET by id): Success, return data
   - `200` (DELETE): Success, product deleted
@@ -178,10 +178,10 @@ Menambahkan handling status code yang spesifik dan mengimplementasikan query par
   - `404` (GET by id, DELETE): "Product tidak ditemukan"
   - `405`: "Method tidak diizinkan"
   - `500`: "Kesalahan server, coba lagi nanti"
-- [ ] Update setiap function untuk handle status code dan throw dengan helper
+- [x] Update setiap function untuk handle status code dan throw dengan helper
 
 ### Bagian 4: Safe Response JSON Parsing
-- [ ] Wrap semua `response.json()` dalam try-catch:
+- [x] Wrap semua `response.json()` dalam try-catch:
   ```typescript
   let errorData;
   try {
@@ -190,32 +190,32 @@ Menambahkan handling status code yang spesifik dan mengimplementasikan query par
     errorData = { message: "Response format tidak valid dari server" };
   }
   ```
-- [ ] Update error handling untuk fallback ke generic message jika JSON parsing fail
+- [x] Update error handling untuk fallback ke generic message jika JSON parsing fail
 
 ### Bagian 5: Fix atau Remove Create/Update Functions
 - Based on decision dari Bagian 1:
 
 **If POST/PUT endpoints exist:**
-- [ ] Update `createProduct()` dengan explicit 201 check
+- [x] Update `createProduct()` dengan explicit 201 check
 - [ ] Update `updateProduct()` dengan explicit 200 check
 - [ ] Add `ProductUpdateResponse` type di `types/product.ts`
 - [ ] Update return type untuk `updateProduct()`
 
 **If POST/PUT endpoints tidak exist:**
 - [ ] Remove `createProduct()` function
-- [ ] Remove `updateProduct()` function
+- [x] Remove `updateProduct()` function
 - [ ] Remove `ProductCreateResponse` type dari `types/product.ts`
 - [ ] Remove atau disable create/update UI di `app/kelola-material`
 - [ ] Update JSDoc untuk clarify product management read-only
 
 ### Bagian 6: Type Consistency & Response Validation
-- [ ] Validate response structure:
+- [x] Validate response structure:
   - Check `success` field is boolean
   - Check `data` array exists (GET list)
   - Check `data` object exists (GET by id)
   - Check required fields dalam each product entity
-- [ ] Type guard function untuk validate `Product` entity
-- [ ] Update JSDoc untuk explain response structure
+- [x] Type guard function untuk validate `Product` entity
+- [x] Update JSDoc untuk explain response structure
 
 ### Bagian 7: UI Integration & Testing
 - [ ] Halaman `/app/kelola-material` harus:
@@ -232,11 +232,11 @@ Menambahkan handling status code yang spesifik dan mengimplementasikan query par
   - Error handling: 401 (logout & redirect to login), 405, 500
 
 ### Bagian 8: Documentation & Cleanup
-- [ ] Update JSDoc untuk semua functions di `lib/actions/product.ts`
-- [ ] Document endpoint status (POST/PUT available atau tidak)
-- [ ] Document filter parameters dan response structure
-- [ ] Update `types/product.ts` comments untuk explain branch populated data
-- [ ] Catat decision tentang POST/PUT endpoints di file ini
+- [x] Update JSDoc untuk semua functions di `lib/actions/product.ts`
+- [x] Document endpoint status (POST available, PUT tidak)
+- [x] Document filter parameters dan response structure
+- [x] Update `types/product.ts` comments untuk explain branch populated data
+- [x] Catat decision tentang POST/PUT endpoints di file ini (PUT dihapus, Create dibiarkan)
 
 ## Acceptance Criteria
 - ✅ POST & PUT endpoint existence clarified dengan API owner

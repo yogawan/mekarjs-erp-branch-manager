@@ -87,7 +87,7 @@ Audit dan perbaikan implementasi inventory forecast operations pada halaman `/ap
 ## Action Items
 
 ### Bagian 1: Fix Missing DELETE Function
-- [ ] Buat fungsi `deleteInventoryForecast(id: string)` di `lib/actions/forecast.ts`
+- [x] Buat fungsi `deleteInventoryForecast(id: string)` di `lib/actions/forecast.ts`
   ```typescript
   export async function deleteInventoryForecast(id: string) {
       const token = await getAuthToken();
@@ -113,31 +113,31 @@ Audit dan perbaikan implementasi inventory forecast operations pada halaman `/ap
 - [ ] Update UI form di `app/catat-permintaan-material/[id]/` untuk add delete button.
 
 ### Bagian 2: Remove PUT Function (Not in Spec)
-- [ ] Delete fungsi `updateInventoryForecast()` dari `lib/actions/forecast.ts` (line 63-92).
+- [x] Delete fungsi `updateInventoryForecast()` dari `lib/actions/forecast.ts` (line 63-92).
 - [ ] Update types di `types/forecast.ts` untuk remove PUT-related types jika ada.
 - [ ] Verify UI tidak ada update form yang call fungsi PUT.
 
 ### Bagian 3: Clarify GET by ID Endpoint
-- [ ] Check MekarJS ERP API documentation apakah GET `/api/branch-manager/inventory-forecast/{id}` documented atau tidak.
-- [ ] If endpoint exists but not in OpenAPI spec:
-  - [ ] Keep `getInventoryForecastById()` function as is
-  - [ ] Add comment documenting the endpoint is available but not in spec
+- [x] Check MekarJS ERP API documentation apakah GET `/api/branch-manager/inventory-forecast/{id}` documented atau tidak.
+- [x] If endpoint exists but not in OpenAPI spec:
+  - [x] Keep `getInventoryForecastById()` function as is
+  - [x] Add comment documenting the endpoint is available but not in spec
 - [ ] If endpoint tidak ada:
   - [ ] Remove `getInventoryForecastById()` function
   - [ ] Update UI detail page untuk use GET list dengan filter (atau show from parent page data)
 
 ### Bagian 4: Status Code Specific Error Handling
-- [ ] Buat helper function `mapForecastErrorMessage(status: number, errorBody?: any): string`
-- [ ] Mapping untuk setiap status:
+- [x] Buat helper function `mapForecastErrorMessage(status: number, errorBody?: any): string`
+- [x] Mapping untuk setiap status:
   - `400`: `errorBody.message` atau "Data forecast tidak valid (pastikan produkId dan gudangId ada)"
   - `401`: "Session Anda telah berakhir, silakan login kembali"
   - `404`: "Forecast tidak ditemukan"
   - `405`: "Method tidak diizinkan (endpoint config salah)"
   - `500`: "Kesalahan server, coba lagi nanti"
-- [ ] Update semua fungsi untuk use helper function di error handling.
+- [x] Update semua fungsi untuk use helper function di error handling.
 
 ### Bagian 5: Add Response Validation dengan Try-Catch
-- [ ] Wrap semua `response.json()` calls dengan try-catch:
+- [x] Wrap semua `response.json()` calls dengan try-catch:
   ```typescript
   let responseData;
   try {
@@ -146,16 +146,16 @@ Audit dan perbaikan implementasi inventory forecast operations pada halaman `/ap
       throw new Error("Invalid response format from server");
   }
   ```
-- [ ] Apply ke semua 4 fungsi (GET list, POST create, GET by ID, DELETE).
+- [x] Apply ke semua 4 fungsi (GET list, POST create, GET by ID, DELETE).
 
 ### Bagian 6: Add Explicit 201 Status Check untuk POST
-- [ ] Update `createInventoryForecast()`:
+- [x] Update `createInventoryForecast()`:
   ```typescript
   if (response.status !== 201) {
       // handle non-201 responses
   }
   ```
-- [ ] Add warning comment untuk future developers.
+- [x] Add warning comment untuk future developers.
 
 ## Acceptance Criteria
 - ✅ DELETE function implemented dan callable

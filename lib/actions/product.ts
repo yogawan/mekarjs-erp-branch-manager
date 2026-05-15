@@ -8,14 +8,45 @@ import type {
 } from "@/types/product";
 import { getAuthToken } from "./auth";
 
-export async function getProducts(): Promise<ProductsResponse> {
+function mapProductErrorMessage(status: number, errorBody?: any, context?: string): string {
+  if (status === 400) {
+    if (context === "create") {
+       return errorBody?.message || "Validasi gagal, field wajib tidak lengkap, atau kodeSku sudah terdaftar di cabang yang sama";
+    }
+    return "ID product tidak valid atau permintaan salah";
+  }
+  if (status === 401) return "Session Anda telah berakhir, silakan login kembali";
+  if (status === 404) return "Product tidak ditemukan";
+  if (status === 405) return "Method tidak diizinkan";
+  if (status >= 500) return "Kesalahan server, coba lagi nanti";
+  
+  return errorBody?.message || "Terjadi kesalahan";
+}
+
+async function safeJsonParse(response: Response) {
+  try {
+    return await response.json();
+  } catch (error) {
+    throw new Error("Response format tidak valid dari server");
+  }
+}
+
+/**
+ * Mengambil daftar product untuk branch manager dengan opsi filter cabangId.
+ */
+export async function getProducts(filters?: { cabangId?: string }): Promise<ProductsResponse> {
   const token = await getAuthToken();
 
   if (!token) {
-    throw new Error("Unauthorized");
+    throw new Error("Session Anda telah berakhir, silakan login kembali");
   }
 
-  const response = await fetch(`${API_BASE_URL}/api/branch-manager/product`, {
+  const params = new URLSearchParams();
+  if (filters?.cabangId) params.append("cabangId", filters.cabangId);
+  const queryString = params.toString();
+  const url = `${API_BASE_URL}/api/branch-manager/product${queryString ? '?' + queryString : ''}`;
+
+  const response = await fetch(url, {
     method: "GET",
     headers: {
       Authorization: `Bearer ${token}`,
@@ -24,13 +55,19 @@ export async function getProducts(): Promise<ProductsResponse> {
     cache: "no-store",
   });
 
+  const data = await safeJsonParse(response);
+
   if (!response.ok) {
-    throw new Error("Failed to fetch products");
+    throw new Error(mapProductErrorMessage(response.status, data));
   }
 
-  return response.json();
+  return data;
 }
 
+/**
+ * Membuat product baru.
+ * Expects 201 Created.
+ */
 export async function createProduct(data: {
   nama: string;
   kodeSku: string;
@@ -43,7 +80,7 @@ export async function createProduct(data: {
   const token = await getAuthToken();
 
   if (!token) {
-    throw new Error("Unauthorized");
+    throw new Error("Session Anda telah berakhir, silakan login kembali");
   }
 
   const response = await fetch(`${API_BASE_URL}/api/branch-manager/product`, {
@@ -55,21 +92,25 @@ export async function createProduct(data: {
     body: JSON.stringify(data),
   });
 
-  if (!response.ok) {
-    const errorData = await response.json();
-    throw new Error(errorData.message || "Failed to create product");
+  const responseData = await safeJsonParse(response);
+
+  if (response.status !== 201) {
+    throw new Error(mapProductErrorMessage(response.status, responseData, "create"));
   }
 
-  return response.json();
+  return responseData;
 }
 
+/**
+ * Mengambil detail product berdasarkan id.
+ */
 export async function getProductById(
   id: string,
 ): Promise<ProductDetailResponse> {
   const token = await getAuthToken();
 
   if (!token) {
-    throw new Error("Unauthorized");
+    throw new Error("Session Anda telah berakhir, silakan login kembali");
   }
 
   const response = await fetch(
@@ -84,55 +125,23 @@ export async function getProductById(
     },
   );
 
-  if (!response.ok) {
-    throw new Error("Failed to fetch product details");
-  }
-
-  return response.json();
-}
-
-export async function updateProduct(
-  id: string,
-  data: {
-    nama: string;
-    kodeSku: string;
-    deskripsi: string;
-    satuan: string;
-    hargaJual: number;
-    aktif: boolean;
-  },
-) {
-  const token = await getAuthToken();
-
-  if (!token) {
-    throw new Error("Unauthorized");
-  }
-
-  const response = await fetch(
-    `${API_BASE_URL}/api/branch-manager/product/${id}`,
-    {
-      method: "PUT",
-      headers: {
-        Authorization: `Bearer ${token}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(data),
-    },
-  );
+  const data = await safeJsonParse(response);
 
   if (!response.ok) {
-    const errorData = await response.json();
-    throw new Error(errorData.message || "Failed to update product");
+    throw new Error(mapProductErrorMessage(response.status, data));
   }
 
-  return response.json();
+  return data;
 }
 
+/**
+ * Menghapus product berdasarkan id.
+ */
 export async function deleteProduct(id: string) {
   const token = await getAuthToken();
 
   if (!token) {
-    throw new Error("Unauthorized");
+    throw new Error("Session Anda telah berakhir, silakan login kembali");
   }
 
   const response = await fetch(
@@ -146,10 +155,11 @@ export async function deleteProduct(id: string) {
     },
   );
 
+  const data = await safeJsonParse(response);
+
   if (!response.ok) {
-    const errorData = await response.json();
-    throw new Error(errorData.message || "Failed to delete product");
+    throw new Error(mapProductErrorMessage(response.status, data));
   }
 
-  return response.json();
+  return data;
 }

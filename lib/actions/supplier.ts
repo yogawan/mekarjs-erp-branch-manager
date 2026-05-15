@@ -7,14 +7,45 @@ import type {
 } from "@/types/supplier";
 import { getAuthToken } from "./auth";
 
-export async function getSuppliers(): Promise<SuppliersResponse> {
+function mapSupplierErrorMessage(status: number, errorBody?: any): string {
+  if (status === 400) {
+    return errorBody?.message || "Data tidak valid atau request tidak dapat diproses";
+  }
+  if (status === 401) return "Session Anda telah berakhir, silakan login kembali";
+  if (status === 404) return "Supplier tidak ditemukan";
+  if (status === 405) return "Method tidak diizinkan";
+  if (status >= 500) return "Kesalahan server, coba lagi nanti";
+  
+  return errorBody?.message || "Terjadi kesalahan";
+}
+
+async function safeJsonParse(response: Response) {
+  try {
+    return await response.json();
+  } catch (error) {
+    throw new Error("Response format tidak valid dari server");
+  }
+}
+
+/**
+ * Mengambil daftar supplier.
+ * Query parameter optional: isActive, namaPerusahaan.
+ */
+export async function getSuppliers(filters?: { isActive?: boolean; namaPerusahaan?: string }): Promise<SuppliersResponse> {
   const token = await getAuthToken();
 
   if (!token) {
-    throw new Error("Unauthorized");
+    throw new Error("Session Anda telah berakhir, silakan login kembali");
   }
 
-  const response = await fetch(`${API_BASE_URL}/api/branch-manager/supplier`, {
+  const params = new URLSearchParams();
+  if (filters?.isActive !== undefined) params.append("isActive", filters.isActive.toString());
+  if (filters?.namaPerusahaan !== undefined) params.append("namaPerusahaan", filters.namaPerusahaan);
+  
+  const queryString = params.toString();
+  const url = `${API_BASE_URL}/api/branch-manager/supplier${queryString ? "?" + queryString : ""}`;
+
+  const response = await fetch(url, {
     method: "GET",
     headers: {
       Authorization: `Bearer ${token}`,
@@ -23,11 +54,13 @@ export async function getSuppliers(): Promise<SuppliersResponse> {
     cache: "no-store",
   });
 
+  const data = await safeJsonParse(response);
+
   if (!response.ok) {
-    throw new Error("Failed to fetch suppliers");
+    throw new Error(mapSupplierErrorMessage(response.status, data));
   }
 
-  return response.json();
+  return data;
 }
 
 export async function getSupplierById(
@@ -36,7 +69,7 @@ export async function getSupplierById(
   const token = await getAuthToken();
 
   if (!token) {
-    throw new Error("Unauthorized");
+    throw new Error("Session Anda telah berakhir, silakan login kembali");
   }
 
   const response = await fetch(
@@ -51,26 +84,40 @@ export async function getSupplierById(
     },
   );
 
+  const data = await safeJsonParse(response);
+
   if (!response.ok) {
-    throw new Error("Failed to fetch supplier details");
+    throw new Error(mapSupplierErrorMessage(response.status, data));
   }
 
-  return response.json();
+  return data;
 }
 
+/**
+ * Membuat data supplier baru. Required: namaPerusahaan.
+ */
 export async function createSupplier(data: {
   namaPerusahaan: string;
-  email: string;
-  kontak: string;
-  alamatPerusahaan: string;
-  materialYangDiSupply: string[];
-  isActive: boolean;
+  email?: string;
+  kontak?: string;
+  alamatPerusahaan?: string;
+  materialYangDiSupply?: string[];
+  isActive?: boolean;
 }) {
   const token = await getAuthToken();
 
   if (!token) {
-    throw new Error("Unauthorized");
+    throw new Error("Session Anda telah berakhir, silakan login kembali");
   }
+  
+  const payload: any = {
+    namaPerusahaan: data.namaPerusahaan,
+  };
+  if (data.email !== undefined) payload.email = data.email;
+  if (data.kontak !== undefined) payload.kontak = data.kontak;
+  if (data.alamatPerusahaan !== undefined) payload.alamatPerusahaan = data.alamatPerusahaan;
+  if (data.materialYangDiSupply !== undefined) payload.materialYangDiSupply = data.materialYangDiSupply;
+  if (data.isActive !== undefined) payload.isActive = data.isActive;
 
   const response = await fetch(`${API_BASE_URL}/api/branch-manager/supplier`, {
     method: "POST",
@@ -78,33 +125,45 @@ export async function createSupplier(data: {
       Authorization: `Bearer ${token}`,
       "Content-Type": "application/json",
     },
-    body: JSON.stringify(data),
+    body: JSON.stringify(payload),
   });
 
-  if (!response.ok) {
-    const errorData = await response.json();
-    throw new Error(errorData.message || "Failed to create supplier");
+  const responseData = await safeJsonParse(response);
+
+  if (response.status !== 201) {
+    throw new Error(mapSupplierErrorMessage(response.status, responseData));
   }
 
-  return response.json();
+  return responseData;
 }
 
+/**
+ * Memperbarui data supplier. All fields are optional.
+ */
 export async function updateSupplier(
   id: string,
   data: {
-    namaPerusahaan: string;
-    email: string;
-    kontak: string;
-    alamatPerusahaan: string;
-    materialYangDiSupply: string[];
-    isActive: boolean;
+    namaPerusahaan?: string;
+    email?: string;
+    kontak?: string;
+    alamatPerusahaan?: string;
+    materialYangDiSupply?: string[];
+    isActive?: boolean;
   },
 ) {
   const token = await getAuthToken();
 
   if (!token) {
-    throw new Error("Unauthorized");
+    throw new Error("Session Anda telah berakhir, silakan login kembali");
   }
+
+  const payload: any = {};
+  if (data.namaPerusahaan !== undefined) payload.namaPerusahaan = data.namaPerusahaan;
+  if (data.email !== undefined) payload.email = data.email;
+  if (data.kontak !== undefined) payload.kontak = data.kontak;
+  if (data.alamatPerusahaan !== undefined) payload.alamatPerusahaan = data.alamatPerusahaan;
+  if (data.materialYangDiSupply !== undefined) payload.materialYangDiSupply = data.materialYangDiSupply;
+  if (data.isActive !== undefined) payload.isActive = data.isActive;
 
   const response = await fetch(
     `${API_BASE_URL}/api/branch-manager/supplier/${id}`,
@@ -114,23 +173,24 @@ export async function updateSupplier(
         Authorization: `Bearer ${token}`,
         "Content-Type": "application/json",
       },
-      body: JSON.stringify(data),
+      body: JSON.stringify(payload),
     },
   );
 
-  if (!response.ok) {
-    const errorData = await response.json();
-    throw new Error(errorData.message || "Failed to update supplier");
+  const responseData = await safeJsonParse(response);
+
+  if (response.status !== 200) {
+    throw new Error(mapSupplierErrorMessage(response.status, responseData));
   }
 
-  return response.json();
+  return responseData;
 }
 
 export async function deleteSupplier(id: string) {
   const token = await getAuthToken();
 
   if (!token) {
-    throw new Error("Unauthorized");
+    throw new Error("Session Anda telah berakhir, silakan login kembali");
   }
 
   const response = await fetch(
@@ -144,10 +204,11 @@ export async function deleteSupplier(id: string) {
     },
   );
 
-  if (!response.ok) {
-    const errorData = await response.json();
-    throw new Error(errorData.message || "Failed to delete supplier");
+  const data = await safeJsonParse(response);
+
+  if (response.status !== 200) {
+    throw new Error(mapSupplierErrorMessage(response.status, data));
   }
 
-  return response.json();
+  return data;
 }

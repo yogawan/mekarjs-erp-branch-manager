@@ -1,18 +1,52 @@
 "use server";
 
 import { API_BASE_URL } from "@/lib/config/api";
-import type { OrderDetailResponse, OrdersResponse } from "@/types/order";
+import type { OrderDetailResponse, OrdersResponse, OrderFilters } from "@/types/order";
 import { getAuthToken } from "./auth";
 
-export async function getOrders(): Promise<OrdersResponse> {
+function mapOrderErrorMessage(status: number, errorBody?: any): string {
+  if (status === 400) {
+    return errorBody?.message || "Status order tidak valid (harus: diproses, sedang_loading, dalam_perjalanan, tiba_di_tujuan, sedang_dibongkar, atau selesai)";
+  }
+  if (status === 401) return "Session Anda telah berakhir, silakan login kembali";
+  if (status === 404) return "Order tidak ditemukan";
+  if (status === 405) return "Method tidak diizinkan";
+  if (status >= 500) return "Kesalahan server, coba lagi nanti";
+  
+  return errorBody?.message || "Terjadi kesalahan";
+}
+
+async function safeJsonParse(response: Response) {
+  try {
+    return await response.json();
+  } catch (error) {
+    throw new Error("Invalid response format from server");
+  }
+}
+
+const VALID_ORDER_STATUSES = ['diproses', 'sedang_loading', 'dalam_perjalanan', 'tiba_di_tujuan', 'sedang_dibongkar', 'selesai'];
+function validateOrderStatus(status: string): boolean {
+    return VALID_ORDER_STATUSES.includes(status);
+}
+
+export async function getOrders(filters?: OrderFilters): Promise<OrdersResponse> {
   const token = await getAuthToken();
 
   if (!token) {
-    throw new Error("Unauthorized");
+    throw new Error("Session Anda telah berakhir, silakan login kembali");
   }
 
-  const response = await fetch(
-    `${API_BASE_URL}/api/branch-manager/order-customer`,
+  const params = new URLSearchParams();
+  if (filters?.orderStatus) params.append('orderStatus', filters.orderStatus);
+  if (filters?.paymentStatus) params.append('paymentStatus', filters.paymentStatus);
+  if (filters?.customerId) params.append('customerId', filters.customerId);
+  if (filters?.page) params.append('page', filters.page.toString());
+  if (filters?.limit) params.append('limit', filters.limit.toString());
+  
+  const queryString = params.toString();
+  const url = `${API_BASE_URL}/api/branch-manager/order-customer${queryString ? "?" + queryString : ""}`;
+
+  const response = await fetch(url,
     {
       method: "GET",
       headers: {
@@ -23,18 +57,20 @@ export async function getOrders(): Promise<OrdersResponse> {
     },
   );
 
+  const data = await safeJsonParse(response);
+
   if (!response.ok) {
-    throw new Error("Failed to fetch orders");
+    throw new Error(mapOrderErrorMessage(response.status, data));
   }
 
-  return response.json();
+  return data;
 }
 
 export async function getOrderById(id: string): Promise<OrderDetailResponse> {
   const token = await getAuthToken();
 
   if (!token) {
-    throw new Error("Unauthorized");
+    throw new Error("Session Anda telah berakhir, silakan login kembali");
   }
 
   const response = await fetch(
@@ -49,11 +85,13 @@ export async function getOrderById(id: string): Promise<OrderDetailResponse> {
     },
   );
 
+  const data = await safeJsonParse(response);
+
   if (!response.ok) {
-    throw new Error("Failed to fetch order details");
+    throw new Error(mapOrderErrorMessage(response.status, data));
   }
 
-  return response.json();
+  return data;
 }
 
 export async function updateOrderStatus(
@@ -69,7 +107,11 @@ export async function updateOrderStatus(
   const token = await getAuthToken();
 
   if (!token) {
-    throw new Error("Unauthorized");
+    throw new Error("Session Anda telah berakhir, silakan login kembali");
+  }
+
+  if (!validateOrderStatus(orderStatus)) {
+      throw new Error("Status order tidak valid");
   }
 
   const response = await fetch(
@@ -84,10 +126,11 @@ export async function updateOrderStatus(
     },
   );
 
-  if (!response.ok) {
-    const errorData = await response.json();
-    throw new Error(errorData.message || "Failed to update order status");
+  const responseData = await safeJsonParse(response);
+
+  if (response.status !== 200) {
+    throw new Error(mapOrderErrorMessage(response.status, responseData));
   }
 
-  return response.json();
+  return responseData;
 }

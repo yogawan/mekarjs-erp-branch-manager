@@ -96,7 +96,7 @@ Audit dan perbaikan implementasi order-customer operations pada halaman `/app/ke
 ## Action Items
 
 ### Bagian 1: Implement Query Parameters untuk GET List
-- [ ] Update `getOrders()` fungsi signature:
+- [x] Update `getOrders()` fungsi signature:
   ```typescript
   export async function getOrders(filters?: {
       orderStatus?: string;
@@ -106,7 +106,7 @@ Audit dan perbaikan implementasi order-customer operations pada halaman `/app/ke
       limit?: number;
   }): Promise<OrdersResponse> { ... }
   ```
-- [ ] Build query string dengan URLSearchParams:
+- [x] Build query string dengan URLSearchParams:
   ```typescript
   const params = new URLSearchParams();
   if (filters?.orderStatus) params.append('orderStatus', filters.orderStatus);
@@ -116,7 +116,7 @@ Audit dan perbaikan implementasi order-customer operations pada halaman `/app/ke
   if (filters?.limit) params.append('limit', filters.limit.toString());
   fetch(`${API_BASE_URL}/api/branch-manager/order-customer?${params.toString()}`, ...)
   ```
-- [ ] Tambahkan helper function untuk build query string (reusable).
+- [x] Tambahkan helper function untuk build query string (reusable).
 
 ### Bagian 2: Implement Pagination UI Support
 - [ ] Update UI component di `app/kelola-status-orderan-pembeli-material/page.tsx` untuk:
@@ -137,17 +137,17 @@ Audit dan perbaikan implementasi order-customer operations pada halaman `/app/ke
 - [ ] Call `getOrders({ ...filters })` on filter apply
 
 ### Bagian 4: Status Code Specific Error Handling
-- [ ] Buat helper function `mapOrderErrorMessage(status: number, errorBody?: any): string`
-- [ ] Mapping untuk setiap status:
+- [x] Buat helper function `mapOrderErrorMessage(status: number, errorBody?: any): string`
+- [x] Mapping untuk setiap status:
   - `400`: `errorBody.message` atau "Status order tidak valid (harus: diproses, sedang_loading, dalam_perjalanan, tiba_di_tujuan, sedang_dibongkar, atau selesai)"
   - `401`: "Session Anda telah berakhir, silakan login kembali"
   - `404`: "Order tidak ditemukan"
   - `405`: "Method tidak diizinkan"
   - `500`: "Kesalahan server, coba lagi nanti"
-- [ ] Update semua fungsi untuk use helper function di error handling.
+- [x] Update semua fungsi untuk use helper function di error handling.
 
 ### Bagian 5: Add Response Validation dengan Try-Catch
-- [ ] Wrap semua `response.json()` calls dengan try-catch:
+- [x] Wrap semua `response.json()` calls dengan try-catch:
   ```typescript
   let responseData;
   try {
@@ -156,21 +156,21 @@ Audit dan perbaikan implementasi order-customer operations pada halaman `/app/ke
       throw new Error("Invalid response format from server");
   }
   ```
-- [ ] Apply ke semua 3 fungsi (GET list, GET by ID, PATCH).
+- [x] Apply ke semua 3 fungsi (GET list, GET by ID, PATCH).
 
 ### Bagian 6: Add Frontend Parameter Validation
-- [ ] Create validator function untuk order status enum:
+- [x] Create validator function untuk order status enum:
   ```typescript
   const VALID_ORDER_STATUSES = ['diproses', 'sedang_loading', 'dalam_perjalanan', 'tiba_di_tujuan', 'sedang_dibongkar', 'selesai'];
   function validateOrderStatus(status: string): boolean {
       return VALID_ORDER_STATUSES.includes(status);
   }
   ```
-- [ ] Add validation di `updateOrderStatus()` before sending to API
-- [ ] Throw clear error message kalau validation fails
+- [x] Add validation di `updateOrderStatus()` before sending to API
+- [x] Throw clear error message kalau validation fails
 
 ### Bagian 7: Add Type Definitions untuk Query Filters
-- [ ] Create type di `types/order.ts`:
+- [x] Create type di `types/order.ts`:
   ```typescript
   export interface OrderFilters {
       orderStatus?: 'diproses' | 'sedang_loading' | 'dalam_perjalanan' | 'tiba_di_tujuan' | 'sedang_dibongkar' | 'selesai';
@@ -180,7 +180,7 @@ Audit dan perbaikan implementasi order-customer operations pada halaman `/app/ke
       limit?: number;
   }
   ```
-- [ ] Use type untuk type-safe filter passing.
+- [x] Use type untuk type-safe filter passing.
 
 ## Acceptance Criteria
 - ✅ Query parameters (orderStatus, paymentStatus, customerId) implemented dan functional

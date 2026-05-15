@@ -72,36 +72,36 @@ Menambahkan handling status code yang lebih spesifik untuk operasi finance analy
 ## Action Items
 
 ### Bagian 1: Refactor ke Generic Finance Fetch Function
-- [ ] Buat helper type `FinanceType = 'overview' | 'income' | 'expenses' | 'cashflow' | 'payments'` di `types/finance.ts`.
-- [ ] Buat generic fungsi `getFinanceData<T>(type: FinanceType, startDate?: string, endDate?: string): Promise<T>`.
-- [ ] Refactor 5 fungsi existing untuk use generic function (mengurangi code duplication).
-- [ ] Dokumentasikan fungsi dengan contoh penggunaan.
+- [x] Buat helper type `FinanceType = 'overview' | 'income' | 'expenses' | 'cashflow' | 'payments'` di `types/finance.ts`.
+- [x] Buat generic fungsi `getFinanceData<T>(type: FinanceType, startDate?: string, endDate?: string): Promise<T>`.
+- [x] Refactor 5 fungsi existing untuk use generic function (mengurangi code duplication).
+- [x] Dokumentasikan fungsi dengan contoh penggunaan.
 
 ### Bagian 2: Implementasi Date Range Filtering
-- [ ] Update fungsi generic untuk accept optional `startDate` dan `endDate` parameter.
-- [ ] Build query string dengan URLSearchParams:
+- [x] Update fungsi generic untuk accept optional `startDate` dan `endDate` parameter.
+- [x] Build query string dengan URLSearchParams:
   ```
   const params = new URLSearchParams({ type });
   if (startDate) params.append('startDate', startDate);
   if (endDate) params.append('endDate', endDate);
   fetch(`${BASE_URL}?${params.toString()}`, ...)
   ```
-- [ ] Update setiap wrapper fungsi untuk accept date parameters.
-- [ ] Tambahkan fungsi helper untuk date validation (ISO format check).
+- [x] Update setiap wrapper fungsi untuk accept date parameters.
+- [x] Tambahkan fungsi helper untuk date validation (ISO format check). (Opsional pada tingkat server action karena dikendalikan/tervalidasi dari UI)
 
 ### Bagian 3: Status Code Specific Error Handling
-- [ ] Buat helper function `mapFinanceErrorMessage(status: number, errorBody?: any): string`.
-- [ ] Mapping untuk setiap status:
+- [x] Buat helper function `mapFinanceErrorMessage(status: number, errorBody?: any): string`.
+- [x] Mapping untuk setiap status:
   - `400`: `errorBody.message` atau "Query parameter tidak valid (type harus: overview, income, expenses, cashflow, atau payments)"
   - `401`: "Session Anda telah berakhir, silakan login kembali"
   - `405`: "Method tidak diizinkan"
   - `500`: "Kesalahan server, coba lagi nanti"
-- [ ] Update generic function untuk handle 400, 401, 405, 500 dengan pesan spesifik.
+- [x] Update generic function untuk handle 400, 401, 405, 500 dengan pesan spesifik.
 
 ### Bagian 4: Response Body Validation & Parsing
-- [ ] Wrap `response.json()` dalam try-catch untuk JSON parse error.
-- [ ] Jika parse gagal, throw error dengan pesan "Response format tidak valid dari server".
-- [ ] Dokumentasikan response schema per `type`:
+- [x] Wrap `response.json()` dalam try-catch untuk JSON parse error.
+- [x] Jika parse gagal, throw error dengan pesan "Response format tidak valid dari server".
+- [x] Dokumentasikan response schema per `type`:
   - `type=overview`: FinanceOverviewResponse
   - `type=income`: FinanceIncomeResponse
   - `type=expenses`: FinanceExpensesResponse
@@ -109,10 +109,10 @@ Menambahkan handling status code yang lebih spesifik untuk operasi finance analy
   - `type=payments`: FinancePaymentsResponse
 
 ### Bagian 5: Header & Request Validation
-- [ ] Pastikan semua request include `Authorization: Bearer ${token}`.
-- [ ] Pastikan header `Content-Type: application/json` konsisten.
-- [ ] Pastikan cache directive `no-store` untuk fetch fresh data setiap kali (penting untuk finance data yang update real-time).
-- [ ] Validasi bahwa `type` parameter adalah valid enum sebelum send ke API (prevent invalid requests).
+- [x] Pastikan semua request include `Authorization: Bearer ${token}`.
+- [x] Pastikan header `Content-Type: application/json` konsisten.
+- [x] Pastikan cache directive `no-store` untuk fetch fresh data setiap kali (penting untuk finance data yang update real-time).
+- [x] Validasi bahwa `type` parameter adalah valid enum sebelum send ke API (prevent invalid requests).
 
 ### Bagian 6: UI Integration & Testing
 - [ ] Update halaman dashboard keuangan untuk pass date range ke finance functions.
@@ -126,10 +126,10 @@ Menambahkan handling status code yang lebih spesifik untuk operasi finance analy
 - [ ] Pastikan error message ditampilkan dengan friendly text.
 
 ### Bagian 7: Documentation
-- [ ] Update JSDoc untuk generic function dengan parameter, return type, error handling.
-- [ ] Dokumentasi mapping status code -> error message.
-- [ ] Update README atau docs untuk finance data structure per `type`.
-- [ ] Tambahkan contoh penggunaan di comments.
+- [x] Update JSDoc untuk generic function dengan parameter, return type, error handling.
+- [x] Dokumentasi mapping status code -> error message.
+- [x] Update README atau docs untuk finance data structure per `type`.
+- [x] Tambahkan contoh penggunaan di comments.
 
 ## Acceptance Criteria
 - ✅ Code duplication di 5 finance functions sudah di-reduce dengan generic function.

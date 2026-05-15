@@ -1,3 +1,5 @@
+export type FinanceType = 'overview' | 'income' | 'expenses' | 'cashflow' | 'payments';
+
 // Finance Overview Types
 export interface IncomeSource {
   source: string;

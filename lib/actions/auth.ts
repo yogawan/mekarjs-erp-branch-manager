@@ -25,10 +25,27 @@ export async function loginAction(_prevState: unknown, formData: FormData) {
       },
     );
 
-    const data = await response.json();
+    let data;
+    try {
+      data = await response.json();
+    } catch {
+      data = null;
+    }
 
     if (!response.ok) {
-      return { error: data.message || "Login gagal" };
+      if (response.status === 400) {
+        return { error: data?.message || "Email/password tidak valid atau password salah" };
+      }
+      if (response.status === 404) {
+        return { error: data?.message || "Akun branch manager tidak ditemukan" };
+      }
+      if (response.status === 405) {
+        return { error: data?.message || "Method tidak diizinkan" };
+      }
+      if (response.status >= 500) {
+        return { error: data?.message || "Kesalahan internal server" };
+      }
+      return { error: data?.message || `Login gagal (${response.status})` };
     }
 
     // Set httpOnly cookie di server

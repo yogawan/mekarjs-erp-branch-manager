@@ -210,8 +210,8 @@ Mengintegrasikan endpoint `/api/branch-manager/employee-attendance` (GET list, P
 ## Action Items
 
 ### Bagian 1: Create Types File untuk Employee Attendance
-- [ ] Buat file baru: `types/employeeAttendance.ts`
-- [ ] Define interfaces:
+- [x] Buat file baru: `types/employeeAttendance.ts`
+- [x] Define interfaces:
   ```typescript
   export interface EmployeeAttendanceEntity {
     _id: string;
@@ -247,8 +247,8 @@ Mengintegrasikan endpoint `/api/branch-manager/employee-attendance` (GET list, P
   ```
 
 ### Bagian 2: Create Server Actions File untuk Employee Attendance
-- [ ] Buat file baru: `lib/actions/employeeAttendance.ts`
-- [ ] Implement function `getEmployeeAttendances(filters?: GetAttendanceFilters)`:
+- [x] Buat file baru: `lib/actions/employeeAttendance.ts`
+- [x] Implement function `getEmployeeAttendances(filters?: GetAttendanceFilters)`:
   - Parameter: `{ cabangId?, employeeId?, tanggalMulai?, tanggalSelesai?, status?, page?, limit? }`
   - Build query string dari parameters
   - Fetch GET `/api/branch-manager/employee-attendance?...`
@@ -258,17 +258,17 @@ Mengintegrasikan endpoint `/api/branch-manager/employee-attendance` (GET list, P
 - [ ] Implement function `getEmployeeAttendanceById(id: string)`:
   - Tidak ada di API spec, tapi mungkin berguna untuk future
   - Atau skip jika tidak perlu (just read entity dari list)
-- [ ] Implement function `createEmployeeAttendance(data: CreateAttendanceRequest)`:
+- [x] Implement function `createEmployeeAttendance(data: CreateAttendanceRequest)`:
   - Parameter: `{ cabangId, employeeId, tanggal, status, checkInAt?, checkOutAt?, jamKerjaMulai?, jamKerjaSelesai?, durasiMenit?, catatan? }`
   - POST `/api/branch-manager/employee-attendance`
   - Return `EmployeeAttendanceMutationResponse`
   - Status 201 di-check explicit
   - JSDoc dengan documentation
-- [ ] Implement function `deleteEmployeeAttendance(id: string)`:
+- [x] Implement function `deleteEmployeeAttendance(id: string)`:
   - DELETE `/api/branch-manager/employee-attendance/{id}`
   - Return `EmployeeAttendanceDeleteResponse`
   - JSDoc dengan documentation
-- [ ] Status code specific error handling untuk setiap function:
+- [x] Status code specific error handling untuk setiap function:
   - 201 (create success) - explicit check
   - 400 (validation error) - parse error message, try detect specific validation error (Sunday, inactive employee, LIBUR status, etc)
   - 401 (unauthorized) - "Session Anda telah berakhir, silakan login kembali"
@@ -279,7 +279,7 @@ Mengintegrasikan endpoint `/api/branch-manager/employee-attendance` (GET list, P
   - 500 (server error) - "Kesalahan server, coba lagi nanti"
 
 ### Bagian 3: Response JSON Parsing Safety
-- [ ] Wrap setiap `response.json()` dalam try-catch:
+- [x] Wrap setiap `response.json()` dalam try-catch:
   ```typescript
   let errorData;
   try {
@@ -288,13 +288,13 @@ Mengintegrasikan endpoint `/api/branch-manager/employee-attendance` (GET list, P
     errorData = { message: "Response format tidak valid dari server" };
   }
   ```
-- [ ] Throw error dengan context-aware message
+- [x] Throw error dengan context-aware message
 
 ### Bagian 4: Helper Function untuk Status Code Error Mapping
-- [ ] Buat helper function `mapAttendanceErrorMessage(status: number, errorBody?: any, context?: string): string`
-- [ ] Map setiap status code ke user-friendly message
-- [ ] Parse error body untuk extract specific validation messages jika available
-- [ ] Use helper di semua server actions
+- [x] Buat helper function `mapAttendanceErrorMessage(status: number, errorBody?: any, context?: string): string`
+- [x] Map setiap status code ke user-friendly message
+- [x] Parse error body untuk extract specific validation messages jika available
+- [x] Use helper di semua server actions
 
 ### Bagian 5: Update Presensi Page untuk Connect ke API
 - [ ] Import new functions dari `lib/actions/employeeAttendance`

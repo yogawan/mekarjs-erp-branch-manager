@@ -7,11 +7,32 @@ import type {
 } from "@/types/forecast";
 import { getAuthToken } from "./auth";
 
+/**
+ * Helper error parser
+ */
+function mapForecastErrorMessage(status: number, body?: any): string {
+  if (status === 400) return body?.message || "Data forecast tidak valid (pastikan produkId dan gudangId ada)";
+  if (status === 401) return "Session Anda telah berakhir, silakan login kembali";
+  if (status === 404) return "Forecast tidak ditemukan";
+  if (status === 405) return "Method tidak diizinkan (endpoint config salah)";
+  if (status >= 500) return "Kesalahan server, coba lagi nanti";
+  
+  return body?.message || "Terjadi kesalahan yang tidak diketahui";
+}
+
+async function safeJsonParse(response: Response) {
+  try {
+    return await response.json();
+  } catch (error) {
+    throw new Error("Invalid response format from server");
+  }
+}
+
 export async function getInventoryForecasts(): Promise<InventoryForecastsResponse> {
   const token = await getAuthToken();
 
   if (!token) {
-    throw new Error("Unauthorized");
+    throw new Error("Session Anda telah berakhir, silakan login kembali");
   }
 
   const response = await fetch(
@@ -26,11 +47,13 @@ export async function getInventoryForecasts(): Promise<InventoryForecastsRespons
     },
   );
 
+  const data = await safeJsonParse(response);
+
   if (!response.ok) {
-    throw new Error("Failed to fetch inventory forecasts");
+    throw new Error(mapForecastErrorMessage(response.status, data));
   }
 
-  return response.json();
+  return data;
 }
 
 export async function createInventoryForecast(data: {
@@ -38,13 +61,13 @@ export async function createInventoryForecast(data: {
   gudangId: string;
   stokSaatIni: number;
   permintaanDiprediksi: number;
-  periode: string;
-  tanggalPrediksi: string;
+  periode?: string;
+  tanggalPrediksi?: string;
 }) {
   const token = await getAuthToken();
 
   if (!token) {
-    throw new Error("Unauthorized");
+    throw new Error("Session Anda telah berakhir, silakan login kembali");
   }
 
   const response = await fetch(
@@ -59,12 +82,14 @@ export async function createInventoryForecast(data: {
     },
   );
 
-  if (!response.ok) {
-    const errorData = await response.json();
-    throw new Error(errorData.message || "Failed to create inventory forecast");
+  const responseData = await safeJsonParse(response);
+
+  // Warning: Explicitly checking for 201 as per spec
+  if (response.status !== 201) {
+    throw new Error(mapForecastErrorMessage(response.status, responseData));
   }
 
-  return response.json();
+  return responseData;
 }
 
 export async function getInventoryForecastById(
@@ -73,7 +98,7 @@ export async function getInventoryForecastById(
   const token = await getAuthToken();
 
   if (!token) {
-    throw new Error("Unauthorized");
+    throw new Error("Session Anda telah berakhir, silakan login kembali");
   }
 
   const response = await fetch(
@@ -88,46 +113,38 @@ export async function getInventoryForecastById(
     },
   );
 
+  const data = await safeJsonParse(response);
+
   if (!response.ok) {
-    throw new Error("Failed to fetch inventory forecast details");
+    throw new Error(mapForecastErrorMessage(response.status, data));
   }
 
-  return response.json();
+  return data;
 }
 
-export async function updateInventoryForecast(
-  id: string,
-  data: {
-    produkId: string;
-    gudangId: string;
-    stokSaatIni: number;
-    permintaanDiprediksi: number;
-    periode: string;
-    tanggalPrediksi: string;
-  },
-) {
+export async function deleteInventoryForecast(id: string) {
   const token = await getAuthToken();
 
   if (!token) {
-    throw new Error("Unauthorized");
+    throw new Error("Session Anda telah berakhir, silakan login kembali");
   }
 
   const response = await fetch(
     `${API_BASE_URL}/api/branch-manager/inventory-forecast/${id}`,
     {
-      method: "PUT",
+      method: "DELETE",
       headers: {
         Authorization: `Bearer ${token}`,
         "Content-Type": "application/json",
       },
-      body: JSON.stringify(data),
     },
   );
 
+  const data = await safeJsonParse(response);
+
   if (!response.ok) {
-    const errorData = await response.json();
-    throw new Error(errorData.message || "Failed to update inventory forecast");
+    throw new Error(mapForecastErrorMessage(response.status, data));
   }
 
-  return response.json();
+  return data;
 }

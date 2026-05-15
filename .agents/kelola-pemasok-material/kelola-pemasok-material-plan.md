@@ -75,33 +75,33 @@ Menambahkan handling status code yang lebih spesifik untuk operasi supplier (GET
 ## Action Items
 
 ### Bagian 1: Implementasi Query Parameters di GET List
-- [ ] Tambahkan parameter `isActive?: boolean` dan `namaPerusahaan?: string` ke fungsi `getSuppliers()`.
-- [ ] Build query string dengan URLSearchParams jika parameter ada.
-- [ ] Contoh: `${API_BASE_URL}/api/branch-manager/supplier?isActive=true&namaPerusahaan=Sumber`
+- [x] Tambahkan parameter `isActive?: boolean` dan `namaPerusahaan?: string` ke fungsi `getSuppliers()`.
+- [x] Build query string dengan URLSearchParams jika parameter ada.
+- [x] Contoh: `${API_BASE_URL}/api/branch-manager/supplier?isActive=true&namaPerusahaan=Sumber`
 - [ ] Update halaman list untuk pass filter dari user input ke `getSuppliers()`.
 
 ### Bagian 2: Status Code Specific Error Handling
-- [ ] Buat helper function `mapSupplierErrorMessage(status: number, errorBody?: any): string`.
-- [ ] Mapping untuk setiap status:
+- [x] Buat helper function `mapSupplierErrorMessage(status: number, errorBody?: any): string`.
+- [x] Mapping untuk setiap status:
   - `401`: "Session Anda telah berakhir, silakan login kembali"
   - `404`: "Supplier tidak ditemukan"
   - `400`: `errorBody.message` atau "Data tidak valid"
   - `405`: "Method tidak diizinkan"
   - `500`: "Kesalahan server, coba lagi nanti"
-- [ ] Update `getSuppliers()` untuk handle 401, 405, 500 dengan pesan spesifik.
-- [ ] Update `getSupplierById()` untuk handle 400, 401, 404, 405.
-- [ ] Update `createSupplier()` untuk explicit cek 201 atau handle 400, 401, 405.
-- [ ] Update `updateSupplier()` untuk explicit cek 200 dan handle 400, 401, 404, 405.
-- [ ] Update `deleteSupplier()` untuk explicit cek 200 dan handle 400, 401, 404, 405.
+- [x] Update `getSuppliers()` untuk handle 401, 405, 500 dengan pesan spesifik.
+- [x] Update `getSupplierById()` untuk handle 400, 401, 404, 405.
+- [x] Update `createSupplier()` untuk explicit cek 201 atau handle 400, 401, 405.
+- [x] Update `updateSupplier()` untuk explicit cek 200 dan handle 400, 401, 404, 405.
+- [x] Update `deleteSupplier()` untuk explicit cek 200 dan handle 400, 401, 404, 405.
 
 ### Bagian 3: Response Body Validation
-- [ ] Wrap semua `response.json()` dalam try-catch untuk JSON parse error.
-- [ ] Jika parse gagal, throw error dengan pesan "Response format tidak valid dari server".
+- [x] Wrap semua `response.json()` dalam try-catch untuk JSON parse error.
+- [x] Jika parse gagal, throw error dengan pesan "Response format tidak valid dari server".
 
 ### Bagian 4: Request Body Validation
-- [ ] Pastikan POST create hanya send required + optional fields sesuai spec (tidak ada extra field).
-- [ ] Validasi tipe data sebelum send: `namaPerusahaan` string, `isActive` boolean, `materialYangDiSupply` array.
-- [ ] Validasi PUT update: hanya send field yang berubah atau semua field yang ada? (Spec bilang semua optional, ambil saja semua).
+- [x] Pastikan POST create hanya send required + optional fields sesuai spec (tidak ada extra field).
+- [x] Validasi tipe data sebelum send: `namaPerusahaan` string, `isActive` boolean, `materialYangDiSupply` array.
+- [x] Validasi PUT update: hanya send field yang berubah atau semua field yang ada? (Spec bilang semua optional, ambil saja semua).
 
 ### Bagian 5: Testing dan Integrasi UI
 - [ ] Test skenario: filter by isActive, search by namaPerusahaan di halaman list.
@@ -110,8 +110,8 @@ Menambahkan handling status code yang lebih spesifik untuk operasi supplier (GET
 - [ ] Pastikan form create minimal require field `namaPerusahaan`.
 
 ### Bagian 6: Dokumentasi
-- [ ] Update JSDoc untuk setiap fungsi dengan parameter, return type, error handling.
-- [ ] Catat mapping status code -> error message di file atau komentar.
+- [x] Update JSDoc untuk setiap fungsi dengan parameter, return type, error handling.
+- [x] Catat mapping status code -> error message di file atau komentar.
 
 ## Acceptance Criteria
 - ✅ GET list support query parameters `isActive` dan `namaPerusahaan`.

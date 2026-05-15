@@ -84,8 +84,8 @@ Menambahkan handling status code yang lebih spesifik untuk operasi inventory (GE
 ## Action Items
 
 ### Bagian 1: Status Code Specific Error Handling
-- [ ] Buat helper function `mapInventoryErrorMessage(status: number, errorBody?: any, operation?: 'create' | 'update'): string`.
-- [ ] Mapping untuk setiap status:
+- [x] Buat helper function `mapInventoryErrorMessage(status: number, errorBody?: any, operation?: 'create' | 'update'): string`.
+- [x] Mapping untuk setiap status:
   - `400`: 
     - Jika operation === 'create' dan error mention "duplicate" atau "combination": "Kombinasi produk dan gudang sudah ada, pilih kombinasi lain"
     - Else: `errorBody.message` atau "Data tidak valid"
@@ -93,25 +93,25 @@ Menambahkan handling status code yang lebih spesifik untuk operasi inventory (GE
   - `404`: "Inventory tidak ditemukan"
   - `405`: "Method tidak diizinkan"
   - `500`: "Kesalahan server, coba lagi nanti"
-- [ ] Update `getInventories()` untuk handle 401, 405, 500.
-- [ ] Update `getInventoryById()` untuk handle 400, 401, 404, 405.
-- [ ] Update `createInventory()` untuk explicit cek 201 dan handle 400 (dengan special case untuk duplicate), 401, 405.
-- [ ] Update `updateInventory()` untuk explicit cek 200 dan handle 400, 401, 404, 405.
-- [ ] Update `deleteInventory()` untuk explicit cek 200 dan handle 400, 401, 404, 405.
+- [x] Update `getInventories()` untuk handle 401, 405, 500.
+- [x] Update `getInventoryById()` untuk handle 400, 401, 404, 405.
+- [x] Update `createInventory()` untuk explicit cek 201 dan handle 400 (dengan special case untuk duplicate), 401, 405.
+- [x] Update `updateInventory()` untuk explicit cek 200 dan handle 400, 401, 404, 405.
+- [x] Update `deleteInventory()` untuk explicit cek 200 dan handle 400, 401, 404, 405.
 
 ### Bagian 2: Request Body Validation & Documentation
-- [ ] Dokumentasi yang jelas untuk optional fields di POST create:
+- [x] Dokumentasi yang jelas untuk optional fields di POST create:
   - Required: `produkId` (string), `gudangId` (string)
   - Optional: `jumlah` (number, default?), `stokMinimum` (number, default?)
-- [ ] Dokumentasi yang jelas untuk PUT update:
+- [x] Dokumentasi yang jelas untuk PUT update:
   - All fields optional (user bisa update sebagian field)
   - Query apakah combination produkId + gudangId bisa berubah saat update? (update ke kombinasi yang sudah ada = error?)
-- [ ] Update JSDoc untuk kedua fungsi.
+- [x] Update JSDoc untuk kedua fungsi.
 
 ### Bagian 3: Response Body Validation & Parsing
-- [ ] Wrap semua `response.json()` dalam try-catch untuk JSON parse error.
-- [ ] Jika parse gagal, throw error dengan pesan "Response format tidak valid dari server".
-- [ ] Dokumentasi bahwa response untuk create/update include populated object (produkId & gudangId include detail produk & gudang, bukan hanya ID).
+- [x] Wrap semua `response.json()` dalam try-catch untuk JSON parse error.
+- [x] Jika parse gagal, throw error dengan pesan "Response format tidak valid dari server".
+- [x] Dokumentasi bahwa response untuk create/update include populated object (produkId & gudangId include detail produk & gudang, bukan hanya ID).
 
 ### Bagian 4: Duplicate Key Handling di UI
 - [ ] Form create harus:
@@ -134,10 +134,10 @@ Menambahkan handling status code yang lebih spesifik untuk operasi inventory (GE
 - [ ] Pastikan setiap halaman (list, detail, create, update, delete) menampilkan error message spesifik.
 
 ### Bagian 6: Documentation & Type Safety
-- [ ] Update TypeScript interface `InventoryCreateResponse` jika response format berbeda dari yang di-spec.
-- [ ] Update JSDoc untuk setiap fungsi dengan parameter, return type, error handling detail.
-- [ ] Catat mapping status code -> error message di komentar atau docs.
-- [ ] Dokumentasi tentang populated response (produkId & gudangId tidak hanya ID).
+- [x] Update TypeScript interface `InventoryCreateResponse` jika response format berbeda dari yang di-spec.
+- [x] Update JSDoc untuk setiap fungsi dengan parameter, return type, error handling detail.
+- [x] Catat mapping status code -> error message di komentar atau docs.
+- [x] Dokumentasi tentang populated response (produkId & gudangId tidak hanya ID).
 
 ## Acceptance Criteria
 - ✅ Semua operasi inventory (GET list, GET detail, POST create, PUT update, DELETE) menangani status code sesuai spec.

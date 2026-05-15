@@ -8,11 +8,43 @@ import type {
 } from "@/types/inventory";
 import { getAuthToken } from "./auth";
 
+/**
+ * Handle API status code map and duplicate errors 
+ * for Branch Manager Inventory
+ */
+function mapInventoryErrorMessage(status: number, body?: any, operation?: "create" | "update"): string {
+  if (status === 400) {
+    const errorMsg = body?.message?.toLowerCase() || "";
+    if (operation === "create" && (errorMsg.includes("duplicate") || errorMsg.includes("combination") || errorMsg.includes("sudah ada"))) {
+      return "Kombinasi produk dan gudang sudah ada, silakan pilih kombinasi lain";
+    }
+    return body?.message || "Data tidak valid";
+  }
+  if (status === 401) return "Session Anda telah berakhir, silakan login kembali";
+  if (status === 404) return "Inventory tidak ditemukan";
+  if (status === 405) return "Method tidak diizinkan";
+  if (status >= 500) return "Kesalahan server, coba lagi nanti";
+  
+  return body?.message || "Terjadi kesalahan";
+}
+
+async function safeJsonParse(response: Response) {
+  try {
+    return await response.json();
+  } catch (error) {
+    throw new Error("Response format tidak valid dari server");
+  }
+}
+
+/**
+ * Get all inventories.
+ * Response will contain an array of inventory items populated with product and warehouse data.
+ */
 export async function getInventories(): Promise<InventoriesResponse> {
   const token = await getAuthToken();
 
   if (!token) {
-    throw new Error("Unauthorized");
+    throw new Error("Session Anda telah berakhir, silakan login kembali");
   }
 
   const response = await fetch(`${API_BASE_URL}/api/branch-manager/inventory`, {
@@ -24,24 +56,38 @@ export async function getInventories(): Promise<InventoriesResponse> {
     cache: "no-store",
   });
 
+  const data = await safeJsonParse(response);
+
   if (!response.ok) {
-    throw new Error("Failed to fetch inventories");
+    throw new Error(mapInventoryErrorMessage(response.status, data));
   }
 
-  return response.json();
+  return data;
 }
 
+/**
+ * Create a new inventory record.
+ * @param data Request payload. `produkId` and `gudangId` are required.
+ * Returns the created document fully populated.
+ */
 export async function createInventory(data: {
   produkId: string;
   gudangId: string;
-  jumlah: number;
-  stokMinimum: number;
+  jumlah?: number;
+  stokMinimum?: number;
 }): Promise<InventoryCreateResponse> {
   const token = await getAuthToken();
 
   if (!token) {
-    throw new Error("Unauthorized");
+    throw new Error("Session Anda telah berakhir, silakan login kembali");
   }
+  
+  const payload: any = {
+    produkId: data.produkId,
+    gudangId: data.gudangId,
+  };
+  if (data.jumlah !== undefined) payload.jumlah = data.jumlah;
+  if (data.stokMinimum !== undefined) payload.stokMinimum = data.stokMinimum;
 
   const response = await fetch(`${API_BASE_URL}/api/branch-manager/inventory`, {
     method: "POST",
@@ -49,24 +95,30 @@ export async function createInventory(data: {
       Authorization: `Bearer ${token}`,
       "Content-Type": "application/json",
     },
-    body: JSON.stringify(data),
+    body: JSON.stringify(payload),
   });
 
-  if (!response.ok) {
-    const errorData = await response.json();
-    throw new Error(errorData.message || "Failed to create inventory");
+  const responseData = await safeJsonParse(response);
+
+  // Endpoint explicitly returns 201 Created for a successful insertion
+  if (response.status !== 201) {
+    throw new Error(mapInventoryErrorMessage(response.status, responseData, "create"));
   }
 
-  return response.json();
+  return responseData;
 }
 
+/**
+ * Retrieve specific inventory detail.
+ * Returns fully populated product and warehouse info inside the object.
+ */
 export async function getInventoryById(
   id: string,
 ): Promise<InventoryDetailResponse> {
   const token = await getAuthToken();
 
   if (!token) {
-    throw new Error("Unauthorized");
+    throw new Error("Session Anda telah berakhir, silakan login kembali");
   }
 
   const response = await fetch(
@@ -81,27 +133,39 @@ export async function getInventoryById(
     },
   );
 
+  const data = await safeJsonParse(response);
+
   if (!response.ok) {
-    throw new Error("Failed to fetch inventory details");
+    throw new Error(mapInventoryErrorMessage(response.status, data));
   }
 
-  return response.json();
+  return data;
 }
 
+/**
+ * Update an existing inventory document.
+ * All fields are optional. Populated object is returned back.
+ */
 export async function updateInventory(
   id: string,
   data: {
-    produkId: string;
-    gudangId: string;
-    jumlah: number;
-    stokMinimum: number;
+    produkId?: string;
+    gudangId?: string;
+    jumlah?: number;
+    stokMinimum?: number;
   },
 ) {
   const token = await getAuthToken();
 
   if (!token) {
-    throw new Error("Unauthorized");
+    throw new Error("Session Anda telah berakhir, silakan login kembali");
   }
+  
+  const payload: any = {};
+  if (data.produkId !== undefined) payload.produkId = data.produkId;
+  if (data.gudangId !== undefined) payload.gudangId = data.gudangId;
+  if (data.jumlah !== undefined) payload.jumlah = data.jumlah;
+  if (data.stokMinimum !== undefined) payload.stokMinimum = data.stokMinimum;
 
   const response = await fetch(
     `${API_BASE_URL}/api/branch-manager/inventory/${id}`,
@@ -111,23 +175,27 @@ export async function updateInventory(
         Authorization: `Bearer ${token}`,
         "Content-Type": "application/json",
       },
-      body: JSON.stringify(data),
+      body: JSON.stringify(payload),
     },
   );
 
+  const responseData = await safeJsonParse(response);
+
   if (!response.ok) {
-    const errorData = await response.json();
-    throw new Error(errorData.message || "Failed to update inventory");
+    throw new Error(mapInventoryErrorMessage(response.status, responseData, "update"));
   }
 
-  return response.json();
+  return responseData;
 }
 
+/**
+ * Delete a specific inventory record inside the system based on provided ID.
+ */
 export async function deleteInventory(id: string) {
   const token = await getAuthToken();
 
   if (!token) {
-    throw new Error("Unauthorized");
+    throw new Error("Session Anda telah berakhir, silakan login kembali");
   }
 
   const response = await fetch(
@@ -141,10 +209,11 @@ export async function deleteInventory(id: string) {
     },
   );
 
+  const data = await safeJsonParse(response);
+
   if (!response.ok) {
-    const errorData = await response.json();
-    throw new Error(errorData.message || "Failed to delete inventory");
+    throw new Error(mapInventoryErrorMessage(response.status, data));
   }
 
-  return response.json();
+  return data;
 }

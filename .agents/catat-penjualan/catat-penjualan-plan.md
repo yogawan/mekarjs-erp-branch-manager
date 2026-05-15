@@ -49,26 +49,26 @@ Menambahkan handling status code yang lebih spesifik untuk operasi sale (GET lis
 ## Action Items
 
 ### Bagian 1: Audit dan Pemetaan Status Code
-- [ ] Audit fungsi `getSales()` di `lib/actions/sale.ts` (line 7) untuk error handling di status 401, 405, 500.
-- [ ] Audit fungsi `getSaleById(id)` (line 33) untuk error handling di status 400, 401, 404, 405.
-- [ ] Audit fungsi `createSale(data)` (line 59) untuk membedakan status 201 vs 400, 401, 405.
-- [ ] Audit fungsi `updateSale(id, data)` (line 90) untuk error handling di status 400, 401, 404, 405.
-- [ ] Cek apakah ada fungsi `deleteSale(id)` di `sale.ts` - jika tidak ada, tambahkan.
+- [x] Audit fungsi `getSales()` di `lib/actions/sale.ts` (line 7) untuk error handling di status 401, 405, 500.
+- [x] Audit fungsi `getSaleById(id)` (line 33) untuk error handling di status 400, 401, 404, 405.
+- [x] Audit fungsi `createSale(data)` (line 59) untuk membedakan status 201 vs 400, 401, 405.
+- [x] Audit fungsi `updateSale(id, data)` (line 90) untuk error handling di status 400, 401, 404, 405.
+- [x] Cek apakah ada fungsi `deleteSale(id)` di `sale.ts` - jika tidak ada, tambahkan.
 
 ### Bagian 2: Implementasi Status Code Handling
-- [ ] Tambahkan helper function untuk mapping response.status ke pesan error yang spesifik per operasi.
-- [ ] Update `getSales()` untuk cek status dan throw error dengan konteks yang jelas (401, 405, 500).
-- [ ] Update `getSaleById(id)` untuk handle 400, 401, 404, 405 dengan pesan yang berbeda.
-- [ ] Update `createSale(data)` untuk pastikan 201 disebut sebagai success (bukan 200).
-- [ ] Update `updateSale(id, data)` untuk handle 400, 401, 404, 405.
-- [ ] Implementasi `deleteSale(id)` dengan handling 400, 401, 404, 405.
+- [x] Tambahkan helper function untuk mapping response.status ke pesan error yang spesifik per operasi.
+- [x] Update `getSales()` untuk cek status dan throw error dengan konteks yang jelas (401, 405, 500).
+- [x] Update `getSaleById(id)` untuk handle 400, 401, 404, 405 dengan pesan yang berbeda.
+- [x] Update `createSale(data)` untuk pastikan 201 disebut sebagai success (bukan 200).
+- [x] Update `updateSale(id, data)` untuk handle 400, 401, 404, 405.
+- [x] Implementasi `deleteSale(id)` dengan handling 400, 401, 404, 405.
 
 ### Bagian 3: Validasi Request Body dan Headers
-- [ ] Pastikan semua fungsi mengirim `Authorization: Bearer ${token}`.
-- [ ] Pastikan semua fungsi mengirim `Content-Type: application/json`.
-- [ ] Validasi body untuk POST/PUT: `customerId`, `productId`, `jumlah` wajib dan tipe tepat.
-- [ ] Pastikan GET tidak mengirim body.
-- [ ] Pastikan cache directive `no-store` konsisten di semua operasi GET (untuk fetch fresh data).
+- [x] Pastikan semua fungsi mengirim `Authorization: Bearer ${token}`.
+- [x] Pastikan semua fungsi mengirim `Content-Type: application/json`.
+- [x] Validasi body untuk POST/PUT: `customerId`, `productId`, `jumlah` wajib dan tipe tepat.
+- [x] Pastikan GET tidak mengirim body.
+- [x] Pastikan cache directive `no-store` konsisten di semua operasi GET (untuk fetch fresh data).
 
 ### Bagian 4: Testing dan Integrasi Frontend
 - [ ] Setiap halaman catat-penjualan (list, detail, create, update, delete) harus menampilkan error message yang sesuai dengan status code.
@@ -77,8 +77,8 @@ Menambahkan handling status code yang lebih spesifik untuk operasi sale (GET lis
 - [ ] Pastikan create form menampilkan pesan validasi dari API (400).
 
 ### Bagian 5: Dokumentasi
-- [ ] Update atau buat JSDoc untuk setiap fungsi dengan parameter, return type, dan throw error yang mungkin.
-- [ ] Catat mapping status code -> error message di README atau docs internal.
+- [x] Update atau buat JSDoc untuk setiap fungsi dengan parameter, return type, dan throw error yang mungkin.
+- [x] Catat mapping status code -> error message di README atau docs internal.
 
 ## Acceptance Criteria
 - Semua operasi sale (GET list, GET detail, POST create, PUT update, DELETE) menangani status code sesuai spesifikasi API.
