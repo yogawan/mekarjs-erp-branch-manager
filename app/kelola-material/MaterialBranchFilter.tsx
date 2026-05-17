@@ -35,7 +35,7 @@ export default function MaterialBranchFilter({
   };
 
   return (
-    <div className="rounded-3xl border border-card-border bg-card-bg p-5">
+    <div className="rounded-3xl border border-card-border bg-background p-5">
       <label
         htmlFor="material-branch-filter"
         className="mb-2 block text-sm font-medium text-text-secondary"
@@ -46,7 +46,7 @@ export default function MaterialBranchFilter({
         id="material-branch-filter"
         value={selectedBranchId}
         onChange={(event) => handleBranchChange(event.target.value)}
-        className="w-full rounded-2xl border border-card-border bg-background px-4 py-3 text-foreground transition focus:border-transparent focus:outline-none focus:ring-2 focus:ring-primary md:w-72"
+        className="w-full rounded-2xl border-1 border-card-border bg-background px-4 py-3 text-foreground transition focus:border-transparent focus:outline-none focus:ring-2 focus:ring-primary md:w-72"
       >
         <option value="">Semua cabang</option>
         {branches.map((branch) => (

@@ -164,7 +164,7 @@ const UpdateKelolaPembeliMaterialPage = ({ params }: PageProps) => {
 
           {/* Form */}
           <form onSubmit={handleSubmit}>
-            <div className="bg-card-bg border border-card-border rounded-3xl p-6 lg:p-8 space-y-6">
+            <div className="bg-background rounded-3xl p-6 lg:p-8 space-y-6 border border-card-border">
               {/* Customer Info (Read-only) */}
               <div className="bg-background rounded-2xl p-6 space-y-4">
                 <h3 className="text-lg font-semibold text-foreground mb-4">
@@ -283,7 +283,7 @@ const UpdateKelolaPembeliMaterialPage = ({ params }: PageProps) => {
                 <button
                   type="button"
                   onClick={() => router.back()}
-                  className="flex-1 px-6 py-3 border border-card-border text-foreground rounded-full hover:bg-background transition font-medium"
+                  className="flex-1 px-6 py-3 border-1 border-card-border text-foreground rounded-full hover:bg-primary/5 transition font-medium"
                   disabled={submitting}
                 >
                   Batal

@@ -105,7 +105,7 @@ export default async function ProfilKepalaCabangPage() {
             </p>
           </div>
 
-          <div className="max-w-2xl bg-card-bg rounded-4xl p-6 border border-card-border shadow-sm">
+          <div className="max-w-2xl bg-background rounded-4xl p-6 border border-card-border">
             <div className="flex items-start gap-4">
               <div className="p-3 bg-red-50 rounded-2xl border border-red-200">
                 <AlertTriangle className="w-6 h-6 text-red-600" />
@@ -153,7 +153,7 @@ export default async function ProfilKepalaCabangPage() {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Personal Information Card */}
-          <div className="bg-card-bg rounded-4xl p-6 border border-card-border shadow-sm">
+          <div className="bg-background rounded-4xl p-6 border border-card-border">
             <div className="flex items-center gap-3 mb-6">
               <div className="p-3 bg-primary/10 rounded-xl">
                 <User className="w-6 h-6 text-primary" />
@@ -242,7 +242,7 @@ export default async function ProfilKepalaCabangPage() {
           </div>
 
           {/* Branch Information Card */}
-          <div className="bg-card-bg rounded-4xl p-6 border border-card-border shadow-sm">
+          <div className="bg-background rounded-4xl p-6 border border-card-border">
             <div className="flex items-center gap-3 mb-6">
               <div className="p-3 bg-primary/10 rounded-xl">
                 <Building2 className="w-6 h-6 text-primary" />

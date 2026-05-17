@@ -209,7 +209,7 @@ const CreatePerpindahanPage = () => {
 
           {/* Form */}
           <form onSubmit={handleSubmit}>
-            <div className="bg-card-bg rounded-3xl p-6 lg:p-8 space-y-6 border border-card-border shadow-md">
+            <div className="bg-background rounded-3xl p-6 lg:p-8 space-y-6 border border-card-border">
               {/* Product Selection */}
               <div>
                 <label
@@ -228,7 +228,7 @@ const CreatePerpindahanPage = () => {
                       produkId: e.target.value,
                     })
                   }
-                  className="w-full px-4 py-3 border border-card-border bg-card-bg text-foreground rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                  className="w-full px-4 py-3 border-1 border-card-border bg-background text-foreground rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                   required
                   disabled={submitting}
                 >
@@ -263,7 +263,7 @@ const CreatePerpindahanPage = () => {
                       gudangTujuanId: "",
                     })
                   }
-                  className="w-full px-4 py-3 border border-card-border bg-card-bg text-foreground rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                  className="w-full px-4 py-3 border-1 border-card-border bg-background text-foreground rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                   required
                   disabled={submitting}
                 >
@@ -299,7 +299,7 @@ const CreatePerpindahanPage = () => {
                         gudangId: e.target.value,
                       })
                     }
-                    className="w-full px-4 py-3 border border-card-border bg-card-bg text-foreground rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                    className="w-full px-4 py-3 border-1 border-card-border bg-background text-foreground rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                     required
                     disabled={submitting}
                   >
@@ -333,7 +333,7 @@ const CreatePerpindahanPage = () => {
                           gudangAsalId: e.target.value,
                         })
                       }
-                      className="w-full px-4 py-3 border border-card-border bg-card-bg text-foreground rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                      className="w-full px-4 py-3 border-1 border-card-border bg-background text-foreground rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                       required
                       disabled={submitting}
                     >
@@ -364,7 +364,7 @@ const CreatePerpindahanPage = () => {
                           gudangTujuanId: e.target.value,
                         })
                       }
-                      className="w-full px-4 py-3 border border-card-border bg-card-bg text-foreground rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                      className="w-full px-4 py-3 border-1 border-card-border bg-background text-foreground rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                       required
                       disabled={submitting}
                     >
@@ -398,7 +398,7 @@ const CreatePerpindahanPage = () => {
                       jumlah: Number(e.target.value),
                     })
                   }
-                  className="w-full px-4 py-3 border border-card-border bg-card-bg text-foreground rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                  className="w-full px-4 py-3 border-1 border-card-border bg-background text-foreground rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                   placeholder="Masukkan jumlah"
                   min="1"
                   required
@@ -424,7 +424,7 @@ const CreatePerpindahanPage = () => {
                       catatan: e.target.value,
                     })
                   }
-                  className="w-full px-4 py-3 border border-card-border bg-card-bg text-foreground rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition resize-none"
+                  className="w-full px-4 py-3 border-1 border-card-border bg-background text-foreground rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition resize-none"
                   placeholder="Tambahkan catatan perpindahan..."
                   rows={3}
                   disabled={submitting}
@@ -436,7 +436,7 @@ const CreatePerpindahanPage = () => {
                 <button
                   type="button"
                   onClick={() => router.back()}
-                  className="flex-1 px-6 py-3 border border-card-border bg-background text-foreground rounded-full hover:bg-background/80 transition font-medium"
+                  className="flex-1 px-6 py-3 border-1 border-card-border bg-background text-foreground rounded-full hover:bg-primary/5 transition font-medium"
                   disabled={submitting}
                 >
                   Batal

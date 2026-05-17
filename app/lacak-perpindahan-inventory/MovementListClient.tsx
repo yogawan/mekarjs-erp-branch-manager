@@ -4,10 +4,12 @@ import {
   ArrowRight,
   Calendar,
   FileText,
+  Filter,
   Package,
+  Search,
   Warehouse,
 } from "lucide-react";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { deleteInventoryMovement } from "@/lib/actions/inventoryMovement";
 import type { InventoryMovement } from "@/types/inventoryMovement";
 
@@ -20,6 +22,11 @@ export default function MovementListClient({ initialMovements }: Props) {
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
+  // Search, Filter, and Sort states
+  const [searchQuery, setSearchQuery] = useState("");
+  const [filterType, setFilterType] = useState(""); // "" means All
+  const [sortBy, setSortBy] = useState("newest"); // "newest", "oldest", "qty_desc", "qty_asc"
+
   const formatDate = (dateString: string) => {
     return new Date(dateString).toLocaleDateString("id-ID", {
       day: "numeric",
@@ -29,6 +36,57 @@ export default function MovementListClient({ initialMovements }: Props) {
       minute: "2-digit",
     });
   };
+
+  const filteredMovements = useMemo(() => {
+    let result = [...movements];
+
+    // Filter by Type
+    if (filterType) {
+      result = result.filter((m) => m.tipe === filterType);
+    }
+
+    // Filter by Search (Product Name, SKU, or Warehouse Name)
+    if (searchQuery.trim() !== "") {
+      const query = searchQuery.toLowerCase();
+      result = result.filter((m) => {
+        const matchProduct =
+          m.produkId?.nama?.toLowerCase().includes(query) ||
+          m.produkId?.kodeSku?.toLowerCase().includes(query);
+
+        const matchWarehouse =
+          m.gudangId?.nama?.toLowerCase().includes(query) ||
+          m.gudangId?.kode?.toLowerCase().includes(query);
+
+        const matchTransfer =
+          m.gudangAsalId?.nama?.toLowerCase().includes(query) ||
+          m.gudangAsalId?.kode?.toLowerCase().includes(query) ||
+          m.gudangTujuanId?.nama?.toLowerCase().includes(query) ||
+          m.gudangTujuanId?.kode?.toLowerCase().includes(query);
+
+        return matchProduct || matchWarehouse || matchTransfer;
+      });
+    }
+
+    // Sort
+    result.sort((a, b) => {
+      switch (sortBy) {
+        case "oldest":
+          return (
+            new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()
+          );
+        case "qty_desc":
+          return b.jumlah - a.jumlah;
+        case "qty_asc":
+          return a.jumlah - b.jumlah;
+        default:
+          return (
+            new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+          );
+      }
+    });
+
+    return result;
+  }, [movements, filterType, searchQuery, sortBy]);
 
   const handleDelete = async (id: string) => {
     if (!confirm("Apakah Anda yakin ingin menghapus perpindahan ini?")) {
@@ -55,6 +113,14 @@ export default function MovementListClient({ initialMovements }: Props) {
     }
   };
 
+  const isFiltersActive = searchQuery || filterType || sortBy !== "newest";
+
+  const handleResetFilters = () => {
+    setSearchQuery("");
+    setFilterType("");
+    setSortBy("newest");
+  };
+
   return (
     <div className="space-y-6">
       {error && (
@@ -63,31 +129,122 @@ export default function MovementListClient({ initialMovements }: Props) {
         </div>
       )}
 
+      {/* Search and Filter Controls */}
+      <div className="flex flex-col xl:flex-row gap-4 mb-6">
+        {/* Search */}
+        <div className="relative flex-1">
+          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+          <input
+            type="text"
+            placeholder="Cari produk, SKU, atau nama gudang..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            className="w-full pl-12 pr-4 py-3 bg-background border-1 border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition text-foreground"
+          />
+        </div>
+
+        <div className="flex flex-col sm:flex-row gap-4">
+          {/* Type Filter */}
+          <div className="relative min-w-[200px]">
+            <div className="absolute inset-y-0 left-4 flex items-center pointer-events-none">
+              <Filter className="w-5 h-5 text-gray-400" />
+            </div>
+            <select
+              value={filterType}
+              onChange={(e) => setFilterType(e.target.value)}
+              className="w-full pl-12 pr-10 py-3 bg-background border-1 border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent appearance-none transition text-foreground"
+            >
+              <option value="">Semua Tipe</option>
+              <option value="MASUK">Masuk</option>
+              <option value="KELUAR">Keluar</option>
+              <option value="TRANSFER">Transfer</option>
+            </select>
+            <div className="absolute inset-y-0 right-4 flex items-center pointer-events-none">
+              <svg
+                className="w-4 h-4 text-gray-400"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                <title>Chevron down</title>
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M19 9l-7 7-7-7"
+                />
+              </svg>
+            </div>
+          </div>
+
+          {/* Sort Filter */}
+          <div className="relative min-w-[200px]">
+            <select
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value)}
+              className="w-full pl-4 pr-10 py-3 bg-background border-1 border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent appearance-none transition text-foreground"
+            >
+              <option value="newest">Terbaru</option>
+              <option value="oldest">Terlama</option>
+              <option value="qty_desc">Kuantitas Terbanyak</option>
+              <option value="qty_asc">Kuantitas Sedikit</option>
+            </select>
+            <div className="absolute inset-y-0 right-4 flex items-center pointer-events-none">
+              <svg
+                className="w-4 h-4 text-gray-400"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                <title>Chevron down</title>
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M19 9l-7 7-7-7"
+                />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-card-bg p-5 rounded-3xl border border-card-border shadow-sm">
+        <div className="bg-background p-5 rounded-3xl border border-card-border">
           <p className="text-text-secondary text-sm mb-1">Total Perpindahan</p>
           <p className="text-2xl font-bold text-foreground">
-            {movements.length}
+            {filteredMovements.length}
           </p>
         </div>
-        <div className="bg-card-bg p-5 rounded-3xl border border-card-border shadow-sm">
+        <div className="bg-background p-5 rounded-3xl border border-card-border">
           <p className="text-text-secondary text-sm mb-1">Total Kuantitas</p>
           <p className="text-2xl font-bold text-primary">
-            {movements.reduce((sum, movement) => sum + movement.jumlah, 0)}
+            {filteredMovements.reduce(
+              (sum, movement) => sum + movement.jumlah,
+              0,
+            )}
           </p>
         </div>
-        <div className="bg-card-bg p-5 rounded-3xl border border-card-border shadow-sm">
+        <div className="bg-background p-5 rounded-3xl border border-card-border">
           <p className="text-text-secondary text-sm mb-1">Produk Berbeda</p>
           <p className="text-2xl font-bold text-primary">
-            {new Set(movements.map((movement) => movement.produkId._id)).size}
+            {
+              new Set(
+                filteredMovements.map((movement) => movement.produkId._id),
+              ).size
+            }
           </p>
         </div>
-        <div className="bg-card-bg p-5 rounded-3xl border border-card-border shadow-sm">
+        <div className="bg-background p-5 rounded-3xl border border-card-border">
           <p className="text-text-secondary text-sm mb-1">Gudang Terlibat</p>
           <p className="text-2xl font-bold text-primary">
             {
               new Set(
-                movements
+                filteredMovements
                   .flatMap((movement) => [
                     movement.gudangId?._id,
                     movement.gudangAsalId?._id,
@@ -102,22 +259,35 @@ export default function MovementListClient({ initialMovements }: Props) {
         </div>
       </div>
 
-      {movements.length === 0 ? (
-        <div className="text-center py-12 bg-card-bg rounded-3xl border border-card-border shadow-sm">
-          <Package className="w-16 h-16 text-text-muted mx-auto mb-4" />
+      {filteredMovements.length === 0 ? (
+        <div className="text-center py-12 bg-background rounded-3xl border border-card-border">
+          <Package className="w-16 h-16 text-gray-300 mx-auto mb-4" />
           <h3 className="text-xl font-semibold text-foreground mb-2">
-            Belum ada perpindahan inventory
+            {isFiltersActive
+              ? "Data tidak ditemukan"
+              : "Belum ada perpindahan inventory"}
           </h3>
-          <p className="text-text-secondary">
-            Data perpindahan barang akan muncul di sini
+          <p className="text-text-secondary mb-6">
+            {isFiltersActive
+              ? "Coba ubah kata kunci pencarian atau filter yang Anda gunakan"
+              : "Data perpindahan barang akan muncul di sini"}
           </p>
+          {isFiltersActive && (
+            <button
+              type="button"
+              onClick={handleResetFilters}
+              className="inline-flex items-center gap-2 border border-card-border px-6 py-3 rounded-xl text-foreground transition hover:bg-card-bg"
+            >
+              Reset Filter
+            </button>
+          )}
         </div>
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
-          {movements.map((movement) => (
+          {filteredMovements.map((movement) => (
             <div
               key={movement._id}
-              className="bg-card-bg border border-card-border rounded-3xl p-6 shadow-sm hover:shadow-md transition-shadow"
+              className="bg-background border border-card-border rounded-4xl p-6 transition hover:border-primary/50"
             >
               <div className="flex items-start gap-3 mb-4">
                 <div className="p-2 bg-primary/20 rounded-lg">
@@ -130,13 +300,13 @@ export default function MovementListClient({ initialMovements }: Props) {
                   <p className="text-xs text-text-secondary">
                     SKU: {movement.produkId.kodeSku}
                   </p>
-                  <span className="inline-block mt-1 px-2 py-1 bg-primary/20 text-foreground rounded-full text-xs font-medium">
+                  <span className="inline-block mt-1 px-2 py-1 bg-primary/20 text-foreground rounded-full text-xs font-medium border border-primary/30">
                     {movement.tipe}
                   </span>
                 </div>
               </div>
 
-              <div className="bg-primary/10 p-3 rounded-2xl mb-4">
+              <div className="bg-primary/10 p-3 rounded-2xl mb-4 border border-card-border">
                 <p className="text-xs text-text-secondary mb-1">Jumlah</p>
                 <p className="text-lg font-bold text-foreground">
                   {movement.jumlah} {movement.produkId.satuan}
@@ -217,7 +387,7 @@ export default function MovementListClient({ initialMovements }: Props) {
                 <button
                   type="button"
                   onClick={() => handleDelete(movement._id)}
-                  className="flex-1 text-center px-4 py-2 bg-red-500 text-white rounded-full hover:bg-red-600 transition text-sm font-medium shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="flex-1 text-center px-4 py-2 bg-red-500/10 border border-red-200 text-red-600 rounded-full hover:bg-red-500/20 transition text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed"
                   disabled={deletingId === movement._id}
                 >
                   {deletingId === movement._id ? "Menghapus..." : "Hapus"}

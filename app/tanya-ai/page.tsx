@@ -336,7 +336,7 @@ const TanyaAIPage = () => {
             </div>
 
             {/* AI Provider Toggle */}
-            <div className="flex gap-2 bg-card-bg p-1 rounded-full border border-card-border">
+            <div className="flex gap-2 bg-background p-1 rounded-full border border-card-border">
               <button
                 type="button"
                 onClick={() => {
@@ -370,7 +370,7 @@ const TanyaAIPage = () => {
         </div>
 
         {/* Messages Container */}
-        <div className="flex-1 p-5 mb-5 bg-card-bg rounded-4xl overflow-y-auto">
+        <div className="flex-1 p-5 mb-5 bg-background border border-card-border rounded-4xl overflow-y-auto">
           {messages.length === 0 ? (
             <div className="h-full flex flex-col items-center justify-center text-center max-w-4xl mx-auto px-4">
               {/* Greeting */}
@@ -391,28 +391,28 @@ const TanyaAIPage = () => {
                   onClick={() =>
                     setInput("Bagaimana kondisi keuangan cabang saat ini?")
                   }
-                  className="px-6 py-3 bg-background hover:bg-card-border/20 text-foreground rounded-full transition-colors text-sm font-medium"
+                  className="px-6 py-3 bg-card-bg border border-card-border hover:bg-primary/5 text-foreground rounded-full transition-colors text-sm font-medium"
                 >
                   💰 Analisis Keuangan
                 </button>
                 <button
                   type="button"
                   onClick={() => setInput("Berapa total penjualan bulan ini?")}
-                  className="px-6 py-3 bg-background hover:bg-card-border/20 text-foreground rounded-full transition-colors text-sm font-medium"
+                  className="px-6 py-3 bg-card-bg border border-card-border hover:bg-primary/5 text-foreground rounded-full transition-colors text-sm font-medium"
                 >
                   📊 Total Penjualan
                 </button>
                 <button
                   type="button"
                   onClick={() => setInput("Apa saja produk yang paling laku?")}
-                  className="px-6 py-3 bg-background hover:bg-card-border/20 text-foreground rounded-full transition-colors text-sm font-medium"
+                  className="px-6 py-3 bg-card-bg border border-card-border hover:bg-primary/5 text-foreground rounded-full transition-colors text-sm font-medium"
                 >
                   🔥 Produk Terlaris
                 </button>
                 <button
                   type="button"
                   onClick={() => setInput("Bagaimana performa karyawan?")}
-                  className="px-6 py-3 bg-background hover:bg-card-border/20 text-foreground rounded-full transition-colors text-sm font-medium"
+                  className="px-6 py-3 bg-card-bg border border-card-border hover:bg-primary/5 text-foreground rounded-full transition-colors text-sm font-medium"
                 >
                   👥 Performa Karyawan
                 </button>
@@ -561,7 +561,7 @@ const TanyaAIPage = () => {
             onChange={(e) => setInput(e.target.value)}
             placeholder="Ketik pertanyaan Anda..."
             disabled={isLoading}
-            className="flex-1 px-6 py-4 rounded-full border-2 border-card-border bg-card-bg text-foreground placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent disabled:opacity-50 disabled:cursor-not-allowed transition "
+            className="flex-1 px-6 py-4 rounded-full border-1 border-card-border bg-background text-foreground placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent disabled:opacity-50 disabled:cursor-not-allowed transition "
           />
           <button
             type="submit"

@@ -126,7 +126,7 @@ export default function DetailKelolaPembeliMaterialPage({ params }: PageProps) {
           {/* Main Info */}
           <div className="lg:col-span-2 space-y-6">
             {/* Customer Info Card */}
-            <div className="bg-card-bg rounded-3xl p-6 border border-card-border">
+            <div className="bg-background rounded-3xl p-6 border border-card-border">
               <div className="flex items-center gap-2 mb-4">
                 <User className="w-5 h-5 text-primary" />
                 <h2 className="text-xl font-semibold text-foreground">
@@ -160,7 +160,7 @@ export default function DetailKelolaPembeliMaterialPage({ params }: PageProps) {
             </div>
 
             {/* Contact Card */}
-            <div className="bg-card-bg rounded-3xl p-6 border border-card-border">
+            <div className="bg-background rounded-3xl p-6 border border-card-border">
               <div className="flex items-center gap-2 mb-4">
                 <Mail className="w-5 h-5 text-primary" />
                 <h2 className="text-xl font-semibold text-foreground">
@@ -211,7 +211,7 @@ export default function DetailKelolaPembeliMaterialPage({ params }: PageProps) {
             </div>
 
             {/* Timeline Card */}
-            <div className="bg-card-bg rounded-3xl p-6 border border-card-border">
+            <div className="bg-background rounded-3xl p-6 border border-card-border">
               <div className="flex items-center gap-2 mb-4">
                 <Calendar className="w-5 h-5 text-primary" />
                 <h2 className="text-lg font-semibold text-foreground">
@@ -255,7 +255,7 @@ export default function DetailKelolaPembeliMaterialPage({ params }: PageProps) {
         {/* Delete Confirmation Modal */}
         {showDeleteModal && (
           <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-            <div className="bg-card-bg border border-card-border rounded-3xl w-full max-w-md p-6">
+            <div className="bg-background border border-card-border rounded-3xl w-full max-w-md p-6">
               <div className="flex items-center gap-3 mb-4">
                 <div className="p-3 bg-red-100 rounded-full">
                   <AlertTriangle className="w-6 h-6 text-red-600" />

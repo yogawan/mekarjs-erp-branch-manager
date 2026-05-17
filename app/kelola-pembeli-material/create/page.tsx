@@ -142,7 +142,7 @@ const CreateKelolaPembeliMaterialPage = () => {
 
           {/* Form */}
           <form onSubmit={handleSubmit}>
-            <div className="bg-card-bg border border-card-border rounded-3xl p-6 lg:p-8 space-y-6">
+            <div className="bg-background rounded-3xl p-6 lg:p-8 space-y-6 border border-card-border">
               {/* Name */}
               <div>
                 <label
@@ -159,7 +159,7 @@ const CreateKelolaPembeliMaterialPage = () => {
                   onChange={(e) =>
                     setFormData({ ...formData, nama: e.target.value })
                   }
-                  className="w-full px-4 py-3 border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                  className="w-full px-4 py-3 border-1 border-card-border bg-background rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                   placeholder="Contoh: Ali Sahat Pardomoan"
                   required
                   disabled={submitting}
@@ -182,7 +182,7 @@ const CreateKelolaPembeliMaterialPage = () => {
                   onChange={(e) =>
                     setFormData({ ...formData, email: e.target.value })
                   }
-                  className="w-full px-4 py-3 border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                  className="w-full px-4 py-3 border-1 border-card-border bg-background rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                   placeholder="Contoh: alisahat@gmail.com"
                   required
                   disabled={submitting}
@@ -205,7 +205,7 @@ const CreateKelolaPembeliMaterialPage = () => {
                   onChange={(e) =>
                     setFormData({ ...formData, password: e.target.value })
                   }
-                  className="w-full px-4 py-3 border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                  className="w-full px-4 py-3 border-1 border-card-border bg-background rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                   placeholder="Minimal 8 karakter"
                   required
                   disabled={submitting}
@@ -231,7 +231,7 @@ const CreateKelolaPembeliMaterialPage = () => {
                   onChange={(e) =>
                     setFormData({ ...formData, alamat: e.target.value })
                   }
-                  className="w-full px-4 py-3 border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition resize-none"
+                  className="w-full px-4 py-3 border-1 border-card-border bg-background rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition resize-none"
                   placeholder="Contoh: Mentawai Island"
                   rows={3}
                   required
@@ -244,7 +244,7 @@ const CreateKelolaPembeliMaterialPage = () => {
                 <button
                   type="button"
                   onClick={() => router.back()}
-                  className="flex-1 px-6 py-3 border border-card-border text-foreground rounded-full hover:bg-background transition font-medium"
+                  className="flex-1 px-6 py-3 border-1 border-card-border text-foreground rounded-full hover:bg-primary/5 transition font-medium"
                   disabled={submitting}
                 >
                   Batal

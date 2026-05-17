@@ -172,7 +172,7 @@ const CreateKelolaPemasokMaterialPage = () => {
 
           {/* Form */}
           <form onSubmit={handleSubmit}>
-            <div className="bg-card-bg border border-card-border rounded-3xl p-6 lg:p-8 space-y-6">
+            <div className="bg-background rounded-3xl p-6 lg:p-8 space-y-6 border border-card-border">
               <div className="rounded-2xl border border-card-border bg-background p-4">
                 <p className="text-sm font-medium text-foreground">
                   Nama perusahaan adalah satu-satunya field wajib
@@ -199,7 +199,7 @@ const CreateKelolaPemasokMaterialPage = () => {
                   onChange={(e) =>
                     setFormData({ ...formData, namaPerusahaan: e.target.value })
                   }
-                  className="w-full px-4 py-3 border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                  className="w-full px-4 py-3 border-1 border-card-border bg-background rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                   placeholder="Contoh: PT. Pasir Merapi Nusantara"
                   required
                   disabled={submitting}
@@ -223,7 +223,7 @@ const CreateKelolaPemasokMaterialPage = () => {
                   onChange={(e) =>
                     setFormData({ ...formData, email: e.target.value })
                   }
-                  className="w-full px-4 py-3 border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                  className="w-full px-4 py-3 border-1 border-card-border bg-background rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                   placeholder="Contoh: support@pasirmerapinusantara.com"
                   disabled={submitting}
                 />
@@ -248,7 +248,7 @@ const CreateKelolaPemasokMaterialPage = () => {
                   onChange={(e) =>
                     setFormData({ ...formData, kontak: e.target.value })
                   }
-                  className="w-full px-4 py-3 border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                  className="w-full px-4 py-3 border-1 border-card-border bg-background rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                   placeholder="Contoh: +62-813-7766-4002"
                   disabled={submitting}
                 />
@@ -272,7 +272,7 @@ const CreateKelolaPemasokMaterialPage = () => {
                       alamatPerusahaan: e.target.value,
                     })
                   }
-                  className="w-full px-4 py-3 border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition resize-none"
+                  className="w-full px-4 py-3 border-1 border-card-border bg-background rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition resize-none"
                   placeholder="Contoh: Jl. Magelang – Yogyakarta KM 17, Sleman"
                   rows={3}
                   disabled={submitting}
@@ -295,7 +295,7 @@ const CreateKelolaPemasokMaterialPage = () => {
                       value={materialInput}
                       onChange={(e) => setMaterialInput(e.target.value)}
                       onKeyPress={handleKeyPress}
-                      className="flex-1 px-4 py-3 border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                      className="flex-1 px-4 py-3 border-1 border-card-border bg-background rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                       placeholder="Contoh: Pasir Vulkanik, Abu Batu, Sirtu Kasar"
                       disabled={submitting}
                     />
@@ -359,7 +359,7 @@ const CreateKelolaPemasokMaterialPage = () => {
                 <button
                   type="button"
                   onClick={() => router.back()}
-                  className="flex-1 px-6 py-3 border border-card-border text-foreground rounded-full hover:bg-background transition font-medium"
+                  className="flex-1 px-6 py-3 border-1 border-card-border text-foreground rounded-full hover:bg-primary/5 transition font-medium"
                   disabled={submitting}
                 >
                   Batal

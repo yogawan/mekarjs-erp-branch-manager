@@ -334,7 +334,7 @@ const UpdateCatatPenjualanPage = ({ params }: PageProps) => {
 
               {/* Form */}
               <form onSubmit={handleSubmit}>
-                <div className="bg-card-bg rounded-3xl p-6 lg:p-8 space-y-6 border border-card-border shadow-sm">
+                <div className="bg-background rounded-3xl p-6 lg:p-8 space-y-6 border border-card-border">
                   {/* Customer Selection */}
                   <div>
                     <p className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
@@ -344,7 +344,7 @@ const UpdateCatatPenjualanPage = ({ params }: PageProps) => {
                     <button
                       type="button"
                       onClick={() => setShowCustomerModal(true)}
-                      className="w-full px-4 py-3 border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition text-left flex items-center justify-between hover:bg-primary/5"
+                      className="w-full px-4 py-3 border-1 border-card-border bg-background rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition text-left flex items-center justify-between hover:bg-primary/5"
                       disabled={submitting}
                     >
                       <span
@@ -381,7 +381,7 @@ const UpdateCatatPenjualanPage = ({ params }: PageProps) => {
                     <button
                       type="button"
                       onClick={() => setShowProductModal(true)}
-                      className="w-full px-4 py-3 border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition text-left flex items-center justify-between hover:bg-primary/5"
+                      className="w-full px-4 py-3 border-1 border-card-border bg-background rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition text-left flex items-center justify-between hover:bg-primary/5"
                       disabled={submitting}
                     >
                       <span
@@ -431,7 +431,7 @@ const UpdateCatatPenjualanPage = ({ params }: PageProps) => {
                           jumlah: Number(e.target.value),
                         })
                       }
-                      className="w-full px-4 py-3 border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                      className="w-full px-4 py-3 border-1 border-card-border bg-background rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                       placeholder="Masukkan jumlah"
                       min="1"
                       required
@@ -467,7 +467,7 @@ const UpdateCatatPenjualanPage = ({ params }: PageProps) => {
                     <button
                       type="button"
                       onClick={() => router.back()}
-                      className="flex-1 px-6 py-3 border border-card-border text-foreground rounded-full hover:bg-primary/5 transition font-medium"
+                      className="flex-1 px-6 py-3 border-1 border-card-border text-foreground rounded-full hover:bg-primary/5 transition font-medium"
                       disabled={submitting}
                     >
                       Batal
@@ -504,7 +504,7 @@ const UpdateCatatPenjualanPage = ({ params }: PageProps) => {
         {/* Customer Modal */}
         {showCustomerModal && (
           <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-            <div className="bg-card-bg rounded-3xl w-full max-w-2xl max-h-[80vh] flex flex-col border border-card-border shadow-lg">
+            <div className="bg-background rounded-3xl w-full max-w-2xl max-h-[80vh] flex flex-col border border-card-border shadow-lg">
               {/* Modal Header */}
               <div className="p-6 border-b border-card-border">
                 <div className="flex items-center justify-between mb-4">
@@ -531,7 +531,7 @@ const UpdateCatatPenjualanPage = ({ params }: PageProps) => {
                     value={customerSearch}
                     onChange={(e) => setCustomerSearch(e.target.value)}
                     placeholder="Cari nama atau email pelanggan..."
-                    className="w-full pl-10 pr-4 py-3 border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                    className="w-full pl-10 pr-4 py-3 border-1 border-card-border bg-background rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
                   />
                 </div>
               </div>
@@ -581,7 +581,7 @@ const UpdateCatatPenjualanPage = ({ params }: PageProps) => {
         {/* Product Modal */}
         {showProductModal && (
           <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-            <div className="bg-card-bg rounded-3xl w-full max-w-2xl max-h-[80vh] flex flex-col border border-card-border shadow-lg">
+            <div className="bg-background rounded-3xl w-full max-w-2xl max-h-[80vh] flex flex-col border border-card-border shadow-lg">
               {/* Modal Header */}
               <div className="p-6 border-b border-card-border">
                 <div className="flex items-center justify-between mb-4">
@@ -608,7 +608,7 @@ const UpdateCatatPenjualanPage = ({ params }: PageProps) => {
                     value={productSearch}
                     onChange={(e) => setProductSearch(e.target.value)}
                     placeholder="Cari nama atau kode SKU produk..."
-                    className="w-full pl-10 pr-4 py-3 border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                    className="w-full pl-10 pr-4 py-3 border-1 border-card-border bg-background rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
                   />
                 </div>
               </div>

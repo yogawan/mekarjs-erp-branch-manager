@@ -227,7 +227,7 @@ const UpdateStatusOrderPage = ({ params }: PageProps) => {
 
           {/* Form */}
           <form onSubmit={handleSubmit}>
-            <div className="bg-card-bg rounded-3xl p-6 lg:p-8 space-y-6 border border-card-border shadow-md">
+            <div className="bg-background rounded-3xl p-6 lg:p-8 space-y-6 border border-card-border">
               {/* Status Order */}
               <div>
                 <label
@@ -243,7 +243,7 @@ const UpdateStatusOrderPage = ({ params }: PageProps) => {
                   onChange={(e) =>
                     setOrderStatus(e.target.value as OrderStatus)
                   }
-                  className="w-full px-4 py-3 border border-card-border bg-card-bg text-foreground rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                  className="w-full px-4 py-3 border-1 border-card-border bg-background text-foreground rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                   required
                   disabled={submitting}
                 >
@@ -265,7 +265,7 @@ const UpdateStatusOrderPage = ({ params }: PageProps) => {
                   Preview Status
                 </h3>
                 <div className="flex items-center gap-3">
-                  <div className="p-3 bg-card-bg rounded-xl shadow-sm">
+                  <div className="p-3 bg-background border border-card-border rounded-xl">
                     <Truck className="w-6 h-6 text-primary" />
                   </div>
                   <div>
@@ -284,7 +284,7 @@ const UpdateStatusOrderPage = ({ params }: PageProps) => {
                 <button
                   type="button"
                   onClick={() => router.back()}
-                  className="flex-1 px-6 py-3 border border-card-border bg-background text-foreground rounded-full hover:bg-background/80 transition font-medium"
+                  className="flex-1 px-6 py-3 border-1 border-card-border bg-background text-foreground rounded-full hover:bg-primary/5 transition font-medium"
                   disabled={submitting}
                 >
                   Batal

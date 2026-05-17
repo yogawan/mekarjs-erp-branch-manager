@@ -200,7 +200,7 @@ export default function DetailPermintaanPage({ params }: PageProps) {
           {/* Main Info */}
           <div className="lg:col-span-2 space-y-6">
             {/* Product Info Card */}
-            <div className="bg-card-bg border border-card-border rounded-3xl p-6 shadow-sm">
+            <div className="bg-background border border-card-border rounded-3xl p-6">
               <div className="flex items-center gap-2 mb-4">
                 <Package className="w-5 h-5 text-primary" />
                 <h2 className="text-xl font-semibold text-foreground">
@@ -251,7 +251,7 @@ export default function DetailPermintaanPage({ params }: PageProps) {
             </div>
 
             {/* Warehouse Info Card */}
-            <div className="bg-card-bg border border-card-border rounded-3xl p-6 shadow-sm">
+            <div className="bg-background border border-card-border rounded-3xl p-6">
               <div className="flex items-center gap-2 mb-4">
                 <Warehouse className="w-5 h-5 text-primary" />
                 <h2 className="text-xl font-semibold text-foreground">
@@ -283,7 +283,7 @@ export default function DetailPermintaanPage({ params }: PageProps) {
             </div>
 
             {/* Forecast Details Card */}
-            <div className="bg-card-bg border border-card-border rounded-3xl p-6 shadow-sm">
+            <div className="bg-background border border-card-border rounded-3xl p-6">
               <div className="flex items-center gap-2 mb-4">
                 <TrendingUp className="w-5 h-5 text-primary" />
                 <h2 className="text-xl font-semibold text-foreground">
@@ -346,7 +346,7 @@ export default function DetailPermintaanPage({ params }: PageProps) {
             </div>
 
             {/* Stock Status Card */}
-            <div className="bg-card-bg border border-card-border rounded-3xl p-6 shadow-sm">
+            <div className="bg-background border border-card-border rounded-3xl p-6">
               <h2 className="text-lg font-semibold text-foreground mb-4">
                 Status Stok
               </h2>
@@ -379,7 +379,7 @@ export default function DetailPermintaanPage({ params }: PageProps) {
             </div>
 
             {/* Timeline Card */}
-            <div className="bg-card-bg border border-card-border rounded-3xl p-6 shadow-sm">
+            <div className="bg-background border border-card-border rounded-3xl p-6">
               <div className="flex items-center gap-2 mb-4">
                 <Calendar className="w-5 h-5 text-primary" />
                 <h2 className="text-lg font-semibold text-foreground">

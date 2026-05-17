@@ -88,7 +88,7 @@ export default function PurchaseGridClient({
             placeholder="Cari nama material atau supplier..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-12 pr-4 py-3 bg-background border-2 border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition text-foreground"
+            className="w-full pl-12 pr-4 py-3 bg-background border-1 border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition text-foreground"
           />
         </div>
 
@@ -100,7 +100,7 @@ export default function PurchaseGridClient({
           <select
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value)}
-            className="w-full pl-12 pr-10 py-3 bg-background border-2 border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent appearance-none transition text-foreground"
+            className="w-full pl-12 pr-10 py-3 bg-background border-1 border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent appearance-none transition text-foreground"
           >
             <option value="newest">Terbaru</option>
             <option value="oldest">Terlama</option>
@@ -210,13 +210,13 @@ export default function PurchaseGridClient({
             <div className="pt-4 border-t border-card-border flex gap-2">
               <Link
                 href={`/catat-pembelian/${purchase._id}/detail`}
-                className="flex-1 text-center px-4 py-2 bg-background text-foreground border border-card-border rounded-full hover:bg-primary/10 transition text-sm font-medium"
+                className="flex-1 text-center px-4 py-2 bg-background text-foreground border border-card-border rounded-full hover:bg-primary/5 transition text-sm font-medium"
               >
                 Detail
               </Link>
               <Link
                 href={`/catat-pembelian/${purchase._id}/update`}
-                className="flex-1 text-center px-4 py-2 bg-primary text-white rounded-full hover:bg-yellow-600 transition text-sm font-medium"
+                className="flex-1 text-center px-4 py-2 bg-primary text-white rounded-full hover:bg-primary/75 transition text-sm font-medium"
               >
                 Ubah
               </Link>

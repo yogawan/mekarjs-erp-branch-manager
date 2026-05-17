@@ -3,10 +3,11 @@
 import {
   ChevronLeft,
   ChevronRight,
+  Filter,
   Package,
+  Search,
   ShoppingCart,
   User,
-  X,
 } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
@@ -52,8 +53,7 @@ export default function OrderListClient() {
 
   // Filter states
   const [filters, setFilters] = useState<OrderFilters>(DEFAULT_FILTERS);
-
-  const [showFilters, setShowFilters] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
 
   const loadOrders = useCallback(async (filtersToUse: OrderFilters) => {
     try {
@@ -71,46 +71,57 @@ export default function OrderListClient() {
     }
   }, []);
 
-  // Load orders effect
+  // Initial load
   useEffect(() => {
     void loadOrders(DEFAULT_FILTERS);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [loadOrders]);
 
-  const handleFilterChange = (
+  // Debounce search query
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setFilters((prev) => {
+        // Only trigger load if value actually changed
+        if (prev.customerId === (searchQuery || undefined)) return prev;
+        const newFilters = {
+          ...prev,
+          customerId: searchQuery || undefined,
+          page: 1,
+        };
+        void loadOrders(newFilters);
+        return newFilters;
+      });
+    }, 500);
+
+    return () => clearTimeout(timer);
+  }, [searchQuery, loadOrders]);
+
+  const handleFilterChange = async (
     key: keyof OrderFilters,
     value: string | number | undefined,
   ) => {
     const normalizedValue = value === "" ? undefined : value;
-
-    setFilters((prev) => ({
-      ...prev,
-      [key]: normalizedValue,
-      page: 1, // Reset to first page when filter changes
-    }));
-  };
-
-  const handleApplyFilters = async () => {
-    await loadOrders(filters);
-    setShowFilters(false);
-  };
-
-  const handleClearFilters = async () => {
-    const clearedFilters: OrderFilters = { ...DEFAULT_FILTERS };
-    await loadOrders(clearedFilters);
-    setFilters(clearedFilters);
-    setShowFilters(false);
+    const newFilters = { ...filters, [key]: normalizedValue, page: 1 };
+    setFilters(newFilters);
+    await loadOrders(newFilters);
   };
 
   const handlePageChange = async (newPage: number) => {
     const newFilters = { ...filters, page: newPage };
-    await loadOrders(newFilters);
     setFilters(newFilters);
+    await loadOrders(newFilters);
   };
 
   const handleLimitChange = async (newLimit: number) => {
     const newFilters = { ...filters, limit: newLimit, page: 1 };
-    await loadOrders(newFilters);
     setFilters(newFilters);
+    await loadOrders(newFilters);
+  };
+
+  const handleResetFilters = async () => {
+    setSearchQuery("");
+    setFilters(DEFAULT_FILTERS);
+    await loadOrders(DEFAULT_FILTERS);
   };
 
   const getPaymentStatusBadge = (status: string) => {
@@ -139,45 +150,115 @@ export default function OrderListClient() {
   };
 
   const isFiltersActive =
-    filters.orderStatus || filters.paymentStatus || filters.customerId;
+    filters.orderStatus || filters.paymentStatus || searchQuery;
 
   return (
     <>
-      {/* Filter Bar */}
-      <div className="mb-6 flex gap-2 items-center flex-wrap">
-        <button
-          type="button"
-          onClick={() => setShowFilters(!showFilters)}
-          className={`px-4 py-2 rounded-full text-sm font-medium transition ${
-            showFilters
-              ? "bg-primary text-black"
-              : "bg-background border border-card-border text-foreground hover:bg-card-bg"
-          }`}
-        >
-          Filter{" "}
-          {isFiltersActive &&
-            `(${[filters.orderStatus, filters.paymentStatus, filters.customerId].filter(Boolean).length})`}
-        </button>
+      {/* Search and Filter Controls */}
+      <div className="flex flex-col xl:flex-row gap-4 mb-6">
+        {/* Search */}
+        <div className="relative flex-1">
+          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+          <input
+            type="text"
+            placeholder="Cari ID Pelanggan..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            className="w-full pl-12 pr-4 py-3 bg-background border-1 border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition text-foreground"
+          />
+        </div>
 
-        {isFiltersActive && (
-          <button
-            type="button"
-            onClick={handleClearFilters}
-            className="px-3 py-2 rounded-full text-sm font-medium bg-background border border-card-border text-foreground hover:bg-card-bg transition flex items-center gap-1"
-          >
-            <X className="w-4 h-4" />
-            Clear
-          </button>
-        )}
+        <div className="flex flex-col sm:flex-row gap-4">
+          {/* Order Status Filter */}
+          <div className="relative min-w-[200px]">
+            <div className="absolute inset-y-0 left-4 flex items-center pointer-events-none">
+              <Filter className="w-5 h-5 text-gray-400" />
+            </div>
+            <select
+              value={filters.orderStatus || ""}
+              onChange={(e) =>
+                handleFilterChange("orderStatus", e.target.value)
+              }
+              className="w-full pl-12 pr-10 py-3 bg-background border-1 border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent appearance-none transition text-foreground"
+            >
+              <option value="">Semua Status Order</option>
+              {ORDER_STATUSES.map((status) => (
+                <option key={status.value} value={status.value}>
+                  {status.label}
+                </option>
+              ))}
+            </select>
+            <div className="absolute inset-y-0 right-4 flex items-center pointer-events-none">
+              <svg
+                className="w-4 h-4 text-gray-400"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                <title>Chevron down</title>
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M19 9l-7 7-7-7"
+                />
+              </svg>
+            </div>
+          </div>
 
-        <div className="ml-auto flex items-center gap-2">
-          <span className="text-sm text-text-secondary">Items per page:</span>
+          {/* Payment Status Filter */}
+          <div className="relative min-w-[220px]">
+            <div className="absolute inset-y-0 left-4 flex items-center pointer-events-none">
+              <Filter className="w-5 h-5 text-gray-400" />
+            </div>
+            <select
+              value={filters.paymentStatus || ""}
+              onChange={(e) =>
+                handleFilterChange("paymentStatus", e.target.value)
+              }
+              className="w-full pl-12 pr-10 py-3 bg-background border-1 border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent appearance-none transition text-foreground"
+            >
+              <option value="">Semua Status Pembayaran</option>
+              {PAYMENT_STATUSES.map((status) => (
+                <option key={status.value} value={status.value}>
+                  {status.label}
+                </option>
+              ))}
+            </select>
+            <div className="absolute inset-y-0 right-4 flex items-center pointer-events-none">
+              <svg
+                className="w-4 h-4 text-gray-400"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                <title>Chevron down</title>
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M19 9l-7 7-7-7"
+                />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="flex justify-between items-center mb-4 text-sm text-text-secondary">
+        <p>Total {pagination.total} orderan ditemukan</p>
+        <div className="flex items-center gap-2">
+          <span>Items per page:</span>
           <select
             value={filters.limit}
             onChange={(e) =>
               handleLimitChange(Number.parseInt(e.target.value, 10))
             }
-            className="px-3 py-2 rounded-full text-sm font-medium bg-background border border-card-border text-foreground hover:bg-card-bg transition"
+            className="px-3 py-1.5 rounded-xl bg-background border border-card-border text-foreground hover:bg-card-bg transition"
           >
             {LIMIT_OPTIONS.map((limit) => (
               <option key={limit} value={limit}>
@@ -187,100 +268,6 @@ export default function OrderListClient() {
           </select>
         </div>
       </div>
-
-      {/* Filter Panel */}
-      {showFilters && (
-        <div className="mb-6 bg-card-bg border border-card-border rounded-3xl p-6">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
-            {/* Order Status Filter */}
-            <div>
-              <label
-                htmlFor="order-status-filter"
-                className="block text-sm font-medium text-foreground mb-2"
-              >
-                Order Status
-              </label>
-              <select
-                id="order-status-filter"
-                value={filters.orderStatus || ""}
-                onChange={(e) =>
-                  handleFilterChange("orderStatus", e.target.value)
-                }
-                className="w-full px-3 py-2 rounded-2xl text-sm bg-background border border-card-border text-foreground"
-              >
-                <option value="">All Status</option>
-                {ORDER_STATUSES.map((status) => (
-                  <option key={status.value} value={status.value}>
-                    {status.label}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            {/* Payment Status Filter */}
-            <div>
-              <label
-                htmlFor="payment-status-filter"
-                className="block text-sm font-medium text-foreground mb-2"
-              >
-                Payment Status
-              </label>
-              <select
-                id="payment-status-filter"
-                value={filters.paymentStatus || ""}
-                onChange={(e) =>
-                  handleFilterChange("paymentStatus", e.target.value)
-                }
-                className="w-full px-3 py-2 rounded-2xl text-sm bg-background border border-card-border text-foreground"
-              >
-                <option value="">All Status</option>
-                {PAYMENT_STATUSES.map((status) => (
-                  <option key={status.value} value={status.value}>
-                    {status.label}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            {/* Customer ID Filter */}
-            <div>
-              <label
-                htmlFor="customer-id-filter"
-                className="block text-sm font-medium text-foreground mb-2"
-              >
-                Customer ID
-              </label>
-              <input
-                id="customer-id-filter"
-                type="text"
-                value={filters.customerId || ""}
-                onChange={(e) =>
-                  handleFilterChange("customerId", e.target.value)
-                }
-                placeholder="Search by customer ID..."
-                className="w-full px-3 py-2 rounded-2xl text-sm bg-background border border-card-border text-foreground placeholder:text-text-muted"
-              />
-            </div>
-          </div>
-
-          <div className="flex gap-2 justify-end">
-            <button
-              type="button"
-              onClick={() => setShowFilters(false)}
-              className="px-4 py-2 rounded-full text-sm font-medium bg-background border border-card-border text-foreground hover:bg-card-bg transition"
-            >
-              Cancel
-            </button>
-            <button
-              type="button"
-              onClick={handleApplyFilters}
-              className="px-4 py-2 rounded-full text-sm font-medium bg-primary text-black hover:bg-primary/90 transition shadow-sm"
-            >
-              Apply Filters
-            </button>
-          </div>
-        </div>
-      )}
 
       {/* Error Message */}
       {error && (
@@ -304,12 +291,12 @@ export default function OrderListClient() {
               {orders.map((order) => (
                 <div
                   key={order._id}
-                  className="bg-card-bg border border-card-border rounded-4xl p-6 transition shadow-sm hover:shadow-md"
+                  className="bg-background border border-card-border rounded-4xl p-6 transition shadow-sm hover:shadow-md hover:border-primary/50"
                 >
                   {/* Header */}
                   <div className="flex justify-between items-start mb-4">
                     <div className="flex items-start gap-3">
-                      <div className="p-2 bg-primary/20 rounded-lg">
+                      <div className="p-2 bg-primary/10 rounded-lg">
                         <ShoppingCart className="w-6 h-6 text-primary" />
                       </div>
                       <div>
@@ -338,7 +325,7 @@ export default function OrderListClient() {
                   </div>
 
                   {/* Customer Info */}
-                  <div className="bg-primary/10 p-3 rounded-2xl mb-4 border border-primary/20">
+                  <div className="bg-primary/5 p-3 rounded-2xl mb-4 border border-card-border">
                     <div className="flex items-center gap-2 mb-2">
                       <User className="w-4 h-4 text-primary" />
                       <span className="text-sm font-medium text-foreground">
@@ -408,13 +395,13 @@ export default function OrderListClient() {
                   <div className="pt-4 border-t border-card-border flex gap-2">
                     <Link
                       href={`/kelola-status-orderan-pembeli-material/${order._id}/detail`}
-                      className="flex-1 text-center px-4 py-2 bg-background text-foreground rounded-full hover:bg-background/80 transition text-sm font-medium border border-card-border"
+                      className="flex-1 text-center px-4 py-2 bg-background text-foreground border border-card-border rounded-full hover:bg-primary/5 transition text-sm font-medium"
                     >
                       Detail
                     </Link>
                     <Link
                       href={`/kelola-status-orderan-pembeli-material/${order._id}/update`}
-                      className="flex-1 text-center px-4 py-2 bg-primary text-black rounded-full hover:bg-primary/90 transition text-sm font-medium shadow-sm"
+                      className="flex-[1.5] text-center px-4 py-2 bg-primary text-black rounded-full hover:bg-primary/90 transition text-sm font-medium shadow-sm"
                     >
                       Ubah Status
                     </Link>
@@ -424,7 +411,7 @@ export default function OrderListClient() {
             </div>
 
             {/* Pagination Controls */}
-            <div className="flex items-center justify-between gap-4 bg-card-bg border border-card-border rounded-3xl p-6">
+            <div className="flex items-center justify-between gap-4 bg-background border border-card-border rounded-3xl p-6">
               <div className="text-sm text-text-secondary">
                 Showing {(pagination.page - 1) * pagination.limit + 1} to{" "}
                 {Math.min(pagination.page * pagination.limit, pagination.total)}{" "}
@@ -436,12 +423,12 @@ export default function OrderListClient() {
                   type="button"
                   onClick={() => handlePageChange(pagination.page - 1)}
                   disabled={pagination.page === 1}
-                  className="p-2 rounded-full border border-card-border hover:bg-background disabled:opacity-50 disabled:cursor-not-allowed transition"
+                  className="p-2 rounded-full border border-card-border hover:bg-card-bg disabled:opacity-50 disabled:cursor-not-allowed transition text-foreground"
                 >
                   <ChevronLeft className="w-5 h-5" />
                 </button>
 
-                <div className="flex gap-1">
+                <div className="flex gap-1 hidden sm:flex">
                   {Array.from(
                     { length: pagination.totalPages },
                     (_, i) => i + 1,
@@ -453,7 +440,7 @@ export default function OrderListClient() {
                       className={`px-3 py-1 rounded-lg text-sm font-medium transition ${
                         page === pagination.page
                           ? "bg-primary text-black"
-                          : "border border-card-border hover:bg-background"
+                          : "border border-card-border hover:bg-card-bg text-foreground"
                       }`}
                     >
                       {page}
@@ -465,7 +452,7 @@ export default function OrderListClient() {
                   type="button"
                   onClick={() => handlePageChange(pagination.page + 1)}
                   disabled={pagination.page === pagination.totalPages}
-                  className="p-2 rounded-full border border-card-border hover:bg-background disabled:opacity-50 disabled:cursor-not-allowed transition"
+                  className="p-2 rounded-full border border-card-border hover:bg-card-bg disabled:opacity-50 disabled:cursor-not-allowed transition text-foreground"
                 >
                   <ChevronRight className="w-5 h-5" />
                 </button>
@@ -473,14 +460,25 @@ export default function OrderListClient() {
             </div>
           </>
         ) : (
-          <div className="text-center py-12 bg-card-bg rounded-xl shadow-sm border border-card-border">
-            <ShoppingCart className="w-16 h-16 text-text-muted mx-auto mb-4" />
+          <div className="text-center py-12 bg-background border border-card-border rounded-3xl mt-6">
+            <ShoppingCart className="w-16 h-16 text-gray-300 mx-auto mb-4" />
             <h3 className="text-xl font-semibold text-foreground mb-2">
-              Belum ada orderan
+              {isFiltersActive ? "Data tidak ditemukan" : "Belum ada orderan"}
             </h3>
             <p className="text-text-secondary mb-6">
-              Orderan pelanggan akan muncul di sini
+              {isFiltersActive
+                ? "Coba ubah kata kunci pencarian atau filter yang Anda gunakan"
+                : "Orderan pelanggan akan muncul di sini"}
             </p>
+            {isFiltersActive && (
+              <button
+                type="button"
+                onClick={handleResetFilters}
+                className="inline-flex items-center gap-2 border border-card-border px-6 py-3 rounded-xl text-foreground transition hover:bg-card-bg"
+              >
+                Reset Filter
+              </button>
+            )}
           </div>
         ))}
     </>

@@ -153,7 +153,7 @@ export default function DetailKaryawanPage({ params }: PageProps) {
           {/* Main Info */}
           <div className="lg:col-span-2 space-y-6">
             {/* Personal Info Card */}
-            <div className="bg-card-bg border border-card-border rounded-3xl p-6">
+            <div className="bg-background border border-card-border rounded-3xl p-6">
               <div className="flex items-center gap-2 mb-4">
                 <User className="w-5 h-5 text-primary" />
                 <h2 className="text-xl font-semibold text-foreground">
@@ -200,7 +200,7 @@ export default function DetailKaryawanPage({ params }: PageProps) {
             </div>
 
             {/* Employment Info Card */}
-            <div className="bg-card-bg border border-card-border rounded-3xl p-6">
+            <div className="bg-background border border-card-border rounded-3xl p-6">
               <div className="flex items-center gap-2 mb-4">
                 <Building2 className="w-5 h-5 text-primary" />
                 <h2 className="text-xl font-semibold text-foreground">
@@ -267,7 +267,7 @@ export default function DetailKaryawanPage({ params }: PageProps) {
             </div>
 
             {/* Timeline Card */}
-            <div className="bg-card-bg border border-card-border rounded-3xl p-6">
+            <div className="bg-background border border-card-border rounded-3xl p-6">
               <div className="flex items-center gap-2 mb-4">
                 <Calendar className="w-5 h-5 text-primary" />
                 <h2 className="text-lg font-semibold text-foreground">
@@ -328,7 +328,7 @@ export default function DetailKaryawanPage({ params }: PageProps) {
       {/* Delete Confirmation Modal */}
       {showDeleteModal && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-          <div className="bg-card-bg border border-card-border rounded-3xl p-6 max-w-md w-full">
+          <div className="bg-background border border-card-border rounded-3xl p-6 max-w-md w-full">
             <div className="flex items-center justify-between mb-4">
               <h3 className="text-xl font-semibold text-foreground">
                 Konfirmasi Hapus
@@ -377,7 +377,7 @@ export default function DetailKaryawanPage({ params }: PageProps) {
                   setShowDeleteModal(false);
                   setDeleteError(null);
                 }}
-                className="flex-1 px-4 py-3 bg-background text-text-secondary rounded-full hover:opacity-80 transition font-medium"
+                className="flex-1 px-4 py-3 border-1 border-card-border text-foreground rounded-full hover:bg-primary/5 transition font-medium"
                 disabled={isDeleting}
               >
                 Batal

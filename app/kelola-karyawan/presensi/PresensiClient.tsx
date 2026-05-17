@@ -539,7 +539,12 @@ export default function PresensiClient() {
         <Sidebar />
         <main className="flex-1 lg:ml-64 p-4 lg:p-8">
           <div className="flex items-center justify-center h-96">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
+            <Icon
+              icon="eos-icons:three-dots-loading"
+              className="text-primary"
+              width={200}
+              height={200}
+            />
           </div>
         </main>
       </div>
@@ -571,7 +576,7 @@ export default function PresensiClient() {
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
-            <div className="flex items-center gap-2 bg-card-bg border border-card-border px-4 py-2 rounded-2xl">
+            <div className="flex items-center gap-2 bg-background border border-card-border px-4 py-2 rounded-2xl">
               <Calendar className="w-5 h-5 text-primary" />
               <input
                 type="date"
@@ -583,7 +588,7 @@ export default function PresensiClient() {
                 className="outline-none text-sm font-medium bg-transparent"
               />
             </div>
-            <div className="flex items-center gap-2 bg-card-bg border border-card-border px-4 py-2 rounded-2xl">
+            <div className="flex items-center gap-2 bg-background border border-card-border px-4 py-2 rounded-2xl">
               <ClipboardList className="w-5 h-5 text-primary" />
               <select
                 value={statusFilter}
@@ -600,7 +605,7 @@ export default function PresensiClient() {
                 ))}
               </select>
             </div>
-            <div className="flex items-center gap-2 bg-card-bg border border-card-border px-4 py-2 rounded-2xl">
+            <div className="flex items-center gap-2 bg-background border border-card-border px-4 py-2 rounded-2xl">
               <Users className="w-5 h-5 text-primary" />
               <select
                 value={pageSize}
@@ -618,7 +623,7 @@ export default function PresensiClient() {
             <button
               type="button"
               onClick={exportToPDF}
-              className="flex items-center gap-2 bg-primary hover:opacity-90 text-foreground px-4 py-2 rounded-2xl font-medium text-sm transition-all duration-200 shadow-sm hover:shadow-md"
+              className="flex items-center gap-2 bg-primary hover:bg-yellow-600 text-white px-4 py-2 rounded-2xl font-medium text-sm transition-all duration-200"
             >
               <FileDown className="w-5 h-5" />
               Export PDF
@@ -639,7 +644,7 @@ export default function PresensiClient() {
         )}
 
         <div className="grid grid-cols-2 md:grid-cols-4 xl:grid-cols-7 gap-4 mb-6">
-          <div className="bg-card-bg border border-card-border p-5 rounded-3xl">
+          <div className="bg-background border border-card-border p-5 rounded-3xl">
             <div className="flex items-center gap-2 mb-2">
               <Users className="w-5 h-5 text-text-secondary" />
               <p className="text-text-secondary text-sm">Total Karyawan</p>
@@ -713,7 +718,7 @@ export default function PresensiClient() {
             return (
               <div
                 key={employee._id}
-                className="bg-card-bg border border-card-border rounded-3xl p-6 hover:shadow-lg transition-all duration-300"
+                className="bg-background border border-card-border rounded-3xl p-6 hover:border-primary/50 transition-all duration-300"
               >
                 <div className="flex items-start gap-3 mb-4">
                   <div className="p-3 bg-gradient-to-br from-primary/20 to-primary/10 rounded-2xl">
@@ -816,7 +821,7 @@ export default function PresensiClient() {
         </div>
 
         {activeEmployees.length === 0 && (
-          <div className="text-center py-12 bg-card-bg border border-card-border rounded-3xl">
+          <div className="text-center py-12 bg-background border border-card-border rounded-3xl">
             <Users className="w-16 h-16 text-text-muted mx-auto mb-4" />
             <h3 className="text-xl font-semibold text-foreground mb-2">
               Belum ada karyawan aktif
@@ -828,7 +833,7 @@ export default function PresensiClient() {
         )}
 
         {activeEmployees.length > 0 && filteredEmployees.length === 0 && (
-          <div className="mt-6 text-center py-12 bg-card-bg border border-card-border rounded-3xl">
+          <div className="mt-6 text-center py-12 bg-background border border-card-border rounded-3xl">
             <ClipboardList className="w-16 h-16 text-text-muted mx-auto mb-4" />
             <h3 className="text-xl font-semibold text-foreground mb-2">
               Tidak ada data untuk filter ini
@@ -840,7 +845,7 @@ export default function PresensiClient() {
         )}
 
         {filteredEmployees.length > 0 && (
-          <div className="mt-8 flex flex-col gap-4 rounded-3xl border border-card-border bg-card-bg p-5 md:flex-row md:items-center md:justify-between">
+          <div className="mt-8 flex flex-col gap-4 rounded-3xl border border-card-border bg-background p-5 md:flex-row md:items-center md:justify-between">
             <p className="text-sm text-text-secondary">
               Menampilkan {(currentPage - 1) * pageSize + 1}-
               {Math.min(currentPage * pageSize, filteredEmployees.length)} dari{" "}
@@ -893,7 +898,7 @@ export default function PresensiClient() {
               type="button"
               onClick={handleSaveAttendance}
               disabled={isSubmitting}
-              className="bg-primary hover:opacity-90 text-foreground px-8 py-4 rounded-full shadow-2xl hover:shadow-3xl transition-all duration-300 font-semibold flex items-center gap-2 group disabled:cursor-not-allowed disabled:opacity-60"
+              className="bg-primary hover:bg-yellow-600 text-white px-8 py-4 rounded-full shadow-2xl transition-all duration-300 font-semibold flex items-center gap-2 group disabled:cursor-not-allowed disabled:opacity-60"
             >
               {isSubmitting ? (
                 <Loader2 className="w-5 h-5 animate-spin" />

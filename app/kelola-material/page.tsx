@@ -3,7 +3,7 @@
 import { Info, Package, Plus } from "lucide-react";
 import Link from "next/link";
 import MaterialBranchFilter from "@/app/kelola-material/MaterialBranchFilter";
-import ProductList from "@/components/ProductList";
+import MaterialGridClient from "@/app/kelola-material/MaterialGridClient";
 import Sidebar from "@/components/Sidebar";
 import { getProducts } from "@/lib/actions/product";
 import type { Product } from "@/types/product";
@@ -30,7 +30,6 @@ export default async function KelolaMaterialPage({ searchParams }: PageProps) {
         getProducts(),
         getProducts({ cabangId: selectedBranchId }),
       ]);
-
       allProducts = allProductsResponse.data;
       products = productsResponse.data;
     } else {
@@ -55,13 +54,16 @@ export default async function KelolaMaterialPage({ searchParams }: PageProps) {
       },
     ]),
   );
-  const branches = Array.from(branchMap.values()).sort(
-    (firstBranch, secondBranch) =>
-      firstBranch.namaCabang.localeCompare(secondBranch.namaCabang),
+  const branches = Array.from(branchMap.values()).sort((a, b) =>
+    a.namaCabang.localeCompare(b.namaCabang),
   );
   const shouldShowBranchFilter = branches.length > 1;
   const managementNotice =
     "Material dapat ditambahkan dan dihapus melalui sistem ini, tetapi tidak dapat diperbarui karena endpoint update tidak tersedia di API cabang manager.";
+
+  // Calculate stats
+  const activeCount = products.filter((p) => p.aktif).length;
+  const inactiveCount = products.filter((p) => !p.aktif).length;
 
   return (
     <div className="flex">
@@ -73,7 +75,7 @@ export default async function KelolaMaterialPage({ searchParams }: PageProps) {
             <h1 className="text-3xl font-bold text-foreground">
               Kelola Material
             </h1>
-            <p className="text-text-secondary mt-1">
+            <p className="text-gray-600 mt-1">
               Manajemen data material stone crusher
             </p>
           </div>
@@ -128,62 +130,32 @@ export default async function KelolaMaterialPage({ searchParams }: PageProps) {
           <>
             {/* Stats */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-              <div className="bg-card-bg border border-card-border p-5 rounded-3xl">
-                <p className="text-text-secondary text-sm">Total Material</p>
+              <div className="bg-background p-5 rounded-3xl border border-card-border">
+                <div className="flex items-center gap-2 mb-1">
+                  <Package className="w-4 h-4 text-text-secondary" />
+                  <p className="text-text-secondary text-sm">Total Material</p>
+                </div>
                 <p className="text-2xl font-bold text-foreground">
                   {products.length}
                 </p>
               </div>
-              <div className="bg-card-bg border border-card-border p-5 rounded-3xl">
+              <div className="bg-background p-5 rounded-3xl border border-card-border">
                 <p className="text-text-secondary text-sm">Material Aktif</p>
-                <p className="text-2xl font-bold text-primary">
-                  {products.filter((product) => product.aktif).length}
-                </p>
+                <p className="text-2xl font-bold text-primary">{activeCount}</p>
               </div>
-              <div className="bg-card-bg border border-card-border p-5 rounded-3xl">
+              <div className="bg-background p-5 rounded-3xl border border-card-border">
                 <p className="text-text-secondary text-sm">Material Nonaktif</p>
                 <p className="text-2xl font-bold text-text-secondary">
-                  {products.filter((product) => !product.aktif).length}
+                  {inactiveCount}
                 </p>
               </div>
             </div>
 
-            {/* Product List */}
-            <ProductList products={products} />
-
-            {/* Empty State */}
-            {products.length === 0 && (
-              <div className="text-center py-12 bg-card-bg border border-card-border rounded-xl shadow-md">
-                <Package className="w-16 h-16 text-text-muted mx-auto mb-4" />
-                <h3 className="text-xl font-semibold text-foreground mb-2">
-                  {selectedBranchId
-                    ? "Tidak ada material untuk cabang ini"
-                    : "Belum ada material"}
-                </h3>
-                <p className="text-text-secondary mb-6">
-                  {selectedBranchId
-                    ? "Pilih cabang lain atau hapus filter untuk melihat material dari cabang lain."
-                    : "Tambahkan material pertama Anda."}
-                </p>
-                <div className="flex items-center justify-center gap-3">
-                  {selectedBranchId && (
-                    <Link
-                      href="/kelola-material"
-                      className="inline-flex items-center gap-2 bg-background px-6 py-3 rounded-lg text-foreground transition hover:opacity-80"
-                    >
-                      Tampilkan Semua Cabang
-                    </Link>
-                  )}
-                  <Link
-                    href="/kelola-material/create"
-                    className="inline-flex items-center gap-2 bg-primary text-white px-6 py-3 rounded-lg hover:bg-yellow-600 transition"
-                  >
-                    <Plus className="w-5 h-5" />
-                    Tambah Material
-                  </Link>
-                </div>
-              </div>
-            )}
+            {/* Material Grid (Client Component for Search and Filter) */}
+            <MaterialGridClient
+              initialProducts={products}
+              selectedBranchId={selectedBranchId}
+            />
           </>
         )}
       </main>

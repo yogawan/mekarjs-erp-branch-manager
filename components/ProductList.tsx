@@ -15,7 +15,7 @@ export default function ProductList({ products }: ProductListProps) {
         {products.map((product) => (
           <div
             key={product._id}
-            className="bg-card-bg border border-card-border rounded-4xl p-6 transition"
+            className="bg-background border border-card-border rounded-3xl p-6 transition hover:border-primary/50"
           >
             {/* Header */}
             <div className="flex justify-between items-start mb-4">
@@ -49,7 +49,7 @@ export default function ProductList({ products }: ProductListProps) {
             </div>
 
             {/* Branch Info */}
-            <div className="bg-background p-3 rounded-2xl mb-4 border border-card-border">
+            <div className="bg-primary/5 p-3 rounded-2xl mb-4">
               <div className="flex items-center gap-2 mb-2">
                 <Building2 className="w-4 h-4 text-text-secondary" />
                 <span className="text-sm font-medium text-foreground">
@@ -94,7 +94,7 @@ export default function ProductList({ products }: ProductListProps) {
             <div className="pt-4 border-t border-card-border flex gap-2">
               <Link
                 href={`/kelola-material/${product._id}/detail`}
-                className="flex-1 text-center px-4 py-2 bg-background border border-card-border text-foreground rounded-full hover:bg-card-bg transition text-sm font-medium"
+                className="flex-1 text-center px-4 py-2 bg-background border border-card-border text-foreground rounded-full hover:bg-primary/5 transition text-sm font-medium"
               >
                 Detail
               </Link>
@@ -105,7 +105,7 @@ export default function ProductList({ products }: ProductListProps) {
 
       {/* Empty State for Filtered Results */}
       {products.length === 0 && (
-        <div className="text-center py-12 bg-card-bg border border-card-border rounded-xl">
+        <div className="text-center py-12 bg-background border border-card-border rounded-3xl">
           <Package className="w-16 h-16 text-text-muted mx-auto mb-4" />
           <h3 className="text-xl font-semibold text-foreground mb-2">
             Tidak ada produk

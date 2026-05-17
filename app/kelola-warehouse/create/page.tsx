@@ -125,7 +125,7 @@ const CreateKelolaWarehousePage = () => {
 
           {/* Form */}
           <form onSubmit={handleSubmit}>
-            <div className="bg-card-bg border border-card-border rounded-3xl p-6 lg:p-8 space-y-6">
+            <div className="bg-background rounded-3xl p-6 lg:p-8 space-y-6 border border-card-border">
               {/* Warehouse Name */}
               <div>
                 <label
@@ -142,7 +142,7 @@ const CreateKelolaWarehousePage = () => {
                   onChange={(e) =>
                     setFormData({ ...formData, nama: e.target.value })
                   }
-                  className="w-full px-4 py-3 border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                  className="w-full px-4 py-3 border-1 border-card-border bg-background rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                   placeholder="Contoh: Gudang 1"
                   required
                   disabled={submitting}
@@ -165,7 +165,7 @@ const CreateKelolaWarehousePage = () => {
                   onChange={(e) =>
                     setFormData({ ...formData, kode: e.target.value })
                   }
-                  className="w-full px-4 py-3 border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                  className="w-full px-4 py-3 border-1 border-card-border bg-background rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                   placeholder="Contoh: GD001"
                   required
                   disabled={submitting}
@@ -187,7 +187,7 @@ const CreateKelolaWarehousePage = () => {
                   onChange={(e) =>
                     setFormData({ ...formData, alamat: e.target.value })
                   }
-                  className="w-full px-4 py-3 border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition resize-none"
+                  className="w-full px-4 py-3 border-1 border-card-border bg-background rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition resize-none"
                   placeholder="Contoh: Jl. Raya Wonosari KM 7"
                   rows={3}
                   required
@@ -210,7 +210,7 @@ const CreateKelolaWarehousePage = () => {
                   onChange={(e) =>
                     setFormData({ ...formData, deskripsi: e.target.value })
                   }
-                  className="w-full px-4 py-3 border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition resize-none"
+                  className="w-full px-4 py-3 border-1 border-card-border bg-background rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition resize-none"
                   placeholder="Contoh: Gudang pusat untuk bahan jadi"
                   rows={3}
                   required
@@ -223,7 +223,7 @@ const CreateKelolaWarehousePage = () => {
                 <button
                   type="button"
                   onClick={() => router.back()}
-                  className="flex-1 px-6 py-3 border border-card-border text-foreground rounded-full hover:bg-background transition font-medium"
+                  className="flex-1 px-6 py-3 border-1 border-card-border text-foreground rounded-full hover:bg-primary/5 transition font-medium"
                   disabled={submitting}
                 >
                   Batal

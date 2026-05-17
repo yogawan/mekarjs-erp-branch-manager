@@ -117,7 +117,7 @@ export default async function SistemManajemenWebsitePage() {
             </p>
           </div>
 
-          <section className="bg-card-bg p-8 rounded-3xl border border-card-border shadow-sm max-w-2xl">
+          <section className="bg-background p-8 rounded-3xl border border-card-border max-w-2xl">
             <div className="flex items-start gap-4">
               <div className="p-3 rounded-2xl bg-primary/10 text-primary">
                 <AlertTriangle className="w-6 h-6" />
@@ -183,7 +183,7 @@ export default async function SistemManajemenWebsitePage() {
         {/* Preview Sections */}
         <div className="space-y-6">
           {/* Navbar Section */}
-          <section className="bg-card-bg p-6 rounded-3xl border border-card-border shadow-sm">
+          <section className="bg-background p-6 rounded-3xl border border-card-border">
             <div className="flex items-center gap-3 mb-4">
               <div className="p-2 bg-primary/10 rounded-lg">
                 <Menu className="w-6 h-6 text-primary" />
@@ -199,7 +199,7 @@ export default async function SistemManajemenWebsitePage() {
                     alt="Logo"
                     width={48}
                     height={48}
-                    className="w-12 h-12 object-contain bg-background rounded-lg p-2"
+                    className="w-12 h-12 object-contain bg-card-bg rounded-lg p-2"
                     unoptimized
                   />
                   <p className="text-sm text-foreground font-mono break-all">
@@ -212,9 +212,11 @@ export default async function SistemManajemenWebsitePage() {
                   Menu Items ({landingPage.navbar.menus.length})
                 </p>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
-                  {landingPage.navbar.menus.map((menu, index) => (
-                    // biome-ignore lint/suspicious/noArrayIndexKey: index key is acceptable here
-                    <div key={index} className="bg-background p-3 rounded-2xl">
+                  {landingPage.navbar.menus.map((menu, _index) => (
+                    <div
+                      key={menu.label}
+                      className="bg-card-bg border border-card-border p-3 rounded-2xl"
+                    >
                       <p className="font-semibold text-sm text-foreground">
                         {menu.label}
                       </p>
@@ -229,7 +231,7 @@ export default async function SistemManajemenWebsitePage() {
           </section>
 
           {/* Hero Section */}
-          <section className="bg-card-bg p-6 rounded-3xl border border-card-border shadow-sm">
+          <section className="bg-background p-6 rounded-3xl border border-card-border">
             <div className="flex items-center gap-3 mb-4">
               <div className="p-2 bg-primary/10 rounded-lg">
                 <Globe className="w-6 h-6 text-primary" />
@@ -269,7 +271,7 @@ export default async function SistemManajemenWebsitePage() {
                 <p className="text-sm text-text-secondary mb-1">
                   Call to Action
                 </p>
-                <div className="bg-background p-3 rounded-2xl inline-block">
+                <div className="bg-card-bg border border-card-border p-3 rounded-2xl inline-block">
                   <p className="font-semibold text-sm text-foreground">
                     {landingPage.hero.cta.label}
                   </p>
@@ -282,7 +284,7 @@ export default async function SistemManajemenWebsitePage() {
           </section>
 
           {/* About Section */}
-          <section className="bg-card-bg p-6 rounded-3xl border border-card-border shadow-sm">
+          <section className="bg-background p-6 rounded-3xl border border-card-border">
             <div className="flex items-center gap-3 mb-4">
               <div className="p-2 bg-primary/10 rounded-lg">
                 <MessageSquare className="w-6 h-6 text-primary" />
@@ -312,7 +314,7 @@ export default async function SistemManajemenWebsitePage() {
                     alt="About"
                     width={48}
                     height={48}
-                    className="w-12 h-12 object-contain bg-background rounded-lg p-2"
+                    className="w-12 h-12 object-contain bg-card-bg rounded-lg p-2"
                     unoptimized
                   />
                   <p className="text-sm text-foreground font-mono break-all">
@@ -324,7 +326,7 @@ export default async function SistemManajemenWebsitePage() {
           </section>
 
           {/* Products Section */}
-          <section className="bg-card-bg p-6 rounded-3xl border border-card-border shadow-sm">
+          <section className="bg-background p-6 rounded-3xl border border-card-border">
             <div className="flex items-center gap-3 mb-4">
               <div className="p-2 bg-primary/10 rounded-lg">
                 <ShoppingBag className="w-6 h-6 text-primary" />
@@ -355,14 +357,14 @@ export default async function SistemManajemenWebsitePage() {
                     <div
                       // biome-ignore lint/suspicious/noArrayIndexKey: index key is acceptable here
                       key={index}
-                      className="bg-background p-4 rounded-2xl border border-card-border"
+                      className="bg-card-bg p-4 rounded-2xl border border-card-border"
                     >
                       <NextImage
                         src={product.image}
                         alt={product.name}
                         width={300}
                         height={128}
-                        className="w-full h-32 object-contain bg-card-bg rounded-lg mb-3"
+                        className="w-full h-32 object-contain bg-background rounded-lg mb-3"
                         unoptimized
                       />
                       <p className="font-semibold text-foreground">
@@ -382,7 +384,7 @@ export default async function SistemManajemenWebsitePage() {
           </section>
 
           {/* Footer Section */}
-          <section className="bg-card-bg p-6 rounded-3xl border border-card-border shadow-sm">
+          <section className="bg-background p-6 rounded-3xl border border-card-border">
             <div className="flex items-center gap-3 mb-4">
               <div className="p-2 bg-primary/10 rounded-lg">
                 <Image className="w-6 h-6 text-primary" />
@@ -401,9 +403,11 @@ export default async function SistemManajemenWebsitePage() {
                   Social Links ({landingPage.footer.socialLinks.length})
                 </p>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
-                  {landingPage.footer.socialLinks.map((link, index) => (
-                    // biome-ignore lint/suspicious/noArrayIndexKey: index key is acceptable here
-                    <div key={index} className="bg-background p-3 rounded-2xl">
+                  {landingPage.footer.socialLinks.map((link, _index) => (
+                    <div
+                      key={link.platform}
+                      className="bg-card-bg border border-card-border p-3 rounded-2xl"
+                    >
                       <p className="font-semibold text-sm text-foreground">
                         {link.platform}
                       </p>

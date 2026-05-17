@@ -1,5 +1,6 @@
 // @/app/catat-permintaan-material/create/page.tsx
 "use client";
+import { Icon } from "@iconify/react";
 import {
   AlertCircle,
   ArrowLeft,
@@ -112,8 +113,12 @@ const CreatePermintaanPage = () => {
         <Sidebar />
         <main className="flex-1 lg:ml-64 p-4 lg:p-8 flex items-center justify-center min-h-screen">
           <div className="text-center">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto"></div>
-            <p className="text-text-secondary mt-4">Memuat data...</p>
+            <Icon
+              icon="eos-icons:three-dots-loading"
+              className="text-primary mx-auto mb-4"
+              width={200}
+              height={200}
+            />
           </div>
         </main>
       </div>
@@ -178,7 +183,7 @@ const CreatePermintaanPage = () => {
 
           {/* Form */}
           <form onSubmit={handleSubmit}>
-            <div className="bg-card-bg border border-card-border rounded-3xl p-6 lg:p-8 space-y-6 shadow-sm">
+            <div className="bg-background rounded-3xl p-6 lg:p-8 space-y-6 border border-card-border">
               {/* Product Selection */}
               <div>
                 <p className="flex items-center gap-2 text-sm font-medium text-text-secondary mb-2">
@@ -193,7 +198,7 @@ const CreatePermintaanPage = () => {
                       produkId: e.target.value,
                     })
                   }
-                  className="w-full px-4 py-3 bg-card-bg text-foreground border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                  className="w-full px-4 py-3 bg-background text-foreground border-1 border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                   required
                   disabled={submitting}
                 >
@@ -220,7 +225,7 @@ const CreatePermintaanPage = () => {
                       gudangId: e.target.value,
                     })
                   }
-                  className="w-full px-4 py-3 bg-card-bg text-foreground border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                  className="w-full px-4 py-3 bg-background text-foreground border-1 border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                   required
                   disabled={submitting}
                 >
@@ -248,7 +253,7 @@ const CreatePermintaanPage = () => {
                       stokSaatIni: Number(e.target.value),
                     })
                   }
-                  className="w-full px-4 py-3 bg-card-bg text-foreground border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                  className="w-full px-4 py-3 bg-background text-foreground border-1 border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                   placeholder="Masukkan stok saat ini"
                   min="0"
                   required
@@ -271,7 +276,7 @@ const CreatePermintaanPage = () => {
                       permintaanDiprediksi: Number(e.target.value),
                     })
                   }
-                  className="w-full px-4 py-3 bg-card-bg text-foreground border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                  className="w-full px-4 py-3 bg-background text-foreground border-1 border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                   placeholder="Masukkan permintaan yang diprediksi"
                   min="1"
                   required
@@ -296,7 +301,7 @@ const CreatePermintaanPage = () => {
                       periode: e.target.value,
                     })
                   }
-                  className="w-full px-4 py-3 bg-card-bg text-foreground border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                  className="w-full px-4 py-3 bg-background text-foreground border-1 border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                   required
                   disabled={submitting}
                 >
@@ -322,7 +327,7 @@ const CreatePermintaanPage = () => {
                       tanggalPrediksi: e.target.value,
                     })
                   }
-                  className="w-full px-4 py-3 bg-card-bg text-foreground border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                  className="w-full px-4 py-3 bg-background text-foreground border-1 border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                   required
                   disabled={submitting}
                 />
@@ -336,14 +341,14 @@ const CreatePermintaanPage = () => {
                 <button
                   type="button"
                   onClick={() => router.back()}
-                  className="flex-1 px-6 py-3 border border-card-border text-foreground rounded-full hover:bg-background transition font-medium"
+                  className="flex-1 px-6 py-3 border-1 border-card-border text-foreground rounded-full hover:bg-primary/5 transition font-medium"
                   disabled={submitting}
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
-                  className="flex-1 px-6 py-3 bg-primary text-foreground rounded-full hover:bg-primary/90 transition font-medium disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                  className="flex-1 px-6 py-3 bg-primary text-white rounded-full hover:bg-yellow-600 transition font-medium disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                   disabled={
                     submitting ||
                     !formData.produkId ||

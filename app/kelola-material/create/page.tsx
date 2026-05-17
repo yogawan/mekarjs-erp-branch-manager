@@ -125,13 +125,13 @@ const CreateKelolaMaterialPage = () => {
 
           {/* Success Message */}
           {success && (
-            <div className="mb-6 bg-green-500/10 border border-green-500/30 rounded-2xl p-4 flex items-center gap-3">
-              <CheckCircle className="w-6 h-6 text-green-600 dark:text-green-400" />
+            <div className="mb-6 bg-green-50 border border-green-200 rounded-2xl p-4 flex items-center gap-3">
+              <CheckCircle className="w-6 h-6 text-green-600" />
               <div>
-                <p className="font-semibold text-green-900 dark:text-green-100">
+                <p className="font-semibold text-green-900">
                   Material berhasil dibuat!
                 </p>
-                <p className="text-sm text-green-700 dark:text-green-300">
+                <p className="text-sm text-green-700">
                   Mengalihkan ke halaman daftar material...
                 </p>
               </div>
@@ -140,22 +140,18 @@ const CreateKelolaMaterialPage = () => {
 
           {/* Error Message */}
           {error && (
-            <div className="mb-6 bg-red-500/10 border border-red-500/30 rounded-2xl p-4 flex items-center gap-3">
-              <AlertCircle className="w-6 h-6 text-red-600 dark:text-red-400" />
+            <div className="mb-6 bg-red-50 border border-red-200 rounded-2xl p-4 flex items-center gap-3">
+              <AlertCircle className="w-6 h-6 text-red-600" />
               <div>
-                <p className="font-semibold text-red-900 dark:text-red-100">
-                  Terjadi kesalahan
-                </p>
-                <p className="text-sm text-red-700 dark:text-red-300">
-                  {error}
-                </p>
+                <p className="font-semibold text-red-900">Terjadi kesalahan</p>
+                <p className="text-sm text-red-700">{error}</p>
               </div>
             </div>
           )}
 
           {/* Form */}
           <form onSubmit={handleSubmit}>
-            <div className="bg-card-bg border border-card-border rounded-3xl p-6 lg:p-8 space-y-6">
+            <div className="bg-background rounded-3xl p-6 lg:p-8 space-y-6 border border-card-border">
               {/* Material Name */}
               <div>
                 <label
@@ -172,7 +168,7 @@ const CreateKelolaMaterialPage = () => {
                   onChange={(e) =>
                     setFormData({ ...formData, nama: e.target.value })
                   }
-                  className="w-full px-4 py-3 border border-card-border bg-background text-foreground rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                  className="w-full px-4 py-3 border-1 border-card-border bg-background text-foreground rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                   placeholder="Contoh: Batu Split 1/2"
                   required
                   disabled={submitting}
@@ -195,7 +191,7 @@ const CreateKelolaMaterialPage = () => {
                   onChange={(e) =>
                     setFormData({ ...formData, kodeSku: e.target.value })
                   }
-                  className="w-full px-4 py-3 border border-card-border bg-background text-foreground rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                  className="w-full px-4 py-3 border-1 border-card-border bg-background text-foreground rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                   placeholder="Contoh: PSH01"
                   required
                   disabled={submitting}
@@ -217,7 +213,7 @@ const CreateKelolaMaterialPage = () => {
                   onChange={(e) =>
                     setFormData({ ...formData, deskripsi: e.target.value })
                   }
-                  className="w-full px-4 py-3 border border-card-border bg-background text-foreground rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition resize-none"
+                  className="w-full px-4 py-3 border-1 border-card-border bg-background text-foreground rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition resize-none"
                   placeholder="Contoh: Pasir halus untuk plesteran dan pasangan bata"
                   rows={3}
                   required
@@ -241,7 +237,7 @@ const CreateKelolaMaterialPage = () => {
                   onChange={(e) =>
                     setFormData({ ...formData, satuan: e.target.value })
                   }
-                  className="w-full px-4 py-3 border border-card-border bg-background text-foreground rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                  className="w-full px-4 py-3 border-1 border-card-border bg-background text-foreground rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                   placeholder="Contoh: M³, Kg, Ton"
                   required
                   disabled={submitting}
@@ -267,7 +263,7 @@ const CreateKelolaMaterialPage = () => {
                       hargaJual: Number(e.target.value),
                     })
                   }
-                  className="w-full px-4 py-3 border border-card-border bg-background text-foreground rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                  className="w-full px-4 py-3 border-1 border-card-border bg-background text-foreground rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                   placeholder="Masukkan harga jual"
                   min="1"
                   required
@@ -300,7 +296,7 @@ const CreateKelolaMaterialPage = () => {
                 <button
                   type="button"
                   onClick={() => router.back()}
-                  className="flex-1 px-6 py-3 border border-card-border text-foreground rounded-full hover:bg-background transition font-medium"
+                  className="flex-1 px-6 py-3 border-1 border-card-border text-foreground rounded-full hover:bg-primary/5 transition font-medium"
                   disabled={submitting}
                 >
                   Batal
