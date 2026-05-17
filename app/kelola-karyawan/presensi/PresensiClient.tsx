@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { Icon } from "@iconify/react";
 import Sidebar from "@/components/Sidebar";
 import { getEmployees } from "@/lib/actions/employee";
 import {
