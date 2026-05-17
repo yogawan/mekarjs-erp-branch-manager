@@ -256,9 +256,9 @@ export default function ForecastGridClient({
                 forecast.stokSaatIni,
                 forecast.permintaanDiprediksi,
               ) ? (
-                <div className="flex items-center gap-2 p-2 bg-green-50 dark:bg-green-900/20 rounded-lg">
-                  <Package className="w-4 h-4 text-green-600" />
-                  <span className="text-sm text-green-800 dark:text-green-300 font-medium">
+                <div className="flex items-center gap-2 p-2 bg-primary dark:bg-primary/20 rounded-lg">
+                  <Package className="w-4 h-4 text-white dark:text-primary" />
+                  <span className="text-sm text-white dark:text-primary font-medium">
                     Stok mencukupi
                   </span>
                 </div>
