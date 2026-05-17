@@ -34,6 +34,21 @@ const CreateKelolaPemasokMaterialPage = () => {
 
   const [materialInput, setMaterialInput] = useState("");
 
+  const normalizedCompanyName = formData.namaPerusahaan.trim();
+
+  const getCreatePayload = () => ({
+    namaPerusahaan: normalizedCompanyName,
+    ...(formData.email.trim() ? { email: formData.email.trim() } : {}),
+    ...(formData.kontak.trim() ? { kontak: formData.kontak.trim() } : {}),
+    ...(formData.alamatPerusahaan.trim()
+      ? { alamatPerusahaan: formData.alamatPerusahaan.trim() }
+      : {}),
+    ...(formData.materialYangDiSupply.length > 0
+      ? { materialYangDiSupply: formData.materialYangDiSupply }
+      : {}),
+    isActive: formData.isActive,
+  });
+
   const handleAddMaterial = () => {
     const trimmed = materialInput.trim();
     if (trimmed && !formData.materialYangDiSupply.includes(trimmed)) {
@@ -67,34 +82,21 @@ const CreateKelolaPemasokMaterialPage = () => {
     setSuccess(false);
 
     // Validation
-    if (
-      !formData.namaPerusahaan ||
-      !formData.email ||
-      !formData.kontak ||
-      !formData.alamatPerusahaan ||
-      formData.materialYangDiSupply.length === 0
-    ) {
-      setError("Semua field harus diisi dengan benar");
+    if (!normalizedCompanyName) {
+      setError("Nama perusahaan wajib diisi");
       return;
     }
 
     // Email validation
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(formData.email)) {
+    if (formData.email.trim() && !emailRegex.test(formData.email.trim())) {
       setError("Format email tidak valid");
       return;
     }
 
     try {
       setSubmitting(true);
-      await createSupplier({
-        namaPerusahaan: formData.namaPerusahaan,
-        email: formData.email,
-        kontak: formData.kontak,
-        alamatPerusahaan: formData.alamatPerusahaan,
-        materialYangDiSupply: formData.materialYangDiSupply,
-        isActive: formData.isActive,
-      });
+      await createSupplier(getCreatePayload());
 
       setSuccess(true);
 
@@ -171,6 +173,16 @@ const CreateKelolaPemasokMaterialPage = () => {
           {/* Form */}
           <form onSubmit={handleSubmit}>
             <div className="bg-card-bg border border-card-border rounded-3xl p-6 lg:p-8 space-y-6">
+              <div className="rounded-2xl border border-card-border bg-background p-4">
+                <p className="text-sm font-medium text-foreground">
+                  Nama perusahaan adalah satu-satunya field wajib
+                </p>
+                <p className="mt-1 text-sm text-text-secondary">
+                  Email, kontak, alamat, dan daftar material supply dapat diisi
+                  nanti jika belum tersedia.
+                </p>
+              </div>
+
               {/* Company Name */}
               <div>
                 <label
@@ -192,6 +204,7 @@ const CreateKelolaPemasokMaterialPage = () => {
                   required
                   disabled={submitting}
                 />
+                <p className="mt-2 text-xs text-text-muted">Wajib diisi.</p>
               </div>
 
               {/* Email */}
@@ -212,9 +225,11 @@ const CreateKelolaPemasokMaterialPage = () => {
                   }
                   className="w-full px-4 py-3 border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                   placeholder="Contoh: support@pasirmerapinusantara.com"
-                  required
                   disabled={submitting}
                 />
+                <p className="mt-2 text-xs text-text-muted">
+                  Opsional. Jika diisi, gunakan format email yang valid.
+                </p>
               </div>
 
               {/* Contact */}
@@ -235,7 +250,6 @@ const CreateKelolaPemasokMaterialPage = () => {
                   }
                   className="w-full px-4 py-3 border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                   placeholder="Contoh: +62-813-7766-4002"
-                  required
                   disabled={submitting}
                 />
               </div>
@@ -261,7 +275,6 @@ const CreateKelolaPemasokMaterialPage = () => {
                   className="w-full px-4 py-3 border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition resize-none"
                   placeholder="Contoh: Jl. Magelang – Yogyakarta KM 17, Sleman"
                   rows={3}
-                  required
                   disabled={submitting}
                 />
               </div>
@@ -354,14 +367,7 @@ const CreateKelolaPemasokMaterialPage = () => {
                 <button
                   type="submit"
                   className="flex-1 px-6 py-3 bg-primary text-white rounded-full hover:bg-yellow-600 transition font-medium disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
-                  disabled={
-                    submitting ||
-                    !formData.namaPerusahaan ||
-                    !formData.email ||
-                    !formData.kontak ||
-                    !formData.alamatPerusahaan ||
-                    formData.materialYangDiSupply.length === 0
-                  }
+                  disabled={submitting || !normalizedCompanyName}
                 >
                   {submitting ? (
                     <>

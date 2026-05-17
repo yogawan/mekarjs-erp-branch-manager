@@ -13,9 +13,10 @@ import {
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import Sidebar from "@/components/Sidebar";
-import { createInventory } from "@/lib/actions/inventory";
+import { createInventory, getInventories } from "@/lib/actions/inventory";
 import { getProducts } from "@/lib/actions/product";
 import { getWarehouses } from "@/lib/actions/warehouse";
+import type { Inventory } from "@/types/inventory";
 import type { Product } from "@/types/product";
 import type { Warehouse as WarehouseData } from "@/types/warehouse";
 
@@ -28,6 +29,7 @@ const CreateKelolaInventoryPage = () => {
 
   const [products, setProducts] = useState<Product[]>([]);
   const [warehouses, setWarehouses] = useState<WarehouseData[]>([]);
+  const [inventories, setInventories] = useState<Inventory[]>([]);
 
   const [formData, setFormData] = useState({
     produkId: "",
@@ -36,19 +38,54 @@ const CreateKelolaInventoryPage = () => {
     stokMinimum: 0,
   });
 
+  const updateFormData = (updates: Partial<typeof formData>) => {
+    setFormData((currentValue) => ({
+      ...currentValue,
+      ...updates,
+    }));
+    setError(null);
+    setSuccess(false);
+  };
+
+  const selectedProduct = products.find(
+    (product) => product._id === formData.produkId,
+  );
+  const selectedWarehouse = warehouses.find(
+    (warehouse) => warehouse._id === formData.gudangId,
+  );
+  const existingCombination = inventories.find(
+    (inventory) =>
+      inventory.produkId._id === formData.produkId &&
+      inventory.gudangId._id === formData.gudangId,
+  );
+  const occupiedWarehousesForProduct = formData.produkId
+    ? inventories
+        .filter((inventory) => inventory.produkId._id === formData.produkId)
+        .map(
+          (inventory) =>
+            `${inventory.gudangId.nama} (${inventory.gudangId.kode})`,
+        )
+    : [];
+
   // Fetch products and warehouses
   useEffect(() => {
     const fetchData = async () => {
       try {
         setLoading(true);
-        const [productsRes, warehousesRes] = await Promise.all([
+        const [productsRes, warehousesRes, inventoriesRes] = await Promise.all([
           getProducts(),
           getWarehouses(),
+          getInventories(),
         ]);
         setProducts(productsRes.data);
         setWarehouses(warehousesRes.data);
+        setInventories(inventoriesRes.data);
       } catch (err) {
-        setError("Gagal memuat data. Silakan refresh halaman.");
+        setError(
+          err instanceof Error
+            ? err.message
+            : "Gagal memuat data. Silakan refresh halaman.",
+        );
         console.error(err);
       } finally {
         setLoading(false);
@@ -71,6 +108,13 @@ const CreateKelolaInventoryPage = () => {
       formData.stokMinimum <= 0
     ) {
       setError("Semua field harus diisi dengan benar");
+      return;
+    }
+
+    if (existingCombination) {
+      setError(
+        "Kombinasi produk dan gudang sudah ada, silakan pilih yang lain",
+      );
       return;
     }
 
@@ -172,6 +216,16 @@ const CreateKelolaInventoryPage = () => {
           {/* Form */}
           <form onSubmit={handleSubmit}>
             <div className="bg-card-bg border border-card-border rounded-3xl p-6 lg:p-8 space-y-6">
+              <div className="rounded-2xl border border-card-border bg-background p-4">
+                <p className="text-sm font-medium text-foreground">
+                  Pastikan kombinasi produk dan gudang unik
+                </p>
+                <p className="mt-1 text-sm text-text-secondary">
+                  Setiap produk hanya boleh punya satu inventory per gudang.
+                  Pilih kombinasi yang belum dipakai sebelum menyimpan data.
+                </p>
+              </div>
+
               {/* Product Selection */}
               <div>
                 <p className="flex items-center gap-2 text-sm font-medium text-text-secondary mb-2">
@@ -180,9 +234,7 @@ const CreateKelolaInventoryPage = () => {
                 </p>
                 <select
                   value={formData.produkId}
-                  onChange={(e) =>
-                    setFormData({ ...formData, produkId: e.target.value })
-                  }
+                  onChange={(e) => updateFormData({ produkId: e.target.value })}
                   className="w-full px-4 py-3 bg-background border border-card-border text-foreground rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                   required
                   disabled={submitting}
@@ -194,6 +246,12 @@ const CreateKelolaInventoryPage = () => {
                     </option>
                   ))}
                 </select>
+                {occupiedWarehousesForProduct.length > 0 && (
+                  <p className="mt-2 text-xs text-text-muted">
+                    Produk ini sudah terdaftar di gudang:{" "}
+                    {occupiedWarehousesForProduct.join(", ")}.
+                  </p>
+                )}
               </div>
 
               {/* Warehouse Selection */}
@@ -204,9 +262,7 @@ const CreateKelolaInventoryPage = () => {
                 </p>
                 <select
                   value={formData.gudangId}
-                  onChange={(e) =>
-                    setFormData({ ...formData, gudangId: e.target.value })
-                  }
+                  onChange={(e) => updateFormData({ gudangId: e.target.value })}
                   className="w-full px-4 py-3 bg-background border border-card-border text-foreground rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                   required
                   disabled={submitting}
@@ -218,6 +274,27 @@ const CreateKelolaInventoryPage = () => {
                     </option>
                   ))}
                 </select>
+                {selectedProduct &&
+                  selectedWarehouse &&
+                  existingCombination && (
+                    <div className="mt-3 rounded-2xl border border-amber-200 bg-amber-50 p-4">
+                      <p className="text-sm font-medium text-amber-900">
+                        Kombinasi sudah digunakan
+                      </p>
+                      <p className="mt-1 text-sm text-amber-800">
+                        {selectedProduct.nama} di {selectedWarehouse.nama} sudah
+                        terdaftar sebagai inventory. Pilih produk atau gudang
+                        lain.
+                      </p>
+                    </div>
+                  )}
+                {selectedProduct &&
+                  selectedWarehouse &&
+                  !existingCombination && (
+                    <p className="mt-2 text-xs text-green-700">
+                      Kombinasi produk dan gudang ini masih tersedia.
+                    </p>
+                  )}
               </div>
 
               {/* Jumlah */}
@@ -230,7 +307,7 @@ const CreateKelolaInventoryPage = () => {
                   type="number"
                   value={formData.jumlah || ""}
                   onChange={(e) =>
-                    setFormData({ ...formData, jumlah: Number(e.target.value) })
+                    updateFormData({ jumlah: Number(e.target.value) })
                   }
                   className="w-full px-4 py-3 bg-background border border-card-border text-foreground rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                   placeholder="Masukkan jumlah stok"
@@ -250,10 +327,7 @@ const CreateKelolaInventoryPage = () => {
                   type="number"
                   value={formData.stokMinimum || ""}
                   onChange={(e) =>
-                    setFormData({
-                      ...formData,
-                      stokMinimum: Number(e.target.value),
-                    })
+                    updateFormData({ stokMinimum: Number(e.target.value) })
                   }
                   className="w-full px-4 py-3 bg-background border border-card-border text-foreground rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                   placeholder="Masukkan stok minimum"
@@ -284,6 +358,7 @@ const CreateKelolaInventoryPage = () => {
                     submitting ||
                     !formData.produkId ||
                     !formData.gudangId ||
+                    Boolean(existingCombination) ||
                     formData.jumlah <= 0 ||
                     formData.stokMinimum <= 0
                   }

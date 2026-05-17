@@ -19,7 +19,7 @@ export interface WarehouseCreateResponse {
   data: Warehouse;
 }
 
-export interface WarehouseDetailResponse {
+export interface WarehouseDeleteResponse {
   success: boolean;
-  data: Warehouse;
+  message: string;
 }

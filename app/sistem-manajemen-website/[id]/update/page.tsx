@@ -5,7 +5,11 @@ import { Loader2, Plus, Save, Trash2 } from "lucide-react";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import Sidebar from "@/components/Sidebar";
-import { getLandingPage, updateLandingPage } from "@/lib/actions/landingPage";
+import {
+  createLandingPage,
+  getLandingPage,
+  updateLandingPage,
+} from "@/lib/actions/landingPage";
 import type {
   NavbarMenu,
   ProductItem,
@@ -19,9 +23,10 @@ export default function UpdateSistemManajemenWebsitePage() {
   const id = params.id as string;
 
   const [loading, setLoading] = useState(true);
+  const [mode, setMode] = useState<"create" | "update">("update");
   const [submitting, setSubmitting] = useState(false);
   const [message, setMessage] = useState<{
-    type: "success" | "error";
+    type: "success" | "error" | "info";
     text: string;
   } | null>(null);
 
@@ -62,6 +67,13 @@ export default function UpdateSistemManajemenWebsitePage() {
       try {
         const response = await getLandingPage();
         const data = response.data;
+
+        if (id === "new" || data._id !== id) {
+          router.replace(`/sistem-manajemen-website/${data._id}/update`);
+          return;
+        }
+
+        setMode("update");
         setFormData({
           navbar: {
             logo: data.navbar.logo,
@@ -105,14 +117,45 @@ export default function UpdateSistemManajemenWebsitePage() {
           },
         });
         setLoading(false);
-      } catch (_error) {
-        setMessage({ type: "error", text: "Gagal memuat data" });
+      } catch (error) {
+        const errorDetails =
+          typeof error === "object" && error !== null
+            ? (error as { status?: number; message?: string })
+            : undefined;
+
+        if (errorDetails?.status === 401) {
+          router.replace("/");
+          return;
+        }
+
+        if (errorDetails?.status === 404) {
+          if (id !== "new") {
+            router.replace("/sistem-manajemen-website/new/update");
+            return;
+          }
+
+          setMode("create");
+          setMessage({
+            type: "info",
+            text: "Landing page belum ada. Lengkapi form ini untuk membuat dokumen pertama.",
+          });
+          setLoading(false);
+          return;
+        }
+
+        setMessage({
+          type: "error",
+          text:
+            error instanceof Error
+              ? error.message
+              : "Gagal memuat data landing page",
+        });
         setLoading(false);
       }
     };
 
     fetchData();
-  }, []);
+  }, [id, router]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -120,16 +163,32 @@ export default function UpdateSistemManajemenWebsitePage() {
     setMessage(null);
 
     try {
-      await updateLandingPage(id, formData);
+      if (mode === "create") {
+        await createLandingPage(formData);
+      } else {
+        await updateLandingPage(formData);
+      }
+
       setMessage({
         type: "success",
-        text: "Landing page berhasil diperbarui!",
+        text:
+          mode === "create"
+            ? "Landing page berhasil dibuat!"
+            : "Landing page berhasil diperbarui!",
       });
       setTimeout(() => {
         router.push("/sistem-manajemen-website");
       }, 1500);
-    } catch (_error) {
-      setMessage({ type: "error", text: "Gagal memperbarui landing page" });
+    } catch (error) {
+      setMessage({
+        type: "error",
+        text:
+          error instanceof Error
+            ? error.message
+            : mode === "create"
+              ? "Gagal membuat landing page"
+              : "Gagal memperbarui landing page",
+      });
     } finally {
       setSubmitting(false);
     }
@@ -261,10 +320,12 @@ export default function UpdateSistemManajemenWebsitePage() {
         {/* Header */}
         <div className="mb-6">
           <h1 className="text-3xl font-bold text-foreground">
-            Edit Landing Page
+            {mode === "create" ? "Buat Landing Page" : "Edit Landing Page"}
           </h1>
           <p className="text-text-secondary mt-1">
-            Perbarui konten website Anda
+            {mode === "create"
+              ? "Isi konten website Anda untuk membuat landing page pertama"
+              : "Perbarui konten website Anda"}
           </p>
         </div>
 
@@ -274,7 +335,9 @@ export default function UpdateSistemManajemenWebsitePage() {
             className={`mb-6 p-4 rounded-2xl ${
               message.type === "success"
                 ? "bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300"
-                : "bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300"
+                : message.type === "info"
+                  ? "bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300"
+                  : "bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300"
             }`}
           >
             {message.text}
@@ -851,7 +914,7 @@ export default function UpdateSistemManajemenWebsitePage() {
               ) : (
                 <>
                   <Save className="w-5 h-5" />
-                  Simpan Perubahan
+                  {mode === "create" ? "Buat Landing Page" : "Simpan Perubahan"}
                 </>
               )}
             </button>

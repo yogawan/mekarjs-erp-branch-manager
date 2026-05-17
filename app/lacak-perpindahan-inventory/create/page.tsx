@@ -17,7 +17,10 @@ import Sidebar from "@/components/Sidebar";
 import { createInventoryMovement } from "@/lib/actions/inventoryMovement";
 import { getProducts } from "@/lib/actions/product";
 import { getWarehouses } from "@/lib/actions/warehouse";
-import type { Warehouse as IMWarehouse } from "@/types/inventoryMovement";
+import type {
+  Warehouse as IMWarehouse,
+  InventoryMovementCreateInput,
+} from "@/types/inventoryMovement";
 import type { Product as IMProduct } from "@/types/product";
 
 const CreatePerpindahanPage = () => {
@@ -93,26 +96,25 @@ const CreatePerpindahanPage = () => {
     try {
       setSubmitting(true);
 
-      // Prepare data based on type
-      const submitData = {
-        produkId: formData.produkId,
-        tipe: formData.tipe,
-        jumlah: formData.jumlah,
-        gudangAsalId: undefined as string | undefined,
-        gudangTujuanId: undefined as string | undefined,
-        gudangId: undefined as string | undefined,
-        catatan: undefined as string | undefined,
-      };
+      let submitData: InventoryMovementCreateInput;
 
       if (formData.tipe === "TRANSFER") {
-        submitData.gudangAsalId = formData.gudangAsalId;
-        submitData.gudangTujuanId = formData.gudangTujuanId;
+        submitData = {
+          produkId: formData.produkId,
+          tipe: "TRANSFER",
+          jumlah: formData.jumlah,
+          gudangAsalId: formData.gudangAsalId,
+          gudangTujuanId: formData.gudangTujuanId,
+          catatan: formData.catatan || undefined,
+        };
       } else {
-        submitData.gudangId = formData.gudangId;
-      }
-
-      if (formData.catatan) {
-        submitData.catatan = formData.catatan;
+        submitData = {
+          produkId: formData.produkId,
+          tipe: formData.tipe as "MASUK" | "KELUAR",
+          jumlah: formData.jumlah,
+          gudangId: formData.gudangId,
+          catatan: formData.catatan || undefined,
+        };
       }
 
       await createInventoryMovement(submitData);

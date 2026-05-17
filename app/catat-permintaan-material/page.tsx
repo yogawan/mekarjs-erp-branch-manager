@@ -217,12 +217,6 @@ export default async function PrediksiPenjualanPage() {
                 >
                   Detail
                 </Link>
-                <Link
-                  href={`/catat-permintaan-material/${forecast._id}/update`}
-                  className="flex-1 text-center px-4 py-2 bg-primary text-foreground rounded-full hover:bg-primary/90 transition text-sm font-medium"
-                >
-                  Ubah
-                </Link>
               </div>
             </div>
           ))}

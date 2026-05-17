@@ -2,6 +2,7 @@
 "use client";
 import { Icon } from "@iconify/react";
 import {
+  AlertCircle,
   AlertTriangle,
   ArrowLeft,
   Building2,
@@ -20,19 +21,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import Sidebar from "@/components/Sidebar";
 import { deleteSupplier, getSupplierById } from "@/lib/actions/supplier";
-
-interface Supplier {
-  _id: string;
-  namaPerusahaan: string;
-  email: string;
-  kontak: string;
-  alamatPerusahaan: string;
-  materialYangDiSupply: string[];
-  isActive: boolean;
-  createdAt: string;
-  updatedAt: string;
-  __v: number;
-}
+import type { Supplier } from "@/types/supplier";
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -42,8 +31,10 @@ export default function DetailKelolaPemasokMaterialPage({ params }: PageProps) {
   const router = useRouter();
   const [supplier, setSupplier] = useState<Supplier | null>(null);
   const [loading, setLoading] = useState(true);
+  const [pageError, setPageError] = useState<string | null>(null);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [deleting, setDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
 
   useEffect(() => {
     const fetchSupplier = async () => {
@@ -51,15 +42,19 @@ export default function DetailKelolaPemasokMaterialPage({ params }: PageProps) {
         const { id } = await params;
         const response = await getSupplierById(id);
         setSupplier(response.data);
-      } catch (_error) {
-        router.push("/kelola-pemasok-material");
+      } catch (error) {
+        setPageError(
+          error instanceof Error
+            ? error.message
+            : "Gagal memuat detail pemasok",
+        );
       } finally {
         setLoading(false);
       }
     };
 
     fetchSupplier();
-  }, [params, router]);
+  }, [params]);
 
   // Format date
   const formatDate = (dateString: string) => {
@@ -77,12 +72,14 @@ export default function DetailKelolaPemasokMaterialPage({ params }: PageProps) {
 
     try {
       setDeleting(true);
+      setDeleteError(null);
       await deleteSupplier(supplier._id);
       router.push("/kelola-pemasok-material");
     } catch (error: unknown) {
-      alert(error instanceof Error ? error.message : "Gagal menghapus pemasok");
+      setDeleteError(
+        error instanceof Error ? error.message : "Gagal menghapus pemasok",
+      );
       setDeleting(false);
-      setShowDeleteModal(false);
     }
   };
 
@@ -104,7 +101,28 @@ export default function DetailKelolaPemasokMaterialPage({ params }: PageProps) {
     );
   }
 
-  if (!supplier) return null;
+  if (pageError || !supplier) {
+    return (
+      <div className="flex">
+        <Sidebar />
+        <main className="flex-1 lg:ml-64 p-4 lg:p-8">
+          <Link
+            href="/kelola-pemasok-material"
+            className="inline-flex items-center gap-2 text-text-secondary hover:text-foreground mb-4 transition"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            <span>Kembali ke Daftar Pemasok</span>
+          </Link>
+          <div className="rounded-3xl border border-red-200 bg-red-50 p-6 text-red-900">
+            <p className="text-sm font-semibold">Gagal memuat detail pemasok</p>
+            <p className="mt-1 text-sm text-red-700">
+              {pageError || "Data pemasok tidak tersedia."}
+            </p>
+          </div>
+        </main>
+      </div>
+    );
+  }
 
   return (
     <div className="flex">
@@ -177,14 +195,18 @@ export default function DetailKelolaPemasokMaterialPage({ params }: PageProps) {
                   <p className="text-sm text-text-secondary">Email</p>
                   <div className="flex items-center gap-2 mt-1">
                     <Mail className="w-4 h-4 text-text-muted" />
-                    <p className="text-sm text-foreground">{supplier.email}</p>
+                    <p className="text-sm text-foreground">
+                      {supplier.email || "Email belum tersedia"}
+                    </p>
                   </div>
                 </div>
                 <div>
                   <p className="text-sm text-text-secondary">Kontak</p>
                   <div className="flex items-center gap-2 mt-1">
                     <Phone className="w-4 h-4 text-text-muted" />
-                    <p className="text-sm text-foreground">{supplier.kontak}</p>
+                    <p className="text-sm text-foreground">
+                      {supplier.kontak || "Kontak belum tersedia"}
+                    </p>
                   </div>
                 </div>
                 <div>
@@ -192,7 +214,8 @@ export default function DetailKelolaPemasokMaterialPage({ params }: PageProps) {
                   <div className="flex items-start gap-2 mt-1">
                     <MapPin className="w-4 h-4 text-text-muted mt-0.5" />
                     <p className="text-sm text-foreground">
-                      {supplier.alamatPerusahaan}
+                      {supplier.alamatPerusahaan ||
+                        "Alamat perusahaan belum tersedia"}
                     </p>
                   </div>
                 </div>
@@ -319,10 +342,19 @@ export default function DetailKelolaPemasokMaterialPage({ params }: PageProps) {
                 </span>
                 ? Tindakan ini tidak dapat dibatalkan.
               </p>
+              {deleteError && (
+                <div className="mb-6 rounded-2xl border border-red-200 bg-red-50 p-4 flex items-start gap-3 text-red-900">
+                  <AlertCircle className="w-5 h-5 text-red-600 shrink-0" />
+                  <p className="text-sm text-red-700">{deleteError}</p>
+                </div>
+              )}
               <div className="flex gap-3">
                 <button
                   type="button"
-                  onClick={() => setShowDeleteModal(false)}
+                  onClick={() => {
+                    setShowDeleteModal(false);
+                    setDeleteError(null);
+                  }}
                   className="flex-1 px-4 py-3 border border-card-border text-foreground rounded-full hover:bg-background transition font-medium"
                   disabled={deleting}
                 >

@@ -14,9 +14,14 @@ import {
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import Sidebar from "@/components/Sidebar";
-import { getInventoryById, updateInventory } from "@/lib/actions/inventory";
+import {
+  getInventories,
+  getInventoryById,
+  updateInventory,
+} from "@/lib/actions/inventory";
 import { getProducts } from "@/lib/actions/product";
 import { getWarehouses } from "@/lib/actions/warehouse";
+import type { Inventory } from "@/types/inventory";
 import type { Product } from "@/types/product";
 import type { Warehouse as WarehouseData } from "@/types/warehouse";
 
@@ -34,6 +39,7 @@ const UpdateKelolaInventoryPage = ({ params }: PageProps) => {
 
   const [products, setProducts] = useState<Product[]>([]);
   const [warehouses, setWarehouses] = useState<WarehouseData[]>([]);
+  const [inventories, setInventories] = useState<Inventory[]>([]);
 
   const [formData, setFormData] = useState({
     produkId: "",
@@ -41,6 +47,47 @@ const UpdateKelolaInventoryPage = ({ params }: PageProps) => {
     jumlah: 0,
     stokMinimum: 0,
   });
+  const [initialCombination, setInitialCombination] = useState({
+    produkId: "",
+    gudangId: "",
+  });
+
+  const updateFormData = (updates: Partial<typeof formData>) => {
+    setFormData((currentValue) => ({
+      ...currentValue,
+      ...updates,
+    }));
+    setError(null);
+    setSuccess(false);
+  };
+
+  const selectedProduct = products.find(
+    (product) => product._id === formData.produkId,
+  );
+  const selectedWarehouse = warehouses.find(
+    (warehouse) => warehouse._id === formData.gudangId,
+  );
+  const conflictingInventory = inventories.find(
+    (inventory) =>
+      inventory._id !== inventoryId &&
+      inventory.produkId._id === formData.produkId &&
+      inventory.gudangId._id === formData.gudangId,
+  );
+  const occupiedWarehousesForProduct = formData.produkId
+    ? inventories
+        .filter(
+          (inventory) =>
+            inventory._id !== inventoryId &&
+            inventory.produkId._id === formData.produkId,
+        )
+        .map(
+          (inventory) =>
+            `${inventory.gudangId.nama} (${inventory.gudangId.kode})`,
+        )
+    : [];
+  const isCombinationChanged =
+    formData.produkId !== initialCombination.produkId ||
+    formData.gudangId !== initialCombination.gudangId;
 
   // Fetch inventory data and options
   useEffect(() => {
@@ -50,14 +97,17 @@ const UpdateKelolaInventoryPage = ({ params }: PageProps) => {
         const resolvedParams = await params;
         setInventoryId(resolvedParams.id);
 
-        const [inventoryRes, productsRes, warehousesRes] = await Promise.all([
-          getInventoryById(resolvedParams.id),
-          getProducts(),
-          getWarehouses(),
-        ]);
+        const [inventoryRes, productsRes, warehousesRes, inventoriesRes] =
+          await Promise.all([
+            getInventoryById(resolvedParams.id),
+            getProducts(),
+            getWarehouses(),
+            getInventories(),
+          ]);
 
         setProducts(productsRes.data);
         setWarehouses(warehousesRes.data);
+        setInventories(inventoriesRes.data);
 
         // Pre-fill form with existing inventory data
         setFormData({
@@ -66,8 +116,16 @@ const UpdateKelolaInventoryPage = ({ params }: PageProps) => {
           jumlah: inventoryRes.data.jumlah,
           stokMinimum: inventoryRes.data.stokMinimum,
         });
+        setInitialCombination({
+          produkId: inventoryRes.data.produkId._id,
+          gudangId: inventoryRes.data.gudangId._id,
+        });
       } catch (err) {
-        setError("Gagal memuat data. Silakan refresh halaman.");
+        setError(
+          err instanceof Error
+            ? err.message
+            : "Gagal memuat data. Silakan refresh halaman.",
+        );
         console.error(err);
       } finally {
         setLoading(false);
@@ -90,6 +148,13 @@ const UpdateKelolaInventoryPage = ({ params }: PageProps) => {
       formData.stokMinimum <= 0
     ) {
       setError("Semua field harus diisi dengan benar");
+      return;
+    }
+
+    if (conflictingInventory) {
+      setError(
+        "Kombinasi produk dan gudang sudah digunakan inventory lain, silakan pilih kombinasi yang berbeda",
+      );
       return;
     }
 
@@ -195,6 +260,17 @@ const UpdateKelolaInventoryPage = ({ params }: PageProps) => {
           {/* Form */}
           <form onSubmit={handleSubmit}>
             <div className="bg-card-bg border border-card-border rounded-3xl p-6 lg:p-8 space-y-6">
+              <div className="rounded-2xl border border-card-border bg-background p-4">
+                <p className="text-sm font-medium text-foreground">
+                  Produk dan gudang boleh diperbarui
+                </p>
+                <p className="mt-1 text-sm text-text-secondary">
+                  Anda dapat mengubah kombinasi produk dan gudang, tetapi
+                  kombinasi tersebut harus tetap unik dan tidak boleh sama
+                  dengan inventory lain.
+                </p>
+              </div>
+
               {/* Product Selection */}
               <div>
                 <p className="flex items-center gap-2 text-sm font-medium text-text-secondary mb-2">
@@ -203,9 +279,7 @@ const UpdateKelolaInventoryPage = ({ params }: PageProps) => {
                 </p>
                 <select
                   value={formData.produkId}
-                  onChange={(e) =>
-                    setFormData({ ...formData, produkId: e.target.value })
-                  }
+                  onChange={(e) => updateFormData({ produkId: e.target.value })}
                   className="w-full px-4 py-3 bg-background border border-card-border text-foreground rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                   required
                   disabled={submitting}
@@ -217,6 +291,12 @@ const UpdateKelolaInventoryPage = ({ params }: PageProps) => {
                     </option>
                   ))}
                 </select>
+                {occupiedWarehousesForProduct.length > 0 && (
+                  <p className="mt-2 text-xs text-text-muted">
+                    Produk ini sudah dipakai oleh inventory lain di gudang:{" "}
+                    {occupiedWarehousesForProduct.join(", ")}.
+                  </p>
+                )}
               </div>
 
               {/* Warehouse Selection */}
@@ -227,9 +307,7 @@ const UpdateKelolaInventoryPage = ({ params }: PageProps) => {
                 </p>
                 <select
                   value={formData.gudangId}
-                  onChange={(e) =>
-                    setFormData({ ...formData, gudangId: e.target.value })
-                  }
+                  onChange={(e) => updateFormData({ gudangId: e.target.value })}
                   className="w-full px-4 py-3 bg-background border border-card-border text-foreground rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                   required
                   disabled={submitting}
@@ -241,6 +319,28 @@ const UpdateKelolaInventoryPage = ({ params }: PageProps) => {
                     </option>
                   ))}
                 </select>
+                {selectedProduct &&
+                  selectedWarehouse &&
+                  isCombinationChanged &&
+                  conflictingInventory && (
+                    <div className="mt-3 rounded-2xl border border-amber-200 bg-amber-50 p-4">
+                      <p className="text-sm font-medium text-amber-900">
+                        Kombinasi tidak tersedia
+                      </p>
+                      <p className="mt-1 text-sm text-amber-800">
+                        {selectedProduct.nama} di {selectedWarehouse.nama} sudah
+                        digunakan inventory lain. Pilih kombinasi yang berbeda.
+                      </p>
+                    </div>
+                  )}
+                {selectedProduct &&
+                  selectedWarehouse &&
+                  isCombinationChanged &&
+                  !conflictingInventory && (
+                    <p className="mt-2 text-xs text-green-700">
+                      Kombinasi baru ini tersedia dan dapat disimpan.
+                    </p>
+                  )}
               </div>
 
               {/* Jumlah */}
@@ -253,7 +353,7 @@ const UpdateKelolaInventoryPage = ({ params }: PageProps) => {
                   type="number"
                   value={formData.jumlah || ""}
                   onChange={(e) =>
-                    setFormData({ ...formData, jumlah: Number(e.target.value) })
+                    updateFormData({ jumlah: Number(e.target.value) })
                   }
                   className="w-full px-4 py-3 bg-background border border-card-border text-foreground rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                   placeholder="Masukkan jumlah stok"
@@ -273,10 +373,7 @@ const UpdateKelolaInventoryPage = ({ params }: PageProps) => {
                   type="number"
                   value={formData.stokMinimum || ""}
                   onChange={(e) =>
-                    setFormData({
-                      ...formData,
-                      stokMinimum: Number(e.target.value),
-                    })
+                    updateFormData({ stokMinimum: Number(e.target.value) })
                   }
                   className="w-full px-4 py-3 bg-background border border-card-border text-foreground rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                   placeholder="Masukkan stok minimum"
@@ -307,6 +404,7 @@ const UpdateKelolaInventoryPage = ({ params }: PageProps) => {
                     submitting ||
                     !formData.produkId ||
                     !formData.gudangId ||
+                    Boolean(conflictingInventory) ||
                     formData.jumlah <= 0 ||
                     formData.stokMinimum <= 0
                   }

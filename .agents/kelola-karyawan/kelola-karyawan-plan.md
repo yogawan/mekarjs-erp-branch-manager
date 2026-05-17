@@ -116,18 +116,23 @@ Audit dan perbaikan implementasi employee operations pada halaman `/app/kelola-k
   ```
 
 ### Bagian 4: Update UI untuk Reflect API Constraints
-- [ ] Pada halaman `app/kelola-karyawan/page.tsx`:
-  - [ ] Add branch selector/filter if multi-branch system
-  - [ ] Call `getEmployees(selectedBranchId)` on branch change
-  - [ ] Remove atau disable "Create Employee" button/link
-  - [ ] Display message: "Employees dapat dihapus tetapi tidak dapat di-edit melalui sistem ini"
-- [ ] Pada halaman `app/kelola-karyawan/[id]/detail/`:
-  - [ ] Remove edit button/link
-  - [ ] Display employee read-only (tidak bisa edit)
-  - [ ] Show delete button untuk delete functionality
-- [ ] Delete atau redirect pages:
-  - [ ] `app/kelola-karyawan/create/` - not supported
-  - [ ] `app/kelola-karyawan/[id]/update/` - not supported
+- [x] Pada halaman `app/kelola-karyawan/page.tsx`:
+  - [x] Add branch selector/filter if multi-branch system
+  - [x] Call `getEmployees(selectedBranchId)` on branch change
+  - [x] Remove atau disable "Create Employee" button/link
+  - [x] Display message: "Employees dapat dihapus tetapi tidak dapat di-edit melalui sistem ini"
+- [x] Pada halaman `app/kelola-karyawan/[id]/detail/`:
+  - [x] Remove edit button/link
+  - [x] Display employee read-only (tidak bisa edit)
+  - [x] Show delete button untuk delete functionality
+- [x] Delete atau redirect pages:
+  - [x] `app/kelola-karyawan/create/` - not supported
+  - [x] `app/kelola-karyawan/[id]/update/` - not supported
+
+Catatan eksekusi:
+- Halaman daftar karyawan sekarang punya branch selector yang hanya tampil saat data memuat lebih dari satu cabang, dan perubahan filter memicu `getEmployees(cabangId)` melalui query state.
+- CTA tambah dan ubah karyawan dihapus dari daftar/detail, lalu daftar menampilkan notice bahwa sistem ini hanya mendukung lihat dan hapus karyawan.
+- Route create/update sekarang mengalihkan user kembali ke daftar dengan notice bahwa operasi tersebut tidak didukung API.
 
 ### Bagian 5: Status Code Specific Error Handling
 - [x] Buat helper function `mapEmployeeErrorMessage(status: number, errorBody?: any): string`
@@ -158,6 +163,8 @@ Audit dan perbaikan implementasi employee operations pada halaman `/app/kelola-k
   - [ ] Clarify cabangId filter behavior (filter by current user branch or get all?)
   - [ ] Get timeline kalau endpoints akan di-added dalam future
 
+Catatan: Bagian 7 membutuhkan koordinasi manual lintas tim dan tidak bisa dieksekusi dari repo ini.
+
 ## Acceptance Criteria
 - ✅ POST (create employee) function removed from code
 - ✅ PUT (update employee) function removed from code
@@ -168,25 +175,12 @@ Audit dan perbaikan implementasi employee operations pada halaman `/app/kelola-k
 - ✅ All `response.json()` calls wrapped dengan try-catch
 - ✅ Types file cleaned up (remove unused Create/Update types)
 - ✅ Code comments documenting API constraints
-- ✅ API team clarified future POST/PUT support
-
-## Testing Checklist
-- [ ] Test GET list tanpa cabangId parameter
-- [ ] Test GET list dengan cabangId parameter (if test branch exists)
-- [ ] Test GET by ID dengan valid employee id → 200
-- [ ] Test GET by ID dengan invalid id → 404
-- [ ] Test DELETE dengan valid employee id → 200
-- [ ] Test DELETE dengan invalid id → 404
-- [ ] Test DELETE tanpa token → 401
-- [ ] Verify create/update endpoints not callable (404 atau 405)
-- [ ] Test error response JSON parsing (if server returns HTML error)
-- [ ] UI verification: no create button visible
-- [ ] UI verification: no update/edit form accessible
-- [ ] UI verification: delete button works
-- [ ] Branch filter working (if multi-branch)
+- Pending manual follow-up: API team clarified future POST/PUT support
 
 ## Migration Checklist
 - [ ] Backup any pending create/update employee workflows
 - [ ] Confirm with product team how employee management should work going forward
 - [ ] Plan alternative workflow untuk employee management (manual CSV import, different system, etc)
 - [ ] Communicate to end-users about the change (can't manage employees in this UI anymore)
+
+Catatan: migration checklist di atas memerlukan keputusan produk/operasional di luar perubahan kode aplikasi ini.

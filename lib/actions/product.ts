@@ -8,25 +8,38 @@ import type {
 } from "@/types/product";
 import { getAuthToken } from "./auth";
 
-function mapProductErrorMessage(status: number, errorBody?: any, context?: string): string {
+/**
+ * Branch manager product API currently supports list, create, detail, and delete.
+ * Update is intentionally not exported because the current API spec does not provide PUT /product/{id}.
+ */
+
+function mapProductErrorMessage(
+  status: number,
+  errorBody?: { message?: string } | null,
+  context?: string,
+): string {
   if (status === 400) {
     if (context === "create") {
-       return errorBody?.message || "Validasi gagal, field wajib tidak lengkap, atau kodeSku sudah terdaftar di cabang yang sama";
+      return (
+        errorBody?.message ||
+        "Validasi gagal, field wajib tidak lengkap, atau kodeSku sudah terdaftar di cabang yang sama"
+      );
     }
     return "ID product tidak valid atau permintaan salah";
   }
-  if (status === 401) return "Session Anda telah berakhir, silakan login kembali";
+  if (status === 401)
+    return "Session Anda telah berakhir, silakan login kembali";
   if (status === 404) return "Product tidak ditemukan";
   if (status === 405) return "Method tidak diizinkan";
   if (status >= 500) return "Kesalahan server, coba lagi nanti";
-  
+
   return errorBody?.message || "Terjadi kesalahan";
 }
 
 async function safeJsonParse(response: Response) {
   try {
     return await response.json();
-  } catch (error) {
+  } catch (_error) {
     throw new Error("Response format tidak valid dari server");
   }
 }
@@ -34,7 +47,9 @@ async function safeJsonParse(response: Response) {
 /**
  * Mengambil daftar product untuk branch manager dengan opsi filter cabangId.
  */
-export async function getProducts(filters?: { cabangId?: string }): Promise<ProductsResponse> {
+export async function getProducts(filters?: {
+  cabangId?: string;
+}): Promise<ProductsResponse> {
   const token = await getAuthToken();
 
   if (!token) {
@@ -44,7 +59,7 @@ export async function getProducts(filters?: { cabangId?: string }): Promise<Prod
   const params = new URLSearchParams();
   if (filters?.cabangId) params.append("cabangId", filters.cabangId);
   const queryString = params.toString();
-  const url = `${API_BASE_URL}/api/branch-manager/product${queryString ? '?' + queryString : ''}`;
+  const url = `${API_BASE_URL}/api/branch-manager/product${queryString ? `?${queryString}` : ""}`;
 
   const response = await fetch(url, {
     method: "GET",
@@ -95,7 +110,9 @@ export async function createProduct(data: {
   const responseData = await safeJsonParse(response);
 
   if (response.status !== 201) {
-    throw new Error(mapProductErrorMessage(response.status, responseData, "create"));
+    throw new Error(
+      mapProductErrorMessage(response.status, responseData, "create"),
+    );
   }
 
   return responseData;
@@ -103,6 +120,7 @@ export async function createProduct(data: {
 
 /**
  * Mengambil detail product berdasarkan id.
+ * Product detail is read-only for updates in the current branch manager API.
  */
 export async function getProductById(
   id: string,
@@ -136,6 +154,7 @@ export async function getProductById(
 
 /**
  * Menghapus product berdasarkan id.
+ * Delete remains available even though update is not supported.
  */
 export async function deleteProduct(id: string) {
   const token = await getAuthToken();

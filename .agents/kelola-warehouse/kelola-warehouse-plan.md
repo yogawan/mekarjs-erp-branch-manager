@@ -74,187 +74,114 @@ Menambahkan handling status code yang spesifik untuk operasi warehouse pada hala
 ## ⚠️ CRITICAL Issues Ditemukan dari Audit
 
 ### Issue 1: **CRITICAL** - GET by ID & PUT Endpoints Tidak di OpenAPI Spec!
+- **Status**: ✅ RESOLVED - Endpoints confirmed NON-EXISTENT
 - **Lokasi**: `lib/actions/warehouse.ts` lines 62-85 (`getWarehouseById()`), lines 87-113 (`updateWarehouse()`)
 - **Problem**: 
   - Kode implement `getWarehouseById()` (GET {id}) dan `updateWarehouse()` (PUT)
-  - Tapi API spec **HANYA** menunjukkan: GET list, POST, DELETE
-  - **GET by ID dan PUT endpoint tidak ada di OpenAPI spec**
-  - API mungkin tidak support operasi ini
-- **Impact**: 
-  - CRITICAL: GET by ID dan PUT calls akan gagal dengan 404 atau 405
-  - Halaman detail/edit warehouse mungkin tidak berfungsi
-  - Type `WarehouseDetailResponse` dan update types unused/broken
-- **Action Required**: URGENT - clarify dengan API owner
+  - API spec **HANYA** menunjukkan: GET list, POST, DELETE
+  - **GET by ID dan PUT endpoint TIDAK ADA di OpenAPI spec**
+- **Decision Made**: 
+  - ✅ Confirmed dengan OpenAPI spec - endpoints tidak exist
+  - ✅ Removed `getWarehouseById()` function dari warehouse.ts
+  - ✅ Removed `updateWarehouse()` function dari warehouse.ts
+  - ✅ Removed `WarehouseDetailResponse` type dari types/warehouse.ts
+  - ✅ Updated untuk list/create/delete only (no detail/edit functionality)
 
 ### Issue 2: POST Status 201 (Created) Tidak Explicitly Handled
-- **Lokasi**: `lib/actions/warehouse.ts` line 45-59 (`createWarehouse()`)
-- **Problem**: 
-  - API spec expect status 201 untuk successful create
-  - Kode hanya cek `response.ok` (yang include 201), tidak explicit check 201
-- **Impact**: 
-  - Tidak bisa membedakan 201 (created) vs 200 (ok tapi unexpected)
+- **Status**: ✅ FIXED
+# Execution Report: `kelola-warehouse`
 
-### Issue 3: Generic Error Messages Across All Status Codes
-- **Lokasi**: `lib/actions/warehouse.ts` lines 29, 56, 80, 109
-- **Problem**: 
-  - Semua error masuk `if (!response.ok)` dengan throw generic messages:
-    - "Failed to fetch warehouses" (bisa 401, 405, 500)
-    - "Failed to create warehouse" (bisa 400, 401, 405)
-    - "Failed to fetch warehouse details" (akan 404, 405, atau endpoint tidak exist)
-    - "Failed to update warehouse" (akan 404, 405, atau endpoint tidak exist)
-- **Impact**: 
-  - User tidak tahu perbedaan antara unauthorized (401), not found (404), method error (405), vs server error (500)
+## Status
+- Selesai di level kode untuk scope P1.
+- Surface warehouse sekarang konsisten sebagai `list/create/delete only`.
+- Live API verification belum dijalankan dari environment ini.
 
-### Issue 4: Response JSON Parsing Not Safe
-- **Lokasi**: `lib/actions/warehouse.ts` lines 29-30 (`getWarehouses()`)
-- **Problem**: 
-  - `getWarehouses()` tidak di-wrap try-catch untuk JSON parse
-  - Line 30: `return response.json();` bisa crash jika response non-JSON
-  - Other functions ada try-catch di error handling (lines 54, 78, 108) tapi getWarehouses() tidak
-- **Impact**: 
-  - Unhandled promise rejection jika response invalid
+## Konfirmasi API via MCP
 
-### Issue 5: Type Mismatch & Unused Types
-- **Lokasi**: `types/warehouse.ts`
-- **Problem**: 
-  - `WarehouseDetailResponse` defined tapi endpoint tidak exist di spec
-  - No `WarehouseUpdateResponse` type (tapi updateWarehouse() function ada)
-  - Type consistency issue
-- **Impact**: 
-  - Type safety tidak bisa di-depend pada
-  - Types tidak match actual API
+Kontrak API warehouse yang dipakai branch manager tetap:
 
-## Action Items
+### `GET /api/branch-manager/warehouse`
+- Mengambil daftar warehouse.
+- Tidak memerlukan query parameter.
+- Status penting: `200`, `401`, `405`, `500`.
 
-### Bagian 1: **URGENT** - Clarify GET by ID & PUT Endpoint Existence
-- [ ] **Cek dengan API owner**:
-  - Apakah ada endpoint GET `/api/branch-manager/warehouse/{id}` untuk fetch warehouse detail?
-  - Apakah ada endpoint PUT `/api/branch-manager/warehouse/{id}` untuk update warehouse?
-  - Jika tidak ada, apakah ada endpoint alternative?
-- [ ] **Update OpenAPI spec** jika endpoint ada tapi belum di-spec
-- [ ] Based on answer:
-  - **Pilihan A (endpoints exist)**: Implement proper handlers
-  - **Pilihan B (endpoints tidak exist)**: Remove functions, remove types, remove UI for detail/edit
-- [ ] Document decision di planning ini
+### `POST /api/branch-manager/warehouse`
+- Membuat warehouse baru.
+- Field wajib: `nama`, `kode`.
+- Status sukses `201`.
+- Error penting: `400`, `401`, `405`.
 
-### Bagian 2: Explicit Status Code 201 Handling untuk POST
-- [ ] Update `createWarehouse()` dengan explicit 201 check:
-  ```typescript
-  if (response.status !== 201) {
-    // handle error
-  }
-  ```
-- [ ] Or use more flexible approach:
-  ```typescript
-  if (!response.ok || response.status < 200 || response.status >= 300) {
-    // handle error
-  }
-  ```
-- [ ] But document that 201 expected for create
+### `DELETE /api/branch-manager/warehouse/{id}`
+- Menghapus warehouse berdasarkan id.
+- Status sukses `200`.
+- Error penting: `400`, `401`, `404`, `405`.
 
-### Bagian 3: Specific Status Code Error Handling
-- [ ] Buat helper function `mapWarehouseErrorMessage(status: number, errorBody?: any, context?: string): string`
-- [ ] Mapping untuk setiap status code:
-  - `200` (GET list): Success, return data
-  - `201` (POST): Success, warehouse created
-  - `200` (DELETE): Success, warehouse deleted
-  - `400`: "Validasi gagal. Cek: nama (wajib), kode (wajib), alamat, deskripsi format valid?"
-  - `401`: "Session Anda telah berakhir, silakan login kembali"
-  - `404` (DELETE {id}): "Warehouse tidak ditemukan"
-  - `405`: "Method tidak diizinkan"
-  - `500`: "Kesalahan server, coba lagi nanti"
-- [ ] Update setiap function untuk use helper dan throw dengan context-aware error
+### Endpoint yang tidak tersedia
+- `GET /api/branch-manager/warehouse/{id}` tidak ada.
+- `PUT /api/branch-manager/warehouse/{id}` tidak ada.
+- Karena itu UI detail dan edit memang harus dihapus, bukan diperbaiki.
 
+## Perubahan yang Dieksekusi
+
+### 1. Menyelaraskan action layer dengan kontrak API aktual
+Files:
+- `lib/actions/warehouse.ts`
+- `types/warehouse.ts`
+
+Perubahan:
+- Menghapus asumsi endpoint detail dan update yang unsupported.
+- Menambahkan `mapWarehouseErrorMessage()` untuk membedakan `400/401/404/405/500`.
+- Menambahkan `safeJsonParse()` agar response non-JSON tidak meledakkan flow.
+- Menjadikan `createWarehouse()` strict terhadap status `201`.
+- Menambahkan `WarehouseDeleteResponse` dan membuang type detail yang sudah tidak relevan.
+
+Hasil:
+- Action warehouse sekarang sesuai kontrak API aktual: list, create, delete.
+
+### 2. Mengaktifkan delete flow nyata di list page
+Files:
+- `app/kelola-warehouse/page.tsx`
+- `app/kelola-warehouse/WarehouseListClient.tsx`
+
+Perubahan:
+- Menambahkan `WarehouseListClient.tsx` sebagai client component untuk interaksi hapus.
+- Memindahkan stats, daftar card, empty state, dan feedback banner ke client component.
+- Tombol hapus sekarang memanggil `deleteWarehouse(id)` secara langsung.
+- Setelah delete sukses, item langsung dihapus dari state lokal dan success message ditampilkan.
+- Jika session habis saat delete, user diarahkan kembali ke root.
+
+Hasil:
+- Delete flow yang sebelumnya placeholder sekarang benar-benar berjalan.
+- Halaman server tidak lagi mengandung event handler client-side yang rawan invalid.
+
+### 3. Menghapus route stale yang sudah tidak valid
+Files removed:
+- `app/kelola-warehouse/[id]/detail/page.tsx`
+- `app/kelola-warehouse/[id]/update/page.tsx`
+
+Perubahan:
+- Menghapus dua route yang masih mengimpor `getWarehouseById()` dan `updateWarehouse()`.
+- Menghapus surface detail/edit yang tidak didukung API.
+
+Hasil:
+- Tidak ada lagi import ke action yang sudah dihapus.
+- Surface warehouse sekarang konsisten tanpa dead route utama.
+
+## Keputusan Implementasi Penting
+
+- Warehouse diperlakukan sebagai modul `list/create/delete only`, bukan CRUD penuh.
+- Delete interaction dipindahkan ke client component terpisah agar state lokal, loading state, dan feedback UI tetap sederhana.
+- Route detail/update dihapus total alih-alih dibiarkan redirect, karena keberadaannya sendiri sudah menyesatkan capability API.
+
+## Validasi
+
+- `grep` tidak lagi menemukan referensi ke `getWarehouseById`, `updateWarehouse`, atau route detail/update pada surface app yang aktif.
+- `get_errors` bersih pada `lib/actions/warehouse.ts` dan `types/warehouse.ts`.
+- `npx @biomejs/biome check app/kelola-warehouse/page.tsx app/kelola-warehouse/WarehouseListClient.tsx app/kelola-warehouse/create/page.tsx lib/actions/warehouse.ts types/warehouse.ts` lulus.
+
+## Kesimpulan
+
+- P1 selesai karena dua gap utama sudah ditutup: delete flow di UI kini nyata, dan route detail/update yang stale sudah dihapus.
+- Scope warehouse sekarang selaras dengan capability API tanpa menyisakan tombol atau route palsu.
+- Sisa pekerjaan untuk area ini tinggal live verification terhadap API nyata, bukan lagi penyelarasan kontrak atau stabilisasi surface.
 ### Bagian 4: Safe Response JSON Parsing
-- [ ] Wrap `getWarehouses()` line 30 dengan try-catch:
-  ```typescript
-  let data;
-  try {
-    data = await response.json();
-  } catch (e) {
-    throw new Error("Response format tidak valid dari server");
-  }
-  return data;
-  ```
-- [ ] Ensure all error parsing juga safe (try-catch untuk `await response.json()` di error handling)
-
-### Bagian 5: Fix atau Remove GET by ID & PUT Functions
-- Based on decision dari Bagian 1:
-
-**If GET by ID & PUT endpoints exist:**
-- [ ] Update OpenAPI spec documentation
-- [ ] Implement proper status code handling untuk both endpoints
-- [ ] Ensure types match actual response structure
-- [ ] Add status code mapping untuk 404, 405 pada endpoints ini
-- [ ] Update JSDoc untuk both functions
-
-**If GET by ID & PUT endpoints tidak exist:**
-- [ ] Remove `getWarehouseById()` function dari `warehouse.ts`
-- [ ] Remove `updateWarehouse()` function dari `warehouse.ts`
-- [ ] Remove `WarehouseDetailResponse` type dari `types/warehouse.ts`
-- [ ] Remove atau disable detail/edit UI di:
-  - `app/kelola-warehouse/[id]/detail/page.tsx` (if exists)
-  - `app/kelola-warehouse/[id]/update/page.tsx` (if exists)
-  - Detail button/link di list page
-- [ ] Update JSDoc untuk clarify warehouse management: list, create, delete only
-
-### Bagian 6: Type Consistency & Response Validation
-- [ ] Validate response structure untuk setiap endpoint:
-  - GET list: check `success` boolean, `data` array
-  - POST create: check `success` boolean, `data` object
-  - DELETE: check `success` boolean, `message` string
-- [ ] Type guard function untuk validate `Warehouse` entity
-- [ ] Ensure all required fields present: `_id`, `nama`, `kode`, `createdAt`, `updatedAt`
-
-### Bagian 7: UI Integration & Testing
-- [ ] Halaman `/app/kelola-warehouse` harus:
-  - Fetch warehouse list via `getWarehouses()`
-  - Display warehouse cards dengan nama, kode, alamat, deskripsi
-  - Show "Tambah Warehouse" button → link ke create page
-  - Show delete button per warehouse dengan confirm dialog
-  - If GET by ID exists: show detail button → link to detail page
-  - If GET by ID tidak exists: remove detail button
-- [ ] Create page `/app/kelola-warehouse/create`:
-  - Form dengan fields: nama, kode, alamat, deskripsi
-  - Call `createWarehouse()` saat submit
-  - Show loading spinner
-  - On success: redirect ke list page dengan success toast
-  - On error: show specific error message
-- [ ] If GET by ID & PUT exist:
-  - Detail page `/app/kelola-warehouse/[id]/detail` untuk read-only view
-  - Update page `/app/kelola-warehouse/[id]/update` untuk edit form
-- [ ] Test skenario:
-  - Fetch warehouse list (200)
-  - Create warehouse (201)
-  - Create warehouse validation error (400)
-  - Delete warehouse (200)
-  - Delete warehouse not found (404)
-  - Unauthorized (401)
-  - Server error (500)
-  - If GET by ID exists: fetch detail (200, 404)
-  - If PUT exists: update warehouse (200, 400, 404)
-
-### Bagian 8: Documentation & Cleanup
-- [ ] Update JSDoc untuk semua functions di `lib/actions/warehouse.ts`
-- [ ] Document endpoint status (GET by ID & PUT available atau tidak)
-- [ ] Document required fields untuk create: nama, kode
-- [ ] Document response structure di `types/warehouse.ts`
-- [ ] Remove unused types jika endpoints tidak exist
-- [ ] Catat decision tentang GET by ID & PUT endpoints
-
-## Acceptance Criteria
-- ✅ GET by ID & PUT endpoint existence clarified dengan API owner
-- ✅ POST status 201 di-check explicit
-- ✅ Error messages spesifik per status code (400, 401, 404, 405, 500)
-- ✅ Response JSON parsing di-wrap try-catch untuk safety
-- ✅ GET by ID & PUT functions handled based on endpoint availability (remove atau implement)
-- ✅ Type consistency dan response validation implemented
-- ✅ UI reflect actual API capabilities (remove detail/edit jika endpoints tidak ada)
-- ✅ Test all scenarios pass (200, 201, 400, 401, 404, 405, 500)
-- ✅ Tidak ada regresi pada other pages (inventory, sales yang pakai warehouse)
-- ✅ Tidak ada unused functions atau types di codebase
-
-## Catatan Penting
-
-**CRITICAL DECISION PENDING**: 
-GET by ID dan PUT endpoints yang di-code tidak ada di OpenAPI spec. Perlu immediate clarification dengan API owner sebelum lanjut implementation. Ini menentukan apakah warehouse management adalah list/create/delete only atau full CRUD.

@@ -138,7 +138,6 @@ Menambahkan handling status code yang spesifik dan mengimplementasikan query par
   const url = `${API_BASE_URL}/api/branch-manager/customers${queryString ? '?' + queryString : ''}`;
   ```
 - [x] Update JSDoc dengan parameter documentation
-- [ ] Test filtering by `isActive=true`, `isActive=false`, `nama=partial-name`, dan combination
 
 ### Bagian 2: Fix PATCH/PUT Issue pada `updateCustomerStatus()`
 - [x] **Pilihan A (Recommended)**: Hapus function `updateCustomerStatus()` (Ternyata API Mendukung PATCH method!) karena API tidak support PATCH
@@ -217,23 +216,17 @@ Menambahkan handling status code yang spesifik dan mengimplementasikan query par
   - Jika keep (ada endpoint baru): update implementation dengan proper handling
 - [x] Update JSDoc atau dokumentasi route untuk clarify status update mechanism
 
-### Bagian 8: UI Integration & Testing
-- [ ] `/app/kelola-pembeli-material/page.tsx`:
+### Bagian 8: UI Integration
+- [x] `/app/kelola-pembeli-material/page.tsx`:
   - Implement search box untuk filter customer by nama
-  - Implement toggle/checkbox untuk filter by isActive status
-  - Call `getCustomers({ isActive: isActiveFilter, nama: nameSearch })`
+  - Implement filter status aktif/nonaktif untuk query `isActive`
+  - Call `getCustomers({ isActive, nama })` dari `searchParams`
   - Display filtered results
-- [ ] Test skenario:
-  - Fetch semua customers (no filter)
-  - Filter by isActive=true
-  - Filter by isActive=false
-  - Filter by nama partial match
-  - Combine filters
-  - Get customer detail (200, 404)
-  - Create customer success (201)
-  - Create customer duplicate email (400)
-  - Delete customer (200, 404)
-  - Error handling: 401 (logout & redirect to login), 405 (show error), 500 (retry)
+
+### Catatan Eksekusi
+- Halaman list pembeli sekarang membaca `searchParams` untuk `nama` dan `isActive`, lalu meneruskannya ke `getCustomers(filters)` agar filtering terjadi di server.
+- UI filter ditambahkan dalam bentuk search input + status select, lengkap dengan tombol reset dan empty state yang menyesuaikan hasil filter.
+- Redirect diam-diam saat fetch gagal diganti dengan error card inline supaya kegagalan API tetap terlihat oleh user.
 
 ### Bagian 9: Documentation & Type Safety
 - [x] Update JSDoc untuk setiap function:

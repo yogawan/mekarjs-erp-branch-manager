@@ -2,6 +2,7 @@
 
 import { API_BASE_URL } from "@/lib/config/api";
 import type {
+  InventoryForecastDeleteResponse,
   InventoryForecastDetailResponse,
   InventoryForecastsResponse,
 } from "@/types/forecast";
@@ -10,20 +11,28 @@ import { getAuthToken } from "./auth";
 /**
  * Helper error parser
  */
-function mapForecastErrorMessage(status: number, body?: any): string {
-  if (status === 400) return body?.message || "Data forecast tidak valid (pastikan produkId dan gudangId ada)";
-  if (status === 401) return "Session Anda telah berakhir, silakan login kembali";
+function mapForecastErrorMessage(
+  status: number,
+  body?: { message?: string } | null,
+): string {
+  if (status === 400)
+    return (
+      body?.message ||
+      "Data forecast tidak valid (pastikan produkId dan gudangId ada)"
+    );
+  if (status === 401)
+    return "Session Anda telah berakhir, silakan login kembali";
   if (status === 404) return "Forecast tidak ditemukan";
   if (status === 405) return "Method tidak diizinkan (endpoint config salah)";
   if (status >= 500) return "Kesalahan server, coba lagi nanti";
-  
+
   return body?.message || "Terjadi kesalahan yang tidak diketahui";
 }
 
 async function safeJsonParse(response: Response) {
   try {
     return await response.json();
-  } catch (error) {
+  } catch (_error) {
     throw new Error("Invalid response format from server");
   }
 }
@@ -122,7 +131,9 @@ export async function getInventoryForecastById(
   return data;
 }
 
-export async function deleteInventoryForecast(id: string) {
+export async function deleteInventoryForecast(
+  id: string,
+): Promise<InventoryForecastDeleteResponse> {
   const token = await getAuthToken();
 
   if (!token) {

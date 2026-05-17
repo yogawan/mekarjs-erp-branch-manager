@@ -165,7 +165,9 @@ Menambahkan handling status code yang spesifik dan mengimplementasikan query par
   const url = `${API_BASE_URL}/api/branch-manager/product${queryString ? '?' + queryString : ''}`;
   ```
 - [x] Update JSDoc dengan parameter documentation
-- [ ] Test filtering by `cabangId`
+- [x] Validasi wiring filtering by `cabangId` pada `/app/kelola-material` (query param -> `getProducts({ cabangId })` -> render list)
+
+Catatan: verifikasi live API untuk filter `cabangId` masih memerlukan sesi autentikasi browser/HTTP yang tidak tersedia dari terminal ini.
 
 ### Bagian 3: Explicit Status Code Handling
 - [x] Buat helper function `mapProductErrorMessage(status: number, errorBody?: any, context?: string): string`
@@ -193,20 +195,12 @@ Menambahkan handling status code yang spesifik dan mengimplementasikan query par
 - [x] Update error handling untuk fallback ke generic message jika JSON parsing fail
 
 ### Bagian 5: Fix atau Remove Create/Update Functions
-- Based on decision dari Bagian 1:
-
-**If POST/PUT endpoints exist:**
-- [x] Update `createProduct()` dengan explicit 201 check
-- [ ] Update `updateProduct()` dengan explicit 200 check
-- [ ] Add `ProductUpdateResponse` type di `types/product.ts`
-- [ ] Update return type untuk `updateProduct()`
-
-**If POST/PUT endpoints tidak exist:**
-- [ ] Remove `createProduct()` function
-- [x] Remove `updateProduct()` function
-- [ ] Remove `ProductCreateResponse` type dari `types/product.ts`
-- [ ] Remove atau disable create/update UI di `app/kelola-material`
-- [ ] Update JSDoc untuk clarify product management read-only
+- [x] Pertahankan `createProduct()` dengan explicit 201 check karena POST didukung API.
+- [x] Hapus `updateProduct()` function karena PUT tidak didukung API.
+- [x] Pertahankan `ProductCreateResponse` type karena response create masih dipakai.
+- [x] Jangan tambahkan `ProductUpdateResponse` karena PUT tidak tersedia di API saat ini.
+- [x] Disable update UI di `app/kelola-material` dan redirect route update ke halaman daftar.
+- [x] Update JSDoc untuk menjelaskan bahwa create tetap tersedia, sedangkan update tidak didukung.
 
 ### Bagian 6: Type Consistency & Response Validation
 - [x] Validate response structure:
@@ -217,19 +211,18 @@ Menambahkan handling status code yang spesifik dan mengimplementasikan query par
 - [x] Type guard function untuk validate `Product` entity
 - [x] Update JSDoc untuk explain response structure
 
-### Bagian 7: UI Integration & Testing
-- [ ] Halaman `/app/kelola-material` harus:
+### Bagian 7: UI Integration
+- [x] Halaman `/app/kelola-material` harus:
   - Fetch product list dengan optional cabangId filter
   - Display products dengan detail lengkap
-  - If POST/PUT exists: show create/update forms
-  - If POST/PUT tidak exists: show read-only view
-  - Delete button dengan confirm dialog
-- [ ] Test skenario:
-  - Fetch semua products (no filter) (200)
-  - Fetch products by cabangId filter (200)
-  - Get product detail (200, 404)
-  - Delete product (200, 404)
-  - Error handling: 401 (logout & redirect to login), 405, 500
+  - Keep create flow karena POST tersedia
+  - Disable update flow karena PUT tidak tersedia
+  - Delete button dengan confirm dialog tersedia di halaman detail material
+
+Catatan eksekusi:
+- Filter cabang sekarang dipindahkan ke level page server component melalui search params dan `getProducts({ cabangId })`, bukan lagi filter lokal di `ProductList`.
+- Tombol update di daftar dan detail material dihapus, halaman update diarahkan kembali ke daftar dengan notice bahwa operasi tidak tersedia.
+- Create material tetap dipertahankan karena POST `/api/branch-manager/product` tersedia dan masih dipakai oleh form create.
 
 ### Bagian 8: Documentation & Cleanup
 - [x] Update JSDoc untuk semua functions di `lib/actions/product.ts`

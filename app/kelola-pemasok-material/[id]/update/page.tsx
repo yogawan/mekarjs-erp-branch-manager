@@ -29,6 +29,7 @@ const UpdateKelolaPemasokMaterialPage = ({ params }: PageProps) => {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
+  const [initialLoadError, setInitialLoadError] = useState<string | null>(null);
 
   const [formData, setFormData] = useState({
     namaPerusahaan: "",
@@ -40,6 +41,17 @@ const UpdateKelolaPemasokMaterialPage = ({ params }: PageProps) => {
   });
 
   const [materialInput, setMaterialInput] = useState("");
+
+  const normalizedCompanyName = formData.namaPerusahaan.trim();
+
+  const getUpdatePayload = () => ({
+    namaPerusahaan: normalizedCompanyName,
+    email: formData.email.trim(),
+    kontak: formData.kontak.trim(),
+    alamatPerusahaan: formData.alamatPerusahaan.trim(),
+    materialYangDiSupply: formData.materialYangDiSupply,
+    isActive: formData.isActive,
+  });
 
   // Fetch supplier data
   useEffect(() => {
@@ -54,14 +66,18 @@ const UpdateKelolaPemasokMaterialPage = ({ params }: PageProps) => {
         // Pre-fill form with existing supplier data
         setFormData({
           namaPerusahaan: supplierRes.data.namaPerusahaan,
-          email: supplierRes.data.email,
-          kontak: supplierRes.data.kontak,
-          alamatPerusahaan: supplierRes.data.alamatPerusahaan,
+          email: supplierRes.data.email || "",
+          kontak: supplierRes.data.kontak || "",
+          alamatPerusahaan: supplierRes.data.alamatPerusahaan || "",
           materialYangDiSupply: supplierRes.data.materialYangDiSupply,
           isActive: supplierRes.data.isActive,
         });
       } catch (err) {
-        setError("Gagal memuat data. Silakan refresh halaman.");
+        setInitialLoadError(
+          err instanceof Error
+            ? err.message
+            : "Gagal memuat data. Silakan refresh halaman.",
+        );
         console.error(err);
       } finally {
         setLoading(false);
@@ -104,34 +120,21 @@ const UpdateKelolaPemasokMaterialPage = ({ params }: PageProps) => {
     setSuccess(false);
 
     // Validation
-    if (
-      !formData.namaPerusahaan ||
-      !formData.email ||
-      !formData.kontak ||
-      !formData.alamatPerusahaan ||
-      formData.materialYangDiSupply.length === 0
-    ) {
-      setError("Semua field harus diisi dengan benar");
+    if (!normalizedCompanyName) {
+      setError("Nama perusahaan wajib diisi");
       return;
     }
 
     // Email validation
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(formData.email)) {
+    if (formData.email.trim() && !emailRegex.test(formData.email.trim())) {
       setError("Format email tidak valid");
       return;
     }
 
     try {
       setSubmitting(true);
-      await updateSupplier(supplierId, {
-        namaPerusahaan: formData.namaPerusahaan,
-        email: formData.email,
-        kontak: formData.kontak,
-        alamatPerusahaan: formData.alamatPerusahaan,
-        materialYangDiSupply: formData.materialYangDiSupply,
-        isActive: formData.isActive,
-      });
+      await updateSupplier(supplierId, getUpdatePayload());
 
       setSuccess(true);
 
@@ -163,6 +166,28 @@ const UpdateKelolaPemasokMaterialPage = ({ params }: PageProps) => {
               width={200}
               height={200}
             />
+          </div>
+        </main>
+      </div>
+    );
+  }
+
+  if (initialLoadError) {
+    return (
+      <div className="flex">
+        <Sidebar />
+        <main className="flex-1 lg:ml-64 p-4 lg:p-8">
+          <button
+            type="button"
+            onClick={() => router.push("/kelola-pemasok-material")}
+            className="flex items-center gap-2 text-text-secondary hover:text-foreground mb-4 transition"
+          >
+            <ArrowLeft className="w-5 h-5" />
+            Kembali
+          </button>
+          <div className="rounded-3xl border border-red-200 bg-red-50 p-6 text-red-900">
+            <p className="text-sm font-semibold">Gagal memuat data pemasok</p>
+            <p className="mt-1 text-sm text-red-700">{initialLoadError}</p>
           </div>
         </main>
       </div>
@@ -228,6 +253,16 @@ const UpdateKelolaPemasokMaterialPage = ({ params }: PageProps) => {
           {/* Form */}
           <form onSubmit={handleSubmit}>
             <div className="bg-card-bg border border-card-border rounded-3xl p-6 lg:p-8 space-y-6">
+              <div className="rounded-2xl border border-card-border bg-background p-4">
+                <p className="text-sm font-medium text-foreground">
+                  Nama perusahaan tetap menjadi field utama
+                </p>
+                <p className="mt-1 text-sm text-text-secondary">
+                  Email, kontak, alamat, dan material supply dapat dikosongkan
+                  jika memang belum tersedia atau perlu dihapus.
+                </p>
+              </div>
+
               {/* Company Name */}
               <div>
                 <label
@@ -269,7 +304,6 @@ const UpdateKelolaPemasokMaterialPage = ({ params }: PageProps) => {
                   }
                   className="w-full px-4 py-3 border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                   placeholder="Contoh: support@pasirmerapinusantara.com"
-                  required
                   disabled={submitting}
                 />
               </div>
@@ -292,7 +326,6 @@ const UpdateKelolaPemasokMaterialPage = ({ params }: PageProps) => {
                   }
                   className="w-full px-4 py-3 border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                   placeholder="Contoh: +62-813-7766-4002"
-                  required
                   disabled={submitting}
                 />
               </div>
@@ -318,7 +351,6 @@ const UpdateKelolaPemasokMaterialPage = ({ params }: PageProps) => {
                   className="w-full px-4 py-3 border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition resize-none"
                   placeholder="Contoh: Jl. Magelang – Yogyakarta KM 17, Sleman"
                   rows={3}
-                  required
                   disabled={submitting}
                 />
               </div>
@@ -411,14 +443,7 @@ const UpdateKelolaPemasokMaterialPage = ({ params }: PageProps) => {
                 <button
                   type="submit"
                   className="flex-1 px-6 py-3 bg-primary text-white rounded-full hover:bg-yellow-600 transition font-medium disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
-                  disabled={
-                    submitting ||
-                    !formData.namaPerusahaan ||
-                    !formData.email ||
-                    !formData.kontak ||
-                    !formData.alamatPerusahaan ||
-                    formData.materialYangDiSupply.length === 0
-                  }
+                  disabled={submitting || !normalizedCompanyName}
                 >
                   {submitting ? (
                     <>

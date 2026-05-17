@@ -1,7 +1,6 @@
 // @/app/catat-pembelian/page.tsx
 import { Plus } from "lucide-react";
 import Link from "next/link";
-import { redirect } from "next/navigation";
 import Sidebar from "@/components/Sidebar";
 import { getPurchases } from "@/lib/actions/purchase";
 import type { Purchase } from "@/types/purchase";
@@ -9,12 +8,14 @@ import PurchaseGridClient from "./PurchaseGridClient";
 
 export default async function CatatPembelianPage() {
   let purchases: Purchase[] = [];
+  let errorMessage: string | null = null;
 
   try {
     const response = await getPurchases();
     purchases = response.data;
-  } catch (_error) {
-    redirect("/");
+  } catch (error) {
+    errorMessage =
+      error instanceof Error ? error.message : "Gagal memuat data pembelian";
   }
 
   // Calculate stats
@@ -57,28 +58,47 @@ export default async function CatatPembelianPage() {
           </Link>
         </div>
 
-        {/* Stats */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-          <div className="bg-background p-5 rounded-3xl border border-card-border">
-            <p className="text-text-secondary text-sm">Total Pembelian</p>
-            <p className="text-2xl font-bold text-foreground">
-              {totalPurchases}
-            </p>
+        {errorMessage ? (
+          <div className="rounded-3xl border border-red-200 bg-red-50 p-6 text-red-900">
+            <p className="text-sm font-semibold">Gagal memuat pembelian</p>
+            <p className="mt-2 text-sm text-red-700">{errorMessage}</p>
+            <Link
+              href="/catat-pembelian"
+              className="mt-4 inline-flex items-center rounded-full bg-red-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-red-700"
+            >
+              Coba Lagi
+            </Link>
           </div>
-          <div className="bg-background p-5 rounded-3xl border border-card-border">
-            <p className="text-text-secondary text-sm">Total Nilai Pembelian</p>
-            <p className="text-2xl font-bold text-primary">
-              {formatCurrency(totalValue)}
-            </p>
-          </div>
-          <div className="bg-background p-5 rounded-3xl border border-card-border">
-            <p className="text-text-secondary text-sm">Total Material</p>
-            <p className="text-2xl font-bold text-primary">{uniqueMaterials}</p>
-          </div>
-        </div>
+        ) : (
+          <>
+            {/* Stats */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+              <div className="bg-background p-5 rounded-3xl border border-card-border">
+                <p className="text-text-secondary text-sm">Total Pembelian</p>
+                <p className="text-2xl font-bold text-foreground">
+                  {totalPurchases}
+                </p>
+              </div>
+              <div className="bg-background p-5 rounded-3xl border border-card-border">
+                <p className="text-text-secondary text-sm">
+                  Total Nilai Pembelian
+                </p>
+                <p className="text-2xl font-bold text-primary">
+                  {formatCurrency(totalValue)}
+                </p>
+              </div>
+              <div className="bg-background p-5 rounded-3xl border border-card-border">
+                <p className="text-text-secondary text-sm">Total Material</p>
+                <p className="text-2xl font-bold text-primary">
+                  {uniqueMaterials}
+                </p>
+              </div>
+            </div>
 
-        {/* Purchase Grid (Client Component for Search and Filter) */}
-        <PurchaseGridClient initialPurchases={purchases} />
+            {/* Purchase Grid (Client Component for Search and Filter) */}
+            <PurchaseGridClient initialPurchases={purchases} />
+          </>
+        )}
       </main>
     </div>
   );

@@ -6,138 +6,182 @@ Menambahkan handling status code yang lebih spesifik untuk operasi profile pada 
 ## Scope
 - Entry point: `app/profil-kepala-cabang/page.tsx`
 - Server actions: `lib/actions/profile.ts`
+- Shared types: `types/profile.ts`
 - API target: `GET /api/branch-manager/account/profile`
 
 ## Endpoint Detail
 
 ### GET /api/branch-manager/account/profile (Read-Only)
 - **Description**: Mengambil data profil branch manager berdasarkan user dari bearer token.
-- **Method**: GET (read-only, no POST/PUT/DELETE)
+- **Method**: GET (read-only, no POST/PUT/PATCH/DELETE)
 - **Authentication**: Required (Bearer token)
-- **Response**: Object dengan `message` dan `branchManager` (populated with cabangId)
+- **Response**: Object dengan `message` dan `branchManager` (populated with `cabangId`)
+- **Status Codes**:
+  - `200`: Profil branch manager berhasil diambil
+  - `401`: Token tidak ada atau tidak valid
+  - `403`: Role bukan branch-manager atau akses ditolak
+  - `404`: Branch manager tidak ditemukan
+  - `405`: Method tidak diizinkan
+  - `500`: Kesalahan internal server
 
-## Status Code yang Perlu Ditangani
+## Klarifikasi API via MCP
+- [x] MCP OpenAPI search dijalankan untuk endpoint `/api/branch-manager/account/profile`
+- [x] Endpoint yang ditemukan hanya `GET /api/branch-manager/account/profile`
+- [x] Tidak ada endpoint `PUT` atau `PATCH` untuk update profile pada surface branch-manager account
+- [x] Keputusan implementasi: halaman profile tetap **read-only**
 
-- `200`: Profil branch manager berhasil diambil
-- `401`: Token tidak ada atau tidak valid
-- `403`: Role bukan branch-manager atau akses ditolak (permission denied)
-- `404`: Branch manager tidak ditemukan (user dihapus tapi token masih valid?)
-- `405`: Method tidak diizinkan
-- `500`: Kesalahan internal server
-
-## Issues Ditemukan dari Audit
+## Hasil Eksekusi Audit
 
 ### Issue 1: Status 403 (Forbidden) Tidak Ditangani
-- **Lokasi**: `lib/actions/profile.ts` line 45 (`getProfile()`)
-- **Problem**: 
-  - API support status 403 untuk "role bukan branch-manager atau akses ditolak"
-  - Kode hanya cek `response.ok`, tidak membedakan 403 vs 401
-- **Impact**: User dengan role berbeda (misal: owner, customer) akan dapat error generic "Failed to fetch profile", padahal perlu pesan "Akses ditolak".
+- **Status**: [x] Fixed
+- **Masalah lama**:
+  - `getProfile()` hanya mengecek `response.ok`
+  - `403` bercampur dengan semua error lain
+- **Perbaikan**:
+  - Ditambahkan `mapProfileErrorMessage()` di `lib/actions/profile.ts`
+  - Ditambahkan `ProfileActionError` dengan properti `status`
+  - Halaman sekarang menampilkan state UI khusus untuk permission issue
+- **Dampak**:
+  - User sekarang melihat pesan bahwa halaman ini khusus untuk kepala cabang
 
 ### Issue 2: Status 404 Tidak Ditangani Khusus
-- **Lokasi**: `lib/actions/profile.ts` line 45
-- **Problem**: 
-  - 404 berarti branch manager user tidak ditemukan (sudah dihapus tapi token masih valid)
-  - Kode treat generic, tidak membedakan dari error lain
-- **Impact**: User tidak tahu apakah session expired (401) atau data user dihapus (404).
+- **Status**: [x] Fixed
+- **Masalah lama**:
+  - `404` ditangani sebagai generic error
+- **Perbaikan**:
+  - `404` dimapping ke pesan: `Data profil Anda tidak ditemukan, silakan hubungi administrator`
+  - UI menampilkan state khusus dengan opsi `Coba Lagi` dan `Logout`
+- **Dampak**:
+  - User dapat membedakan profil hilang vs session expired
 
 ### Issue 3: Generic Error Messages
-- **Lokasi**: `lib/actions/profile.ts` line 45
-- **Problem**: Semua error masuk `if (!response.ok)` dengan throw message generic "Failed to fetch profile".
-- **Impact**: User tidak tahu perbedaan antara:
-  - 401: Session expired, need to login again
-  - 403: Permission denied (role tidak sesuai)
-  - 404: User data not found
-  - 405: Method not allowed
-  - 500: Server error
+- **Status**: [x] Fixed
+- **Masalah lama**:
+  - Semua status non-200 dilempar sebagai `Failed to fetch profile`
+- **Perbaikan**:
+  - Mapping status code spesifik:
+    - `401`: `Session Anda telah berakhir, silakan login kembali`
+    - `403`: `Anda tidak memiliki akses untuk melihat profil ini (role tidak sesuai)`
+    - `404`: `Data profil Anda tidak ditemukan, silakan hubungi administrator`
+    - `405`: `Method tidak diizinkan`
+    - `500+`: `Kesalahan server, coba lagi nanti`
+- **Dampak**:
+  - Error message kini sesuai kontrak API dan lebih mudah dipahami user
 
 ### Issue 4: Missing Response Validation
-- **Lokasi**: `lib/actions/profile.ts` line 46
-- **Problem**: `response.json()` tidak di-wrap try-catch untuk JSON parse error.
-- **Impact**: Kalau server return text/html di error response, kode bisa crash.
+- **Status**: [x] Fixed
+- **Masalah lama**:
+  - `response.json()` dipanggil tanpa try-catch
+  - Tidak ada validasi struktur `message` + `branchManager`
+- **Perbaikan**:
+  - Ditambahkan `safeJsonParse()` dengan try-catch
+  - Ditambahkan `isBranchManagerProfile()`
+  - Ditambahkan `isProfileResponse()` untuk memvalidasi response success sebelum return
+- **Dampak**:
+  - Response body invalid tidak lagi menghasilkan crash yang ambigu
 
 ### Issue 5: No Update Profile Function
-- **Lokasi**: `lib/actions/profile.ts`
-- **Problem**: 
-  - API spec hanya support GET, tidak ada PUT/PATCH untuk update profile
-  - Kode hanya bisa read profile, tidak bisa update
-- **Impact**: Kalau user mau update profile (ubah nama, email, dll), tidak bisa dari UI.
+- **Status**: [x] Clarified
+- **Masalah lama**:
+  - Belum jelas apakah profile seharusnya bisa di-update
+- **Perbaikan**:
+  - Dicek lewat MCP OpenAPI spec: tidak ada `PUT/PATCH /api/branch-manager/account/profile`
+  - Tidak ditambahkan `updateProfile()` karena API memang read-only
+  - Dokumentasi markdown diperbarui untuk menegaskan keputusan read-only
+- **Dampak**:
+  - UI dan action tidak lagi diasumsikan perlu surface update yang tidak didukung backend
 
 ## Action Items
 
 ### Bagian 1: Status Code Specific Error Handling
-- [ ] Buat helper function `mapProfileErrorMessage(status: number, errorBody?: any): string`.
-- [ ] Mapping untuk setiap status:
-  - `401`: "Session Anda telah berakhir, silakan login kembali"
-  - `403`: "Anda tidak memiliki akses untuk melihat profil ini (role tidak sesuai)"
-  - `404`: "Data profil Anda tidak ditemukan, silakan hubungi administrator"
-  - `405`: "Method tidak diizinkan"
-  - `500`: "Kesalahan server, coba lagi nanti"
-- [ ] Update `getProfile()` untuk handle 401, 403, 404, 405, 500 dengan pesan spesifik.
-- [ ] Tambahkan JSDoc yang jelas untuk setiap status code yang mungkin di-return.
+- [x] Buat helper function `mapProfileErrorMessage(status: number, errorBody?: ...)`
+- [x] Mapping untuk `401`, `403`, `404`, `405`, `500`
+- [x] Update `getProfile()` untuk melempar error spesifik per status
+- [x] Tambahkan JSDoc pada `getProfile()`
 
 ### Bagian 2: Response Body Validation & Parsing
-- [ ] Wrap `response.json()` dalam try-catch untuk JSON parse error.
-- [ ] Jika parse gagal, throw error dengan pesan "Response format tidak valid dari server".
-- [ ] Validasi bahwa response include field `message` dan `branchManager` sebelum return.
+- [x] Wrap `response.json()` dalam try-catch
+- [x] Parse failure melempar `Response format tidak valid dari server`
+- [x] Validasi bahwa response success mengandung `message` dan `branchManager`
 
 ### Bagian 3: Permission & Role Validation
-- [ ] 403 Forbidden bukan error sebenarnya, tapi indicator permission issue:
-  - Jika user bukan branch-manager (e.g., owner, customer), API return 403
-  - UI perlu handle gracefully: show message "Halaman ini khusus untuk kepala cabang"
-  - Mungkin redirect ke halaman yang sesuai dengan role user
+- [x] `403` ditangani sebagai permission issue, bukan generic error
+- [x] UI menampilkan pesan `Halaman ini khusus untuk kepala cabang`
+- [x] UI tidak lagi redirect paksa untuk `403`
 
 ### Bagian 4: 404 Handling - User Data Not Found
-- [ ] 404 bisa terjadi kalau:
-  - User branch manager dihapus dari database
-  - Tapi token masih valid (sudah expired login time tapi belum logout)
-- [ ] UI perlu handle gracefully:
-  - Show message "Data profil tidak ditemukan, silakan logout dan login kembali"
-  - Atau auto-logout user
+- [x] `404` ditangani dengan pesan yang berbeda dari `401`
+- [x] UI menampilkan opsi `Coba Lagi`
+- [x] UI menampilkan opsi `Logout`
 
 ### Bagian 5: Clarify API Spec - Update Profile
-- [ ] Cek dengan API owner:
-  - Apakah ada endpoint PUT/PATCH `/api/branch-manager/account/profile` untuk update?
-  - Atau profile hanya bisa diubah dari admin/super-user?
-- [ ] Jika update endpoint ada:
-  - Implementasi `updateProfile(data)` function
-  - Update JSDoc dengan parameter, return type, error handling
-- [ ] Jika update endpoint tidak ada:
-  - Dokumentasikan bahwa profile hanya bisa di-read (read-only)
-  - UI tidak perlu show edit form atau tombol update
+- [x] Dicek via MCP bahwa tidak ada endpoint update profile branch-manager
+- [x] Didokumentasikan bahwa profile bersifat read-only
+- [x] UI tidak menambahkan edit/update form
 
 ### Bagian 6: UI Integration & Testing
-- [ ] Halaman profil-kepala-cabang harus:
-  - Fetch profile data via `getProfile()` saat page load
-  - Handle 403 dengan pesan & redirect ke halaman sesuai role
-  - Handle 404 dengan pesan & option untuk logout
-  - Handle 401 dengan redirect ke login
-  - Handle 500 dengan pesan retry
-  - Display profile data (nama, email, cabang, dll) di read-only view
-- [ ] Test skenario:
-  - Successful fetch (200)
-  - Token expired (401)
-  - Role tidak sesuai (403)
-  - User data dihapus (404)
-  - Method not allowed (405)
-  - Server error (500)
-  - JSON parse error (response body invalid)
+- [x] Halaman profil tetap fetch via `getProfile()` saat page load
+- [x] `401` tetap redirect ke root/login flow
+- [x] `403` tampil sebagai permission UI state
+- [x] `404` tampil sebagai not-found UI state
+- [x] `405` tampil sebagai unsupported request UI state
+- [x] `500` tampil sebagai retryable server error UI state
+- [x] Profile data tetap dirender read-only jika request sukses
+- [ ] Uji runtime ke API live belum dijalankan dari workspace ini
 
 ### Bagian 7: Documentation & Type Safety
-- [ ] Update TypeScript interface untuk response structure.
-- [ ] Update JSDoc untuk `getProfile()` dengan:
-  - Description jelas bahwa GET based on bearer token
-  - Parameter: none
-  - Return type: `ProfileResponse`
-  - Throws: error dengan status code message
-- [ ] Dokumentasi mapping status code -> error message & UI action.
-- [ ] Catat bahwa profile adalah read-only (atau clarify kalau ada update endpoint).
+- [x] `lib/actions/profile.ts` kini memakai shared `ProfileResponse` dari `types/profile.ts`
+- [x] JSDoc `getProfile()` diperbarui
+- [x] Mapping status code -> UI behavior didokumentasikan di markdown ini
+- [x] Catatan read-only endpoint ditambahkan
+
+## Perubahan Code yang Diterapkan
+
+### `lib/actions/profile.ts`
+- Menghapus duplikasi interface `ProfileResponse` lokal
+- Mengimpor `ProfileResponse` dan `BranchManagerProfile` dari `types/profile.ts`
+- Menambahkan:
+  - `ProfileActionError`
+  - `mapProfileErrorMessage()`
+  - `safeJsonParse()`
+  - `isBranchManagerProfile()`
+  - `isProfileResponse()`
+- Memperbarui:
+  - `getProfile()` agar:
+    - melempar `ProfileActionError` untuk `401/403/404/405/500`
+    - mem-parse response dengan aman
+    - memvalidasi struktur response success
+
+### `app/profil-kepala-cabang/page.tsx`
+- Menambahkan `getProfileErrorContent()` untuk mapping error -> UI state
+- `401` tetap redirect ke `/`
+- `403`, `404`, `405`, `500`, dan fallback error sekarang dirender sebagai state error yang user-friendly
+- Menambahkan tombol `Coba Lagi`
+- Menambahkan `LogoutButton` pada state error
+- View profile sukses tetap read-only
+
+### `types/profile.ts`
+- Tidak perlu perubahan struktur
+- Tetap menjadi source of truth untuk `ProfileResponse` dan `BranchManagerProfile`
+
+## Validation Summary
+- [x] Diagnostics editor bersih untuk:
+  - `lib/actions/profile.ts`
+  - `app/profil-kepala-cabang/page.tsx`
+- [x] Pencarian codebase mengonfirmasi tidak ada `updateProfile()` atau surface update profile branch-manager
+- [x] MCP OpenAPI search mengonfirmasi endpoint profile hanya `GET`
+- [ ] Pengujian runtime terhadap API live belum dijalankan dari environment ini
 
 ## Acceptance Criteria
-- ✅ Error message spesifik per status code (401, 403, 404, 405, 500).
-- ✅ 403 Forbidden di-handle sebagai permission issue, bukan generic error.
-- ✅ 404 Not Found di-handle dengan graceful message & action (logout?).
-- ✅ Response JSON parse di-validate (try-catch).
-- ✅ UI handle semua status code dengan pesan yang user-friendly.
-- ✅ Clarify: apakah ada PUT/PATCH update endpoint atau profile read-only saja.
-- ✅ Tidak ada regresi pada alur yang sudah ada (GET profile).
+- [x] Error message spesifik per status code (`401`, `403`, `404`, `405`, `500`)
+- [x] `403 Forbidden` di-handle sebagai permission issue, bukan generic error
+- [x] `404 Not Found` di-handle dengan graceful message dan action
+- [x] Response JSON parse di-validate (`try-catch`)
+- [x] UI handle semua status code dengan pesan yang user-friendly
+- [x] Clarify apakah ada `PUT/PATCH` update endpoint atau profile read-only saja
+- [x] Tidak ada regresi pada alur GET profile di file yang disentuh
+
+## Catatan Penting
+- Endpoint profile branch-manager pada API ini bersifat **read-only**.
+- `401` diperlakukan sebagai session problem dan tetap redirect ke root/login flow.
+- `403`, `404`, `405`, dan `500` sekarang tidak lagi hilang di balik `redirect("/")`, tetapi ditampilkan sebagai state UI yang eksplisit.

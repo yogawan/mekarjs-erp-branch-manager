@@ -5,6 +5,12 @@ import { redirect } from "next/navigation";
 import { API_BASE_URL } from "@/lib/config/api";
 import type { LoginRequest } from "@/types/auth";
 
+type LoginActionResponseBody = {
+  message?: string;
+  token?: string;
+  branchManager?: unknown;
+};
+
 export async function loginAction(_prevState: unknown, formData: FormData) {
   const email = formData.get("email") as string;
   const password = formData.get("password") as string;
@@ -25,7 +31,7 @@ export async function loginAction(_prevState: unknown, formData: FormData) {
       },
     );
 
-    let data;
+    let data: LoginActionResponseBody | null = null;
     try {
       data = await response.json();
     } catch {
@@ -34,10 +40,15 @@ export async function loginAction(_prevState: unknown, formData: FormData) {
 
     if (!response.ok) {
       if (response.status === 400) {
-        return { error: data?.message || "Email/password tidak valid atau password salah" };
+        return {
+          error:
+            data?.message || "Email/password tidak valid atau password salah",
+        };
       }
       if (response.status === 404) {
-        return { error: data?.message || "Akun branch manager tidak ditemukan" };
+        return {
+          error: data?.message || "Akun branch manager tidak ditemukan",
+        };
       }
       if (response.status === 405) {
         return { error: data?.message || "Method tidak diizinkan" };
@@ -46,6 +57,10 @@ export async function loginAction(_prevState: unknown, formData: FormData) {
         return { error: data?.message || "Kesalahan internal server" };
       }
       return { error: data?.message || `Login gagal (${response.status})` };
+    }
+
+    if (!data?.token || data.branchManager === undefined) {
+      return { error: "Response login tidak valid dari server" };
     }
 
     // Set httpOnly cookie di server

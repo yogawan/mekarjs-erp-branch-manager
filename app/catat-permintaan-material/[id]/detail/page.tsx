@@ -9,6 +9,7 @@ import {
   Hash,
   Package,
   Tag,
+  Trash2,
   TrendingUp,
   Warehouse,
 } from "lucide-react";
@@ -16,7 +17,10 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import Sidebar from "@/components/Sidebar";
-import { getInventoryForecastById } from "@/lib/actions/forecast";
+import {
+  deleteInventoryForecast,
+  getInventoryForecastById,
+} from "@/lib/actions/forecast";
 import { formatCurrency, formatDate } from "@/lib/utils/format";
 import type { InventoryForecast } from "@/types/forecast";
 
@@ -24,10 +28,20 @@ interface PageProps {
   params: Promise<{ id: string }>;
 }
 
+function getErrorMessage(error: unknown, fallback: string) {
+  if (error instanceof Error) {
+    return error.message;
+  }
+
+  return fallback;
+}
+
 export default function DetailPermintaanPage({ params }: PageProps) {
   const router = useRouter();
   const [forecast, setForecast] = useState<InventoryForecast | null>(null);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
     const fetchForecast = async () => {
@@ -35,15 +49,45 @@ export default function DetailPermintaanPage({ params }: PageProps) {
         const { id } = await params;
         const response = await getInventoryForecastById(id);
         setForecast(response.data);
-      } catch (_error) {
-        router.push("/catat-permintaan-material");
+      } catch (fetchError) {
+        setError(
+          getErrorMessage(fetchError, "Gagal memuat detail permintaan produk"),
+        );
       } finally {
         setLoading(false);
       }
     };
 
     fetchForecast();
-  }, [params, router]);
+  }, [params]);
+
+  const handleDelete = async () => {
+    if (!forecast || deleting) {
+      return;
+    }
+
+    const isConfirmed = window.confirm(
+      `Hapus forecast untuk "${forecast.produkId?.nama || "produk ini"}"?`,
+    );
+
+    if (!isConfirmed) {
+      return;
+    }
+
+    setError(null);
+    setDeleting(true);
+
+    try {
+      await deleteInventoryForecast(forecast._id);
+      router.push("/catat-permintaan-material");
+      router.refresh();
+    } catch (deleteError) {
+      setError(
+        getErrorMessage(deleteError, "Gagal menghapus forecast inventori"),
+      );
+      setDeleting(false);
+    }
+  };
 
   if (loading) {
     return (
@@ -63,7 +107,44 @@ export default function DetailPermintaanPage({ params }: PageProps) {
     );
   }
 
-  if (!forecast) return null;
+  if (!forecast) {
+    return (
+      <div className="flex">
+        <Sidebar />
+        <main className="flex-1 lg:ml-64 p-4 lg:p-8">
+          <div className="mb-6">
+            <Link
+              href="/catat-permintaan-material"
+              className="inline-flex items-center gap-2 text-text-secondary hover:text-foreground mb-4 transition"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              <span>Kembali ke Daftar Permintaan</span>
+            </Link>
+            <h1 className="text-3xl font-bold text-foreground">
+              Detail Permintaan Produk
+            </h1>
+            <p className="text-text-secondary mt-1">
+              Informasi lengkap prediksi permintaan produk
+            </p>
+          </div>
+
+          <div className="rounded-3xl border border-red-200 bg-red-50 p-6 text-red-900">
+            <div className="flex items-start gap-3">
+              <AlertCircle className="mt-0.5 h-5 w-5 shrink-0" />
+              <div>
+                <p className="text-sm font-semibold">
+                  Gagal memuat detail forecast
+                </p>
+                <p className="mt-2 text-sm text-red-700">
+                  {error || "Data forecast tidak tersedia"}
+                </p>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    );
+  }
 
   // Check if stock is sufficient
   const isStockSufficient =
@@ -102,6 +183,18 @@ export default function DetailPermintaanPage({ params }: PageProps) {
             Informasi lengkap prediksi permintaan produk
           </p>
         </div>
+
+        {error && (
+          <div className="mb-6 rounded-3xl border border-red-200 bg-red-50 p-4 text-red-900">
+            <div className="flex items-start gap-3">
+              <AlertCircle className="mt-0.5 h-5 w-5 shrink-0" />
+              <div>
+                <p className="text-sm font-semibold">Terjadi kesalahan</p>
+                <p className="mt-1 text-sm text-red-700">{error}</p>
+              </div>
+            </div>
+          </div>
+        )}
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Main Info */}
@@ -315,12 +408,15 @@ export default function DetailPermintaanPage({ params }: PageProps) {
 
             {/* Actions */}
             <div className="space-y-3">
-              <Link
-                href={`/catat-permintaan-material/${forecast._id}/update`}
-                className="w-full px-4 py-3 bg-primary text-foreground rounded-full hover:bg-primary/90 transition font-medium flex items-center justify-center gap-2"
+              <button
+                type="button"
+                onClick={handleDelete}
+                disabled={deleting}
+                className="w-full px-4 py-3 bg-red-600 text-white rounded-full hover:bg-red-700 transition font-medium flex items-center justify-center gap-2 disabled:cursor-not-allowed disabled:opacity-50"
               >
-                Edit Permintaan
-              </Link>
+                <Trash2 className="w-4 h-4" />
+                {deleting ? "Menghapus..." : "Hapus Forecast"}
+              </button>
             </div>
           </div>
         </div>

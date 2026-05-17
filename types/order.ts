@@ -51,8 +51,20 @@ export interface OrderDetailResponse {
 }
 
 export interface OrderFilters {
-  orderStatus?: 'diproses' | 'sedang_loading' | 'dalam_perjalanan' | 'tiba_di_tujuan' | 'sedang_dibongkar' | 'selesai';
-  paymentStatus?: 'pending' | 'settlement' | 'cancel' | 'deny' | 'expire' | 'failure';
+  orderStatus?:
+    | "diproses"
+    | "sedang_loading"
+    | "dalam_perjalanan"
+    | "tiba_di_tujuan"
+    | "sedang_dibongkar"
+    | "selesai";
+  paymentStatus?:
+    | "pending"
+    | "settlement"
+    | "cancel"
+    | "deny"
+    | "expire"
+    | "failure";
   customerId?: string;
   page?: number;
   limit?: number;

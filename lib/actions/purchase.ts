@@ -7,25 +7,41 @@ import type {
 } from "@/types/purchase";
 import { getAuthToken } from "./auth";
 
+type PurchaseErrorBody = {
+  message?: string;
+};
+
+type PurchaseRequestBody = {
+  supplierId?: string;
+  namaMaterial?: string;
+  unit?: string;
+  hargaPerUnit?: number;
+  jumlah?: number;
+};
+
 /**
  * Helper error parser
  */
-function parseErrorBody(body: any, status: number): string {
-  if (status === 401) return "Session Anda telah berakhir, silakan login kembali";
+function parseErrorBody(
+  body: PurchaseErrorBody | undefined,
+  status: number,
+): string {
+  if (status === 401)
+    return "Session Anda telah berakhir, silakan login kembali";
   if (status === 404) return "Purchase tidak ditemukan";
   if (status === 405) return "Method tidak diizinkan";
   if (status >= 500) return "Kesalahan server, coba lagi nanti";
-  
-  if (body && body.message) {
+
+  if (body?.message) {
     return body.message;
   }
   return "Data tidak valid atau request tidak dapat diproses";
 }
 
-async function safeJsonParse(response: Response) {
+async function safeJsonParse<T>(response: Response): Promise<T> {
   try {
-    return await response.json();
-  } catch (error) {
+    return (await response.json()) as T;
+  } catch (_error) {
     throw new Error("Response format tidak valid dari server");
   }
 }
@@ -52,10 +68,12 @@ export async function getPurchases(): Promise<PurchasesResponse> {
   const data = await safeJsonParse(response);
 
   if (!response.ok) {
-    throw new Error(parseErrorBody(data, response.status));
+    throw new Error(
+      parseErrorBody(data as PurchaseErrorBody | undefined, response.status),
+    );
   }
 
-  return data;
+  return data as PurchasesResponse;
 }
 
 /**
@@ -82,13 +100,17 @@ export async function getPurchaseById(
     },
   );
 
-  const data = await safeJsonParse(response);
+  const data = await safeJsonParse<PurchaseDetailResponse | PurchaseErrorBody>(
+    response,
+  );
 
   if (!response.ok) {
-    throw new Error(parseErrorBody(data, response.status));
+    throw new Error(
+      parseErrorBody(data as PurchaseErrorBody | undefined, response.status),
+    );
   }
 
-  return data;
+  return data as PurchaseDetailResponse;
 }
 
 /**
@@ -109,13 +131,13 @@ export async function createPurchase(data: {
   }
 
   // Construct request body according to spec without extra undefined fields
-  const requestBody: any = {
+  const requestBody: PurchaseRequestBody = {
     supplierId: data.supplierId,
     namaMaterial: data.namaMaterial,
     hargaPerUnit: Number(data.hargaPerUnit),
     jumlah: Number(data.jumlah),
   };
-  
+
   if (data.unit) {
     requestBody.unit = data.unit;
   }
@@ -129,13 +151,20 @@ export async function createPurchase(data: {
     body: JSON.stringify(requestBody),
   });
 
-  const responseData = await safeJsonParse(response);
+  const responseData = await safeJsonParse<
+    PurchaseDetailResponse | PurchaseErrorBody
+  >(response);
 
   if (response.status !== 201) {
-    throw new Error(parseErrorBody(responseData, response.status));
+    throw new Error(
+      parseErrorBody(
+        responseData as PurchaseErrorBody | undefined,
+        response.status,
+      ),
+    );
   }
 
-  return responseData;
+  return responseData as PurchaseDetailResponse;
 }
 
 /**
@@ -157,13 +186,14 @@ export async function updatePurchase(
   if (!token) {
     throw new Error("Session Anda telah berakhir, silakan login kembali");
   }
-  
+
   // Clean payload
-  const requestBody: any = {};
+  const requestBody: PurchaseRequestBody = {};
   if (data.supplierId) requestBody.supplierId = data.supplierId;
   if (data.namaMaterial) requestBody.namaMaterial = data.namaMaterial;
   if (data.unit) requestBody.unit = data.unit;
-  if (data.hargaPerUnit !== undefined) requestBody.hargaPerUnit = Number(data.hargaPerUnit);
+  if (data.hargaPerUnit !== undefined)
+    requestBody.hargaPerUnit = Number(data.hargaPerUnit);
   if (data.jumlah !== undefined) requestBody.jumlah = Number(data.jumlah);
 
   const response = await fetch(
@@ -178,19 +208,28 @@ export async function updatePurchase(
     },
   );
 
-  const responseData = await safeJsonParse(response);
+  const responseData = await safeJsonParse<
+    PurchaseDetailResponse | PurchaseErrorBody
+  >(response);
 
   if (!response.ok) {
-    throw new Error(parseErrorBody(responseData, response.status));
+    throw new Error(
+      parseErrorBody(
+        responseData as PurchaseErrorBody | undefined,
+        response.status,
+      ),
+    );
   }
 
-  return responseData;
+  return responseData as PurchaseDetailResponse;
 }
 
 /**
  * Delete an existing purchase
  */
-export async function deletePurchase(id: string): Promise<{ success: boolean; message?: string }> {
+export async function deletePurchase(
+  id: string,
+): Promise<{ success: boolean; message?: string }> {
   const token = await getAuthToken();
 
   if (!token) {
@@ -208,11 +247,18 @@ export async function deletePurchase(id: string): Promise<{ success: boolean; me
     },
   );
 
-  const responseData = await safeJsonParse(response);
+  const responseData = await safeJsonParse<
+    { success: boolean; message?: string } | PurchaseErrorBody
+  >(response);
 
   if (!response.ok) {
-    throw new Error(parseErrorBody(responseData, response.status));
+    throw new Error(
+      parseErrorBody(
+        responseData as PurchaseErrorBody | undefined,
+        response.status,
+      ),
+    );
   }
 
-  return responseData;
+  return responseData as { success: boolean; message?: string };
 }

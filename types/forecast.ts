@@ -23,3 +23,8 @@ export interface InventoryForecastDetailResponse {
   success: boolean;
   data: InventoryForecast;
 }
+
+export interface InventoryForecastDeleteResponse {
+  success: boolean;
+  message: string;
+}

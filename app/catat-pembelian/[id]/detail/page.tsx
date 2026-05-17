@@ -5,6 +5,7 @@ import { Icon } from "@iconify/react";
 import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
 import {
+  AlertCircle,
   ArrowLeft,
   Building2,
   Calendar,
@@ -17,12 +18,13 @@ import {
   Receipt,
   ShoppingCart,
   Tag,
+  Trash2,
 } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import Sidebar from "@/components/Sidebar";
-import { getPurchaseById } from "@/lib/actions/purchase";
+import { deletePurchase, getPurchaseById } from "@/lib/actions/purchase";
 
 interface Purchase {
   _id: string;
@@ -47,10 +49,20 @@ interface PageProps {
   params: Promise<{ id: string }>;
 }
 
+function getErrorMessage(error: unknown, fallback: string) {
+  if (error instanceof Error) {
+    return error.message;
+  }
+
+  return fallback;
+}
+
 export default function DetailCatatPembelianPage({ params }: PageProps) {
   const router = useRouter();
   const [purchase, setPurchase] = useState<Purchase | null>(null);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
     const fetchPurchase = async () => {
@@ -58,15 +70,15 @@ export default function DetailCatatPembelianPage({ params }: PageProps) {
         const { id } = await params;
         const response = await getPurchaseById(id);
         setPurchase(response.data);
-      } catch (_error) {
-        router.push("/catat-pembelian");
+      } catch (fetchError) {
+        setError(getErrorMessage(fetchError, "Gagal memuat detail pembelian"));
       } finally {
         setLoading(false);
       }
     };
 
     fetchPurchase();
-  }, [params, router]);
+  }, [params]);
 
   // Format currency
   const formatCurrency = (amount: number) => {
@@ -171,6 +183,32 @@ export default function DetailCatatPembelianPage({ params }: PageProps) {
     doc.save(`Invoice-Pembelian-${purchase._id}.pdf`);
   };
 
+  const handleDelete = async () => {
+    if (!purchase || deleting) {
+      return;
+    }
+
+    const isConfirmed = window.confirm(
+      `Hapus pembelian material "${purchase.namaMaterial}"?`,
+    );
+
+    if (!isConfirmed) {
+      return;
+    }
+
+    setError(null);
+    setDeleting(true);
+
+    try {
+      await deletePurchase(purchase._id);
+      router.push("/catat-pembelian");
+      router.refresh();
+    } catch (deleteError) {
+      setError(getErrorMessage(deleteError, "Gagal menghapus pembelian"));
+      setDeleting(false);
+    }
+  };
+
   if (loading) {
     return (
       <div className="flex">
@@ -189,7 +227,44 @@ export default function DetailCatatPembelianPage({ params }: PageProps) {
     );
   }
 
-  if (!purchase) return null;
+  if (!purchase) {
+    return (
+      <div className="flex">
+        <Sidebar />
+        <main className="flex-1 lg:ml-64 p-4 lg:p-8">
+          <div className="mb-6">
+            <Link
+              href="/catat-pembelian"
+              className="inline-flex items-center gap-2 text-gray-600 hover:text-gray-900 mb-4 transition"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              <span>Kembali ke Daftar Pembelian</span>
+            </Link>
+            <h1 className="text-3xl font-bold text-foreground">
+              Detail Pembelian
+            </h1>
+            <p className="text-gray-600 mt-1">
+              Informasi lengkap transaksi pembelian material
+            </p>
+          </div>
+
+          <div className="rounded-3xl border border-red-200 bg-red-50 p-6 text-red-900">
+            <div className="flex items-start gap-3">
+              <AlertCircle className="mt-0.5 h-5 w-5 shrink-0" />
+              <div>
+                <p className="text-sm font-semibold">
+                  Gagal memuat detail pembelian
+                </p>
+                <p className="mt-2 text-sm text-red-700">
+                  {error || "Data pembelian tidak tersedia"}
+                </p>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    );
+  }
 
   return (
     <div className="flex">
@@ -211,6 +286,18 @@ export default function DetailCatatPembelianPage({ params }: PageProps) {
             Informasi lengkap transaksi pembelian material
           </p>
         </div>
+
+        {error && (
+          <div className="mb-6 rounded-3xl border border-red-200 bg-red-50 p-4 text-red-900">
+            <div className="flex items-start gap-3">
+              <AlertCircle className="mt-0.5 h-5 w-5 shrink-0" />
+              <div>
+                <p className="text-sm font-semibold">Terjadi kesalahan</p>
+                <p className="mt-1 text-sm text-red-700">{error}</p>
+              </div>
+            </div>
+          </div>
+        )}
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Main Info */}
@@ -398,6 +485,15 @@ export default function DetailCatatPembelianPage({ params }: PageProps) {
               >
                 Edit Pembelian
               </Link>
+              <button
+                type="button"
+                onClick={handleDelete}
+                disabled={deleting}
+                className="w-full px-4 py-3 bg-red-600 text-white rounded-full hover:bg-red-700 transition font-medium flex items-center justify-center gap-2 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                <Trash2 className="w-4 h-4" />
+                {deleting ? "Menghapus..." : "Hapus Pembelian"}
+              </button>
               <button
                 type="button"
                 onClick={generatePDF}

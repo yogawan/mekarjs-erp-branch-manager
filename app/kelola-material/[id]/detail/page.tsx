@@ -2,6 +2,7 @@
 "use client";
 import { Icon } from "@iconify/react";
 import {
+  AlertCircle,
   AlertTriangle,
   ArrowLeft,
   Building2,
@@ -9,6 +10,7 @@ import {
   CheckCircle,
   DollarSign,
   FileText,
+  Info,
   Package,
   Ruler,
   Tag,
@@ -20,33 +22,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import Sidebar from "@/components/Sidebar";
 import { deleteProduct, getProductById } from "@/lib/actions/product";
-
-interface Branch {
-  _id: string;
-  namaCabang: string;
-  kodeCabang: string;
-  alamat: string;
-  kontak: string;
-  googleMapsLink: string;
-  isActive: boolean;
-  createdAt: string;
-  updatedAt: string;
-  __v: number;
-}
-
-interface Product {
-  _id: string;
-  cabangId: Branch;
-  nama: string;
-  kodeSku: string;
-  deskripsi: string;
-  satuan: string;
-  hargaJual: number;
-  aktif: boolean;
-  createdAt: string;
-  updatedAt: string;
-  __v: number;
-}
+import type { Product } from "@/types/product";
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -56,8 +32,10 @@ export default function DetailKelolaMaterialPage({ params }: PageProps) {
   const router = useRouter();
   const [product, setProduct] = useState<Product | null>(null);
   const [loading, setLoading] = useState(true);
+  const [pageError, setPageError] = useState<string | null>(null);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [deleting, setDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
 
   useEffect(() => {
     const fetchProduct = async () => {
@@ -65,15 +43,19 @@ export default function DetailKelolaMaterialPage({ params }: PageProps) {
         const { id } = await params;
         const response = await getProductById(id);
         setProduct(response.data);
-      } catch (_error) {
-        router.push("/kelola-material");
+      } catch (error) {
+        setPageError(
+          error instanceof Error
+            ? error.message
+            : "Gagal memuat detail material",
+        );
       } finally {
         setLoading(false);
       }
     };
 
     fetchProduct();
-  }, [params, router]);
+  }, [params]);
 
   // Format date
   const formatDate = (dateString: string) => {
@@ -100,12 +82,14 @@ export default function DetailKelolaMaterialPage({ params }: PageProps) {
 
     try {
       setDeleting(true);
+      setDeleteError(null);
       await deleteProduct(product._id);
       router.push("/kelola-material");
     } catch (error: unknown) {
-      alert(error instanceof Error ? error.message : "Gagal menghapus produk");
+      setDeleteError(
+        error instanceof Error ? error.message : "Gagal menghapus produk",
+      );
       setDeleting(false);
-      setShowDeleteModal(false);
     }
   };
 
@@ -127,7 +111,30 @@ export default function DetailKelolaMaterialPage({ params }: PageProps) {
     );
   }
 
-  if (!product) return null;
+  if (pageError || !product) {
+    return (
+      <div className="flex">
+        <Sidebar />
+        <main className="flex-1 lg:ml-64 p-4 lg:p-8">
+          <Link
+            href="/kelola-material"
+            className="inline-flex items-center gap-2 text-text-secondary hover:text-foreground mb-4 transition"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            <span>Kembali ke Daftar Material</span>
+          </Link>
+          <div className="rounded-3xl border border-red-200 bg-red-50 p-6 text-red-900">
+            <p className="text-sm font-semibold">
+              Gagal memuat detail material
+            </p>
+            <p className="mt-1 text-sm text-red-700">
+              {pageError || "Data material tidak tersedia."}
+            </p>
+          </div>
+        </main>
+      </div>
+    );
+  }
 
   return (
     <div className="flex">
@@ -293,12 +300,22 @@ export default function DetailKelolaMaterialPage({ params }: PageProps) {
 
             {/* Actions */}
             <div className="space-y-3">
-              <Link
-                href={`/kelola-material/${product._id}/update`}
-                className="w-full px-4 py-3 bg-primary text-white rounded-full hover:bg-yellow-600 transition font-medium flex items-center justify-center gap-2"
-              >
-                Edit Material
-              </Link>
+              <div className="rounded-3xl border border-amber-200 bg-amber-50 p-4 text-amber-900">
+                <div className="flex items-start gap-3">
+                  <div className="rounded-2xl bg-amber-100 p-2">
+                    <Info className="h-4 w-4" />
+                  </div>
+                  <div>
+                    <p className="text-sm font-semibold">
+                      Material tidak dapat diperbarui
+                    </p>
+                    <p className="mt-1 text-sm text-amber-800">
+                      API saat ini hanya mendukung lihat detail, tambah material
+                      baru, dan hapus material yang ada.
+                    </p>
+                  </div>
+                </div>
+              </div>
               <button
                 type="button"
                 onClick={() => setShowDeleteModal(true)}
@@ -328,10 +345,19 @@ export default function DetailKelolaMaterialPage({ params }: PageProps) {
                 <span className="font-semibold">{product?.nama}</span>? Tindakan
                 ini tidak dapat dibatalkan.
               </p>
+              {deleteError && (
+                <div className="mb-6 rounded-2xl border border-red-200 bg-red-50 p-4 flex items-start gap-3 text-red-900">
+                  <AlertCircle className="w-5 h-5 text-red-600 shrink-0" />
+                  <p className="text-sm text-red-700">{deleteError}</p>
+                </div>
+              )}
               <div className="flex gap-3">
                 <button
                   type="button"
-                  onClick={() => setShowDeleteModal(false)}
+                  onClick={() => {
+                    setShowDeleteModal(false);
+                    setDeleteError(null);
+                  }}
                   className="flex-1 px-4 py-3 border border-card-border text-foreground rounded-full hover:bg-background transition font-medium"
                   disabled={deleting}
                 >

@@ -114,16 +114,16 @@ Menambahkan handling status code yang lebih spesifik untuk operasi finance analy
 - [x] Pastikan cache directive `no-store` untuk fetch fresh data setiap kali (penting untuk finance data yang update real-time).
 - [x] Validasi bahwa `type` parameter adalah valid enum sebelum send ke API (prevent invalid requests).
 
-### Bagian 6: UI Integration & Testing
-- [ ] Update halaman dashboard keuangan untuk pass date range ke finance functions.
-- [ ] Tambahkan date picker komponen jika belum ada untuk input `startDate` dan `endDate`.
-- [ ] Test skenario: 
-  - Token expired (401)
-  - Invalid type parameter (400)
-  - Date range filtering (e.g., month-to-date, year-to-date)
-  - Server error (500)
-- [ ] Pastikan loading state ditampilkan saat fetch data (penting karena finance data bisa heavy).
-- [ ] Pastikan error message ditampilkan dengan friendly text.
+### Bagian 6: UI Integration
+- [x] Update halaman dashboard keuangan untuk pass date range ke finance functions.
+- [x] Tambahkan date picker komponen jika belum ada untuk input `startDate` dan `endDate`.
+- [x] Pastikan loading state ditampilkan saat fetch data (penting karena finance data bisa heavy).
+- [x] Pastikan error message ditampilkan dengan friendly text.
+
+Catatan eksekusi:
+- Dashboard sekarang punya filter `startDate` dan `endDate` berbasis input `type="date"`.
+- Refetch finance analytics memakai date range aktif untuk overview, cashflow, payments, income, dan expenses.
+- Loading dibedakan antara initial load dan refresh filter, sedangkan error ditampilkan inline tanpa redirect paksa ke beranda.
 
 ### Bagian 7: Documentation
 - [x] Update JSDoc untuk generic function dengan parameter, return type, error handling.

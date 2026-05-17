@@ -1,11 +1,13 @@
 // @/app/sistem-manajemen-website/page.tsx
 
 import {
+  AlertTriangle,
   Edit,
   Globe,
   Image,
   Menu,
   MessageSquare,
+  Plus,
   ShoppingBag,
 } from "lucide-react";
 import NextImage from "next/image";
@@ -13,15 +15,81 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import Sidebar from "@/components/Sidebar";
 import { getLandingPage } from "@/lib/actions/landingPage";
+import type { LandingPage } from "@/types/landingPage";
+
+type LandingPageActionErrorShape = Error & {
+  status: number;
+  operation?: string;
+  name?: string;
+};
+
+function isLandingPageActionError(
+  error: unknown,
+): error is LandingPageActionErrorShape {
+  if (!(error instanceof Error)) {
+    return false;
+  }
+
+  const errorDetails = error as Partial<LandingPageActionErrorShape>;
+
+  return (
+    errorDetails.name === "LandingPageActionError" &&
+    typeof errorDetails.status === "number"
+  );
+}
+
+type PageState =
+  | {
+      kind: "loaded";
+      landingPage: LandingPage;
+    }
+  | {
+      kind: "empty" | "error";
+      title: string;
+      description: string;
+    };
+
+function getPageStateFromError(
+  error: unknown,
+): Extract<PageState, { kind: "empty" | "error" }> {
+  if (isLandingPageActionError(error) && error.status === 404) {
+    return {
+      kind: "empty",
+      title: "Landing page belum tersedia",
+      description: error.message,
+    };
+  }
+
+  if (error instanceof Error) {
+    return {
+      kind: "error",
+      title: "Gagal memuat landing page",
+      description: error.message,
+    };
+  }
+
+  return {
+    kind: "error",
+    title: "Gagal memuat landing page",
+    description: "Terjadi kesalahan tak terduga saat mengambil data website",
+  };
+}
 
 export default async function SistemManajemenWebsitePage() {
-  let landingPage: import("@/types/landingPage").LandingPage | undefined;
+  let pageState: PageState;
 
   try {
     const response = await getLandingPage();
-    landingPage = response.data;
-  } catch (_error) {
-    redirect("/");
+    pageState = {
+      kind: "loaded",
+      landingPage: response.data,
+    };
+  } catch (error) {
+    if (isLandingPageActionError(error) && error.status === 401) {
+      redirect("/");
+    }
+
+    pageState = getPageStateFromError(error);
   }
 
   // Format currency
@@ -32,6 +100,62 @@ export default async function SistemManajemenWebsitePage() {
       minimumFractionDigits: 0,
     }).format(amount);
   };
+
+  if (pageState.kind !== "loaded") {
+    const isEmpty = pageState.kind === "empty";
+
+    return (
+      <div className="flex">
+        <Sidebar />
+        <main className="flex-1 lg:ml-64 p-4 lg:p-8">
+          <div className="mb-6">
+            <h1 className="text-3xl font-bold text-foreground">
+              Sistem Manajemen Website
+            </h1>
+            <p className="text-text-secondary mt-1">
+              Kelola konten landing page website Anda
+            </p>
+          </div>
+
+          <section className="bg-card-bg p-8 rounded-3xl border border-card-border shadow-sm max-w-2xl">
+            <div className="flex items-start gap-4">
+              <div className="p-3 rounded-2xl bg-primary/10 text-primary">
+                <AlertTriangle className="w-6 h-6" />
+              </div>
+              <div className="space-y-3">
+                <div>
+                  <h2 className="text-2xl font-bold text-foreground">
+                    {pageState.title}
+                  </h2>
+                  <p className="text-text-secondary mt-2">
+                    {pageState.description}
+                  </p>
+                </div>
+
+                <Link
+                  href={
+                    isEmpty
+                      ? "/sistem-manajemen-website/new/update"
+                      : "/sistem-manajemen-website"
+                  }
+                  className="inline-flex items-center gap-2 bg-primary text-white px-4 py-2 rounded-full hover:bg-primary/80 transition-colors"
+                >
+                  {isEmpty ? (
+                    <Plus className="w-5 h-5" />
+                  ) : (
+                    <Edit className="w-5 h-5" />
+                  )}
+                  {isEmpty ? "Buat Landing Page" : "Coba Lagi"}
+                </Link>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    );
+  }
+
+  const { landingPage } = pageState;
 
   return (
     <div className="flex">

@@ -9,29 +9,39 @@ import type {
 import { getAuthToken } from "./auth";
 
 /**
- * Handle API status code map and duplicate errors 
- * for Branch Manager Inventory
+ * Handle API status code map and duplicate errors
+ * for Branch Manager Inventory.
  */
-function mapInventoryErrorMessage(status: number, body?: any, operation?: "create" | "update"): string {
+function mapInventoryErrorMessage(
+  status: number,
+  body?: { message?: string } | null,
+  operation?: "create" | "update",
+): string {
   if (status === 400) {
     const errorMsg = body?.message?.toLowerCase() || "";
-    if (operation === "create" && (errorMsg.includes("duplicate") || errorMsg.includes("combination") || errorMsg.includes("sudah ada"))) {
+    if (
+      (operation === "create" || operation === "update") &&
+      (errorMsg.includes("duplicate") ||
+        errorMsg.includes("combination") ||
+        errorMsg.includes("sudah ada"))
+    ) {
       return "Kombinasi produk dan gudang sudah ada, silakan pilih kombinasi lain";
     }
     return body?.message || "Data tidak valid";
   }
-  if (status === 401) return "Session Anda telah berakhir, silakan login kembali";
+  if (status === 401)
+    return "Session Anda telah berakhir, silakan login kembali";
   if (status === 404) return "Inventory tidak ditemukan";
   if (status === 405) return "Method tidak diizinkan";
   if (status >= 500) return "Kesalahan server, coba lagi nanti";
-  
+
   return body?.message || "Terjadi kesalahan";
 }
 
 async function safeJsonParse(response: Response) {
   try {
     return await response.json();
-  } catch (error) {
+  } catch (_error) {
     throw new Error("Response format tidak valid dari server");
   }
 }
@@ -81,8 +91,13 @@ export async function createInventory(data: {
   if (!token) {
     throw new Error("Session Anda telah berakhir, silakan login kembali");
   }
-  
-  const payload: any = {
+
+  const payload: {
+    produkId: string;
+    gudangId: string;
+    jumlah?: number;
+    stokMinimum?: number;
+  } = {
     produkId: data.produkId,
     gudangId: data.gudangId,
   };
@@ -102,7 +117,9 @@ export async function createInventory(data: {
 
   // Endpoint explicitly returns 201 Created for a successful insertion
   if (response.status !== 201) {
-    throw new Error(mapInventoryErrorMessage(response.status, responseData, "create"));
+    throw new Error(
+      mapInventoryErrorMessage(response.status, responseData, "create"),
+    );
   }
 
   return responseData;
@@ -160,8 +177,13 @@ export async function updateInventory(
   if (!token) {
     throw new Error("Session Anda telah berakhir, silakan login kembali");
   }
-  
-  const payload: any = {};
+
+  const payload: {
+    produkId?: string;
+    gudangId?: string;
+    jumlah?: number;
+    stokMinimum?: number;
+  } = {};
   if (data.produkId !== undefined) payload.produkId = data.produkId;
   if (data.gudangId !== undefined) payload.gudangId = data.gudangId;
   if (data.jumlah !== undefined) payload.jumlah = data.jumlah;
@@ -182,7 +204,9 @@ export async function updateInventory(
   const responseData = await safeJsonParse(response);
 
   if (!response.ok) {
-    throw new Error(mapInventoryErrorMessage(response.status, responseData, "update"));
+    throw new Error(
+      mapInventoryErrorMessage(response.status, responseData, "update"),
+    );
   }
 
   return responseData;

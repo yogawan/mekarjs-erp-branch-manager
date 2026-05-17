@@ -41,12 +41,40 @@ interface PageProps {
   params: Promise<{ id: string }>;
 }
 
+async function getResponseErrorMessage(response: Response, fallback: string) {
+  try {
+    const body = await response.json();
+
+    if (
+      body &&
+      typeof body === "object" &&
+      "message" in body &&
+      typeof body.message === "string"
+    ) {
+      return body.message;
+    }
+  } catch (_error) {
+    return fallback;
+  }
+
+  return fallback;
+}
+
+function getErrorMessage(error: unknown, fallback: string) {
+  if (error instanceof Error) {
+    return error.message;
+  }
+
+  return fallback;
+}
+
 const UpdateCatatPenjualanPage = ({ params }: PageProps) => {
   const router = useRouter();
   const [saleId, setSaleId] = useState<string>("");
   const [customers, setCustomers] = useState<Customer[]>([]);
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
+  const [initialLoadError, setInitialLoadError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
@@ -82,8 +110,22 @@ const UpdateCatatPenjualanPage = ({ params }: PageProps) => {
           fetch("/api/products"),
         ]);
 
-        if (!customersRes.ok || !productsRes.ok) {
-          throw new Error("Failed to fetch data");
+        if (!customersRes.ok) {
+          throw new Error(
+            await getResponseErrorMessage(
+              customersRes,
+              "Gagal memuat daftar pelanggan",
+            ),
+          );
+        }
+
+        if (!productsRes.ok) {
+          throw new Error(
+            await getResponseErrorMessage(
+              productsRes,
+              "Gagal memuat daftar produk",
+            ),
+          );
         }
 
         const customersData = await customersRes.json();
@@ -99,7 +141,9 @@ const UpdateCatatPenjualanPage = ({ params }: PageProps) => {
           jumlah: saleRes.data.jumlah,
         });
       } catch (err) {
-        setError("Gagal memuat data. Silakan refresh halaman.");
+        setInitialLoadError(
+          getErrorMessage(err, "Gagal memuat data untuk pembaruan penjualan"),
+        );
         console.error(err);
       } finally {
         setLoading(false);
@@ -136,7 +180,7 @@ const UpdateCatatPenjualanPage = ({ params }: PageProps) => {
 
     // Validation
     if (!formData.customerId || !formData.productId || formData.jumlah <= 0) {
-      setError("Semua field harus diisi dengan benar");
+      setError("Pelanggan, produk, dan jumlah wajib diisi dengan benar");
       return;
     }
 
@@ -253,192 +297,208 @@ const UpdateCatatPenjualanPage = ({ params }: PageProps) => {
             </div>
           </div>
 
-          {/* Success Message */}
-          {success && (
-            <div className="mb-6 bg-green-50 border border-green-200 rounded-2xl p-4 flex items-center gap-3">
-              <CheckCircle className="w-6 h-6 text-green-600" />
-              <div>
-                <p className="font-semibold text-green-900">
-                  Penjualan berhasil diperbarui!
-                </p>
-                <p className="text-sm text-green-700">
-                  Mengalihkan ke halaman daftar penjualan...
-                </p>
-              </div>
+          {initialLoadError ? (
+            <div className="rounded-2xl border border-red-200 bg-red-50 p-4 text-red-900">
+              <p className="font-semibold">Gagal memuat form pembaruan</p>
+              <p className="mt-1 text-sm text-red-700">{initialLoadError}</p>
             </div>
-          )}
-
-          {/* Error Message */}
-          {error && (
-            <div className="mb-6 bg-red-50 border border-red-200 rounded-2xl p-4 flex items-center gap-3">
-              <AlertCircle className="w-6 h-6 text-red-600" />
-              <div>
-                <p className="font-semibold text-red-900">Terjadi kesalahan</p>
-                <p className="text-sm text-red-700">{error}</p>
-              </div>
-            </div>
-          )}
-
-          {/* Form */}
-          <form onSubmit={handleSubmit}>
-            <div className="bg-card-bg rounded-3xl p-6 lg:p-8 space-y-6 border border-card-border shadow-sm">
-              {/* Customer Selection */}
-              <div>
-                <p className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
-                  <User className="w-4 h-4" />
-                  Pelanggan
-                </p>
-                <button
-                  type="button"
-                  onClick={() => setShowCustomerModal(true)}
-                  className="w-full px-4 py-3 border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition text-left flex items-center justify-between hover:bg-primary/5"
-                  disabled={submitting}
-                >
-                  <span
-                    className={
-                      selectedCustomer ? "text-foreground" : "text-gray-400"
-                    }
-                  >
-                    {selectedCustomer
-                      ? selectedCustomer.nama
-                      : "Pilih Pelanggan"}
-                  </span>
-                  <User className="w-5 h-5 text-gray-400" />
-                </button>
-                {selectedCustomer && (
-                  <div className="mt-2 p-3 bg-primary/5 rounded-xl space-y-1">
-                    <div className="flex items-center gap-2 text-sm text-text-secondary">
-                      <Mail className="w-3.5 h-3.5" />
-                      <span>{selectedCustomer.email}</span>
-                    </div>
-                    <div className="flex items-start gap-2 text-sm text-text-secondary">
-                      <MapPin className="w-3.5 h-3.5 mt-0.5" />
-                      <span>{selectedCustomer.alamat}</span>
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              {/* Product Selection */}
-              <div>
-                <p className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
-                  <Package className="w-4 h-4" />
-                  Produk
-                </p>
-                <button
-                  type="button"
-                  onClick={() => setShowProductModal(true)}
-                  className="w-full px-4 py-3 border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition text-left flex items-center justify-between hover:bg-primary/5"
-                  disabled={submitting}
-                >
-                  <span
-                    className={
-                      selectedProduct ? "text-foreground" : "text-gray-400"
-                    }
-                  >
-                    {selectedProduct ? selectedProduct.nama : "Pilih Produk"}
-                  </span>
-                  <Package className="w-5 h-5 text-gray-400" />
-                </button>
-                {selectedProduct && (
-                  <div className="mt-2 p-3 bg-primary/5 rounded-xl">
-                    <div className="flex items-center gap-2 mb-2">
-                      <Tag className="w-3.5 h-3.5 text-primary" />
-                      <span className="text-sm font-medium text-foreground">
-                        {selectedProduct.kodeSku}
-                      </span>
-                    </div>
-                    <div className="flex justify-between items-center">
-                      <span className="text-sm text-text-secondary">
-                        Harga Satuan:
-                      </span>
-                      <span className="text-sm font-semibold text-foreground">
-                        {formatCurrency(selectedProduct.hargaJual)} /{" "}
-                        {selectedProduct.satuan}
-                      </span>
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              {/* Quantity */}
-              <div>
-                <p className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
-                  <Hash className="w-4 h-4" />
-                  Jumlah {selectedProduct && `(${selectedProduct.satuan})`}
-                </p>
-                <input
-                  type="number"
-                  value={formData.jumlah || ""}
-                  onChange={(e) =>
-                    setFormData({ ...formData, jumlah: Number(e.target.value) })
-                  }
-                  className="w-full px-4 py-3 border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
-                  placeholder="Masukkan jumlah"
-                  min="1"
-                  required
-                  disabled={submitting}
-                />
-              </div>
-
-              {/* Total Price Display */}
-              {selectedProduct && formData.jumlah > 0 && (
-                <div className="bg-gradient-to-r from-primary/10 to-yellow-100 p-6 rounded-2xl">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <DollarSign className="w-6 h-6 text-primary" />
-                      <span className="text-lg font-medium text-foreground">
-                        Total Harga
-                      </span>
-                    </div>
-                    <div className="text-right">
-                      <p className="text-3xl font-bold text-primary">
-                        {formatCurrency(calculateTotal())}
-                      </p>
-                      <p className="text-sm text-text-secondary mt-1">
-                        {formData.jumlah} {selectedProduct.satuan} ×{" "}
-                        {formatCurrency(selectedProduct.hargaJual)}
-                      </p>
-                    </div>
+          ) : (
+            <>
+              {/* Success Message */}
+              {success && (
+                <div className="mb-6 bg-green-50 border border-green-200 rounded-2xl p-4 flex items-center gap-3">
+                  <CheckCircle className="w-6 h-6 text-green-600" />
+                  <div>
+                    <p className="font-semibold text-green-900">
+                      Penjualan berhasil diperbarui!
+                    </p>
+                    <p className="text-sm text-green-700">
+                      Mengalihkan ke halaman daftar penjualan...
+                    </p>
                   </div>
                 </div>
               )}
 
-              {/* Submit Buttons */}
-              <div className="flex gap-3 pt-4">
-                <button
-                  type="button"
-                  onClick={() => router.back()}
-                  className="flex-1 px-6 py-3 border border-card-border text-foreground rounded-full hover:bg-primary/5 transition font-medium"
-                  disabled={submitting}
-                >
-                  Batal
-                </button>
-                <button
-                  type="submit"
-                  className="flex-1 px-6 py-3 bg-primary text-white rounded-full hover:bg-yellow-600 transition font-medium disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
-                  disabled={
-                    submitting ||
-                    !formData.customerId ||
-                    !formData.productId ||
-                    formData.jumlah <= 0
-                  }
-                >
-                  {submitting ? (
-                    <>
-                      <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></div>
-                      Menyimpan...
-                    </>
-                  ) : (
-                    <>
-                      <CheckCircle className="w-5 h-5" />
-                      Simpan Perubahan
-                    </>
+              {/* Error Message */}
+              {error && (
+                <div className="mb-6 bg-red-50 border border-red-200 rounded-2xl p-4 flex items-center gap-3">
+                  <AlertCircle className="w-6 h-6 text-red-600" />
+                  <div>
+                    <p className="font-semibold text-red-900">
+                      Terjadi kesalahan
+                    </p>
+                    <p className="text-sm text-red-700">{error}</p>
+                  </div>
+                </div>
+              )}
+
+              {/* Form */}
+              <form onSubmit={handleSubmit}>
+                <div className="bg-card-bg rounded-3xl p-6 lg:p-8 space-y-6 border border-card-border shadow-sm">
+                  {/* Customer Selection */}
+                  <div>
+                    <p className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
+                      <User className="w-4 h-4" />
+                      Pelanggan
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => setShowCustomerModal(true)}
+                      className="w-full px-4 py-3 border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition text-left flex items-center justify-between hover:bg-primary/5"
+                      disabled={submitting}
+                    >
+                      <span
+                        className={
+                          selectedCustomer ? "text-foreground" : "text-gray-400"
+                        }
+                      >
+                        {selectedCustomer
+                          ? selectedCustomer.nama
+                          : "Pilih Pelanggan"}
+                      </span>
+                      <User className="w-5 h-5 text-gray-400" />
+                    </button>
+                    {selectedCustomer && (
+                      <div className="mt-2 p-3 bg-primary/5 rounded-xl space-y-1">
+                        <div className="flex items-center gap-2 text-sm text-text-secondary">
+                          <Mail className="w-3.5 h-3.5" />
+                          <span>{selectedCustomer.email}</span>
+                        </div>
+                        <div className="flex items-start gap-2 text-sm text-text-secondary">
+                          <MapPin className="w-3.5 h-3.5 mt-0.5" />
+                          <span>{selectedCustomer.alamat}</span>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Product Selection */}
+                  <div>
+                    <p className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
+                      <Package className="w-4 h-4" />
+                      Produk
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => setShowProductModal(true)}
+                      className="w-full px-4 py-3 border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition text-left flex items-center justify-between hover:bg-primary/5"
+                      disabled={submitting}
+                    >
+                      <span
+                        className={
+                          selectedProduct ? "text-foreground" : "text-gray-400"
+                        }
+                      >
+                        {selectedProduct
+                          ? selectedProduct.nama
+                          : "Pilih Produk"}
+                      </span>
+                      <Package className="w-5 h-5 text-gray-400" />
+                    </button>
+                    {selectedProduct && (
+                      <div className="mt-2 p-3 bg-primary/5 rounded-xl">
+                        <div className="flex items-center gap-2 mb-2">
+                          <Tag className="w-3.5 h-3.5 text-primary" />
+                          <span className="text-sm font-medium text-foreground">
+                            {selectedProduct.kodeSku}
+                          </span>
+                        </div>
+                        <div className="flex justify-between items-center">
+                          <span className="text-sm text-text-secondary">
+                            Harga Satuan:
+                          </span>
+                          <span className="text-sm font-semibold text-foreground">
+                            {formatCurrency(selectedProduct.hargaJual)} /{" "}
+                            {selectedProduct.satuan}
+                          </span>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Quantity */}
+                  <div>
+                    <p className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
+                      <Hash className="w-4 h-4" />
+                      Jumlah {selectedProduct && `(${selectedProduct.satuan})`}
+                    </p>
+                    <input
+                      type="number"
+                      value={formData.jumlah || ""}
+                      onChange={(e) =>
+                        setFormData({
+                          ...formData,
+                          jumlah: Number(e.target.value),
+                        })
+                      }
+                      className="w-full px-4 py-3 border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                      placeholder="Masukkan jumlah"
+                      min="1"
+                      required
+                      disabled={submitting}
+                    />
+                  </div>
+
+                  {/* Total Price Display */}
+                  {selectedProduct && formData.jumlah > 0 && (
+                    <div className="bg-gradient-to-r from-primary/10 to-yellow-100 p-6 rounded-2xl">
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-2">
+                          <DollarSign className="w-6 h-6 text-primary" />
+                          <span className="text-lg font-medium text-foreground">
+                            Total Harga
+                          </span>
+                        </div>
+                        <div className="text-right">
+                          <p className="text-3xl font-bold text-primary">
+                            {formatCurrency(calculateTotal())}
+                          </p>
+                          <p className="text-sm text-text-secondary mt-1">
+                            {formData.jumlah} {selectedProduct.satuan} ×{" "}
+                            {formatCurrency(selectedProduct.hargaJual)}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
                   )}
-                </button>
-              </div>
-            </div>
-          </form>
+
+                  {/* Submit Buttons */}
+                  <div className="flex gap-3 pt-4">
+                    <button
+                      type="button"
+                      onClick={() => router.back()}
+                      className="flex-1 px-6 py-3 border border-card-border text-foreground rounded-full hover:bg-primary/5 transition font-medium"
+                      disabled={submitting}
+                    >
+                      Batal
+                    </button>
+                    <button
+                      type="submit"
+                      className="flex-1 px-6 py-3 bg-primary text-white rounded-full hover:bg-yellow-600 transition font-medium disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                      disabled={
+                        submitting ||
+                        !formData.customerId ||
+                        !formData.productId ||
+                        formData.jumlah <= 0
+                      }
+                    >
+                      {submitting ? (
+                        <>
+                          <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></div>
+                          Menyimpan...
+                        </>
+                      ) : (
+                        <>
+                          <CheckCircle className="w-5 h-5" />
+                          Simpan Perubahan
+                        </>
+                      )}
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </>
+          )}
         </div>
 
         {/* Customer Modal */}

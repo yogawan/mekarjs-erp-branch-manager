@@ -35,11 +35,39 @@ interface PageProps {
   params: Promise<{ id: string }>;
 }
 
+async function getResponseErrorMessage(response: Response, fallback: string) {
+  try {
+    const body = await response.json();
+
+    if (
+      body &&
+      typeof body === "object" &&
+      "message" in body &&
+      typeof body.message === "string"
+    ) {
+      return body.message;
+    }
+  } catch (_error) {
+    return fallback;
+  }
+
+  return fallback;
+}
+
+function getErrorMessage(error: unknown, fallback: string) {
+  if (error instanceof Error) {
+    return error.message;
+  }
+
+  return fallback;
+}
+
 const UpdateCatatPembelianPage = ({ params }: PageProps) => {
   const router = useRouter();
   const [purchaseId, setPurchaseId] = useState<string>("");
   const [suppliers, setSuppliers] = useState<Supplier[]>([]);
   const [loading, setLoading] = useState(true);
+  const [initialLoadError, setInitialLoadError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
@@ -74,7 +102,12 @@ const UpdateCatatPembelianPage = ({ params }: PageProps) => {
         ]);
 
         if (!suppliersRes.ok) {
-          throw new Error("Failed to fetch data");
+          throw new Error(
+            await getResponseErrorMessage(
+              suppliersRes,
+              "Gagal memuat daftar supplier",
+            ),
+          );
         }
 
         const suppliersData = await suppliersRes.json();
@@ -84,12 +117,14 @@ const UpdateCatatPembelianPage = ({ params }: PageProps) => {
         setFormData({
           supplierId: purchaseRes.data.supplierId._id,
           namaMaterial: purchaseRes.data.namaMaterial,
-          unit: purchaseRes.data.unit,
+          unit: purchaseRes.data.unit || "",
           hargaPerUnit: purchaseRes.data.hargaPerUnit,
           jumlah: purchaseRes.data.jumlah,
         });
       } catch (err) {
-        setError("Gagal memuat data. Silakan refresh halaman.");
+        setInitialLoadError(
+          getErrorMessage(err, "Gagal memuat data pembelian"),
+        );
         console.error(err);
       } finally {
         setLoading(false);
@@ -118,11 +153,12 @@ const UpdateCatatPembelianPage = ({ params }: PageProps) => {
     if (
       !formData.supplierId ||
       !formData.namaMaterial ||
-      !formData.unit ||
       formData.hargaPerUnit <= 0 ||
       formData.jumlah <= 0
     ) {
-      setError("Semua field harus diisi dengan benar");
+      setError(
+        "Supplier, nama material, harga per unit, dan jumlah wajib diisi dengan benar",
+      );
       return;
     }
 
@@ -230,217 +266,234 @@ const UpdateCatatPembelianPage = ({ params }: PageProps) => {
             </div>
           </div>
 
-          {/* Success Message */}
-          {success && (
-            <div className="mb-6 bg-green-50 border border-green-200 rounded-2xl p-4 flex items-center gap-3">
-              <CheckCircle className="w-6 h-6 text-green-600" />
-              <div>
-                <p className="font-semibold text-green-900">
-                  Pembelian berhasil diperbarui!
-                </p>
-                <p className="text-sm text-green-700">
-                  Mengalihkan ke halaman daftar pembelian...
-                </p>
-              </div>
+          {initialLoadError ? (
+            <div className="rounded-2xl border border-red-200 bg-red-50 p-4 text-red-900">
+              <p className="font-semibold">Gagal memuat form pembaruan</p>
+              <p className="mt-1 text-sm text-red-700">{initialLoadError}</p>
             </div>
-          )}
-
-          {/* Error Message */}
-          {error && (
-            <div className="mb-6 bg-red-50 border border-red-200 rounded-2xl p-4 flex items-center gap-3">
-              <AlertCircle className="w-6 h-6 text-red-600" />
-              <div>
-                <p className="font-semibold text-red-900">Terjadi kesalahan</p>
-                <p className="text-sm text-red-700">{error}</p>
-              </div>
-            </div>
-          )}
-
-          {/* Form */}
-          <form onSubmit={handleSubmit}>
-            <div className="bg-background rounded-3xl p-6 lg:p-8 space-y-6 border border-card-border">
-              {/* Supplier Selection */}
-              <div>
-                <p className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
-                  <Building2 className="w-4 h-4" />
-                  Supplier
-                </p>
-                <button
-                  type="button"
-                  onClick={() => setShowSupplierModal(true)}
-                  className="w-full px-4 py-3 border-2 border-card-border bg-background rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition text-left flex items-center justify-between hover:bg-primary/5"
-                  disabled={submitting}
-                >
-                  <span
-                    className={
-                      selectedSupplier ? "text-foreground" : "text-gray-400"
-                    }
-                  >
-                    {selectedSupplier
-                      ? selectedSupplier.namaPerusahaan
-                      : "Pilih Supplier"}
-                  </span>
-                  <Building2 className="w-5 h-5 text-gray-400" />
-                </button>
-                {selectedSupplier && (
-                  <div className="mt-2 p-3 bg-primary/5 rounded-xl space-y-1">
-                    <div className="flex items-center gap-2 text-sm text-text-secondary">
-                      <Mail className="w-3.5 h-3.5" />
-                      <span>{selectedSupplier.email}</span>
-                    </div>
-                    <div className="flex items-center gap-2 text-sm text-text-secondary">
-                      <MapPin className="w-3.5 h-3.5" />
-                      <span>{selectedSupplier.kontak}</span>
-                    </div>
-                    <div className="flex items-start gap-2 text-sm text-text-secondary">
-                      <Layers className="w-3.5 h-3.5 mt-0.5" />
-                      <span>{selectedSupplier.alamatPerusahaan}</span>
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              {/* Material Name */}
-              <div>
-                <p className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
-                  <Package className="w-4 h-4" />
-                  Nama Material
-                </p>
-                <input
-                  type="text"
-                  value={formData.namaMaterial}
-                  onChange={(e) =>
-                    setFormData({ ...formData, namaMaterial: e.target.value })
-                  }
-                  className="w-full px-4 py-3 border-2 border-card-border bg-background rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
-                  placeholder="Contoh: Abu Batu, Pasir, Semen"
-                  required
-                  disabled={submitting}
-                />
-              </div>
-
-              {/* Unit */}
-              <div>
-                <p className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
-                  <Layers className="w-4 h-4" />
-                  Satuan
-                </p>
-                <input
-                  type="text"
-                  value={formData.unit}
-                  onChange={(e) =>
-                    setFormData({ ...formData, unit: e.target.value })
-                  }
-                  className="w-full px-4 py-3 border-2 border-card-border bg-background rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
-                  placeholder="Contoh: m3, kg, ton"
-                  required
-                  disabled={submitting}
-                />
-              </div>
-
-              {/* Price Per Unit */}
-              <div>
-                <p className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
-                  <DollarSign className="w-4 h-4" />
-                  Harga per Unit
-                </p>
-                <input
-                  type="number"
-                  value={formData.hargaPerUnit || ""}
-                  onChange={(e) =>
-                    setFormData({
-                      ...formData,
-                      hargaPerUnit: Number(e.target.value),
-                    })
-                  }
-                  className="w-full px-4 py-3 border-2 border-card-border bg-background rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
-                  placeholder="Masukkan harga per unit"
-                  min="1"
-                  required
-                  disabled={submitting}
-                />
-              </div>
-
-              {/* Quantity */}
-              <div>
-                <p className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
-                  <Hash className="w-4 h-4" />
-                  Jumlah {formData.unit && `(${formData.unit})`}
-                </p>
-                <input
-                  type="number"
-                  value={formData.jumlah || ""}
-                  onChange={(e) =>
-                    setFormData({ ...formData, jumlah: Number(e.target.value) })
-                  }
-                  className="w-full px-4 py-3 border-2 border-card-border bg-background rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
-                  placeholder="Masukkan jumlah"
-                  min="1"
-                  required
-                  disabled={submitting}
-                />
-              </div>
-
-              {/* Total Price Display */}
-              {formData.hargaPerUnit > 0 && formData.jumlah > 0 && (
-                <div className="bg-gradient-to-r from-primary/10 to-yellow-100 p-6 rounded-2xl">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <DollarSign className="w-6 h-6 text-primary" />
-                      <span className="text-lg font-medium text-foreground">
-                        Total Harga
-                      </span>
-                    </div>
-                    <div className="text-right">
-                      <p className="text-3xl font-bold text-primary">
-                        {formatCurrency(calculateTotal())}
-                      </p>
-                      <p className="text-sm text-text-secondary mt-1">
-                        {formData.jumlah} {formData.unit} ×{" "}
-                        {formatCurrency(formData.hargaPerUnit)}
-                      </p>
-                    </div>
+          ) : (
+            <>
+              {/* Success Message */}
+              {success && (
+                <div className="mb-6 bg-green-50 border border-green-200 rounded-2xl p-4 flex items-center gap-3">
+                  <CheckCircle className="w-6 h-6 text-green-600" />
+                  <div>
+                    <p className="font-semibold text-green-900">
+                      Pembelian berhasil diperbarui!
+                    </p>
+                    <p className="text-sm text-green-700">
+                      Mengalihkan ke halaman daftar pembelian...
+                    </p>
                   </div>
                 </div>
               )}
 
-              {/* Submit Buttons */}
-              <div className="flex gap-3 pt-4">
-                <button
-                  type="button"
-                  onClick={() => router.back()}
-                  className="flex-1 px-6 py-3 border-2 border-card-border text-foreground rounded-full hover:bg-primary/5 transition font-medium"
-                  disabled={submitting}
-                >
-                  Batal
-                </button>
-                <button
-                  type="submit"
-                  className="flex-1 px-6 py-3 bg-primary text-white rounded-full hover:bg-yellow-600 transition font-medium disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
-                  disabled={
-                    submitting ||
-                    !formData.supplierId ||
-                    !formData.namaMaterial ||
-                    !formData.unit ||
-                    formData.hargaPerUnit <= 0 ||
-                    formData.jumlah <= 0
-                  }
-                >
-                  {submitting ? (
-                    <>
-                      <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></div>
-                      Menyimpan...
-                    </>
-                  ) : (
-                    <>
-                      <CheckCircle className="w-5 h-5" />
-                      Simpan Perubahan
-                    </>
+              {/* Error Message */}
+              {error && (
+                <div className="mb-6 bg-red-50 border border-red-200 rounded-2xl p-4 flex items-center gap-3">
+                  <AlertCircle className="w-6 h-6 text-red-600" />
+                  <div>
+                    <p className="font-semibold text-red-900">
+                      Terjadi kesalahan
+                    </p>
+                    <p className="text-sm text-red-700">{error}</p>
+                  </div>
+                </div>
+              )}
+
+              {/* Form */}
+              <form onSubmit={handleSubmit}>
+                <div className="bg-background rounded-3xl p-6 lg:p-8 space-y-6 border border-card-border">
+                  {/* Supplier Selection */}
+                  <div>
+                    <p className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
+                      <Building2 className="w-4 h-4" />
+                      Supplier
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => setShowSupplierModal(true)}
+                      className="w-full px-4 py-3 border-2 border-card-border bg-background rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition text-left flex items-center justify-between hover:bg-primary/5"
+                      disabled={submitting}
+                    >
+                      <span
+                        className={
+                          selectedSupplier ? "text-foreground" : "text-gray-400"
+                        }
+                      >
+                        {selectedSupplier
+                          ? selectedSupplier.namaPerusahaan
+                          : "Pilih Supplier"}
+                      </span>
+                      <Building2 className="w-5 h-5 text-gray-400" />
+                    </button>
+                    {selectedSupplier && (
+                      <div className="mt-2 p-3 bg-primary/5 rounded-xl space-y-1">
+                        <div className="flex items-center gap-2 text-sm text-text-secondary">
+                          <Mail className="w-3.5 h-3.5" />
+                          <span>{selectedSupplier.email}</span>
+                        </div>
+                        <div className="flex items-center gap-2 text-sm text-text-secondary">
+                          <MapPin className="w-3.5 h-3.5" />
+                          <span>{selectedSupplier.kontak}</span>
+                        </div>
+                        <div className="flex items-start gap-2 text-sm text-text-secondary">
+                          <Layers className="w-3.5 h-3.5 mt-0.5" />
+                          <span>{selectedSupplier.alamatPerusahaan}</span>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Material Name */}
+                  <div>
+                    <p className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
+                      <Package className="w-4 h-4" />
+                      Nama Material
+                    </p>
+                    <input
+                      type="text"
+                      value={formData.namaMaterial}
+                      onChange={(e) =>
+                        setFormData({
+                          ...formData,
+                          namaMaterial: e.target.value,
+                        })
+                      }
+                      className="w-full px-4 py-3 border-2 border-card-border bg-background rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                      placeholder="Contoh: Abu Batu, Pasir, Semen"
+                      required
+                      disabled={submitting}
+                    />
+                  </div>
+
+                  {/* Unit */}
+                  <div>
+                    <p className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
+                      <Layers className="w-4 h-4" />
+                      Satuan (opsional)
+                    </p>
+                    <input
+                      type="text"
+                      value={formData.unit}
+                      onChange={(e) =>
+                        setFormData({ ...formData, unit: e.target.value })
+                      }
+                      className="w-full px-4 py-3 border-2 border-card-border bg-background rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                      placeholder="Contoh: m3, kg, ton"
+                      disabled={submitting}
+                    />
+                  </div>
+
+                  {/* Price Per Unit */}
+                  <div>
+                    <p className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
+                      <DollarSign className="w-4 h-4" />
+                      Harga per Unit
+                    </p>
+                    <input
+                      type="number"
+                      value={formData.hargaPerUnit || ""}
+                      onChange={(e) =>
+                        setFormData({
+                          ...formData,
+                          hargaPerUnit: Number(e.target.value),
+                        })
+                      }
+                      className="w-full px-4 py-3 border-2 border-card-border bg-background rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                      placeholder="Masukkan harga per unit"
+                      min="1"
+                      required
+                      disabled={submitting}
+                    />
+                  </div>
+
+                  {/* Quantity */}
+                  <div>
+                    <p className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
+                      <Hash className="w-4 h-4" />
+                      Jumlah {formData.unit && `(${formData.unit})`}
+                    </p>
+                    <input
+                      type="number"
+                      value={formData.jumlah || ""}
+                      onChange={(e) =>
+                        setFormData({
+                          ...formData,
+                          jumlah: Number(e.target.value),
+                        })
+                      }
+                      className="w-full px-4 py-3 border-2 border-card-border bg-background rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                      placeholder="Masukkan jumlah"
+                      min="1"
+                      required
+                      disabled={submitting}
+                    />
+                  </div>
+
+                  {/* Total Price Display */}
+                  {formData.hargaPerUnit > 0 && formData.jumlah > 0 && (
+                    <div className="bg-gradient-to-r from-primary/10 to-yellow-100 p-6 rounded-2xl">
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-2">
+                          <DollarSign className="w-6 h-6 text-primary" />
+                          <span className="text-lg font-medium text-foreground">
+                            Total Harga
+                          </span>
+                        </div>
+                        <div className="text-right">
+                          <p className="text-3xl font-bold text-primary">
+                            {formatCurrency(calculateTotal())}
+                          </p>
+                          <p className="text-sm text-text-secondary mt-1">
+                            {formData.unit
+                              ? `${formData.jumlah} ${formData.unit}`
+                              : formData.jumlah.toString()}{" "}
+                            {"×"} {formatCurrency(formData.hargaPerUnit)}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
                   )}
-                </button>
-              </div>
-            </div>
-          </form>
+
+                  {/* Submit Buttons */}
+                  <div className="flex gap-3 pt-4">
+                    <button
+                      type="button"
+                      onClick={() => router.back()}
+                      className="flex-1 px-6 py-3 border-2 border-card-border text-foreground rounded-full hover:bg-primary/5 transition font-medium"
+                      disabled={submitting}
+                    >
+                      Batal
+                    </button>
+                    <button
+                      type="submit"
+                      className="flex-1 px-6 py-3 bg-primary text-white rounded-full hover:bg-yellow-600 transition font-medium disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                      disabled={
+                        submitting ||
+                        !formData.supplierId ||
+                        !formData.namaMaterial ||
+                        formData.hargaPerUnit <= 0 ||
+                        formData.jumlah <= 0
+                      }
+                    >
+                      {submitting ? (
+                        <>
+                          <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></div>
+                          Menyimpan...
+                        </>
+                      ) : (
+                        <>
+                          <CheckCircle className="w-5 h-5" />
+                          Simpan Perubahan
+                        </>
+                      )}
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </>
+          )}
         </div>
 
         {/* Supplier Modal */}

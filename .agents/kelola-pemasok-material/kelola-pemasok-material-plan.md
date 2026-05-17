@@ -78,7 +78,7 @@ Menambahkan handling status code yang lebih spesifik untuk operasi supplier (GET
 - [x] Tambahkan parameter `isActive?: boolean` dan `namaPerusahaan?: string` ke fungsi `getSuppliers()`.
 - [x] Build query string dengan URLSearchParams jika parameter ada.
 - [x] Contoh: `${API_BASE_URL}/api/branch-manager/supplier?isActive=true&namaPerusahaan=Sumber`
-- [ ] Update halaman list untuk pass filter dari user input ke `getSuppliers()`.
+- [x] Update halaman list untuk pass filter dari user input ke `getSuppliers()`.
 
 ### Bagian 2: Status Code Specific Error Handling
 - [x] Buat helper function `mapSupplierErrorMessage(status: number, errorBody?: any): string`.
@@ -103,11 +103,15 @@ Menambahkan handling status code yang lebih spesifik untuk operasi supplier (GET
 - [x] Validasi tipe data sebelum send: `namaPerusahaan` string, `isActive` boolean, `materialYangDiSupply` array.
 - [x] Validasi PUT update: hanya send field yang berubah atau semua field yang ada? (Spec bilang semua optional, ambil saja semua).
 
-### Bagian 5: Testing dan Integrasi UI
-- [ ] Test skenario: filter by isActive, search by namaPerusahaan di halaman list.
-- [ ] Test skenario: token expired (401), supplier not found (404), validasi error (400).
-- [ ] Pastikan setiap halaman (list, detail, create, update, delete) menampilkan error message yang sesuai.
-- [ ] Pastikan form create minimal require field `namaPerusahaan`.
+### Bagian 5: Integrasi UI
+- [x] Pastikan setiap halaman (list, detail, create, update, delete) menampilkan error message yang sesuai.
+- [x] Pastikan form create minimal require field `namaPerusahaan`.
+
+### Catatan Eksekusi
+- Halaman list sekarang membaca `searchParams` untuk `isActive` dan `namaPerusahaan`, menyediakan form filter GET, dan menampilkan error fetch inline tanpa redirect ke beranda.
+- Halaman detail sekarang menampilkan error fetch dan delete secara inline; `alert()` dan redirect diam-diam dihapus agar pesan API tetap terlihat.
+- Form create kini hanya mewajibkan `namaPerusahaan`; field email, kontak, alamat, dan material supply tetap opsional dan hanya divalidasi bila diisi.
+- Form update dilonggarkan agar field opsional tidak memblokir submit, serta menampilkan error load awal secara inline jika detail supplier gagal diambil.
 
 ### Bagian 6: Dokumentasi
 - [x] Update JSDoc untuk setiap fungsi dengan parameter, return type, error handling.

@@ -1,8 +1,5 @@
-"use client";
-
 import { Building2, DollarSign, Package, Tag } from "lucide-react";
 import Link from "next/link";
-import { useMemo, useState } from "react";
 import { formatCurrency } from "@/lib/utils/format";
 import type { Product } from "@/types/product";
 
@@ -11,67 +8,11 @@ interface ProductListProps {
 }
 
 export default function ProductList({ products }: ProductListProps) {
-  const [selectedBranch, setSelectedBranch] = useState<string>("all");
-
-  // Get unique branches
-  const branches = useMemo(() => {
-    const uniqueBranches = new Map<
-      string,
-      { id: string; name: string; code: string }
-    >();
-    products.forEach((product) => {
-      if (!uniqueBranches.has(product.cabangId._id)) {
-        uniqueBranches.set(product.cabangId._id, {
-          id: product.cabangId._id,
-          name: product.cabangId.namaCabang,
-          code: product.cabangId.kodeCabang,
-        });
-      }
-    });
-    return Array.from(uniqueBranches.values());
-  }, [products]);
-
-  // Filter products by selected branch
-  const filteredProducts = useMemo(() => {
-    if (selectedBranch === "all") {
-      return products;
-    }
-    return products.filter(
-      (product) => product.cabangId._id === selectedBranch,
-    );
-  }, [products, selectedBranch]);
-
   return (
     <>
-      {/* Filter Section */}
-      {branches.length > 1 && (
-        <div className="mb-6">
-          <label
-            htmlFor="branch-filter"
-            className="block text-sm font-medium text-foreground mb-2"
-          >
-            Filter Cabang
-          </label>
-          <select
-            id="branch-filter"
-            value={selectedBranch}
-            onChange={(e) => setSelectedBranch(e.target.value)}
-            className="w-full md:w-64 px-4 py-2 border border-card-border bg-card-bg text-foreground rounded-full focus:ring-2 focus:ring-primary focus:border-transparent"
-          >
-            <option value="all">Semua Cabang ({products.length})</option>
-            {branches.map((branch) => (
-              <option key={branch.id} value={branch.id}>
-                {branch.name} (
-                {products.filter((p) => p.cabangId._id === branch.id).length})
-              </option>
-            ))}
-          </select>
-        </div>
-      )}
-
       {/* Products Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
-        {filteredProducts.map((product) => (
+        {products.map((product) => (
           <div
             key={product._id}
             className="bg-card-bg border border-card-border rounded-4xl p-6 transition"
@@ -157,28 +98,20 @@ export default function ProductList({ products }: ProductListProps) {
               >
                 Detail
               </Link>
-              <Link
-                href={`/kelola-material/${product._id}/update`}
-                className="flex-1 text-center px-4 py-2 bg-primary text-white rounded-full hover:bg-yellow-600 transition text-sm font-medium"
-              >
-                Ubah
-              </Link>
             </div>
           </div>
         ))}
       </div>
 
       {/* Empty State for Filtered Results */}
-      {filteredProducts.length === 0 && (
+      {products.length === 0 && (
         <div className="text-center py-12 bg-card-bg border border-card-border rounded-xl">
           <Package className="w-16 h-16 text-text-muted mx-auto mb-4" />
           <h3 className="text-xl font-semibold text-foreground mb-2">
             Tidak ada produk
           </h3>
           <p className="text-text-secondary mb-6">
-            {selectedBranch === "all"
-              ? "Belum ada produk yang tersedia"
-              : "Tidak ada produk untuk cabang yang dipilih"}
+            Belum ada produk yang tersedia
           </p>
         </div>
       )}

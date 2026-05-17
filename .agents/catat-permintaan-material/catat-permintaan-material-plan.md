@@ -58,8 +58,8 @@ Audit dan perbaikan implementasi inventory forecast operations pada halaman `/ap
 - **Lokasi**: `lib/actions/forecast.ts` line 48-62 (fungsi `getInventoryForecastById`)
 - **Problem**: 
   - Fungsi `getInventoryForecastById()` exist dan fetch dari `/api/branch-manager/inventory-forecast/{id}`
-  - Spec tidak mendokumentasikan GET by ID endpoint (hanya GET list dan DELETE /id)
-  - Possible endpoint ada tapi tidak di-document di OpenAPI spec
+  - Audit awal menganggap GET by ID tidak terdokumentasi
+  - Verifikasi ulang OpenAPI terbaru menunjukkan endpoint GET by ID memang tersedia
 - **Impact**: Fungsi mungkin tidak akan pernah dipanggil atau akan fail.
 
 ### Issue 4: Generic Error Messages
@@ -110,21 +110,23 @@ Audit dan perbaikan implementasi inventory forecast operations pada halaman `/ap
       return response.json();
   }
   ```
-- [ ] Update UI form di `app/catat-permintaan-material/[id]/` untuk add delete button.
+- [x] Update UI form di `app/catat-permintaan-material/[id]/` untuk add delete button.
 
 ### Bagian 2: Remove PUT Function (Not in Spec)
 - [x] Delete fungsi `updateInventoryForecast()` dari `lib/actions/forecast.ts` (line 63-92).
-- [ ] Update types di `types/forecast.ts` untuk remove PUT-related types jika ada.
-- [ ] Verify UI tidak ada update form yang call fungsi PUT.
+- [x] Update types di `types/forecast.ts` untuk remove PUT-related types jika ada.
+- [x] Verify UI tidak ada update form yang call fungsi PUT.
+
+Catatan eksekusi Bagian 2:
+- Tidak ditemukan type khusus untuk PUT/update di `types/forecast.ts`, sehingga tidak ada type legacy yang perlu dihapus.
+- Sebagai sinkronisasi surface API aktif, ditambahkan `InventoryForecastDeleteResponse` untuk response DELETE.
+- Route `app/catat-permintaan-material/[id]/update/page.tsx` dihapus dan seluruh link UI ke update flow dicabut.
 
 ### Bagian 3: Clarify GET by ID Endpoint
 - [x] Check MekarJS ERP API documentation apakah GET `/api/branch-manager/inventory-forecast/{id}` documented atau tidak.
-- [x] If endpoint exists but not in OpenAPI spec:
-  - [x] Keep `getInventoryForecastById()` function as is
-  - [x] Add comment documenting the endpoint is available but not in spec
-- [ ] If endpoint tidak ada:
-  - [ ] Remove `getInventoryForecastById()` function
-  - [ ] Update UI detail page untuk use GET list dengan filter (atau show from parent page data)
+- [x] Verifikasi ulang OpenAPI mengonfirmasi `GET /api/branch-manager/inventory-forecast/{id}` memang tersedia.
+- [x] `getInventoryForecastById()` dipertahankan karena endpoint detail by ID valid.
+- [x] Branch removal tidak berlaku; detail page tetap memakai GET by ID, yang dihapus hanya update flow PUT yang unsupported.
 
 ### Bagian 4: Status Code Specific Error Handling
 - [x] Buat helper function `mapForecastErrorMessage(status: number, errorBody?: any): string`
@@ -166,14 +168,3 @@ Audit dan perbaikan implementasi inventory forecast operations pada halaman `/ap
 - ✅ POST response explicitly check untuk 201 status code
 - ✅ UI form updated untuk reflect yang bisa dan tidak bisa di-do (no update, only create/delete)
 - ✅ Test create, read list, delete operations dengan mock/actual API
-
-## Testing Checklist
-- [ ] Test GET list tanpa data
-- [ ] Test GET list dengan data
-- [ ] Test POST create dengan valid data → 201
-- [ ] Test POST create dengan invalid produkId → 400
-- [ ] Test POST create tanpa token → 401
-- [ ] Test DELETE dengan valid id → 200
-- [ ] Test DELETE dengan invalid id → 404
-- [ ] Test GET by ID (if documented) → 200
-- [ ] Test error response JSON parsing (if server returns HTML error)

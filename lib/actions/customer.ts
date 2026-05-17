@@ -9,28 +9,41 @@ import type {
 } from "@/types/customer";
 import { getAuthToken } from "./auth";
 
-function mapCustomerErrorMessage(status: number, errorBody?: any, context?: string): string {
+type CustomerErrorBody = {
+  message?: string;
+};
+
+function mapCustomerErrorMessage(
+  status: number,
+  errorBody?: CustomerErrorBody,
+  context?: string,
+): string {
   const defaultMsg = errorBody?.message || "Terjadi kesalahan";
-  
+
   if (status === 400) {
     if (context === "create") {
-      if (defaultMsg.toLowerCase().includes("email")) return "Email sudah terdaftar atau format tidak valid";
-      return errorBody?.message || "Request tidak valid. Cek: nama, email, password, alamat";
+      if (defaultMsg.toLowerCase().includes("email"))
+        return "Email sudah terdaftar atau format tidak valid";
+      return (
+        errorBody?.message ||
+        "Request tidak valid. Cek: nama, email, password, alamat"
+      );
     }
     return defaultMsg || "ID tidak valid atau request tidak dapat diproses";
   }
-  if (status === 401) return "Session Anda telah berakhir, silakan login kembali";
+  if (status === 401)
+    return "Session Anda telah berakhir, silakan login kembali";
   if (status === 404) return "Customer tidak ditemukan";
   if (status === 405) return "Method tidak diizinkan";
   if (status >= 500) return "Kesalahan server, coba lagi nanti";
-  
+
   return defaultMsg;
 }
 
 async function safeJsonParse(response: Response) {
   try {
     return await response.json();
-  } catch (error) {
+  } catch (_error) {
     throw new Error("Response format tidak valid dari server");
   }
 }
@@ -39,7 +52,10 @@ async function safeJsonParse(response: Response) {
  * Mengambil daftar customer.
  * Query parameter optional: isActive (boolean), nama (string case-insensitive partial match).
  */
-export async function getCustomers(filters?: { isActive?: boolean; nama?: string }): Promise<CustomersResponse> {
+export async function getCustomers(filters?: {
+  isActive?: boolean;
+  nama?: string;
+}): Promise<CustomersResponse> {
   const token = await getAuthToken();
 
   if (!token) {
@@ -47,11 +63,12 @@ export async function getCustomers(filters?: { isActive?: boolean; nama?: string
   }
 
   const params = new URLSearchParams();
-  if (filters?.isActive !== undefined) params.append("isActive", filters.isActive.toString());
+  if (filters?.isActive !== undefined)
+    params.append("isActive", filters.isActive.toString());
   if (filters?.nama) params.append("nama", filters.nama);
-  
+
   const queryString = params.toString();
-  const url = `${API_BASE_URL}/api/branch-manager/customers${queryString ? "?" + queryString : ""}`;
+  const url = `${API_BASE_URL}/api/branch-manager/customers${queryString ? `?${queryString}` : ""}`;
 
   const response = await fetch(url, {
     method: "GET",
@@ -135,14 +152,16 @@ export async function createCustomer(data: {
         "Content-Type": "application/json",
       },
       body: JSON.stringify(payload),
-    }
+    },
   );
 
   const responseData = await safeJsonParse(response);
 
   // POST create sukses mengembalikan 201 Created
   if (response.status !== 201) {
-    throw new Error(mapCustomerErrorMessage(response.status, responseData, "create"));
+    throw new Error(
+      mapCustomerErrorMessage(response.status, responseData, "create"),
+    );
   }
 
   return responseData;

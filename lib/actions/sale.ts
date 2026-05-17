@@ -4,25 +4,39 @@ import { API_BASE_URL } from "@/lib/config/api";
 import type { SaleDetailResponse, SalesResponse } from "@/types/sale";
 import { getAuthToken } from "./auth";
 
+type SaleErrorBody = {
+  message?: string;
+};
+
+type SaleRequestBody = {
+  customerId?: string;
+  productId?: string;
+  jumlah?: number;
+};
+
 /**
  * Helper error parser
  */
-function parseErrorBody(body: any, status: number): string {
-  if (status === 401) return "Session Anda telah berakhir, silakan login kembali";
+function parseErrorBody(
+  body: SaleErrorBody | undefined,
+  status: number,
+): string {
+  if (status === 401)
+    return "Session Anda telah berakhir, silakan login kembali";
   if (status === 404) return "Sale tidak ditemukan";
   if (status === 405) return "Method tidak diizinkan";
   if (status >= 500) return "Kesalahan server, coba lagi nanti";
-  
-  if (body && body.message) {
+
+  if (body?.message) {
     return body.message;
   }
   return "Data tidak valid atau request tidak dapat diproses";
 }
 
-async function safeJsonParse(response: Response) {
+async function safeJsonParse<T>(response: Response): Promise<T> {
   try {
-    return await response.json();
-  } catch (error) {
+    return (await response.json()) as T;
+  } catch (_error) {
     throw new Error("Response format tidak valid dari server");
   }
 }
@@ -46,13 +60,15 @@ export async function getSales(): Promise<SalesResponse> {
     cache: "no-store",
   });
 
-  const data = await safeJsonParse(response);
+  const data = await safeJsonParse<SalesResponse | SaleErrorBody>(response);
 
   if (!response.ok) {
-    throw new Error(parseErrorBody(data, response.status));
+    throw new Error(
+      parseErrorBody(data as SaleErrorBody | undefined, response.status),
+    );
   }
 
-  return data;
+  return data as SalesResponse;
 }
 
 /**
@@ -77,13 +93,17 @@ export async function getSaleById(id: string): Promise<SaleDetailResponse> {
     },
   );
 
-  const data = await safeJsonParse(response);
+  const data = await safeJsonParse<SaleDetailResponse | SaleErrorBody>(
+    response,
+  );
 
   if (!response.ok) {
-    throw new Error(parseErrorBody(data, response.status));
+    throw new Error(
+      parseErrorBody(data as SaleErrorBody | undefined, response.status),
+    );
   }
 
-  return data;
+  return data as SaleDetailResponse;
 }
 
 /**
@@ -100,7 +120,7 @@ export async function createSale(data: {
     throw new Error("Session Anda telah berakhir, silakan login kembali");
   }
 
-  const requestBody = {
+  const requestBody: SaleRequestBody = {
     customerId: data.customerId,
     productId: data.productId,
     jumlah: Number(data.jumlah),
@@ -115,13 +135,20 @@ export async function createSale(data: {
     body: JSON.stringify(requestBody),
   });
 
-  const responseData = await safeJsonParse(response);
+  const responseData = await safeJsonParse<SaleDetailResponse | SaleErrorBody>(
+    response,
+  );
 
   if (response.status !== 201) {
-    throw new Error(parseErrorBody(responseData, response.status));
+    throw new Error(
+      parseErrorBody(
+        responseData as SaleErrorBody | undefined,
+        response.status,
+      ),
+    );
   }
 
-  return responseData;
+  return responseData as SaleDetailResponse;
 }
 
 /**
@@ -141,7 +168,7 @@ export async function updateSale(
     throw new Error("Session Anda telah berakhir, silakan login kembali");
   }
 
-  const requestBody: any = {};
+  const requestBody: SaleRequestBody = {};
   if (data.customerId) requestBody.customerId = data.customerId;
   if (data.productId) requestBody.productId = data.productId;
   if (data.jumlah !== undefined) requestBody.jumlah = Number(data.jumlah);
@@ -158,19 +185,28 @@ export async function updateSale(
     },
   );
 
-  const responseData = await safeJsonParse(response);
+  const responseData = await safeJsonParse<SaleDetailResponse | SaleErrorBody>(
+    response,
+  );
 
   if (!response.ok) {
-    throw new Error(parseErrorBody(responseData, response.status));
+    throw new Error(
+      parseErrorBody(
+        responseData as SaleErrorBody | undefined,
+        response.status,
+      ),
+    );
   }
 
-  return responseData;
+  return responseData as SaleDetailResponse;
 }
 
 /**
  * Delete an existing sale
  */
-export async function deleteSale(id: string): Promise<{ success: boolean; message?: string }> {
+export async function deleteSale(
+  id: string,
+): Promise<{ success: boolean; message?: string }> {
   const token = await getAuthToken();
 
   if (!token) {
@@ -188,11 +224,18 @@ export async function deleteSale(id: string): Promise<{ success: boolean; messag
     },
   );
 
-  const responseData = await safeJsonParse(response);
+  const responseData = await safeJsonParse<
+    { success: boolean; message?: string } | SaleErrorBody
+  >(response);
 
   if (!response.ok) {
-    throw new Error(parseErrorBody(responseData, response.status));
+    throw new Error(
+      parseErrorBody(
+        responseData as SaleErrorBody | undefined,
+        response.status,
+      ),
+    );
   }
 
-  return responseData;
+  return responseData as { success: boolean; message?: string };
 }

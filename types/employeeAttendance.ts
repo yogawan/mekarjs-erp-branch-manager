@@ -4,11 +4,33 @@ export interface EmployeeAttendanceBranch {
   kodeCabang: string;
 }
 
+export type EmployeeAttendanceDay =
+  | "SENIN"
+  | "SELASA"
+  | "RABU"
+  | "KAMIS"
+  | "JUMAT"
+  | "SABTU"
+  | "MINGGU";
+
+export type EmployeeAttendanceStatus =
+  | "HADIR"
+  | "TELAT"
+  | "IZIN"
+  | "SAKIT"
+  | "ALPHA"
+  | "LIBUR";
+
+export type EmployeeAttendanceCreateStatus = Exclude<
+  EmployeeAttendanceStatus,
+  "LIBUR"
+>;
+
 export interface EmployeeAttendanceEmployee {
   _id: string;
   nama: string;
   email: string;
-  status: string;
+  status: "aktif" | "nonaktif";
   cabangId: string;
 }
 
@@ -17,8 +39,8 @@ export interface EmployeeAttendanceEntity {
   cabangId: EmployeeAttendanceBranch;
   employeeId: EmployeeAttendanceEmployee;
   tanggal: string;
-  hari: string;
-  status: string;
+  hari: EmployeeAttendanceDay;
+  status: EmployeeAttendanceStatus;
   checkInAt?: string;
   checkOutAt?: string;
   jamKerjaMulai?: string;
@@ -26,7 +48,7 @@ export interface EmployeeAttendanceEntity {
   durasiMenit?: number;
   catatan?: string;
   dibuatOleh: string;
-  updatedBy: string;
+  updatedBy?: string;
   createdAt: string;
   updatedAt: string;
 }
@@ -44,7 +66,43 @@ export interface EmployeeAttendanceListResponse {
   pagination: EmployeeAttendancePagination;
 }
 
-export interface EmployeeAttendanceCreateResponse {
+export interface EmployeeAttendanceMutationResponse {
   success: boolean;
   data: EmployeeAttendanceEntity;
 }
+
+export interface EmployeeAttendanceDetailResponse {
+  success: boolean;
+  data: EmployeeAttendanceEntity;
+}
+
+export interface EmployeeAttendanceDeleteResponse {
+  success: boolean;
+  message: string;
+}
+
+export interface GetEmployeeAttendancesFilters {
+  cabangId?: string;
+  employeeId?: string;
+  tanggalMulai?: string;
+  tanggalSelesai?: string;
+  status?: EmployeeAttendanceStatus;
+  page?: number;
+  limit?: number;
+}
+
+export interface CreateEmployeeAttendanceInput {
+  cabangId: string;
+  employeeId: string;
+  tanggal: string;
+  status: EmployeeAttendanceCreateStatus;
+  checkInAt?: string;
+  checkOutAt?: string;
+  jamKerjaMulai?: string;
+  jamKerjaSelesai?: string;
+  durasiMenit?: number;
+  catatan?: string;
+}
+
+export type EmployeeAttendanceCreateResponse =
+  EmployeeAttendanceMutationResponse;

@@ -14,8 +14,7 @@ import {
   Wallet,
   X,
 } from "lucide-react";
-import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import PageLoadingIndicator from "@/components/PageLoadingIndicator";
 import Sidebar from "@/components/Sidebar";
 import {
@@ -33,17 +32,32 @@ import type {
   FinancePayments,
 } from "@/types/finance";
 
+interface FinanceDateRange {
+  startDate: string;
+  endDate: string;
+}
+
 export default function DashboardKeuanganPage() {
-  const router = useRouter();
   const [overview, setOverview] = useState<FinanceOverview | null>(null);
   const [cashflow, setCashflow] = useState<FinanceCashflow | null>(null);
   const [payments, setPayments] = useState<FinancePayments | null>(null);
   const [income, setIncome] = useState<FinanceIncome | null>(null);
   const [expenses, setExpenses] = useState<FinanceExpenses | null>(null);
   const [loading, setLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [dateRange, setDateRange] = useState<FinanceDateRange>({
+    startDate: "",
+    endDate: "",
+  });
+  const [activeDateRange, setActiveDateRange] = useState<FinanceDateRange>({
+    startDate: "",
+    endDate: "",
+  });
   const [showModal, setShowModal] = useState(false);
   const [accountNumber, setAccountNumber] = useState("");
   const [withdrawalAmount, setWithdrawalAmount] = useState("");
+  const hasLoadedDataRef = useRef(false);
   const [showCurrency, setShowCurrency] = useState(() => {
     // Load from localStorage on initial render
     if (typeof window !== "undefined") {
@@ -61,30 +75,103 @@ export default function DashboardKeuanganPage() {
   }, [showCurrency]);
 
   useEffect(() => {
+    let isCancelled = false;
+
     async function fetchData() {
+      if (hasLoadedDataRef.current) {
+        setRefreshing(true);
+      } else {
+        setLoading(true);
+      }
+
+      setErrorMessage(null);
+
       try {
+        const startDate = activeDateRange.startDate || undefined;
+        const endDate = activeDateRange.endDate || undefined;
         const [overviewRes, cashflowRes, paymentsRes, incomeRes, expensesRes] =
           await Promise.all([
-            getFinanceOverview(),
-            getFinanceCashflow(),
-            getFinancePayments(),
-            getFinanceIncome(),
-            getFinanceExpenses(),
+            getFinanceOverview(startDate, endDate),
+            getFinanceCashflow(startDate, endDate),
+            getFinancePayments(startDate, endDate),
+            getFinanceIncome(startDate, endDate),
+            getFinanceExpenses(startDate, endDate),
           ]);
+
+        if (isCancelled) {
+          return;
+        }
 
         setOverview(overviewRes.data);
         setCashflow(cashflowRes.data);
         setPayments(paymentsRes.data);
         setIncome(incomeRes.data);
         setExpenses(expensesRes.data);
-      } catch (_error) {
-        router.push("/");
+        hasLoadedDataRef.current = true;
+      } catch (error) {
+        if (!isCancelled) {
+          setErrorMessage(
+            error instanceof Error
+              ? error.message
+              : "Gagal memuat data dashboard keuangan",
+          );
+        }
       } finally {
-        setLoading(false);
+        if (!isCancelled) {
+          setLoading(false);
+          setRefreshing(false);
+        }
       }
     }
+
     fetchData();
-  }, [router]);
+
+    return () => {
+      isCancelled = true;
+    };
+  }, [activeDateRange]);
+
+  const handleApplyDateRange = () => {
+    if (dateRange.startDate && dateRange.endDate) {
+      const start = new Date(dateRange.startDate);
+      const end = new Date(dateRange.endDate);
+
+      if (start > end) {
+        setErrorMessage(
+          "Rentang tanggal tidak valid. Pastikan tanggal mulai tidak melebihi tanggal akhir.",
+        );
+        return;
+      }
+    }
+
+    setErrorMessage(null);
+
+    if (
+      dateRange.startDate === activeDateRange.startDate &&
+      dateRange.endDate === activeDateRange.endDate
+    ) {
+      setActiveDateRange({ ...dateRange });
+      return;
+    }
+
+    setActiveDateRange({ ...dateRange });
+  };
+
+  const handleResetDateRange = () => {
+    const clearedDateRange = {
+      startDate: "",
+      endDate: "",
+    };
+
+    setDateRange(clearedDateRange);
+    setErrorMessage(null);
+
+    setActiveDateRange(clearedDateRange);
+  };
+
+  const handleRetry = () => {
+    setActiveDateRange((currentValue) => ({ ...currentValue }));
+  };
 
   const handleWithdrawal = () => {
     // Dummy function - just show alert
@@ -145,13 +232,140 @@ export default function DashboardKeuanganPage() {
     return <PageLoadingIndicator />;
   }
 
+  const hasActiveDateFilter = Boolean(
+    activeDateRange.startDate || activeDateRange.endDate,
+  );
+  const activeDateFilterLabel = hasActiveDateFilter
+    ? [
+        activeDateRange.startDate
+          ? `Mulai ${activeDateRange.startDate}`
+          : "Tanpa tanggal mulai",
+        activeDateRange.endDate
+          ? `sampai ${activeDateRange.endDate}`
+          : "tanpa tanggal akhir",
+      ].join(" ")
+    : "Menampilkan seluruh data keuangan";
+
+  const renderDateRangeControls = () => (
+    <div className="mb-6 rounded-3xl border border-card-border bg-background p-5">
+      <div className="mb-4 flex flex-col gap-2 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex items-start gap-3">
+          <div className="rounded-2xl bg-primary/10 p-2.5">
+            <Calendar className="h-5 w-5 text-primary" />
+          </div>
+          <div>
+            <h2 className="text-base font-semibold text-foreground">
+              Filter Rentang Tanggal
+            </h2>
+            <p className="text-sm text-text-secondary">
+              {activeDateFilterLabel}
+            </p>
+          </div>
+        </div>
+        {refreshing && (
+          <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-sm font-medium text-primary">
+            <div className="h-4 w-4 animate-spin rounded-full border-2 border-primary border-b-transparent"></div>
+            Memperbarui data...
+          </div>
+        )}
+      </div>
+
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1fr_1fr_auto_auto] lg:items-end">
+        <div>
+          <label
+            htmlFor="finance-start-date"
+            className="mb-2 block text-sm font-medium text-text-secondary"
+          >
+            Tanggal Mulai
+          </label>
+          <input
+            id="finance-start-date"
+            type="date"
+            value={dateRange.startDate}
+            onChange={(event) =>
+              setDateRange((currentValue) => ({
+                ...currentValue,
+                startDate: event.target.value,
+              }))
+            }
+            className="w-full rounded-2xl border border-card-border bg-card-bg px-4 py-3 text-foreground transition focus:border-transparent focus:outline-none focus:ring-2 focus:ring-primary"
+            disabled={refreshing}
+          />
+        </div>
+
+        <div>
+          <label
+            htmlFor="finance-end-date"
+            className="mb-2 block text-sm font-medium text-text-secondary"
+          >
+            Tanggal Akhir
+          </label>
+          <input
+            id="finance-end-date"
+            type="date"
+            value={dateRange.endDate}
+            onChange={(event) =>
+              setDateRange((currentValue) => ({
+                ...currentValue,
+                endDate: event.target.value,
+              }))
+            }
+            className="w-full rounded-2xl border border-card-border bg-card-bg px-4 py-3 text-foreground transition focus:border-transparent focus:outline-none focus:ring-2 focus:ring-primary"
+            disabled={refreshing}
+          />
+        </div>
+
+        <button
+          type="button"
+          onClick={handleApplyDateRange}
+          disabled={refreshing}
+          className="rounded-full bg-primary px-5 py-3 font-medium text-foreground transition hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          {refreshing ? "Memuat..." : "Terapkan"}
+        </button>
+
+        <button
+          type="button"
+          onClick={handleResetDateRange}
+          disabled={refreshing}
+          className="rounded-full border border-card-border px-5 py-3 font-medium text-foreground transition hover:bg-card-bg disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          Reset
+        </button>
+      </div>
+    </div>
+  );
+
   if (!overview || !cashflow || !payments || !income || !expenses) {
     return (
       <div className="flex">
         <Sidebar />
         <main className="flex-1 lg:ml-64 p-4 lg:p-8">
-          <div className="flex items-center justify-center h-96">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
+          <div className="mb-6">
+            <h1 className="text-3xl font-bold text-foreground">
+              Dashboard Keuangan
+            </h1>
+            <p className="text-text-secondary mt-1">
+              Ringkasan lengkap keuangan cabang Anda
+            </p>
+          </div>
+
+          {renderDateRangeControls()}
+
+          <div className="rounded-3xl border border-red-200 bg-red-50 p-6 text-red-900">
+            <p className="text-sm font-semibold">
+              Gagal memuat dashboard keuangan
+            </p>
+            <p className="mt-2 text-sm text-red-700">
+              {errorMessage || "Data dashboard belum tersedia."}
+            </p>
+            <button
+              type="button"
+              onClick={handleRetry}
+              className="mt-4 rounded-full bg-red-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-red-700"
+            >
+              Coba Lagi
+            </button>
           </div>
         </main>
       </div>
@@ -171,6 +385,22 @@ export default function DashboardKeuanganPage() {
             Ringkasan lengkap keuangan cabang Anda
           </p>
         </div>
+
+        {renderDateRangeControls()}
+
+        {errorMessage && (
+          <div className="mb-6 rounded-3xl border border-red-200 bg-red-50 p-4 text-red-900">
+            <p className="text-sm font-semibold">Terjadi kesalahan</p>
+            <p className="mt-1 text-sm text-red-700">{errorMessage}</p>
+            <button
+              type="button"
+              onClick={handleRetry}
+              className="mt-3 rounded-full bg-red-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-red-700"
+            >
+              Coba Lagi
+            </button>
+          </div>
+        )}
 
         {/* Overview Section */}
         <section className="mb-8">

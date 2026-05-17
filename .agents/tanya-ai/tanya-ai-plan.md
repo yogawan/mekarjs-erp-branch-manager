@@ -172,19 +172,19 @@ Audit dan perbaikan implementasi AI assistant endpoints (Gemini dan Groq) pada h
 ## Action Items
 
 ### Bagian 1: Fix Endpoint Paths (URGENT)
-- [ ] Update `lib/actions/ai.ts`:
+- [x] Update `lib/actions/ai.ts`:
   - Line 13: Change `/api/ai-llm/groq` → `/api/assistant/groq`
   - Line 46: Change `/api/ai-llm/gemini` → `/api/assistant/gemini`
 - [ ] Test dengan corrected endpoints
 
 ### Bagian 2: Fix Request Body Field Names (URGENT)
-- [ ] Update `types/ai.ts`:
+- [x] Update `types/ai.ts`:
   ```typescript
   export interface AIRequest {
     askToAssistant: string;  // Change from askToMekarJSLLM
   }
   ```
-- [ ] Update `lib/actions/ai.ts` line 15 & 48:
+- [x] Update `lib/actions/ai.ts` line 15 & 48:
   ```typescript
   const requestBody: AIRequest = {
     askToAssistant: question,  // Change from askToMekarJSLLM
@@ -192,7 +192,7 @@ Audit dan perbaikan implementasi AI assistant endpoints (Gemini dan Groq) pada h
   ```
 
 ### Bagian 3: Fix Response Type Definitions (URGENT)
-- [ ] Update `types/ai.ts` untuk separate Groq dan Gemini responses:
+- [x] Update `types/ai.ts` untuk separate Groq dan Gemini responses:
   ```typescript
   export interface GroqResponse {
     status: string;
@@ -206,12 +206,12 @@ Audit dan perbaikan implementasi AI assistant endpoints (Gemini dan Groq) pada h
   
   export type AIResponse = GroqResponse | GeminiResponse;
   ```
-- [ ] Update `lib/actions/ai.ts`:
+- [x] Update `lib/actions/ai.ts`:
   ```typescript
   export async function askGroq(question: string): Promise<GroqResponse> { ... }
   export async function askGemini(question: string): Promise<GeminiResponse> { ... }
   ```
-- [ ] Update `app/tanya-ai/page.tsx` line 136:
+- [x] Update `app/tanya-ai/page.tsx` line 136:
   ```typescript
   // Handle both response types
   const content = provider === "groq" 
@@ -220,7 +220,7 @@ Audit dan perbaikan implementasi AI assistant endpoints (Gemini dan Groq) pada h
   ```
 
 ### Bagian 4: Status Code Specific Error Handling
-- [ ] Create helper function di `lib/actions/ai.ts`:
+- [x] Create helper function di `lib/actions/ai.ts`:
   ```typescript
   interface ErrorResponse {
     message?: string;
@@ -246,7 +246,7 @@ Audit dan perbaikan implementasi AI assistant endpoints (Gemini dan Groq) pada h
     }
   }
   ```
-- [ ] Update both `askGroq()` dan `askGemini()` untuk use error mapping:
+  - [x] Update both `askGroq()` dan `askGemini()` untuk use error mapping:
   ```typescript
   if (!response.ok) {
     let errorBody: ErrorResponse | undefined;
@@ -262,7 +262,7 @@ Audit dan perbaikan implementasi AI assistant endpoints (Gemini dan Groq) pada h
   ```
 
 ### Bagian 5: Add Response Validation dengan Try-Catch
-- [ ] Update `askGroq()` and `askGemini()` untuk wrap JSON parsing:
+- [x] Update `askGroq()` and `askGemini()` untuk wrap JSON parsing:
   ```typescript
   let responseData: GroqResponse | GeminiResponse;
   try {
@@ -274,7 +274,7 @@ Audit dan perbaikan implementasi AI assistant endpoints (Gemini dan Groq) pada h
   ```
 
 ### Bagian 6: Add Gemini 429 Rate Limit Special Handling
-- [ ] Update error handling untuk detect 429:
+- [x] Update error handling untuk detect 429:
   ```typescript
   if (!response.ok) {
     if (response.status === 429) {
@@ -286,10 +286,10 @@ Audit dan perbaikan implementasi AI assistant endpoints (Gemini dan Groq) pada h
     // ... existing error handling
   }
   ```
-- [ ] Update UI error display di `app/tanya-ai/page.tsx` untuk show helpful message
+- [x] Update UI error display di `app/tanya-ai/page.tsx` untuk show helpful message
 
 ### Bagian 7: Improve UI Error Handling
-- [ ] Update `app/tanya-ai/page.tsx` error handling:
+- [x] Update `app/tanya-ai/page.tsx` error handling:
   ```typescript
   // Determine if error is retryable
   const isRetryable = !error.includes("rate limit") && 
@@ -298,7 +298,7 @@ Audit dan perbaikan implementasi AI assistant endpoints (Gemini dan Groq) pada h
   
   // Show retry button only if retryable
   ```
-- [ ] Add provider suggestion ketika satu provider error:
+- [x] Add provider suggestion ketika satu provider error:
   ```typescript
   if (provider === "gemini" && error.includes("rate limit")) {
     // Suggest switching to Groq
@@ -306,7 +306,7 @@ Audit dan perbaikan implementasi AI assistant endpoints (Gemini dan Groq) pada h
   ```
 
 ### Bagian 8: Update Type Definitions Completely
-- [ ] Add new types di `types/ai.ts`:
+- [x] Add new types di `types/ai.ts`:
   ```typescript
   export interface AssistantRequest {
     askToAssistant: string;
@@ -324,6 +324,13 @@ Audit dan perbaikan implementasi AI assistant endpoints (Gemini dan Groq) pada h
   
   export type AssistantResponse = GroqAssistantResponse | GeminiAssistantResponse;
   ```
+
+### Catatan Eksekusi
+- `lib/actions/ai.ts` sekarang memakai endpoint `/api/assistant/groq` dan `/api/assistant/gemini`, mengirim body `askToAssistant`, dan memetakan error 400/401/403/405/429/500 ke pesan yang sesuai kontrak.
+- `types/ai.ts` sekarang memisahkan response Groq dan Gemini, serta menambahkan type guard untuk memvalidasi bentuk response sebelum dipakai.
+- `app/tanya-ai/page.tsx` sekarang membaca field response yang benar per provider, menampilkan saran fallback Gemini ke Groq saat 429, menyediakan tombol retry untuk error yang masih masuk akal diulang, dan membersihkan error ketika user mencoba lagi atau mengganti provider.
+- Validasi teknis yang dijalankan di sesi ini: `npx @biomejs/biome check lib/actions/ai.ts types/ai.ts app/tanya-ai/page.tsx` dan diagnostics editor untuk ketiga file tersebut, semuanya bersih.
+- Verifikasi runtime ke API live/MCP belum dijalankan di sesi ini, jadi item testing checklist di bawah tetap dibiarkan terbuka.
 
 ---
 

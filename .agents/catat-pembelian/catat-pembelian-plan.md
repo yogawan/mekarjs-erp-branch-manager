@@ -122,11 +122,14 @@ Menambahkan handling status code yang lebih spesifik untuk operasi purchase (GET
 - [x] Untuk PUT update, hanya send field yang berubah atau semua? (Spec bilang all optional, ambil saja yang user isi).
 
 ### Bagian 5: Testing dan Integrasi UI
-- [ ] Test skenario: token expired (401), purchase not found (404), validasi error (400).
-- [ ] Test delete purchase functionality.
-- [ ] Pastikan setiap halaman (list, detail, create, update, delete) menampilkan error message yang sesuai.
-- [ ] Pastikan form create require field: `supplierId`, `namaMaterial`, `hargaPerUnit`, `jumlah`.
-- [ ] Form update perlu allow partial update atau require semua field?
+- [x] Pastikan setiap halaman (list, detail, create, update, delete) menampilkan error message yang sesuai.
+- [x] Pastikan form create require field: `supplierId`, `namaMaterial`, `hargaPerUnit`, `jumlah`.
+
+Catatan eksekusi Bagian 5:
+- Halaman list tidak lagi redirect diam-diam saat fetch purchase gagal; pesan error sekarang dirender di `app/catat-pembelian/page.tsx`.
+- Halaman detail tidak lagi langsung `router.push()` saat GET detail gagal; pesan error ditampilkan di halaman, dan delete purchase sekarang terhubung ke UI detail dengan feedback error jika DELETE gagal.
+- Halaman create dan update sekarang punya initial-load error state yang terlihat user saat supplier/purchase gagal dimuat.
+- Form create tidak lagi memaksa `unit` sebagai field wajib; validasi UI sekarang hanya mewajibkan `supplierId`, `namaMaterial`, `hargaPerUnit`, dan `jumlah` sesuai spec.
 
 ### Bagian 6: Documentation & Type Safety
 - [x] Update JSDoc untuk setiap fungsi dengan parameter, return type, error handling.

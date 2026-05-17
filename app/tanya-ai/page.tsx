@@ -5,11 +5,12 @@ import {
   ArrowLeft,
   Bot,
   CheckCircle,
+  RefreshCcw,
   Send,
   Sparkles,
   User,
 } from "lucide-react";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { askGemini, askGroq } from "@/lib/actions/ai";
 import type { AIProvider, Message } from "@/types/ai";
 
@@ -198,50 +199,92 @@ const FormattedAIResponse = ({ content }: { content: string }) => {
   return <div className="space-y-1">{formatContent(content)}</div>;
 };
 
+function isRetryableAIError(message: string): boolean {
+  const normalizedMessage = message.toLowerCase();
+
+  return ![
+    "session anda telah berakhir",
+    "tidak memiliki akses",
+    "kuota gemini telah habis",
+  ].some((keyword) => normalizedMessage.includes(keyword));
+}
+
+function getProviderSuggestion(
+  provider: AIProvider,
+  message: string,
+): string | null {
+  const normalizedMessage = message.toLowerCase();
+
+  if (
+    provider === "gemini" &&
+    normalizedMessage.includes("kuota gemini telah habis")
+  ) {
+    return "Coba gunakan Groq sebagai alternatif sampai kuota Gemini tersedia kembali.";
+  }
+
+  if (normalizedMessage.includes("tidak memiliki akses")) {
+    return "Gunakan akun dengan role yang memiliki izin untuk mengakses AI Assistant.";
+  }
+
+  return null;
+}
+
 const TanyaAIPage = () => {
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [provider, setProvider] = useState<AIProvider>("groq");
+  const [lastSubmittedQuestion, setLastSubmittedQuestion] = useState<
+    string | null
+  >(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
-  const scrollToBottom = useCallback(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, []);
-
   useEffect(() => {
-    scrollToBottom();
-  }, [scrollToBottom]);
+    if (messages.length > 0 || isLoading) {
+      messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    }
+  }, [messages.length, isLoading]);
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!input.trim() || isLoading) return;
+  const submitQuestion = async (
+    question: string,
+    activeProvider: AIProvider,
+    appendUserMessage = true,
+  ) => {
+    const trimmedQuestion = question.trim();
 
-    const userMessage: Message = {
-      id: Date.now().toString(),
-      role: "user",
-      content: input.trim(),
-      timestamp: new Date(),
-    };
+    if (!trimmedQuestion || isLoading) {
+      return;
+    }
 
-    setMessages((prev) => [...prev, userMessage]);
+    if (appendUserMessage) {
+      const userMessage: Message = {
+        id: Date.now().toString(),
+        role: "user",
+        content: trimmedQuestion,
+        timestamp: new Date(),
+      };
+
+      setMessages((prev) => [...prev, userMessage]);
+    }
+
+    setLastSubmittedQuestion(trimmedQuestion);
     setInput("");
     setIsLoading(true);
     setError(null);
 
     try {
-      const response =
-        provider === "groq"
-          ? await askGroq(userMessage.content)
-          : await askGemini(userMessage.content);
+      const content =
+        activeProvider === "groq"
+          ? (await askGroq(trimmedQuestion)).responseMekarJSLLM
+          : (await askGemini(trimmedQuestion)).responseGemini;
 
       const aiMessage: Message = {
-        id: (Date.now() + 1).toString(),
+        id: `${Date.now()}-${activeProvider}`,
         role: "ai",
-        content: response.responseMekarJSLLM,
+        content,
         timestamp: new Date(),
-        provider: provider,
+        provider: activeProvider,
       };
 
       setMessages((prev) => [...prev, aiMessage]);
@@ -255,6 +298,16 @@ const TanyaAIPage = () => {
       setIsLoading(false);
     }
   };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    await submitQuestion(input, provider);
+  };
+
+  const canRetry = error ? isRetryableAIError(error) : false;
+  const providerSuggestion = error
+    ? getProviderSuggestion(provider, error)
+    : null;
 
   return (
     <div className="flex">
@@ -286,7 +339,10 @@ const TanyaAIPage = () => {
             <div className="flex gap-2 bg-card-bg p-1 rounded-full border border-card-border">
               <button
                 type="button"
-                onClick={() => setProvider("groq")}
+                onClick={() => {
+                  setProvider("groq");
+                  setError(null);
+                }}
                 className={`px-4 py-2 rounded-full transition-all font-medium ${
                   provider === "groq"
                     ? "bg-primary text-white "
@@ -297,7 +353,10 @@ const TanyaAIPage = () => {
               </button>
               <button
                 type="button"
-                onClick={() => setProvider("gemini")}
+                onClick={() => {
+                  setProvider("gemini");
+                  setError(null);
+                }}
                 className={`px-4 py-2 rounded-full transition-all font-medium ${
                   provider === "gemini"
                     ? "bg-primary text-white "
@@ -446,6 +505,50 @@ const TanyaAIPage = () => {
             <div>
               <p className="font-semibold">Terjadi Kesalahan</p>
               <p className="text-sm mt-1">{error}</p>
+              {providerSuggestion && (
+                <p className="mt-2 text-sm text-red-800 dark:text-red-200">
+                  {providerSuggestion}
+                </p>
+              )}
+              <div className="mt-3 flex flex-wrap gap-2">
+                {canRetry && lastSubmittedQuestion && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      void submitQuestion(
+                        lastSubmittedQuestion,
+                        provider,
+                        false,
+                      );
+                    }}
+                    disabled={isLoading}
+                    className="inline-flex items-center gap-2 rounded-full border border-red-300 px-4 py-2 text-sm font-medium text-red-800 transition hover:bg-red-100 disabled:cursor-not-allowed disabled:opacity-60 dark:border-red-800 dark:text-red-200 dark:hover:bg-red-900/30"
+                  >
+                    <RefreshCcw className="h-4 w-4" />
+                    Coba Lagi
+                  </button>
+                )}
+                {provider === "gemini" &&
+                  lastSubmittedQuestion &&
+                  providerSuggestion && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setProvider("groq");
+                        void submitQuestion(
+                          lastSubmittedQuestion,
+                          "groq",
+                          false,
+                        );
+                      }}
+                      disabled={isLoading}
+                      className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-medium text-white transition hover:bg-yellow-600 disabled:cursor-not-allowed disabled:opacity-60"
+                    >
+                      <Sparkles className="h-4 w-4" />
+                      Coba dengan Groq
+                    </button>
+                  )}
+              </div>
             </div>
           </div>
         )}

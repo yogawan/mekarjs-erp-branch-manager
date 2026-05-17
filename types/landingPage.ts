@@ -79,3 +79,5 @@ export interface UpdateLandingPageData {
   products: Products;
   footer: Footer;
 }
+
+export type CreateLandingPageData = UpdateLandingPageData;

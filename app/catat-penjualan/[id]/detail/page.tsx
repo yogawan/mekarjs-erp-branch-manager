@@ -5,6 +5,7 @@ import { Icon } from "@iconify/react";
 import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
 import {
+  AlertCircle,
   ArrowLeft,
   Calendar,
   DollarSign,
@@ -15,23 +16,34 @@ import {
   Receipt,
   ShoppingCart,
   Tag,
+  Trash2,
   User,
 } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import Sidebar from "@/components/Sidebar";
-import { getSaleById } from "@/lib/actions/sale";
+import { deleteSale, getSaleById } from "@/lib/actions/sale";
 import type { Sale } from "@/types/sale";
 
 interface PageProps {
   params: Promise<{ id: string }>;
 }
 
+function getErrorMessage(error: unknown, fallback: string) {
+  if (error instanceof Error) {
+    return error.message;
+  }
+
+  return fallback;
+}
+
 export default function DetailCatatPenjualanPage({ params }: PageProps) {
   const router = useRouter();
   const [sale, setSale] = useState<Sale | null>(null);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
     const fetchSale = async () => {
@@ -39,15 +51,15 @@ export default function DetailCatatPenjualanPage({ params }: PageProps) {
         const { id } = await params;
         const response = await getSaleById(id);
         setSale(response.data);
-      } catch (_error) {
-        router.push("/catat-penjualan");
+      } catch (fetchError) {
+        setError(getErrorMessage(fetchError, "Gagal memuat detail penjualan"));
       } finally {
         setLoading(false);
       }
     };
 
     fetchSale();
-  }, [params, router]);
+  }, [params]);
 
   // Format currency
   const formatCurrency = (amount: number) => {
@@ -153,6 +165,32 @@ export default function DetailCatatPenjualanPage({ params }: PageProps) {
     doc.save(`Invoice-Penjualan-${sale._id}.pdf`);
   };
 
+  const handleDelete = async () => {
+    if (!sale || deleting) {
+      return;
+    }
+
+    const isConfirmed = window.confirm(
+      `Hapus penjualan produk "${sale.productId.nama}"?`,
+    );
+
+    if (!isConfirmed) {
+      return;
+    }
+
+    setError(null);
+    setDeleting(true);
+
+    try {
+      await deleteSale(sale._id);
+      router.push("/catat-penjualan");
+      router.refresh();
+    } catch (deleteError) {
+      setError(getErrorMessage(deleteError, "Gagal menghapus penjualan"));
+      setDeleting(false);
+    }
+  };
+
   if (loading) {
     return (
       <div className="flex">
@@ -171,7 +209,44 @@ export default function DetailCatatPenjualanPage({ params }: PageProps) {
     );
   }
 
-  if (!sale) return null;
+  if (!sale) {
+    return (
+      <div className="flex">
+        <Sidebar />
+        <main className="flex-1 lg:ml-64 p-4 lg:p-8">
+          <div className="mb-6">
+            <Link
+              href="/catat-penjualan"
+              className="inline-flex items-center gap-2 text-gray-600 hover:text-gray-900 mb-4 transition"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              <span>Kembali ke Daftar Penjualan</span>
+            </Link>
+            <h1 className="text-3xl font-bold text-foreground">
+              Detail Penjualan
+            </h1>
+            <p className="text-gray-600 mt-1">
+              Informasi lengkap transaksi penjualan produk
+            </p>
+          </div>
+
+          <div className="rounded-3xl border border-red-200 bg-red-50 p-6 text-red-900">
+            <div className="flex items-start gap-3">
+              <AlertCircle className="mt-0.5 h-5 w-5 shrink-0" />
+              <div>
+                <p className="text-sm font-semibold">
+                  Gagal memuat detail penjualan
+                </p>
+                <p className="mt-2 text-sm text-red-700">
+                  {error || "Data penjualan tidak tersedia"}
+                </p>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    );
+  }
 
   return (
     <div className="flex">
@@ -193,6 +268,18 @@ export default function DetailCatatPenjualanPage({ params }: PageProps) {
             Informasi lengkap transaksi penjualan produk
           </p>
         </div>
+
+        {error && (
+          <div className="mb-6 rounded-3xl border border-red-200 bg-red-50 p-4 text-red-900">
+            <div className="flex items-start gap-3">
+              <AlertCircle className="mt-0.5 h-5 w-5 shrink-0" />
+              <div>
+                <p className="text-sm font-semibold">Terjadi kesalahan</p>
+                <p className="mt-1 text-sm text-red-700">{error}</p>
+              </div>
+            </div>
+          </div>
+        )}
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Main Info */}
@@ -352,6 +439,15 @@ export default function DetailCatatPenjualanPage({ params }: PageProps) {
               >
                 Edit Penjualan
               </Link>
+              <button
+                type="button"
+                onClick={handleDelete}
+                disabled={deleting}
+                className="w-full px-4 py-3 bg-red-600 text-white rounded-full hover:bg-red-700 transition font-medium flex items-center justify-center gap-2 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                <Trash2 className="w-4 h-4" />
+                {deleting ? "Menghapus..." : "Hapus Penjualan"}
+              </button>
               <button
                 type="button"
                 onClick={generatePDF}

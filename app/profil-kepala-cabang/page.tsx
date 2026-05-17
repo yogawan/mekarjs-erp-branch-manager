@@ -1,6 +1,7 @@
 // @/app/profil-kepala-cabang/page.tsx
 
 import {
+  AlertTriangle,
   Building2,
   Calendar,
   CheckCircle,
@@ -11,20 +12,126 @@ import {
   User,
   XCircle,
 } from "lucide-react";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import LogoutButton from "@/components/LogoutButton";
 import Sidebar from "@/components/Sidebar";
-import { getProfile } from "@/lib/actions/profile";
+import { getProfile, ProfileActionError } from "@/lib/actions/profile";
 import { formatDate } from "@/lib/utils/format";
+
+function getProfileErrorContent(error: unknown) {
+  if (error instanceof ProfileActionError) {
+    if (error.status === 403) {
+      return {
+        title: "Akses Ditolak",
+        description:
+          "Halaman ini khusus untuk kepala cabang. Silakan gunakan akun dengan role yang sesuai.",
+      };
+    }
+
+    if (error.status === 404) {
+      return {
+        title: "Profil Tidak Ditemukan",
+        description:
+          "Data profil Anda tidak ditemukan. Silakan logout dan login kembali atau hubungi administrator.",
+      };
+    }
+
+    if (error.status === 405) {
+      return {
+        title: "Permintaan Tidak Didukung",
+        description: error.message,
+      };
+    }
+
+    if (error.status >= 500) {
+      return {
+        title: "Server Sedang Bermasalah",
+        description: error.message,
+      };
+    }
+
+    return {
+      title: "Gagal Memuat Profil",
+      description: error.message,
+    };
+  }
+
+  return {
+    title: "Terjadi Kesalahan",
+    description:
+      error instanceof Error
+        ? error.message
+        : "Gagal memuat profil kepala cabang",
+  };
+}
 
 export default async function ProfilKepalaCabangPage() {
   let profile: import("@/types/profile").BranchManagerProfile | undefined;
+  let errorState:
+    | {
+        title: string;
+        description: string;
+      }
+    | undefined;
 
   try {
     const response = await getProfile();
     profile = response.branchManager;
-  } catch (_error) {
-    redirect("/");
+  } catch (error) {
+    if (error instanceof ProfileActionError && error.status === 401) {
+      redirect("/");
+    }
+
+    errorState = getProfileErrorContent(error);
+  }
+
+  if (!profile) {
+    const resolvedErrorState = errorState || {
+      title: "Profil Tidak Tersedia",
+      description: "Data profil kepala cabang belum tersedia saat ini.",
+    };
+
+    return (
+      <div className="flex">
+        <Sidebar />
+        <main className="flex-1 lg:ml-64 p-4 lg:p-8">
+          <div className="mb-6">
+            <h1 className="text-3xl font-bold text-foreground">
+              Profil Kepala Cabang
+            </h1>
+            <p className="text-text-secondary mt-1">
+              Informasi akun dan cabang yang Anda kelola
+            </p>
+          </div>
+
+          <div className="max-w-2xl bg-card-bg rounded-4xl p-6 border border-card-border shadow-sm">
+            <div className="flex items-start gap-4">
+              <div className="p-3 bg-red-50 rounded-2xl border border-red-200">
+                <AlertTriangle className="w-6 h-6 text-red-600" />
+              </div>
+              <div className="flex-1">
+                <h2 className="text-2xl font-bold text-foreground">
+                  {resolvedErrorState.title}
+                </h2>
+                <p className="text-text-secondary mt-2">
+                  {resolvedErrorState.description}
+                </p>
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <Link
+                    href="/profil-kepala-cabang"
+                    className="inline-flex items-center justify-center px-5 py-3 rounded-full bg-primary text-black hover:bg-primary/90 transition font-medium"
+                  >
+                    Coba Lagi
+                  </Link>
+                  <LogoutButton />
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    );
   }
 
   return (

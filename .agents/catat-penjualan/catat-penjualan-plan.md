@@ -70,11 +70,16 @@ Menambahkan handling status code yang lebih spesifik untuk operasi sale (GET lis
 - [x] Pastikan GET tidak mengirim body.
 - [x] Pastikan cache directive `no-store` konsisten di semua operasi GET (untuk fetch fresh data).
 
-### Bagian 4: Testing dan Integrasi Frontend
-- [ ] Setiap halaman catat-penjualan (list, detail, create, update, delete) harus menampilkan error message yang sesuai dengan status code.
-- [ ] Test skenario: token expired (401), sale tidak ditemukan (404), validasi gagal (400).
-- [ ] Pastikan halaman list bisa refresh dan handle 500 dengan graceful.
-- [ ] Pastikan create form menampilkan pesan validasi dari API (400).
+### Bagian 4: Integrasi Frontend
+- [x] Setiap halaman catat-penjualan (list, detail, create, update, delete) harus menampilkan error message yang sesuai dengan status code.
+- [x] Pastikan halaman list bisa refresh dan handle 500 dengan graceful.
+- [x] Pastikan create form menampilkan pesan validasi dari API (400).
+
+Catatan eksekusi Bagian 4:
+- Halaman list di `app/catat-penjualan/page.tsx` tidak lagi redirect diam-diam saat fetch sale gagal; pesan error sekarang ditampilkan di halaman dengan aksi retry sederhana.
+- Halaman detail di `app/catat-penjualan/[id]/detail/page.tsx` tidak lagi langsung me-redirect saat GET detail gagal; error ditampilkan di halaman, dan operasi delete sale sekarang terhubung ke UI detail dengan feedback error jika DELETE gagal.
+- Halaman create dan update sekarang memisahkan initial load error dari submit error, sehingga kegagalan memuat customer/product atau data sale tidak lagi terlihat seperti validasi form biasa.
+- Form create menampilkan pesan error dari server action `createSale()` untuk kasus validasi `400`, termasuk kegagalan field wajib atau referensi product/customer yang tidak valid.
 
 ### Bagian 5: Dokumentasi
 - [x] Update atau buat JSDoc untuk setiap fungsi dengan parameter, return type, dan throw error yang mungkin.

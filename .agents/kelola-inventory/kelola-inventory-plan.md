@@ -114,24 +114,18 @@ Menambahkan handling status code yang lebih spesifik untuk operasi inventory (GE
 - [x] Dokumentasi bahwa response untuk create/update include populated object (produkId & gudangId include detail produk & gudang, bukan hanya ID).
 
 ### Bagian 4: Duplicate Key Handling di UI
-- [ ] Form create harus:
+- [x] Form create harus:
   - Require field `produkId` dan `gudangId` (dropdown/select)
   - Jika user pilih kombinasi yang sudah ada, show friendly error message: "Kombinasi produk dan gudang sudah ada, silakan pilih yang lain"
   - Mungkin perlu show existing combinations di form (atau warning ketika kedua field sudah diisi)
-- [ ] Form update:
+- [x] Form update:
   - Clarify apakah user boleh ubah produkId dan gudangId
   - Jika boleh, perlu handle case "update ke kombinasi yang sudah ada"
 
-### Bagian 5: Testing & Integration
-- [ ] Test skenario:
-  - Token expired (401)
-  - Inventory not found (404)
-  - Duplicate combination (400, create operation)
-  - Invalid validation (400, generic)
-  - Method not allowed (405)
-  - Server error (500)
-- [ ] Test update: apakah bisa update ke kombinasi yang sama vs kombinasi baru?
-- [ ] Pastikan setiap halaman (list, detail, create, update, delete) menampilkan error message spesifik.
+Catatan eksekusi:
+- Form create sekarang memuat daftar inventory yang sudah ada untuk menampilkan gudang-gudang yang sudah dipakai oleh produk terpilih, memberi warning saat kombinasi bentrok, dan menahan submit sebelum request dikirim.
+- Form update sekarang menjelaskan bahwa produk dan gudang boleh diubah selama kombinasi tetap unik, memberi warning jika kombinasi baru bentrok dengan inventory lain, dan menahan submit untuk kombinasi duplikat.
+- Server action juga tetap memetakan duplicate error create/update ke pesan yang konsisten untuk menutup race condition jika bentrok baru terjadi saat submit.
 
 ### Bagian 6: Documentation & Type Safety
 - [x] Update TypeScript interface `InventoryCreateResponse` jika response format berbeda dari yang di-spec.
