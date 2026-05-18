@@ -1,6 +1,11 @@
-import { BarChart3, Plus, TrendingUp, Warehouse } from "lucide-react";
+import {
+  AlertCircle,
+  BarChart3,
+  Plus,
+  TrendingUp,
+  Warehouse,
+} from "lucide-react";
 import Link from "next/link";
-import { redirect } from "next/navigation";
 import Sidebar from "@/components/Sidebar";
 import { getInventoryForecasts } from "@/lib/actions/forecast";
 import type { InventoryForecast } from "@/types/forecast";
@@ -8,12 +13,16 @@ import ForecastGridClient from "./ForecastGridClient";
 
 export default async function CatatPermintaanMaterialPage() {
   let forecasts: InventoryForecast[] = [];
+  let errorMessage: string | null = null;
 
   try {
     const response = await getInventoryForecasts();
     forecasts = response.data;
-  } catch (_error) {
-    redirect("/");
+  } catch (error) {
+    errorMessage =
+      error instanceof Error
+        ? error.message
+        : "Gagal memuat data forecast inventori";
   }
 
   // Calculate stats
@@ -89,8 +98,25 @@ export default async function CatatPermintaanMaterialPage() {
           </div>
         </div>
 
+        {errorMessage && (
+          <div className="mb-6 rounded-3xl border border-red-200 bg-red-50 p-4 text-red-900">
+            <div className="flex items-start gap-3">
+              <AlertCircle className="mt-0.5 h-5 w-5 shrink-0" />
+              <div>
+                <p className="text-sm font-semibold">
+                  Gagal memuat daftar permintaan material
+                </p>
+                <p className="mt-1 text-sm text-red-700">{errorMessage}</p>
+              </div>
+            </div>
+          </div>
+        )}
+
         {/* Forecast Grid (Client Component for Search and Filter) */}
-        <ForecastGridClient initialForecasts={forecasts} />
+        <ForecastGridClient
+          initialForecasts={forecasts}
+          loadError={errorMessage}
+        />
       </main>
     </div>
   );

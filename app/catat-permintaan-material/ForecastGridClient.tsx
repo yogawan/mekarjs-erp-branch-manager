@@ -18,10 +18,12 @@ import type { InventoryForecast } from "@/types/forecast";
 
 interface ForecastGridClientProps {
   initialForecasts: InventoryForecast[];
+  loadError?: string | null;
 }
 
 export default function ForecastGridClient({
   initialForecasts,
+  loadError = null,
 }: ForecastGridClientProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const [sortBy, setSortBy] = useState("newest");
@@ -289,6 +291,12 @@ export default function ForecastGridClient({
               >
                 Detail
               </Link>
+              <Link
+                href={`/catat-permintaan-material/${forecast._id}/update`}
+                className="flex-1 text-center px-4 py-2 bg-primary text-white rounded-full hover:bg-yellow-600 transition text-sm font-medium"
+              >
+                Edit
+              </Link>
             </div>
           </div>
         ))}
@@ -299,16 +307,20 @@ export default function ForecastGridClient({
         <div className="text-center py-12 bg-background rounded-3xl border border-card-border mt-6">
           <TrendingUp className="w-16 h-16 text-gray-300 mx-auto mb-4" />
           <h3 className="text-xl font-semibold text-foreground mb-2">
-            {initialForecasts.length === 0
-              ? "Belum ada data permintaan"
-              : "Data tidak ditemukan"}
+            {loadError
+              ? "Data forecast belum dapat dimuat"
+              : initialForecasts.length === 0
+                ? "Belum ada data permintaan"
+                : "Data tidak ditemukan"}
           </h3>
           <p className="text-text-secondary mb-6">
-            {initialForecasts.length === 0
-              ? "Tambahkan catatan permintaan material pertama Anda"
-              : "Coba ubah kata kunci pencarian atau filter yang Anda gunakan"}
+            {loadError
+              ? "Periksa kembali sesi Anda atau coba muat ulang halaman beberapa saat lagi"
+              : initialForecasts.length === 0
+                ? "Tambahkan catatan permintaan material pertama Anda"
+                : "Coba ubah kata kunci pencarian atau filter yang Anda gunakan"}
           </p>
-          {initialForecasts.length === 0 && (
+          {!loadError && initialForecasts.length === 0 && (
             <Link
               href="/catat-permintaan-material/create"
               className="inline-flex items-center gap-2 bg-primary text-white px-6 py-3 rounded-xl hover:bg-yellow-600 transition"

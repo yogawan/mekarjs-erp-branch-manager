@@ -408,6 +408,12 @@ export default function DetailPermintaanPage({ params }: PageProps) {
 
             {/* Actions */}
             <div className="space-y-3">
+              <Link
+                href={`/catat-permintaan-material/${forecast._id}/update`}
+                className="flex w-full items-center justify-center rounded-full bg-primary px-4 py-3 font-medium text-white transition hover:bg-yellow-600"
+              >
+                Edit Forecast
+              </Link>
               <button
                 type="button"
                 onClick={handleDelete}

@@ -2,15 +2,12 @@
 "use client";
 
 import { Icon } from "@iconify/react";
-import jsPDF from "jspdf";
-import autoTable from "jspdf-autotable";
 import {
   AlertCircle,
   ArrowLeft,
   Building2,
   Calendar,
   DollarSign,
-  Download,
   Layers,
   Mail,
   MapPin,
@@ -98,89 +95,6 @@ export default function DetailCatatPembelianPage({ params }: PageProps) {
       hour: "2-digit",
       minute: "2-digit",
     });
-  };
-
-  // Generate PDF Invoice
-  const generatePDF = () => {
-    if (!purchase) return;
-
-    const doc = new jsPDF();
-
-    // Header
-    doc.setFontSize(20);
-    doc.setFont("helvetica", "bold");
-    doc.text("INVOICE PEMBELIAN", 105, 20, { align: "center" });
-
-    // Company Info
-    doc.setFontSize(10);
-    doc.setFont("helvetica", "normal");
-    doc.text("MekarJS ERP System", 105, 28, { align: "center" });
-    doc.text("Branch Manager Division", 105, 33, { align: "center" });
-
-    // Invoice Details
-    doc.setFontSize(10);
-    doc.setFont("helvetica", "bold");
-    doc.text("Invoice ID:", 14, 45);
-    doc.setFont("helvetica", "normal");
-    doc.text(purchase._id, 45, 45);
-
-    doc.setFont("helvetica", "bold");
-    doc.text("Tanggal:", 14, 52);
-    doc.setFont("helvetica", "normal");
-    doc.text(formatDate(purchase.createdAt), 45, 52);
-
-    // Supplier Information
-    doc.setFontSize(12);
-    doc.setFont("helvetica", "bold");
-    doc.text("Informasi Supplier", 14, 65);
-
-    doc.setFontSize(10);
-    doc.setFont("helvetica", "normal");
-    doc.text(`Nama: ${purchase.supplierId.namaPerusahaan}`, 14, 72);
-    doc.text(`Email: ${purchase.supplierId.email}`, 14, 79);
-    doc.text(`Kontak: ${purchase.supplierId.kontak}`, 14, 86);
-    doc.text(`Alamat: ${purchase.supplierId.alamatPerusahaan}`, 14, 93);
-
-    // Material Table
-    autoTable(doc, {
-      startY: 105,
-      head: [["Material", "Satuan", "Jumlah", "Harga per Unit", "Total"]],
-      body: [
-        [
-          purchase.namaMaterial,
-          purchase.unit,
-          purchase.jumlah.toString(),
-          formatCurrency(purchase.hargaPerUnit),
-          formatCurrency(purchase.totalHarga),
-        ],
-      ],
-      theme: "grid",
-      headStyles: { fillColor: [234, 179, 8] }, // primary color
-      styles: { fontSize: 10 },
-    });
-
-    // Total
-    const finalY =
-      (doc as jsPDF & { lastAutoTable?: { finalY?: number } }).lastAutoTable
-        ?.finalY || 105;
-    doc.setFontSize(12);
-    doc.setFont("helvetica", "bold");
-    doc.text("TOTAL PEMBAYARAN:", 120, finalY + 15);
-    doc.setFontSize(14);
-    doc.text(formatCurrency(purchase.totalHarga), 195, finalY + 15, {
-      align: "right",
-    });
-
-    // Footer
-    doc.setFontSize(8);
-    doc.setFont("helvetica", "italic");
-    doc.text("Terima kasih atas kerjasama Anda", 105, 280, { align: "center" });
-    doc.text(`Dicetak pada: ${new Date().toLocaleString("id-ID")}`, 105, 285, {
-      align: "center",
-    });
-
-    // Save PDF
-    doc.save(`Invoice-Pembelian-${purchase._id}.pdf`);
   };
 
   const handleDelete = async () => {
@@ -493,14 +407,6 @@ export default function DetailCatatPembelianPage({ params }: PageProps) {
               >
                 <Trash2 className="w-4 h-4" />
                 {deleting ? "Menghapus..." : "Hapus Pembelian"}
-              </button>
-              <button
-                type="button"
-                onClick={generatePDF}
-                className="w-full px-4 py-3 bg-primary text-white rounded-full hover:bg-yellow-600 transition font-medium flex items-center justify-center gap-2"
-              >
-                <Download className="w-4 h-4" />
-                Cetak Invoice PDF
               </button>
             </div>
           </div>

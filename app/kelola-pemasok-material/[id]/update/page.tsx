@@ -17,6 +17,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import Sidebar from "@/components/Sidebar";
 import { getSupplierById, updateSupplier } from "@/lib/actions/supplier";
+import { MATERIAL_SUPPLY_OPTIONS } from "../../materialSupplyOptions";
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -40,9 +41,12 @@ const UpdateKelolaPemasokMaterialPage = ({ params }: PageProps) => {
     isActive: true,
   });
 
-  const [materialInput, setMaterialInput] = useState("");
+  const [selectedMaterial, setSelectedMaterial] = useState("");
 
   const normalizedCompanyName = formData.namaPerusahaan.trim();
+  const availableMaterialOptions = MATERIAL_SUPPLY_OPTIONS.filter(
+    (material) => !formData.materialYangDiSupply.includes(material),
+  );
 
   const getUpdatePayload = () => ({
     namaPerusahaan: normalizedCompanyName,
@@ -88,13 +92,18 @@ const UpdateKelolaPemasokMaterialPage = ({ params }: PageProps) => {
   }, [params]);
 
   const handleAddMaterial = () => {
-    const trimmed = materialInput.trim();
-    if (trimmed && !formData.materialYangDiSupply.includes(trimmed)) {
+    if (
+      selectedMaterial &&
+      !formData.materialYangDiSupply.includes(selectedMaterial)
+    ) {
       setFormData({
         ...formData,
-        materialYangDiSupply: [...formData.materialYangDiSupply, trimmed],
+        materialYangDiSupply: [
+          ...formData.materialYangDiSupply,
+          selectedMaterial,
+        ],
       });
-      setMaterialInput("");
+      setSelectedMaterial("");
     }
   };
 
@@ -105,13 +114,6 @@ const UpdateKelolaPemasokMaterialPage = ({ params }: PageProps) => {
         (m) => m !== material,
       ),
     });
-  };
-
-  const handleKeyPress = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Enter") {
-      e.preventDefault();
-      handleAddMaterial();
-    }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -366,24 +368,40 @@ const UpdateKelolaPemasokMaterialPage = ({ params }: PageProps) => {
                 </label>
                 <div className="space-y-3">
                   <div className="flex gap-2">
-                    <input
-                      type="text"
-                      value={materialInput}
-                      onChange={(e) => setMaterialInput(e.target.value)}
-                      onKeyPress={handleKeyPress}
+                    <select
+                      id="field-307"
+                      value={selectedMaterial}
+                      onChange={(e) => setSelectedMaterial(e.target.value)}
                       className="flex-1 px-4 py-3 border-1 border-card-border bg-background rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
-                      placeholder="Contoh: Pasir Vulkanik, Abu Batu, Sirtu Kasar"
-                      disabled={submitting}
-                    />
+                      disabled={
+                        submitting || availableMaterialOptions.length === 0
+                      }
+                    >
+                      <option value="">Pilih material dari daftar</option>
+                      {availableMaterialOptions.map((material) => (
+                        <option key={material} value={material}>
+                          {material}
+                        </option>
+                      ))}
+                    </select>
                     <button
                       type="button"
                       onClick={handleAddMaterial}
                       className="px-6 py-3 bg-primary text-white rounded-2xl hover:bg-yellow-600 transition font-medium disabled:opacity-50"
-                      disabled={submitting || !materialInput.trim()}
+                      disabled={submitting || !selectedMaterial}
                     >
                       Tambah
                     </button>
                   </div>
+                  <p className="text-xs text-text-muted">
+                    Pilih material dari dropdown untuk menambahkannya ke daftar
+                    supply pemasok.
+                  </p>
+                  {availableMaterialOptions.length === 0 && (
+                    <p className="text-xs text-green-700">
+                      Semua opsi material sudah ditambahkan.
+                    </p>
+                  )}
                   {formData.materialYangDiSupply.length > 0 && (
                     <div className="flex flex-wrap gap-2">
                       {formData.materialYangDiSupply.map((material, index) => (
