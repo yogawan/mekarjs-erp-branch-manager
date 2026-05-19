@@ -3,24 +3,33 @@
 
 import { Icon } from "@iconify/react";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Sidebar from "@/components/Sidebar";
 
 export default function PageLoadingIndicator() {
-  const _pathname = usePathname();
+  const pathname = usePathname();
   const [loading, setLoading] = useState(false);
+  const prevPathname = useRef<string | null>(null);
 
   useEffect(() => {
-    // Show loading when pathname changes
-    setLoading(true);
+    // Skip the very first mount (no previous pathname yet)
+    if (prevPathname.current === null) {
+      prevPathname.current = pathname;
+      return;
+    }
 
-    // Hide loading after a short delay to allow page to render
-    const timer = setTimeout(() => {
-      setLoading(false);
-    }, 500);
+    // Only show loading when pathname actually changes
+    if (prevPathname.current !== pathname) {
+      prevPathname.current = pathname;
+      setLoading(true);
 
-    return () => clearTimeout(timer);
-  }, []);
+      const timer = setTimeout(() => {
+        setLoading(false);
+      }, 500);
+
+      return () => clearTimeout(timer);
+    }
+  });
 
   if (!loading) return null;
 

@@ -5,6 +5,10 @@ export type FinanceType =
   | "cashflow"
   | "payments";
 
+export type FinanceAnalyticsTimeframe = "7d" | "30d" | "90d" | "1yr";
+
+export type FinanceAnalyticsGroupBy = "day" | "week" | "month";
+
 // Finance Overview Types
 export interface IncomeSource {
   source: string;
@@ -76,6 +80,37 @@ export interface FinanceOverview {
 export interface FinanceOverviewResponse {
   success: boolean;
   data: FinanceOverview;
+}
+
+export interface FinanceAnalyticsSummary {
+  purchaseExpense: number;
+  saleIncome: number;
+  settledOrderIncome: number;
+  grossRevenue: number;
+  netProfit: number;
+  netBalance: number;
+}
+
+export interface FinanceAnalyticsChartItem {
+  periodKey: string;
+  label: string;
+  purchaseExpense: number;
+  saleIncome: number;
+  settledOrderIncome: number;
+  grossRevenue: number;
+  netProfit: number;
+  netBalance: number;
+}
+
+export interface FinanceAnalyticsData {
+  summary: FinanceAnalyticsSummary;
+  chart: FinanceAnalyticsChartItem[];
+  paymentSummary: PaymentAnalysis;
+}
+
+export interface FinanceAnalyticsResponse {
+  success: boolean;
+  data: FinanceAnalyticsData;
 }
 
 // Finance Cashflow Types

@@ -135,8 +135,11 @@ export default function Sidebar() {
     <>
       {/* Desktop Sidebar */}
       <aside className="hidden lg:flex fixed left-0 top-0 bottom-0 w-64 bg-background text-foreground p-4 flex-col z-40 overflow-y-auto scrollbar-hide">
-        {/* Theme Toggle */}
-        <div className="flex justify-end mb-4">
+        {/* Header & Theme Toggle */}
+        <div className="flex items-center justify-between mb-6 px-4">
+          <span className="font-bold text-lg tracking-wide text-foreground">
+            MekarJS ERP
+          </span>
           <button
             type="button"
             onClick={toggleTheme}

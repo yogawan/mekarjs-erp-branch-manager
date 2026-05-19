@@ -2,6 +2,9 @@
 
 import { API_BASE_URL } from "@/lib/config/api";
 import type {
+  FinanceAnalyticsGroupBy,
+  FinanceAnalyticsResponse,
+  FinanceAnalyticsTimeframe,
   FinanceCashflowResponse,
   FinanceExpensesResponse,
   FinanceIncomeResponse,
@@ -12,6 +15,7 @@ import type {
 import { getAuthToken } from "./auth";
 
 const BASE_URL = `${API_BASE_URL}/api/branch-manager/finance`;
+const ANALYTICS_URL = `${BASE_URL}/analytics`;
 
 type FinanceErrorBody = {
   message?: string;
@@ -135,4 +139,39 @@ export async function getFinanceExpenses(
     startDate,
     endDate,
   );
+}
+
+export async function getFinanceAnalytics(
+  timeframe: FinanceAnalyticsTimeframe = "30d",
+  groupBy: FinanceAnalyticsGroupBy = "month",
+  timezone = "Asia/Jakarta",
+): Promise<FinanceAnalyticsResponse> {
+  const token = await getAuthToken();
+
+  if (!token) {
+    throw new Error("Session Anda telah berakhir, silakan login kembali");
+  }
+
+  const params = new URLSearchParams({
+    timeframe,
+    groupBy,
+    timezone,
+  });
+
+  const response = await fetch(`${ANALYTICS_URL}?${params.toString()}`, {
+    method: "GET",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json",
+    },
+    cache: "no-store",
+  });
+
+  const data = await safeJsonParse(response);
+
+  if (!response.ok) {
+    throw new Error(mapFinanceErrorMessage(response.status, data));
+  }
+
+  return data as FinanceAnalyticsResponse;
 }
