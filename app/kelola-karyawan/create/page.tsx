@@ -1,5 +1,18 @@
-import { redirect } from "next/navigation";
+import EmployeeFormClient from "@/app/kelola-karyawan/EmployeeFormClient";
 
-export default function CreateKaryawanPage() {
-  redirect("/kelola-karyawan?notice=unsupported-operation");
+interface PageProps {
+  searchParams?: Promise<{
+    cabangId?: string;
+  }>;
+}
+
+export default async function CreateKaryawanPage({ searchParams }: PageProps) {
+  const resolvedSearchParams = searchParams ? await searchParams : undefined;
+
+  return (
+    <EmployeeFormClient
+      mode="create"
+      preferredBranchId={resolvedSearchParams?.cabangId}
+    />
+  );
 }

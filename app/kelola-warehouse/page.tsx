@@ -2,19 +2,20 @@
 
 import { Plus } from "lucide-react";
 import Link from "next/link";
-import { redirect } from "next/navigation";
 import Sidebar from "@/components/Sidebar";
 import { getWarehouses } from "@/lib/actions/warehouse";
 import WarehouseListClient from "./WarehouseListClient";
 
 export default async function KelolaWarehousePage() {
   let warehouses: import("@/types/warehouse").Warehouse[] = [];
+  let loadError: string | null = null;
 
   try {
     const response = await getWarehouses();
     warehouses = response.data;
-  } catch (_error) {
-    redirect("/");
+  } catch (error) {
+    loadError =
+      error instanceof Error ? error.message : "Gagal memuat data warehouse";
   }
 
   return (
@@ -33,14 +34,17 @@ export default async function KelolaWarehousePage() {
           </div>
           <Link
             href="/kelola-warehouse/create"
-            className="flex items-center gap-2 bg-primary text-foreground px-4 py-2 rounded-full hover:opacity-90 transition"
+            className="flex items-center gap-2 bg-primary text-white px-4 py-2 rounded-full hover:bg-yellow-600 transition"
           >
             <Plus className="w-5 h-5" />
             Tambah Warehouse
           </Link>
         </div>
 
-        <WarehouseListClient initialWarehouses={warehouses} />
+        <WarehouseListClient
+          initialWarehouses={warehouses}
+          loadError={loadError}
+        />
       </main>
     </div>
   );

@@ -290,7 +290,7 @@ export default function DetailOrderPage({ params }: PageProps) {
           {/* Sidebar Info */}
           <div className="space-y-6">
             {/* Total Amount Card */}
-            <div className="bg-gradient-to-br from-primary to-yellow-600 rounded-3xl p-6 text-black shadow-md">
+            <div className="bg-gradient-to-br from-primary to-yellow-600 rounded-3xl p-6 text-white">
               <div className="flex items-center gap-2 mb-4">
                 <DollarSign className="w-5 h-5" />
                 <h2 className="text-lg font-semibold">Total Pembayaran</h2>
@@ -298,7 +298,7 @@ export default function DetailOrderPage({ params }: PageProps) {
               <p className="text-3xl font-bold mb-2">
                 {formatCurrency(order.grossAmount)}
               </p>
-              <p className="text-black/70 text-sm">
+              <p className="text-yellow-100 text-sm">
                 {order.quantity} {order.productId.satuan} ×{" "}
                 {formatCurrency(order.productId.hargaJual)}
               </p>
@@ -332,31 +332,11 @@ export default function DetailOrderPage({ params }: PageProps) {
               </div>
             </div>
 
-            {/* Payment Link Card */}
-            {order.paymentUrl && (
-              <div className="bg-primary/10 rounded-3xl p-6 border border-primary/30 shadow-sm">
-                <div className="flex items-center gap-2 mb-3">
-                  <CreditCard className="w-5 h-5 text-primary" />
-                  <h2 className="text-lg font-semibold text-foreground">
-                    Link Pembayaran
-                  </h2>
-                </div>
-                <a
-                  href={order.paymentUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block w-full px-4 py-3 bg-primary text-black rounded-full hover:bg-primary/90 transition font-medium text-center text-sm shadow-sm"
-                >
-                  Buka Link Pembayaran
-                </a>
-              </div>
-            )}
-
             {/* Actions */}
             <div className="space-y-3">
               <Link
                 href={`/kelola-status-orderan-pembeli-material/${order._id}/update`}
-                className="w-full px-4 py-3 bg-primary text-black rounded-full hover:bg-primary/90 transition font-medium flex items-center justify-center gap-2 shadow-md"
+                className="w-full px-4 py-3 bg-primary text-white rounded-full hover:bg-yellow-600 transition font-medium flex items-center justify-center gap-2"
               >
                 <Truck className="w-4 h-4" />
                 Update Status

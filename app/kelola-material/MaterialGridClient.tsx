@@ -11,17 +11,28 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import MaterialBranchFilter from "@/app/kelola-material/MaterialBranchFilter";
 import { formatCurrency } from "@/lib/utils/format";
 import type { Product } from "@/types/product";
 
+interface MaterialBranchOption {
+  _id: string;
+  namaCabang: string;
+  kodeCabang: string;
+}
+
 interface MaterialGridClientProps {
   initialProducts: Product[];
+  branches: MaterialBranchOption[];
   selectedBranchId: string;
+  shouldShowBranchFilter: boolean;
 }
 
 export default function MaterialGridClient({
   initialProducts,
+  branches,
   selectedBranchId,
+  shouldShowBranchFilter,
 }: MaterialGridClientProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
@@ -84,7 +95,7 @@ export default function MaterialGridClient({
             placeholder="Cari nama, SKU, deskripsi, atau cabang..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-12 pr-4 py-3 bg-background border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition text-foreground"
+            className="w-full pl-12 pr-4 py-3 bg-background border-1 border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition text-foreground"
           />
         </div>
 
@@ -96,7 +107,7 @@ export default function MaterialGridClient({
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="w-full pl-12 pr-10 py-3 bg-background border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent appearance-none transition text-foreground"
+            className="w-full pl-12 pr-10 py-3 bg-background border-1 border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent appearance-none transition text-foreground"
           >
             <option value="all">Semua Status</option>
             <option value="aktif">Aktif</option>
@@ -129,7 +140,7 @@ export default function MaterialGridClient({
           <select
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value)}
-            className="w-full pl-12 pr-10 py-3 bg-background border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent appearance-none transition text-foreground"
+            className="w-full pl-12 pr-10 py-3 bg-background border-1 border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent appearance-none transition text-foreground"
           >
             <option value="newest">Terbaru</option>
             <option value="oldest">Terlama</option>
@@ -155,6 +166,13 @@ export default function MaterialGridClient({
             </svg>
           </div>
         </div>
+
+        {shouldShowBranchFilter && (
+          <MaterialBranchFilter
+            branches={branches}
+            selectedBranchId={selectedBranchId}
+          />
+        )}
       </div>
 
       {/* Results Count */}
@@ -249,6 +267,12 @@ export default function MaterialGridClient({
                 className="flex-1 text-center px-4 py-2 bg-background text-foreground border border-card-border rounded-full hover:bg-primary/5 transition text-sm font-medium"
               >
                 Detail
+              </Link>
+              <Link
+                href={`/kelola-material/${product._id}/update`}
+                className="flex-1 text-center px-4 py-2 bg-primary text-white rounded-full hover:bg-yellow-600 transition text-sm font-medium"
+              >
+                Ubah
               </Link>
             </div>
           </div>

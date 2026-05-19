@@ -89,7 +89,7 @@ export default function EmployeeGridClient({
             placeholder="Cari nama, email, telepon, atau cabang..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-12 pr-4 py-3 bg-background border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition text-foreground"
+            className="w-full pl-12 pr-4 py-3 bg-background border-1 border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition text-foreground"
           />
         </div>
 
@@ -101,7 +101,7 @@ export default function EmployeeGridClient({
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="w-full pl-12 pr-10 py-3 bg-background border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent appearance-none transition text-foreground"
+            className="w-full pl-12 pr-10 py-3 bg-background border-1 border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent appearance-none transition text-foreground"
           >
             <option value="all">Semua Status</option>
             <option value="aktif">Aktif</option>
@@ -134,7 +134,7 @@ export default function EmployeeGridClient({
           <select
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value)}
-            className="w-full pl-12 pr-10 py-3 bg-background border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent appearance-none transition text-foreground"
+            className="w-full pl-12 pr-10 py-3 bg-background border-1 border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent appearance-none transition text-foreground"
           >
             <option value="newest">Terbaru</option>
             <option value="oldest">Terlama</option>
@@ -258,9 +258,15 @@ export default function EmployeeGridClient({
             <div className="pt-4 border-t border-card-border flex gap-2">
               <Link
                 href={`/kelola-karyawan/${employee._id}/detail`}
-                className="flex-1 text-center px-4 py-2 bg-background text-foreground border border-card-border rounded-full hover:bg-primary/5 transition text-sm font-medium"
+                className="flex-1 text-center px-4 py-2 bg-background text-foreground border-1 border-card-border rounded-full hover:bg-primary/5 transition text-sm font-medium"
               >
                 Detail
+              </Link>
+              <Link
+                href={`/kelola-karyawan/${employee._id}/update`}
+                className="flex-1 text-center px-4 py-2 bg-primary text-white rounded-full hover:bg-yellow-600 transition text-sm font-medium"
+              >
+                Ubah
               </Link>
             </div>
           </div>
@@ -285,13 +291,27 @@ export default function EmployeeGridClient({
                 : "Data karyawan akan muncul di sini ketika tersedia dari API."
               : "Coba ubah kata kunci pencarian atau filter yang Anda gunakan"}
           </p>
-          {initialEmployees.length === 0 && selectedBranchId && (
-            <Link
-              href="/kelola-karyawan"
-              className="inline-flex items-center justify-center rounded-full border border-card-border px-6 py-3 text-foreground transition hover:bg-primary/5"
-            >
-              Tampilkan Semua Cabang
-            </Link>
+          {initialEmployees.length === 0 && (
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              {selectedBranchId && (
+                <Link
+                  href="/kelola-karyawan"
+                  className="inline-flex items-center justify-center rounded-full border-1 border-card-border px-6 py-3 text-foreground transition hover:bg-primary/5"
+                >
+                  Tampilkan Semua Cabang
+                </Link>
+              )}
+              <Link
+                href={
+                  selectedBranchId
+                    ? `/kelola-karyawan/create?cabangId=${selectedBranchId}`
+                    : "/kelola-karyawan/create"
+                }
+                className="inline-flex items-center justify-center rounded-full bg-primary px-6 py-3 text-white transition hover:bg-yellow-600"
+              >
+                Tambah Karyawan
+              </Link>
+            </div>
           )}
         </div>
       )}

@@ -291,7 +291,7 @@ export default function OrderListClient() {
               {orders.map((order) => (
                 <div
                   key={order._id}
-                  className="bg-background border border-card-border rounded-4xl p-6 transition shadow-sm hover:shadow-md hover:border-primary/50"
+                  className="bg-background border border-card-border rounded-3xl p-6 transition hover:border-primary/50"
                 >
                   {/* Header */}
                   <div className="flex justify-between items-start mb-4">
@@ -377,20 +377,6 @@ export default function OrderListClient() {
                     </div>
                   </div>
 
-                  {/* Payment URL */}
-                  {order.paymentUrl && order.paymentStatus === "pending" && (
-                    <div className="mb-4">
-                      <a
-                        href={order.paymentUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-xs text-primary hover:text-primary/80 underline font-medium"
-                      >
-                        Link Pembayaran →
-                      </a>
-                    </div>
-                  )}
-
                   {/* Actions */}
                   <div className="pt-4 border-t border-card-border flex gap-2">
                     <Link
@@ -401,9 +387,9 @@ export default function OrderListClient() {
                     </Link>
                     <Link
                       href={`/kelola-status-orderan-pembeli-material/${order._id}/update`}
-                      className="flex-[1.5] text-center px-4 py-2 bg-primary text-black rounded-full hover:bg-primary/90 transition text-sm font-medium shadow-sm"
+                      className="flex-[1.5] text-center px-4 py-2 bg-primary text-white rounded-full hover:bg-primary/75 transition text-sm font-medium"
                     >
-                      Ubah Status
+                      Ubah Status Pengiriman
                     </Link>
                   </div>
                 </div>

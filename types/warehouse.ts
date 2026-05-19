@@ -14,7 +14,24 @@ export interface WarehousesResponse {
   data: Warehouse[];
 }
 
+export interface WarehousePayload {
+  nama: string;
+  kode: string;
+  alamat: string;
+  deskripsi: string;
+}
+
+export interface WarehouseDetailResponse {
+  success: boolean;
+  data: Warehouse;
+}
+
 export interface WarehouseCreateResponse {
+  success: boolean;
+  data: Warehouse;
+}
+
+export interface WarehouseUpdateResponse {
   success: boolean;
   data: Warehouse;
 }

@@ -138,7 +138,7 @@ export default async function SistemManajemenWebsitePage() {
                       ? "/sistem-manajemen-website/new/update"
                       : "/sistem-manajemen-website"
                   }
-                  className="inline-flex items-center gap-2 bg-primary text-white px-4 py-2 rounded-full hover:bg-primary/80 transition-colors"
+                  className="inline-flex items-center gap-2 bg-primary text-white px-4 py-2 rounded-full hover:bg-yellow-600 transition-colors"
                 >
                   {isEmpty ? (
                     <Plus className="w-5 h-5" />
@@ -173,7 +173,7 @@ export default async function SistemManajemenWebsitePage() {
           </div>
           <Link
             href={`/sistem-manajemen-website/${landingPage._id}/update`}
-            className="flex items-center gap-2 bg-primary text-white px-4 py-2 rounded-full hover:bg-primary/80 transition-colors"
+            className="flex items-center gap-2 bg-primary text-white px-4 py-2 rounded-full hover:bg-yellow-600 transition-colors"
           >
             <Edit className="w-5 h-5" />
             Edit Website

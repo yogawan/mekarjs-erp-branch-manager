@@ -30,10 +30,27 @@ export interface ProductsResponse {
   data: Product[];
 }
 
-// POST /product tetap tersedia. Response update tidak didefinisikan karena PUT tidak didukung API saat ini.
 export interface ProductCreateResponse {
   success: boolean;
   data: Product;
+}
+
+export interface ProductMutationData {
+  _id: string;
+  cabangId: string;
+  nama: string;
+  kodeSku: string;
+  deskripsi?: string;
+  satuan: string;
+  hargaJual: number;
+  aktif: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface ProductUpdateResponse {
+  success: boolean;
+  data: ProductMutationData;
 }
 
 export interface ProductDetailResponse {

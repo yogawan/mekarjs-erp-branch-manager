@@ -2,19 +2,22 @@
 
 import { Plus } from "lucide-react";
 import Link from "next/link";
-import { redirect } from "next/navigation";
 import Sidebar from "@/components/Sidebar";
 import { getInventoryMovements } from "@/lib/actions/inventoryMovement";
 import MovementListClient from "./MovementListClient";
 
 export default async function LacakPerpindahanInventoryPage() {
   let movements: import("@/types/inventoryMovement").InventoryMovement[] = [];
+  let loadError: string | null = null;
 
   try {
     const response = await getInventoryMovements();
     movements = response.data;
-  } catch (_error) {
-    redirect("/");
+  } catch (error) {
+    loadError =
+      error instanceof Error
+        ? error.message
+        : "Gagal memuat perpindahan inventory";
   }
 
   return (
@@ -33,14 +36,17 @@ export default async function LacakPerpindahanInventoryPage() {
           </div>
           <Link
             href="/lacak-perpindahan-inventory/create"
-            className="inline-flex items-center gap-2 px-4 py-2.5 bg-primary text-black rounded-full hover:bg-primary/90 transition font-medium whitespace-nowrap shadow-md"
+            className="flex items-center gap-2 bg-primary text-white px-4 py-2 rounded-full hover:bg-yellow-600 transition"
           >
             <Plus className="w-5 h-5" />
             Catat Perpindahan Barang
           </Link>
         </div>
 
-        <MovementListClient initialMovements={movements} />
+        <MovementListClient
+          initialMovements={movements}
+          loadError={loadError}
+        />
       </main>
     </div>
   );

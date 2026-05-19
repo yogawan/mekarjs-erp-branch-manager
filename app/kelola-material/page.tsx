@@ -1,8 +1,7 @@
 // @/app/kelola-material/page.tsx
 
-import { Info, Package, Plus } from "lucide-react";
+import { Package, Plus } from "lucide-react";
 import Link from "next/link";
-import MaterialBranchFilter from "@/app/kelola-material/MaterialBranchFilter";
 import MaterialGridClient from "@/app/kelola-material/MaterialGridClient";
 import Sidebar from "@/components/Sidebar";
 import { getProducts } from "@/lib/actions/product";
@@ -11,14 +10,12 @@ import type { Product } from "@/types/product";
 interface PageProps {
   searchParams?: Promise<{
     cabangId?: string;
-    notice?: string;
   }>;
 }
 
 export default async function KelolaMaterialPage({ searchParams }: PageProps) {
   const resolvedSearchParams = searchParams ? await searchParams : undefined;
   const selectedBranchId = resolvedSearchParams?.cabangId ?? "";
-  const notice = resolvedSearchParams?.notice ?? "";
 
   let allProducts: Product[] = [];
   let products: Product[] = [];
@@ -58,8 +55,6 @@ export default async function KelolaMaterialPage({ searchParams }: PageProps) {
     a.namaCabang.localeCompare(b.namaCabang),
   );
   const shouldShowBranchFilter = branches.length > 1;
-  const managementNotice =
-    "Material dapat ditambahkan dan dihapus melalui sistem ini, tetapi tidak dapat diperbarui karena endpoint update tidak tersedia di API cabang manager.";
 
   // Calculate stats
   const activeCount = products.filter((p) => p.aktif).length;
@@ -87,39 +82,6 @@ export default async function KelolaMaterialPage({ searchParams }: PageProps) {
             Tambah Material
           </Link>
         </div>
-
-        <div className="mb-6 rounded-3xl border border-amber-200 bg-amber-50 p-5 text-amber-900">
-          <div className="flex items-start gap-3">
-            <div className="rounded-2xl bg-amber-100 p-2">
-              <Info className="h-5 w-5" />
-            </div>
-            <div>
-              <p className="text-sm font-semibold">
-                Update material tidak tersedia
-              </p>
-              <p className="mt-1 text-sm text-amber-800">{managementNotice}</p>
-            </div>
-          </div>
-        </div>
-
-        {notice === "unsupported-operation" && (
-          <div className="mb-6 rounded-3xl border border-blue-200 bg-blue-50 p-4 text-blue-900">
-            <p className="text-sm font-semibold">Operasi tidak tersedia</p>
-            <p className="mt-1 text-sm text-blue-800">
-              Route edit dialihkan ke halaman ini karena endpoint update
-              material tidak tersedia di API.
-            </p>
-          </div>
-        )}
-
-        {shouldShowBranchFilter && (
-          <div className="mb-6">
-            <MaterialBranchFilter
-              branches={branches}
-              selectedBranchId={selectedBranchId}
-            />
-          </div>
-        )}
 
         {errorMessage ? (
           <div className="rounded-3xl border border-red-200 bg-red-50 p-6 text-red-900">
@@ -154,7 +116,9 @@ export default async function KelolaMaterialPage({ searchParams }: PageProps) {
             {/* Material Grid (Client Component for Search and Filter) */}
             <MaterialGridClient
               initialProducts={products}
+              branches={branches}
               selectedBranchId={selectedBranchId}
+              shouldShowBranchFilter={shouldShowBranchFilter}
             />
           </>
         )}

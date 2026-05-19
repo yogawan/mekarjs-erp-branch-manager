@@ -2,8 +2,12 @@
 
 import { API_BASE_URL } from "@/lib/config/api";
 import type {
+  EmployeeCreateInput,
+  EmployeeDeleteResponse,
   EmployeeDetailResponse,
+  EmployeeMutationResponse,
   EmployeesResponse,
+  EmployeeUpdateInput,
 } from "@/types/employee";
 import { getAuthToken } from "./auth";
 
@@ -14,9 +18,17 @@ type EmployeeErrorBody = {
 function mapEmployeeErrorMessage(
   status: number,
   body?: EmployeeErrorBody,
+  context?: "list" | "detail" | "create" | "update" | "delete",
 ): string {
   if (status === 400) {
-    return body?.message || "Data tidak valid";
+    if (context === "create" || context === "update") {
+      return (
+        body?.message ||
+        "Validasi gagal, field wajib tidak lengkap, atau email sudah terdaftar"
+      );
+    }
+
+    return body?.message || "ID karyawan tidak valid atau permintaan salah";
   }
   if (status === 401)
     return "Session Anda telah berakhir, silakan login kembali";
@@ -79,11 +91,74 @@ export async function getEmployees(
 
   if (!response.ok) {
     throw new Error(
-      mapEmployeeErrorMessage(response.status, toEmployeeErrorBody(data)),
+      mapEmployeeErrorMessage(
+        response.status,
+        toEmployeeErrorBody(data),
+        "list",
+      ),
     );
   }
 
   return data as EmployeesResponse;
+}
+
+function normalizeEmployeeMutationInput(
+  data: EmployeeCreateInput | EmployeeUpdateInput,
+) {
+  return {
+    cabangId: data.cabangId.trim(),
+    nama: data.nama.trim(),
+    email: data.email.trim(),
+    telepon: data.telepon?.trim() || undefined,
+    alamat: data.alamat?.trim() || undefined,
+    gaji: typeof data.gaji === "number" ? data.gaji : undefined,
+    tanggalMasuk: data.tanggalMasuk?.trim() || undefined,
+    status: data.status,
+  };
+}
+
+function validateEmployeeMutationInput(
+  data: ReturnType<typeof normalizeEmployeeMutationInput>,
+) {
+  if (!data.cabangId || !data.nama || !data.email) {
+    throw new Error("Cabang, nama, dan email wajib diisi");
+  }
+}
+
+export async function createEmployee(
+  data: EmployeeCreateInput,
+): Promise<EmployeeMutationResponse> {
+  const token = await getAuthToken();
+
+  if (!token) {
+    throw new Error("Session Anda telah berakhir, silakan login kembali");
+  }
+
+  const normalizedData = normalizeEmployeeMutationInput(data);
+  validateEmployeeMutationInput(normalizedData);
+
+  const response = await fetch(`${API_BASE_URL}/api/branch-manager/employee`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(normalizedData),
+  });
+
+  const responseData = await safeJsonParse(response);
+
+  if (response.status !== 201) {
+    throw new Error(
+      mapEmployeeErrorMessage(
+        response.status,
+        toEmployeeErrorBody(responseData),
+        "create",
+      ),
+    );
+  }
+
+  return responseData as EmployeeMutationResponse;
 }
 
 export async function getEmployeeById(
@@ -111,14 +186,60 @@ export async function getEmployeeById(
 
   if (!response.ok) {
     throw new Error(
-      mapEmployeeErrorMessage(response.status, toEmployeeErrorBody(data)),
+      mapEmployeeErrorMessage(
+        response.status,
+        toEmployeeErrorBody(data),
+        "detail",
+      ),
     );
   }
 
   return data as EmployeeDetailResponse;
 }
 
-export async function deleteEmployee(id: string) {
+export async function updateEmployee(
+  id: string,
+  data: EmployeeUpdateInput,
+): Promise<EmployeeMutationResponse> {
+  const token = await getAuthToken();
+
+  if (!token) {
+    throw new Error("Session Anda telah berakhir, silakan login kembali");
+  }
+
+  const normalizedData = normalizeEmployeeMutationInput(data);
+  validateEmployeeMutationInput(normalizedData);
+
+  const response = await fetch(
+    `${API_BASE_URL}/api/branch-manager/employee/${id}`,
+    {
+      method: "PUT",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(normalizedData),
+    },
+  );
+
+  const responseData = await safeJsonParse(response);
+
+  if (!response.ok) {
+    throw new Error(
+      mapEmployeeErrorMessage(
+        response.status,
+        toEmployeeErrorBody(responseData),
+        "update",
+      ),
+    );
+  }
+
+  return responseData as EmployeeMutationResponse;
+}
+
+export async function deleteEmployee(
+  id: string,
+): Promise<EmployeeDeleteResponse> {
   const token = await getAuthToken();
 
   if (!token) {
@@ -140,9 +261,13 @@ export async function deleteEmployee(id: string) {
 
   if (!response.ok) {
     throw new Error(
-      mapEmployeeErrorMessage(response.status, toEmployeeErrorBody(data)),
+      mapEmployeeErrorMessage(
+        response.status,
+        toEmployeeErrorBody(data),
+        "delete",
+      ),
     );
   }
 
-  return data;
+  return data as EmployeeDeleteResponse;
 }

@@ -366,7 +366,7 @@ export default function UpdateSistemManajemenWebsitePage() {
                       navbar: { ...formData.navbar, logo: e.target.value },
                     })
                   }
-                  className="w-full px-4 py-2 bg-card-bg border-1 border-card-border text-foreground rounded-2xl focus:ring-2 focus:ring-primary focus:border-transparent"
+                  className="w-full px-4 py-2 bg-background border-1 border-card-border text-foreground rounded-2xl focus:ring-2 focus:ring-primary focus:border-transparent"
                   required
                 />
               </div>
@@ -393,7 +393,7 @@ export default function UpdateSistemManajemenWebsitePage() {
                     <div
                       // biome-ignore lint/suspicious/noArrayIndexKey: index key is acceptable here
                       key={index}
-                      className="flex gap-2 items-start bg-background p-3 rounded-2xl border border-card-border"
+                      className="flex gap-2 items-start bg-background p-3 rounded-2xl border-1 border-card-border"
                     >
                       <div className="flex-1 space-y-2">
                         <input
@@ -403,7 +403,7 @@ export default function UpdateSistemManajemenWebsitePage() {
                           onChange={(e) =>
                             updateMenu(index, "label", e.target.value)
                           }
-                          className="w-full px-3 py-2 bg-card-bg border border-card-border text-foreground rounded-xl text-sm focus:ring-2 focus:ring-primary focus:border-transparent"
+                          className="w-full px-3 py-2 bg-background border-1 border-card-border text-foreground rounded-xl text-sm focus:ring-2 focus:ring-primary focus:border-transparent"
                           required
                         />
                         <input
@@ -454,7 +454,7 @@ export default function UpdateSistemManajemenWebsitePage() {
                       hero: { ...formData.hero, title: e.target.value },
                     })
                   }
-                  className="w-full px-4 py-2 bg-card-bg border-1 border-card-border text-foreground rounded-2xl focus:ring-2 focus:ring-primary focus:border-transparent"
+                  className="w-full px-4 py-2 bg-background border-1 border-card-border text-foreground rounded-2xl focus:ring-2 focus:ring-primary focus:border-transparent"
                   required
                 />
               </div>
@@ -475,7 +475,7 @@ export default function UpdateSistemManajemenWebsitePage() {
                       hero: { ...formData.hero, subtitle: e.target.value },
                     })
                   }
-                  className="w-full px-4 py-2 bg-card-bg border-1 border-card-border text-foreground rounded-2xl focus:ring-2 focus:ring-primary focus:border-transparent"
+                  className="w-full px-4 py-2 bg-background border-1 border-card-border text-foreground rounded-2xl focus:ring-2 focus:ring-primary focus:border-transparent"
                   required
                 />
               </div>
@@ -495,7 +495,7 @@ export default function UpdateSistemManajemenWebsitePage() {
                       hero: { ...formData.hero, description: e.target.value },
                     })
                   }
-                  className="w-full px-4 py-2 bg-card-bg border-1 border-card-border text-foreground rounded-2xl focus:ring-2 focus:ring-primary focus:border-transparent"
+                  className="w-full px-4 py-2 bg-background border-1 border-card-border text-foreground rounded-2xl focus:ring-2 focus:ring-primary focus:border-transparent"
                   rows={3}
                   required
                 />
@@ -520,7 +520,7 @@ export default function UpdateSistemManajemenWebsitePage() {
                       },
                     })
                   }
-                  className="w-full px-4 py-2 bg-card-bg border-1 border-card-border text-foreground rounded-2xl focus:ring-2 focus:ring-primary focus:border-transparent"
+                  className="w-full px-4 py-2 bg-background border-1 border-card-border text-foreground rounded-2xl focus:ring-2 focus:ring-primary focus:border-transparent"
                   required
                 />
               </div>
@@ -545,7 +545,7 @@ export default function UpdateSistemManajemenWebsitePage() {
                         },
                       })
                     }
-                    className="w-full px-4 py-2 bg-card-bg border-1 border-card-border text-foreground rounded-2xl focus:ring-2 focus:ring-primary focus:border-transparent"
+                    className="w-full px-4 py-2 bg-background border-1 border-card-border text-foreground rounded-2xl focus:ring-2 focus:ring-primary focus:border-transparent"
                     required
                   />
                 </div>
@@ -569,7 +569,7 @@ export default function UpdateSistemManajemenWebsitePage() {
                         },
                       })
                     }
-                    className="w-full px-4 py-2 bg-card-bg border-1 border-card-border text-foreground rounded-2xl focus:ring-2 focus:ring-primary focus:border-transparent"
+                    className="w-full px-4 py-2 bg-background border-1 border-card-border text-foreground rounded-2xl focus:ring-2 focus:ring-primary focus:border-transparent"
                     required
                   />
                 </div>
@@ -600,7 +600,7 @@ export default function UpdateSistemManajemenWebsitePage() {
                       about: { ...formData.about, title: e.target.value },
                     })
                   }
-                  className="w-full px-4 py-2 bg-card-bg border-1 border-card-border text-foreground rounded-2xl focus:ring-2 focus:ring-primary focus:border-transparent"
+                  className="w-full px-4 py-2 bg-background border-1 border-card-border text-foreground rounded-2xl focus:ring-2 focus:ring-primary focus:border-transparent"
                   required
                 />
               </div>
@@ -620,7 +620,7 @@ export default function UpdateSistemManajemenWebsitePage() {
                       about: { ...formData.about, description: e.target.value },
                     })
                   }
-                  className="w-full px-4 py-2 bg-card-bg border-1 border-card-border text-foreground rounded-2xl focus:ring-2 focus:ring-primary focus:border-transparent"
+                  className="w-full px-4 py-2 bg-background border-1 border-card-border text-foreground rounded-2xl focus:ring-2 focus:ring-primary focus:border-transparent"
                   rows={3}
                   required
                 />
@@ -642,7 +642,7 @@ export default function UpdateSistemManajemenWebsitePage() {
                       about: { ...formData.about, image: e.target.value },
                     })
                   }
-                  className="w-full px-4 py-2 bg-card-bg border-1 border-card-border text-foreground rounded-2xl focus:ring-2 focus:ring-primary focus:border-transparent"
+                  className="w-full px-4 py-2 bg-background border-1 border-card-border text-foreground rounded-2xl focus:ring-2 focus:ring-primary focus:border-transparent"
                   required
                 />
               </div>
@@ -672,7 +672,7 @@ export default function UpdateSistemManajemenWebsitePage() {
                       products: { ...formData.products, title: e.target.value },
                     })
                   }
-                  className="w-full px-4 py-2 bg-card-bg border-1 border-card-border text-foreground rounded-2xl focus:ring-2 focus:ring-primary focus:border-transparent"
+                  className="w-full px-4 py-2 bg-background border-1 border-card-border text-foreground rounded-2xl focus:ring-2 focus:ring-primary focus:border-transparent"
                   required
                 />
               </div>
@@ -695,7 +695,7 @@ export default function UpdateSistemManajemenWebsitePage() {
                       },
                     })
                   }
-                  className="w-full px-4 py-2 bg-card-bg border-1 border-card-border text-foreground rounded-2xl focus:ring-2 focus:ring-primary focus:border-transparent"
+                  className="w-full px-4 py-2 bg-background border-1 border-card-border text-foreground rounded-2xl focus:ring-2 focus:ring-primary focus:border-transparent"
                   rows={2}
                   required
                 />
@@ -723,7 +723,7 @@ export default function UpdateSistemManajemenWebsitePage() {
                     <div
                       // biome-ignore lint/suspicious/noArrayIndexKey: index key is acceptable here
                       key={index}
-                      className="bg-card-bg p-4 rounded-2xl border border-card-border space-y-3"
+                      className="bg-background p-4 rounded-2xl border-1 border-card-border space-y-3"
                     >
                       <div className="flex justify-between items-center">
                         <p className="text-sm font-medium text-text-secondary">
@@ -744,7 +744,7 @@ export default function UpdateSistemManajemenWebsitePage() {
                         onChange={(e) =>
                           updateProduct(index, "name", e.target.value)
                         }
-                        className="w-full px-3 py-2 bg-card-bg border border-card-border text-foreground rounded-xl text-sm focus:ring-2 focus:ring-primary focus:border-transparent"
+                        className="w-full px-3 py-2 bg-background border-1 border-card-border text-foreground rounded-xl text-sm focus:ring-2 focus:ring-primary focus:border-transparent"
                         required
                       />
                       <textarea
@@ -753,7 +753,7 @@ export default function UpdateSistemManajemenWebsitePage() {
                         onChange={(e) =>
                           updateProduct(index, "description", e.target.value)
                         }
-                        className="w-full px-3 py-2 bg-card-bg border border-card-border text-foreground rounded-xl text-sm focus:ring-2 focus:ring-primary focus:border-transparent"
+                        className="w-full px-3 py-2 bg-background border-1 border-card-border text-foreground rounded-xl text-sm focus:ring-2 focus:ring-primary focus:border-transparent"
                         rows={2}
                         required
                       />
@@ -768,7 +768,7 @@ export default function UpdateSistemManajemenWebsitePage() {
                             Number.parseInt(e.target.value, 10),
                           )
                         }
-                        className="w-full px-3 py-2 bg-card-bg border border-card-border text-foreground rounded-xl text-sm focus:ring-2 focus:ring-primary focus:border-transparent"
+                        className="w-full px-3 py-2 bg-background border-1 border-card-border text-foreground rounded-xl text-sm focus:ring-2 focus:ring-primary focus:border-transparent"
                         required
                       />
                       <input
@@ -778,7 +778,7 @@ export default function UpdateSistemManajemenWebsitePage() {
                         onChange={(e) =>
                           updateProduct(index, "image", e.target.value)
                         }
-                        className="w-full px-3 py-2 bg-card-bg border border-card-border text-foreground rounded-xl text-sm focus:ring-2 focus:ring-primary focus:border-transparent"
+                        className="w-full px-3 py-2 bg-background border-1 border-card-border text-foreground rounded-xl text-sm focus:ring-2 focus:ring-primary focus:border-transparent"
                         required
                       />
                     </div>
@@ -811,7 +811,7 @@ export default function UpdateSistemManajemenWebsitePage() {
                       },
                     })
                   }
-                  className="w-full px-4 py-2 bg-card-bg border-1 border-card-border text-foreground rounded-2xl focus:ring-2 focus:ring-primary focus:border-transparent"
+                  className="w-full px-4 py-2 bg-background border-1 border-card-border text-foreground rounded-2xl focus:ring-2 focus:ring-primary focus:border-transparent"
                   rows={2}
                   required
                 />
@@ -839,7 +839,7 @@ export default function UpdateSistemManajemenWebsitePage() {
                     <div
                       // biome-ignore lint/suspicious/noArrayIndexKey: index key is acceptable here
                       key={index}
-                      className="flex gap-2 items-start bg-card-bg p-3 rounded-2xl border border-card-border"
+                      className="flex gap-2 items-start bg-background p-3 rounded-2xl border-1 border-card-border"
                     >
                       <div className="flex-1 space-y-2">
                         <input
@@ -892,7 +892,7 @@ export default function UpdateSistemManajemenWebsitePage() {
                       footer: { ...formData.footer, copyright: e.target.value },
                     })
                   }
-                  className="w-full px-4 py-2 bg-card-bg border-1 border-card-border text-foreground rounded-2xl focus:ring-2 focus:ring-primary focus:border-transparent"
+                  className="w-full px-4 py-2 bg-background border-1 border-card-border text-foreground rounded-2xl focus:ring-2 focus:ring-primary focus:border-transparent"
                   required
                 />
               </div>
@@ -904,7 +904,7 @@ export default function UpdateSistemManajemenWebsitePage() {
             <button
               type="submit"
               disabled={submitting}
-              className="flex items-center gap-2 bg-primary text-white px-6 py-3 rounded-full hover:bg-primary/80 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              className="flex items-center gap-2 bg-primary text-white px-6 py-3 rounded-full hover:bg-yellow-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {submitting ? (
                 <>

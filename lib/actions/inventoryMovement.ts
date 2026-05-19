@@ -4,8 +4,10 @@ import { API_BASE_URL } from "@/lib/config/api";
 import type {
   InventoryMovementCreateInput,
   InventoryMovementDeleteResponse,
+  InventoryMovementDetailResponse,
   InventoryMovementMutationResponse,
   InventoryMovementResponse,
+  InventoryMovementUpdateResponse,
 } from "@/types/inventoryMovement";
 import { getAuthToken } from "./auth";
 
@@ -18,13 +20,18 @@ type InventoryMovementErrorBody = {
  */
 function mapInventoryMovementErrorMessage(
   status: number,
-  errorBody?: InventoryMovementErrorBody,
-  context?: string,
+  errorBody?: InventoryMovementErrorBody | null,
+  context?: "list" | "detail" | "create" | "update" | "delete",
 ) {
   if (status === 400) {
+    if (context === "detail") {
+      return errorBody?.message || "ID mutasi stok tidak valid";
+    }
+
     const validationMessage =
-      errorBody?.message ||
-      "Validasi gagal. Periksa semua field wajib sesuai tipe mutasi.";
+      errorBody?.message || context === "update"
+        ? "Data mutasi stok tidak valid untuk diperbarui"
+        : "Validasi gagal. Periksa semua field wajib sesuai tipe mutasi.";
     return validationMessage;
   }
 
@@ -54,11 +61,11 @@ function mapInventoryMovementErrorMessage(
 /**
  * Safely parses JSON API responses and fails with a clear message.
  */
-async function safeJsonParse(response: Response) {
+async function safeJsonParse<T>(response: Response): Promise<T | null> {
   try {
-    return await response.json();
+    return (await response.json()) as T;
   } catch (_error) {
-    throw new Error("Format respons tidak valid dari server");
+    return null;
   }
 }
 
@@ -149,12 +156,18 @@ export async function getInventoryMovements(): Promise<InventoryMovementResponse
     },
   );
 
-  const responseData = await safeJsonParse(response);
+  const responseData = await safeJsonParse<
+    InventoryMovementResponse & InventoryMovementErrorBody
+  >(response);
 
   if (!response.ok) {
     throw new Error(
       mapInventoryMovementErrorMessage(response.status, responseData, "list"),
     );
+  }
+
+  if (!responseData) {
+    throw new Error("Format respons tidak valid dari server");
   }
 
   return responseData;
@@ -193,12 +206,108 @@ export async function createInventoryMovement(
     },
   );
 
-  const responseData = await safeJsonParse(response);
+  const responseData = await safeJsonParse<
+    InventoryMovementMutationResponse & InventoryMovementErrorBody
+  >(response);
 
   if (response.status !== 201) {
     throw new Error(
       mapInventoryMovementErrorMessage(response.status, responseData, "create"),
     );
+  }
+
+  if (!responseData) {
+    throw new Error("Format respons tidak valid dari server");
+  }
+
+  return responseData;
+}
+
+/**
+ * Fetches an inventory movement by id.
+ */
+export async function getInventoryMovementById(
+  id: string,
+): Promise<InventoryMovementDetailResponse> {
+  const token = await getAuthToken();
+
+  if (!token) {
+    throw new Error("Session Anda telah berakhir, silakan login kembali");
+  }
+
+  const response = await fetch(
+    `${API_BASE_URL}/api/branch-manager/inventory-movement/${id}`,
+    {
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+      },
+      cache: "no-store",
+    },
+  );
+
+  const responseData = await safeJsonParse<
+    InventoryMovementDetailResponse & InventoryMovementErrorBody
+  >(response);
+
+  if (!response.ok) {
+    throw new Error(
+      mapInventoryMovementErrorMessage(response.status, responseData, "detail"),
+    );
+  }
+
+  if (!responseData) {
+    throw new Error("Format respons tidak valid dari server");
+  }
+
+  return responseData;
+}
+
+/**
+ * Updates an inventory movement by id.
+ */
+export async function updateInventoryMovement(
+  id: string,
+  data: InventoryMovementCreateInput,
+): Promise<InventoryMovementUpdateResponse> {
+  const token = await getAuthToken();
+
+  if (!token) {
+    throw new Error("Session Anda telah berakhir, silakan login kembali");
+  }
+
+  const normalizedData = normalizeInventoryMovementInput(data);
+
+  const validation = validateInventoryMovementRequest(normalizedData);
+  if (!validation.isValid) {
+    throw new Error(validation.errors.join(". "));
+  }
+
+  const response = await fetch(
+    `${API_BASE_URL}/api/branch-manager/inventory-movement/${id}`,
+    {
+      method: "PUT",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(normalizedData),
+    },
+  );
+
+  const responseData = await safeJsonParse<
+    InventoryMovementUpdateResponse & InventoryMovementErrorBody
+  >(response);
+
+  if (!response.ok) {
+    throw new Error(
+      mapInventoryMovementErrorMessage(response.status, responseData, "update"),
+    );
+  }
+
+  if (!responseData) {
+    throw new Error("Format respons tidak valid dari server");
   }
 
   return responseData;
@@ -228,12 +337,18 @@ export async function deleteInventoryMovement(
     },
   );
 
-  const responseData = await safeJsonParse(response);
+  const responseData = await safeJsonParse<
+    InventoryMovementDeleteResponse & InventoryMovementErrorBody
+  >(response);
 
   if (!response.ok) {
     throw new Error(
       mapInventoryMovementErrorMessage(response.status, responseData, "delete"),
     );
+  }
+
+  if (!responseData) {
+    throw new Error("Format respons tidak valid dari server");
   }
 
   return responseData;

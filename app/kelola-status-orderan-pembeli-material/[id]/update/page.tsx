@@ -166,7 +166,7 @@ const UpdateStatusOrderPage = ({ params }: PageProps) => {
 
           {/* Order Info Summary */}
           {order && (
-            <div className="bg-primary/10 border border-primary/30 rounded-2xl p-4 mb-6 shadow-sm">
+            <div className="bg-primary/10 border border-primary/30 rounded-2xl p-4 mb-6">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div>
                   <div className="flex items-center gap-2 text-xs text-primary mb-1">
@@ -201,7 +201,7 @@ const UpdateStatusOrderPage = ({ params }: PageProps) => {
 
           {/* Success Message */}
           {success && (
-            <div className="mb-6 bg-primary/20 border border-primary rounded-2xl p-4 flex items-center gap-3 shadow-sm">
+            <div className="mb-6 bg-primary/20 border border-primary rounded-2xl p-4 flex items-center gap-3">
               <CheckCircle className="w-6 h-6 text-primary" />
               <div>
                 <p className="font-semibold text-foreground">
@@ -216,7 +216,7 @@ const UpdateStatusOrderPage = ({ params }: PageProps) => {
 
           {/* Error Message */}
           {error && (
-            <div className="mb-6 bg-red-50 border border-red-200 rounded-2xl p-4 flex items-center gap-3 shadow-sm">
+            <div className="mb-6 bg-red-50 border border-red-200 rounded-2xl p-4 flex items-center gap-3">
               <AlertCircle className="w-6 h-6 text-red-600" />
               <div>
                 <p className="font-semibold text-red-900">Terjadi kesalahan</p>
@@ -291,7 +291,7 @@ const UpdateStatusOrderPage = ({ params }: PageProps) => {
                 </button>
                 <button
                   type="submit"
-                  className="flex-1 px-6 py-3 bg-primary text-black rounded-full hover:bg-primary/90 transition font-medium disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 shadow-md"
+                  className="flex-1 px-6 py-3 bg-primary text-white rounded-full hover:bg-yellow-600 transition font-medium disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                   disabled={submitting}
                 >
                   {submitting ? (

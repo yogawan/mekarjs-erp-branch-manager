@@ -101,11 +101,6 @@ const menuSections: MenuSection[] = [
     module: "Sumber Daya Manusia",
     items: [
       { label: "Kelola Karyawan", icon: UserCog, href: "/kelola-karyawan" },
-      {
-        label: "Absensi Karyawan",
-        icon: UserCog,
-        href: "/kelola-karyawan/presensi",
-      },
     ],
   },
   {

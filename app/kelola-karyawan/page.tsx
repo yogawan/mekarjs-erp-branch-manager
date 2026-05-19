@@ -1,6 +1,6 @@
 // @/app/kelola-karyawan/page.tsx
 
-import { ClipboardList, DollarSign, Info, Users } from "lucide-react";
+import { ClipboardList, DollarSign, Plus, Users } from "lucide-react";
 import Link from "next/link";
 import EmployeeBranchFilter from "@/app/kelola-karyawan/EmployeeBranchFilter";
 import EmployeeGridClient from "@/app/kelola-karyawan/EmployeeGridClient";
@@ -12,14 +12,12 @@ import type { Employee } from "@/types/employee";
 interface PageProps {
   searchParams?: Promise<{
     cabangId?: string;
-    notice?: string;
   }>;
 }
 
 export default async function KelolaKaryawanPage({ searchParams }: PageProps) {
   const resolvedSearchParams = searchParams ? await searchParams : undefined;
   const selectedBranchId = resolvedSearchParams?.cabangId ?? "";
-  const notice = resolvedSearchParams?.notice ?? "";
 
   let allEmployees: Employee[] = [];
   let employees: Employee[] = [];
@@ -59,8 +57,9 @@ export default async function KelolaKaryawanPage({ searchParams }: PageProps) {
     a.namaCabang.localeCompare(b.namaCabang),
   );
   const shouldShowBranchFilter = branches.length > 1;
-  const readOnlyMessage =
-    "Data karyawan saat ini hanya dapat dilihat dan dihapus. Pembuatan dan edit karyawan tidak didukung oleh API cabang manager.";
+  const createHref = selectedBranchId
+    ? `/kelola-karyawan/create?cabangId=${encodeURIComponent(selectedBranchId)}`
+    : "/kelola-karyawan/create";
 
   // Calculate stats
   const totalEmployees = employees.length;
@@ -77,7 +76,7 @@ export default async function KelolaKaryawanPage({ searchParams }: PageProps) {
       <Sidebar />
       <main className="flex-1 lg:ml-64 p-4 lg:p-8">
         {/* Header */}
-        <div className="flex justify-between items-center mb-6">
+        <div className="mb-6 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <h1 className="text-3xl font-bold text-foreground">
               Kelola Karyawan
@@ -86,38 +85,23 @@ export default async function KelolaKaryawanPage({ searchParams }: PageProps) {
               Manajemen data karyawan perusahaan
             </p>
           </div>
-          <Link
-            href="/kelola-karyawan/presensi"
-            className="flex items-center gap-2 bg-blue-600 text-white px-4 py-2 rounded-full hover:bg-blue-700 transition"
-          >
-            <ClipboardList className="w-5 h-5" />
-            Absen Karyawan
-          </Link>
-        </div>
-
-        <div className="mb-6 rounded-3xl border border-amber-200 bg-amber-50 p-5 text-amber-900">
-          <div className="flex items-start gap-3">
-            <div className="rounded-2xl bg-amber-100 p-2">
-              <Info className="h-5 w-5" />
-            </div>
-            <div>
-              <p className="text-sm font-semibold">
-                Mode baca untuk data karyawan
-              </p>
-              <p className="mt-1 text-sm text-amber-800">{readOnlyMessage}</p>
-            </div>
+          <div className="flex flex-wrap gap-3">
+            <Link
+              href={createHref}
+              className="flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-white transition hover:bg-yellow-600"
+            >
+              <Plus className="h-5 w-5" />
+              Tambah Karyawan
+            </Link>
+            <Link
+              href="/kelola-karyawan/presensi"
+              className="flex items-center gap-2 rounded-full bg-blue-600 px-4 py-2 text-white transition hover:bg-blue-700"
+            >
+              <ClipboardList className="w-5 h-5" />
+              Absen Karyawan
+            </Link>
           </div>
         </div>
-
-        {notice === "unsupported-operation" && (
-          <div className="mb-6 rounded-3xl border border-blue-200 bg-blue-50 p-4 text-blue-900">
-            <p className="text-sm font-semibold">Operasi tidak tersedia</p>
-            <p className="mt-1 text-sm text-blue-800">
-              Route create dan edit dialihkan ke halaman ini karena API hanya
-              mendukung lihat daftar, detail, dan hapus karyawan.
-            </p>
-          </div>
-        )}
 
         {shouldShowBranchFilter && (
           <div className="mb-6">

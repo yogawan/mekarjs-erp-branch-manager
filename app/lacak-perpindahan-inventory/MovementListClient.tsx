@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  AlertCircle,
   ArrowRight,
   Calendar,
   FileText,
@@ -9,18 +10,22 @@ import {
   Search,
   Warehouse,
 } from "lucide-react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
-import { deleteInventoryMovement } from "@/lib/actions/inventoryMovement";
 import type { InventoryMovement } from "@/types/inventoryMovement";
 
 interface Props {
   initialMovements: InventoryMovement[];
+  loadError?: string | null;
 }
 
-export default function MovementListClient({ initialMovements }: Props) {
-  const [movements, setMovements] = useState(initialMovements);
-  const [deletingId, setDeletingId] = useState<string | null>(null);
-  const [error, setError] = useState<string | null>(null);
+export default function MovementListClient({
+  initialMovements,
+  loadError,
+}: Props) {
+  const router = useRouter();
+  const movements = initialMovements;
 
   // Search, Filter, and Sort states
   const [searchQuery, setSearchQuery] = useState("");
@@ -88,31 +93,6 @@ export default function MovementListClient({ initialMovements }: Props) {
     return result;
   }, [movements, filterType, searchQuery, sortBy]);
 
-  const handleDelete = async (id: string) => {
-    if (!confirm("Apakah Anda yakin ingin menghapus perpindahan ini?")) {
-      return;
-    }
-
-    setError(null);
-    setDeletingId(id);
-
-    try {
-      await deleteInventoryMovement(id);
-
-      setMovements((current) =>
-        current.filter((movement) => movement._id !== id),
-      );
-    } catch (err: unknown) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : "Gagal menghapus perpindahan inventory",
-      );
-    } finally {
-      setDeletingId(null);
-    }
-  };
-
   const isFiltersActive = searchQuery || filterType || sortBy !== "newest";
 
   const handleResetFilters = () => {
@@ -123,156 +103,180 @@ export default function MovementListClient({ initialMovements }: Props) {
 
   return (
     <div className="space-y-6">
-      {error && (
-        <div className="bg-red-50 border border-red-200 rounded-3xl p-4 text-sm text-red-700">
-          {error}
+      {loadError && (
+        <div className="flex items-start gap-3 rounded-3xl border border-red-200 bg-red-50 p-4 text-red-900">
+          <AlertCircle className="mt-0.5 h-5 w-5 shrink-0" />
+          <div>
+            <p className="text-sm font-semibold">
+              Gagal memuat perpindahan inventory
+            </p>
+            <p className="mt-1 text-sm text-red-700">{loadError}</p>
+          </div>
         </div>
       )}
 
-      {/* Search and Filter Controls */}
-      <div className="flex flex-col xl:flex-row gap-4 mb-6">
-        {/* Search */}
-        <div className="relative flex-1">
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
-          <input
-            type="text"
-            placeholder="Cari produk, SKU, atau nama gudang..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-12 pr-4 py-3 bg-background border-1 border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition text-foreground"
-          />
-        </div>
-
-        <div className="flex flex-col sm:flex-row gap-4">
-          {/* Type Filter */}
-          <div className="relative min-w-[200px]">
-            <div className="absolute inset-y-0 left-4 flex items-center pointer-events-none">
-              <Filter className="w-5 h-5 text-gray-400" />
+      {movements.length > 0 && (
+        <>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="bg-background p-5 rounded-3xl border border-card-border">
+              <p className="text-text-secondary text-sm mb-1">
+                Total Perpindahan
+              </p>
+              <p className="text-2xl font-bold text-foreground">
+                {filteredMovements.length}
+              </p>
             </div>
-            <select
-              value={filterType}
-              onChange={(e) => setFilterType(e.target.value)}
-              className="w-full pl-12 pr-10 py-3 bg-background border-1 border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent appearance-none transition text-foreground"
-            >
-              <option value="">Semua Tipe</option>
-              <option value="MASUK">Masuk</option>
-              <option value="KELUAR">Keluar</option>
-              <option value="TRANSFER">Transfer</option>
-            </select>
-            <div className="absolute inset-y-0 right-4 flex items-center pointer-events-none">
-              <svg
-                className="w-4 h-4 text-gray-400"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-                xmlns="http://www.w3.org/2000/svg"
-                aria-hidden="true"
-              >
-                <title>Chevron down</title>
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M19 9l-7 7-7-7"
-                />
-              </svg>
+            <div className="bg-background p-5 rounded-3xl border border-card-border">
+              <p className="text-text-secondary text-sm mb-1">
+                Total Kuantitas
+              </p>
+              <p className="text-2xl font-bold text-primary">
+                {filteredMovements.reduce(
+                  (sum, movement) => sum + movement.jumlah,
+                  0,
+                )}
+              </p>
             </div>
-          </div>
-
-          {/* Sort Filter */}
-          <div className="relative min-w-[200px]">
-            <select
-              value={sortBy}
-              onChange={(e) => setSortBy(e.target.value)}
-              className="w-full pl-4 pr-10 py-3 bg-background border-1 border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent appearance-none transition text-foreground"
-            >
-              <option value="newest">Terbaru</option>
-              <option value="oldest">Terlama</option>
-              <option value="qty_desc">Kuantitas Terbanyak</option>
-              <option value="qty_asc">Kuantitas Sedikit</option>
-            </select>
-            <div className="absolute inset-y-0 right-4 flex items-center pointer-events-none">
-              <svg
-                className="w-4 h-4 text-gray-400"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-                xmlns="http://www.w3.org/2000/svg"
-                aria-hidden="true"
-              >
-                <title>Chevron down</title>
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M19 9l-7 7-7-7"
-                />
-              </svg>
+            <div className="bg-background p-5 rounded-3xl border border-card-border">
+              <p className="text-text-secondary text-sm mb-1">Produk Berbeda</p>
+              <p className="text-2xl font-bold text-primary">
+                {
+                  new Set(
+                    filteredMovements.map((movement) => movement.produkId._id),
+                  ).size
+                }
+              </p>
+            </div>
+            <div className="bg-background p-5 rounded-3xl border border-card-border">
+              <p className="text-text-secondary text-sm mb-1">
+                Gudang Terlibat
+              </p>
+              <p className="text-2xl font-bold text-primary">
+                {
+                  new Set(
+                    filteredMovements
+                      .flatMap((movement) => [
+                        movement.gudangId?._id,
+                        movement.gudangAsalId?._id,
+                        movement.gudangTujuanId?._id,
+                      ])
+                      .filter((warehouseId): warehouseId is string =>
+                        Boolean(warehouseId),
+                      ),
+                  ).size
+                }
+              </p>
             </div>
           </div>
-        </div>
-      </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-background p-5 rounded-3xl border border-card-border">
-          <p className="text-text-secondary text-sm mb-1">Total Perpindahan</p>
-          <p className="text-2xl font-bold text-foreground">
-            {filteredMovements.length}
-          </p>
-        </div>
-        <div className="bg-background p-5 rounded-3xl border border-card-border">
-          <p className="text-text-secondary text-sm mb-1">Total Kuantitas</p>
-          <p className="text-2xl font-bold text-primary">
-            {filteredMovements.reduce(
-              (sum, movement) => sum + movement.jumlah,
-              0,
-            )}
-          </p>
-        </div>
-        <div className="bg-background p-5 rounded-3xl border border-card-border">
-          <p className="text-text-secondary text-sm mb-1">Produk Berbeda</p>
-          <p className="text-2xl font-bold text-primary">
-            {
-              new Set(
-                filteredMovements.map((movement) => movement.produkId._id),
-              ).size
-            }
-          </p>
-        </div>
-        <div className="bg-background p-5 rounded-3xl border border-card-border">
-          <p className="text-text-secondary text-sm mb-1">Gudang Terlibat</p>
-          <p className="text-2xl font-bold text-primary">
-            {
-              new Set(
-                filteredMovements
-                  .flatMap((movement) => [
-                    movement.gudangId?._id,
-                    movement.gudangAsalId?._id,
-                    movement.gudangTujuanId?._id,
-                  ])
-                  .filter((warehouseId): warehouseId is string =>
-                    Boolean(warehouseId),
-                  ),
-              ).size
-            }
-          </p>
-        </div>
-      </div>
+          <div className="flex flex-col xl:flex-row gap-4 mb-6">
+            <div className="relative flex-1">
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+              <input
+                type="text"
+                placeholder="Cari produk, SKU, atau nama gudang..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full pl-12 pr-4 py-3 bg-background border-1 border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition text-foreground"
+              />
+            </div>
+
+            <div className="flex flex-col sm:flex-row gap-4">
+              <div className="relative min-w-[200px]">
+                <div className="absolute inset-y-0 left-4 flex items-center pointer-events-none">
+                  <Filter className="w-5 h-5 text-gray-400" />
+                </div>
+                <select
+                  value={filterType}
+                  onChange={(e) => setFilterType(e.target.value)}
+                  className="w-full pl-12 pr-10 py-3 bg-background border-1 border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent appearance-none transition text-foreground"
+                >
+                  <option value="">Semua Tipe</option>
+                  <option value="MASUK">Masuk</option>
+                  <option value="KELUAR">Keluar</option>
+                  <option value="TRANSFER">Transfer</option>
+                </select>
+                <div className="absolute inset-y-0 right-4 flex items-center pointer-events-none">
+                  <svg
+                    className="w-4 h-4 text-gray-400"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                  >
+                    <title>Chevron down</title>
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M19 9l-7 7-7-7"
+                    />
+                  </svg>
+                </div>
+              </div>
+
+              <div className="relative min-w-[200px]">
+                <select
+                  value={sortBy}
+                  onChange={(e) => setSortBy(e.target.value)}
+                  className="w-full pl-4 pr-10 py-3 bg-background border-1 border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent appearance-none transition text-foreground"
+                >
+                  <option value="newest">Terbaru</option>
+                  <option value="oldest">Terlama</option>
+                  <option value="qty_desc">Kuantitas Terbanyak</option>
+                  <option value="qty_asc">Kuantitas Sedikit</option>
+                </select>
+                <div className="absolute inset-y-0 right-4 flex items-center pointer-events-none">
+                  <svg
+                    className="w-4 h-4 text-gray-400"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                  >
+                    <title>Chevron down</title>
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M19 9l-7 7-7-7"
+                    />
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </>
+      )}
 
       {filteredMovements.length === 0 ? (
         <div className="text-center py-12 bg-background rounded-3xl border border-card-border">
           <Package className="w-16 h-16 text-gray-300 mx-auto mb-4" />
           <h3 className="text-xl font-semibold text-foreground mb-2">
-            {isFiltersActive
-              ? "Data tidak ditemukan"
-              : "Belum ada perpindahan inventory"}
+            {loadError
+              ? "Gagal memuat perpindahan inventory"
+              : isFiltersActive
+                ? "Data tidak ditemukan"
+                : "Belum ada perpindahan inventory"}
           </h3>
           <p className="text-text-secondary mb-6">
-            {isFiltersActive
-              ? "Coba ubah kata kunci pencarian atau filter yang Anda gunakan"
-              : "Data perpindahan barang akan muncul di sini"}
+            {loadError
+              ? loadError
+              : isFiltersActive
+                ? "Coba ubah kata kunci pencarian atau filter yang Anda gunakan"
+                : "Data perpindahan barang akan muncul di sini"}
           </p>
-          {isFiltersActive && (
+          {loadError ? (
+            <button
+              type="button"
+              onClick={() => router.refresh()}
+              className="inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-3 text-white transition hover:bg-yellow-600"
+            >
+              Coba Lagi
+            </button>
+          ) : isFiltersActive ? (
             <button
               type="button"
               onClick={handleResetFilters}
@@ -280,6 +284,14 @@ export default function MovementListClient({ initialMovements }: Props) {
             >
               Reset Filter
             </button>
+          ) : null}
+          {!loadError && !isFiltersActive && movements.length === 0 && (
+            <Link
+              href="/lacak-perpindahan-inventory/create"
+              className="inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-3 text-white transition hover:bg-yellow-600"
+            >
+              Catat Perpindahan Barang
+            </Link>
           )}
         </div>
       ) : (
@@ -287,7 +299,7 @@ export default function MovementListClient({ initialMovements }: Props) {
           {filteredMovements.map((movement) => (
             <div
               key={movement._id}
-              className="bg-background border border-card-border rounded-4xl p-6 transition hover:border-primary/50"
+              className="bg-background border border-card-border rounded-3xl p-6 transition hover:border-primary/50"
             >
               <div className="flex items-start gap-3 mb-4">
                 <div className="p-2 bg-primary/20 rounded-lg">
@@ -384,14 +396,18 @@ export default function MovementListClient({ initialMovements }: Props) {
               </div>
 
               <div className="pt-4 border-t border-card-border flex gap-2">
-                <button
-                  type="button"
-                  onClick={() => handleDelete(movement._id)}
-                  className="flex-1 text-center px-4 py-2 bg-red-500/10 border border-red-200 text-red-600 rounded-full hover:bg-red-500/20 transition text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed"
-                  disabled={deletingId === movement._id}
+                <Link
+                  href={`/lacak-perpindahan-inventory/${movement._id}/detail`}
+                  className="flex-1 text-center px-4 py-2 bg-background text-foreground border border-card-border rounded-full hover:bg-primary/5 transition text-sm font-medium"
                 >
-                  {deletingId === movement._id ? "Menghapus..." : "Hapus"}
-                </button>
+                  Detail
+                </Link>
+                <Link
+                  href={`/lacak-perpindahan-inventory/${movement._id}/update`}
+                  className="flex-1 text-center px-4 py-2 bg-primary text-white rounded-full hover:bg-primary/75 transition text-sm font-medium"
+                >
+                  Ubah
+                </Link>
               </div>
             </div>
           ))}

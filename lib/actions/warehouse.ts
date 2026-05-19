@@ -4,7 +4,10 @@ import { API_BASE_URL } from "@/lib/config/api";
 import type {
   WarehouseCreateResponse,
   WarehouseDeleteResponse,
+  WarehouseDetailResponse,
+  WarehousePayload,
   WarehousesResponse,
+  WarehouseUpdateResponse,
 } from "@/types/warehouse";
 import { getAuthToken } from "./auth";
 
@@ -17,13 +20,16 @@ import { getAuthToken } from "./auth";
 function mapWarehouseErrorMessage(
   status: number,
   errorBody?: { message?: string } | null,
-  _context?: string,
+  context?: "list" | "detail" | "create" | "update" | "delete",
 ): string {
   if (status === 400) {
-    return (
-      errorBody?.message ||
-      "Validasi gagal. Cek: nama (wajib), kode (wajib), alamat, deskripsi format valid?"
-    );
+    if (context === "detail") {
+      return errorBody?.message || "ID warehouse tidak valid";
+    }
+
+    return errorBody?.message || context === "update"
+      ? "Data warehouse tidak valid untuk diperbarui"
+      : "Validasi gagal. Cek: nama, kode, alamat, dan deskripsi warehouse";
   }
   if (status === 401) {
     return "Session Anda telah berakhir, silakan login kembali";
@@ -44,11 +50,11 @@ function mapWarehouseErrorMessage(
 /**
  * Safely parses JSON response with error handling
  */
-async function safeJsonParse(response: Response) {
+async function safeJsonParse<T>(response: Response): Promise<T | null> {
   try {
-    return await response.json();
+    return (await response.json()) as T;
   } catch (_error) {
-    throw new Error("Format respons tidak valid dari server");
+    return null;
   }
 }
 
@@ -68,10 +74,16 @@ export async function getWarehouses(): Promise<WarehousesResponse> {
     cache: "no-store",
   });
 
-  const data = await safeJsonParse(response);
+  const data = await safeJsonParse<WarehousesResponse & { message?: string }>(
+    response,
+  );
 
   if (!response.ok) {
     throw new Error(mapWarehouseErrorMessage(response.status, data, "list"));
+  }
+
+  if (!data) {
+    throw new Error("Format respons tidak valid dari server");
   }
 
   return data;
@@ -98,12 +110,95 @@ export async function createWarehouse(data: {
     body: JSON.stringify(data),
   });
 
-  const responseData = await safeJsonParse(response);
+  const responseData = await safeJsonParse<
+    WarehouseCreateResponse & { message?: string }
+  >(response);
 
   if (response.status !== 201) {
     throw new Error(
       mapWarehouseErrorMessage(response.status, responseData, "create"),
     );
+  }
+
+  if (!responseData) {
+    throw new Error("Format respons tidak valid dari server");
+  }
+
+  return responseData;
+}
+
+export async function getWarehouseById(
+  id: string,
+): Promise<WarehouseDetailResponse> {
+  const token = await getAuthToken();
+
+  if (!token) {
+    throw new Error("Session Anda telah berakhir, silakan login kembali");
+  }
+
+  const response = await fetch(
+    `${API_BASE_URL}/api/branch-manager/warehouse/${id}`,
+    {
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+      },
+      cache: "no-store",
+    },
+  );
+
+  const responseData = await safeJsonParse<
+    WarehouseDetailResponse & { message?: string }
+  >(response);
+
+  if (!response.ok) {
+    throw new Error(
+      mapWarehouseErrorMessage(response.status, responseData, "detail"),
+    );
+  }
+
+  if (!responseData) {
+    throw new Error("Format respons tidak valid dari server");
+  }
+
+  return responseData;
+}
+
+export async function updateWarehouse(
+  id: string,
+  data: WarehousePayload,
+): Promise<WarehouseUpdateResponse> {
+  const token = await getAuthToken();
+
+  if (!token) {
+    throw new Error("Session Anda telah berakhir, silakan login kembali");
+  }
+
+  const response = await fetch(
+    `${API_BASE_URL}/api/branch-manager/warehouse/${id}`,
+    {
+      method: "PUT",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(data),
+    },
+  );
+
+  const responseData = await safeJsonParse<
+    WarehouseUpdateResponse & { message?: string }
+  >(response);
+
+  if (!response.ok) {
+    throw new Error(
+      mapWarehouseErrorMessage(response.status, responseData, "update"),
+    );
+  }
+
+  if (!responseData) {
+    throw new Error("Format respons tidak valid dari server");
   }
 
   return responseData;
@@ -129,12 +224,16 @@ export async function deleteWarehouse(
     },
   );
 
-  const responseData = await safeJsonParse(response);
+  const responseData = await safeJsonParse<WarehouseDeleteResponse>(response);
 
   if (!response.ok) {
     throw new Error(
       mapWarehouseErrorMessage(response.status, responseData, "delete"),
     );
+  }
+
+  if (!responseData) {
+    throw new Error("Format respons tidak valid dari server");
   }
 
   return responseData;

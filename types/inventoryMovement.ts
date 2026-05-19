@@ -37,14 +37,37 @@ export interface InventoryMovement {
   __v: number;
 }
 
+export interface InventoryMovementMutationEntity {
+  _id: string;
+  produkId: string;
+  tipe: "MASUK" | "KELUAR" | "TRANSFER";
+  jumlah: number;
+  gudangId?: string;
+  gudangAsalId?: string;
+  gudangTujuanId?: string;
+  catatan?: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
 export interface InventoryMovementResponse {
   success: boolean;
   data: InventoryMovement[];
 }
 
-export interface InventoryMovementMutationResponse {
+export interface InventoryMovementDetailResponse {
   success: boolean;
   data: InventoryMovement;
+}
+
+export interface InventoryMovementMutationResponse {
+  success: boolean;
+  data: InventoryMovementMutationEntity;
+}
+
+export interface InventoryMovementUpdateResponse {
+  success: boolean;
+  data: InventoryMovementMutationEntity;
 }
 
 export interface InventoryMovementDeleteResponse {

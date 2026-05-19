@@ -9,9 +9,9 @@ import {
   Calendar,
   CheckCircle,
   DollarSign,
-  Info,
   Mail,
   MapPin,
+  Pencil,
   Phone,
   Trash2,
   User,
@@ -120,6 +120,7 @@ export default function DetailKaryawanPage({ params }: PageProps) {
     try {
       await deleteEmployee(employee._id);
       router.push("/kelola-karyawan");
+      router.refresh();
     } catch (error) {
       setDeleteError(
         error instanceof Error ? error.message : "Gagal menghapus karyawan",
@@ -296,26 +297,17 @@ export default function DetailKaryawanPage({ params }: PageProps) {
 
             {/* Actions */}
             <div className="space-y-3">
-              <div className="rounded-3xl border border-amber-200 bg-amber-50 p-4 text-amber-900">
-                <div className="flex items-start gap-3">
-                  <div className="rounded-2xl bg-amber-100 p-2">
-                    <Info className="h-4 w-4" />
-                  </div>
-                  <div>
-                    <p className="text-sm font-semibold">
-                      Halaman detail bersifat read-only
-                    </p>
-                    <p className="mt-1 text-sm text-amber-800">
-                      Data karyawan dapat dilihat dan dihapus, tetapi tidak
-                      dapat diubah melalui sistem ini.
-                    </p>
-                  </div>
-                </div>
-              </div>
+              <Link
+                href={`/kelola-karyawan/${employee._id}/update`}
+                className="w-full px-4 py-3 bg-primary text-white rounded-full hover:bg-yellow-600 transition font-medium flex items-center justify-center gap-2"
+              >
+                <Pencil className="w-4 h-4" />
+                Edit Karyawan
+              </Link>
               <button
                 type="button"
                 onClick={() => setShowDeleteModal(true)}
-                className="w-full px-4 py-3 bg-red-500 text-white rounded-full hover:bg-red-600 transition font-medium flex items-center justify-center gap-2"
+                className="w-full px-4 py-3 bg-red-600 text-white rounded-full hover:bg-red-700 transition font-medium flex items-center justify-center gap-2"
               >
                 <Trash2 className="w-4 h-4" />
                 Hapus Karyawan
@@ -385,7 +377,7 @@ export default function DetailKaryawanPage({ params }: PageProps) {
               <button
                 type="button"
                 onClick={handleDelete}
-                className="flex-1 px-4 py-3 bg-red-500 text-white rounded-full hover:bg-red-600 transition font-medium flex items-center justify-center gap-2"
+                className="flex-1 px-4 py-3 bg-red-600 text-white rounded-full hover:bg-red-700 transition font-medium flex items-center justify-center gap-2"
                 disabled={isDeleting}
               >
                 {isDeleting ? (

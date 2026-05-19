@@ -5,21 +5,17 @@ import type {
   ProductCreateResponse,
   ProductDetailResponse,
   ProductsResponse,
+  ProductUpdateResponse,
 } from "@/types/product";
 import { getAuthToken } from "./auth";
-
-/**
- * Branch manager product API currently supports list, create, detail, and delete.
- * Update is intentionally not exported because the current API spec does not provide PUT /product/{id}.
- */
 
 function mapProductErrorMessage(
   status: number,
   errorBody?: { message?: string } | null,
-  context?: string,
+  context?: "create" | "update",
 ): string {
   if (status === 400) {
-    if (context === "create") {
+    if (context === "create" || context === "update") {
       return (
         errorBody?.message ||
         "Validasi gagal, field wajib tidak lengkap, atau kodeSku sudah terdaftar di cabang yang sama"
@@ -120,7 +116,6 @@ export async function createProduct(data: {
 
 /**
  * Mengambil detail product berdasarkan id.
- * Product detail is read-only for updates in the current branch manager API.
  */
 export async function getProductById(
   id: string,
@@ -153,8 +148,52 @@ export async function getProductById(
 }
 
 /**
+ * Memperbarui product berdasarkan id.
+ * Endpoint mengembalikan 200 dengan raw entity mutation response.
+ */
+export async function updateProduct(
+  id: string,
+  data: {
+    nama: string;
+    kodeSku: string;
+    deskripsi: string;
+    satuan: string;
+    hargaJual: number;
+    aktif: boolean;
+    cabangId: string;
+  },
+): Promise<ProductUpdateResponse> {
+  const token = await getAuthToken();
+
+  if (!token) {
+    throw new Error("Session Anda telah berakhir, silakan login kembali");
+  }
+
+  const response = await fetch(
+    `${API_BASE_URL}/api/branch-manager/product/${id}`,
+    {
+      method: "PUT",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(data),
+    },
+  );
+
+  const responseData = await safeJsonParse(response);
+
+  if (!response.ok) {
+    throw new Error(
+      mapProductErrorMessage(response.status, responseData, "update"),
+    );
+  }
+
+  return responseData;
+}
+
+/**
  * Menghapus product berdasarkan id.
- * Delete remains available even though update is not supported.
  */
 export async function deleteProduct(id: string) {
   const token = await getAuthToken();

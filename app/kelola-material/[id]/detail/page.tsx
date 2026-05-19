@@ -10,7 +10,6 @@ import {
   CheckCircle,
   DollarSign,
   FileText,
-  Info,
   Package,
   Ruler,
   Tag,
@@ -300,22 +299,12 @@ export default function DetailKelolaMaterialPage({ params }: PageProps) {
 
             {/* Actions */}
             <div className="space-y-3">
-              <div className="rounded-3xl border border-amber-200 bg-amber-50 p-4 text-amber-900">
-                <div className="flex items-start gap-3">
-                  <div className="rounded-2xl bg-amber-100 p-2">
-                    <Info className="h-4 w-4" />
-                  </div>
-                  <div>
-                    <p className="text-sm font-semibold">
-                      Material tidak dapat diperbarui
-                    </p>
-                    <p className="mt-1 text-sm text-amber-800">
-                      API saat ini hanya mendukung lihat detail, tambah material
-                      baru, dan hapus material yang ada.
-                    </p>
-                  </div>
-                </div>
-              </div>
+              <Link
+                href={`/kelola-material/${product._id}/update`}
+                className="w-full px-4 py-3 bg-primary text-white rounded-full hover:bg-yellow-600 transition font-medium flex items-center justify-center gap-2"
+              >
+                Edit Material
+              </Link>
               <button
                 type="button"
                 onClick={() => setShowDeleteModal(true)}
