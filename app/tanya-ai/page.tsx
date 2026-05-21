@@ -11,8 +11,14 @@ import {
   User,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { askGemini, askGroq } from "@/lib/actions/ai";
-import type { AIProvider, Message } from "@/types/ai";
+import {
+  type AIProvider,
+  type AssistantErrorResponse,
+  type AssistantRequest,
+  isGeminiAssistantResponse,
+  isGroqAssistantResponse,
+  type Message,
+} from "@/types/ai";
 
 // Component to format AI response with markdown-like styling
 const FormattedAIResponse = ({ content }: { content: string }) => {
@@ -199,6 +205,141 @@ const FormattedAIResponse = ({ content }: { content: string }) => {
   return <div className="space-y-1">{formatContent(content)}</div>;
 };
 
+const assistantEndpoints: Record<AIProvider, string> = {
+  gemini: "/api/assistant/gemini",
+  groq: "/api/assistant/groq",
+};
+
+function mapAIErrorMessage(
+  status: number,        
+  errorBody?: AssistantErrorResponse,
+  provider?: AIProvider,
+): string {
+  const defaultMessage =
+    errorBody?.message ||
+    errorBody?.error ||
+    "Terjadi kesalahan pada AI Assistant";
+
+  switch (status) {
+    case 400:
+      return errorBody?.message || "Pertanyaan wajib diisi";
+    case 401:
+      return "Session Anda telah berakhir, silakan login kembali";
+    case 403:
+      return "Maaf, Anda tidak memiliki akses ke AI Assistant (role tidak diizinkan)";
+    case 429:
+      return provider === "gemini"
+        ? "Kuota Gemini telah habis. Coba gunakan Groq sebagai alternatif."
+        : "Kuota AI telah habis. Silakan coba lagi nanti.";
+    case 405:
+      return "Method tidak diizinkan (endpoint AI Assistant salah atau belum aktif)";
+    case 500:
+      return "Kesalahan server, coba lagi nanti";
+    default:
+      return defaultMessage;
+  }
+}
+
+async function safeJsonParse(response: Response): Promise<unknown | undefined> {
+  try {
+    return await response.json();
+  } catch {
+    return undefined;
+  }
+}
+
+function toAssistantErrorResponse(
+  value: unknown,
+): AssistantErrorResponse | undefined {
+  if (typeof value !== "object" || value === null) {
+    return undefined;
+  }
+
+  const body = value as Record<string, unknown>;
+  const result: AssistantErrorResponse = {};
+
+  if (typeof body.message === "string") {
+    result.message = body.message;
+  }
+
+  if (typeof body.error === "string") {
+    result.error = body.error;
+  }
+
+  return result.message || result.error ? result : undefined;
+}
+
+async function askAssistant(
+  question: string,
+  provider: AIProvider,
+): Promise<string> {
+  const normalizedQuestion = question.trim();
+
+  if (!normalizedQuestion) {
+    throw new Error("Pertanyaan wajib diisi");
+  }
+
+  const requestBody: AssistantRequest = {
+    askToAssistant: normalizedQuestion,
+  };
+
+  let response: Response;
+
+  try {
+    response = await fetch(assistantEndpoints[provider], {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      credentials: "same-origin",
+      body: JSON.stringify(requestBody),
+      cache: "no-store",
+    });
+  } catch {
+    throw new Error("Kesalahan server, coba lagi nanti");
+  }
+
+  const contentType = response.headers.get("content-type") || "";
+
+  if (response.redirected || contentType.includes("text/html")) {
+    throw new Error("Session Anda telah berakhir, silakan login kembali");
+  }
+
+  const responseData = await safeJsonParse(response);
+
+  if (!response.ok) {
+    throw new Error(
+      mapAIErrorMessage(
+        response.status,
+        toAssistantErrorResponse(responseData),
+        provider,
+      ),
+    );
+  }
+
+  if (responseData === undefined) {
+    throw new Error("Server mengembalikan format respons yang tidak valid");
+  }
+
+  if (provider === "groq") {
+    if (!isGroqAssistantResponse(responseData)) {
+      throw new Error(
+        "Server mengembalikan format respons Groq yang tidak valid",
+      );
+    }
+
+    return responseData.responseMekarJSLLM;
+  }
+
+  if (!isGeminiAssistantResponse(responseData)) {
+    throw new Error(
+      "Server mengembalikan format respons Gemini yang tidak valid",
+    );
+  }
+
+  return responseData.responseGemini;
+}
+
 function isRetryableAIError(message: string): boolean {
   const normalizedMessage = message.toLowerCase();
 
@@ -274,10 +415,7 @@ const TanyaAIPage = () => {
     setError(null);
 
     try {
-      const content =
-        activeProvider === "groq"
-          ? (await askGroq(trimmedQuestion)).responseMekarJSLLM
-          : (await askGemini(trimmedQuestion)).responseGemini;
+      const content = await askAssistant(trimmedQuestion, activeProvider);
 
       const aiMessage: Message = {
         id: `${Date.now()}-${activeProvider}`,
