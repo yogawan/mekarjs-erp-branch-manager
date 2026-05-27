@@ -4,7 +4,6 @@
 import { Icon } from "@iconify/react";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import Sidebar from "@/components/Sidebar";
 
 export default function PageLoadingIndicator() {
   const pathname = usePathname();
@@ -29,23 +28,18 @@ export default function PageLoadingIndicator() {
 
       return () => clearTimeout(timer);
     }
-  });
+  }, [pathname]);
 
   if (!loading) return null;
 
   return (
-    <div className="flex">
-      <Sidebar />
-      <main className="flex-1 lg:ml-64 p-4 lg:p-8 flex items-center justify-center min-h-screen">
-        <div className="text-center">
-          <Icon
-            icon="eos-icons:three-dots-loading"
-            className="text-primary mx-auto mb-4"
-            width={200}
-            height={200}
-          />
-        </div>
-      </main>
+    <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-base-100/50 backdrop-blur-sm">
+      <Icon
+        icon="eos-icons:three-dots-loading"
+        className="text-primary"
+        width={150}
+        height={150}
+      />
     </div>
   );
 }

@@ -211,7 +211,7 @@ const assistantEndpoints: Record<AIProvider, string> = {
 };
 
 function mapAIErrorMessage(
-  status: number,        
+  status: number,
   errorBody?: AssistantErrorResponse,
   provider?: AIProvider,
 ): string {
