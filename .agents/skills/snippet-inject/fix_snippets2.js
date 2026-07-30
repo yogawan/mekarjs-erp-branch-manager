@@ -1,5 +1,5 @@
-const fs = require("fs");
-const path = require("path");
+const fs = require("node:fs");
+const path = require("node:path");
 
 const mdPath = "./.agents/WEB_RINGKASAN_SCREEN_DAN_KODE.md";
 let mdContent = fs.readFileSync(mdPath, "utf8");
