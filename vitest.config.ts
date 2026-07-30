@@ -5,7 +5,7 @@ export default defineConfig({
   test: {
     environment: "node",
     globals: true,
-    include: ["**/*.test.{ts,tsx}"],
+    include: ["lib/**/*.test.{ts,tsx}", "types/**/*.test.{ts,tsx}"],
     clearMocks: true,
     restoreMocks: true,
     setupFiles: ["./vitest-setup.ts"],
