@@ -9,7 +9,7 @@
     "lint": "biome check",
     "format": "biome format --write",
     "test:unit": "vitest run",
-    "clean": "rm -rf .next node_modules"
+    "clean": "rm -rf .next node_modules build cypress/videos cypress/screenshots"
   },
   "dependencies": {
     "@iconify/react": "^6.0.2",
