@@ -20,7 +20,7 @@ import {
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import Sidebar from "@/components/Sidebar";
+import Sidebar from "@/components/organisms/Sidebar";
 import { deletePurchase, getPurchaseById } from "@/lib/actions/purchase";
 
 interface Purchase {

@@ -6,7 +6,7 @@ import {
   Warehouse,
 } from "lucide-react";
 import Link from "next/link";
-import Sidebar from "@/components/Sidebar";
+import Sidebar from "@/components/organisms/Sidebar";
 import { getInventoryForecasts } from "@/lib/actions/forecast";
 import type { InventoryForecast } from "@/types/forecast";
 import ForecastGridClient from "./ForecastGridClient";

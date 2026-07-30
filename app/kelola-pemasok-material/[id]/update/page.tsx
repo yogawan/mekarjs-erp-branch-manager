@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import Sidebar from "@/components/Sidebar";
+import Sidebar from "@/components/organisms/Sidebar";
 import { getSupplierById, updateSupplier } from "@/lib/actions/supplier";
 import { MATERIAL_SUPPLY_OPTIONS } from "../../materialSupplyOptions";
 

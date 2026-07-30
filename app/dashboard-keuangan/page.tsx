@@ -19,8 +19,8 @@ import {
   Wallet,
 } from "lucide-react";
 import { type ReactNode, useEffect, useState } from "react";
-import PageLoadingIndicator from "@/components/PageLoadingIndicator";
-import Sidebar from "@/components/Sidebar";
+import PageLoadingIndicator from "@/components/molecules/PageLoadingIndicator";
+import Sidebar from "@/components/organisms/Sidebar";
 import {
   getFinanceAnalytics,
   getFinanceCashflow,

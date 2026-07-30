@@ -3,7 +3,7 @@
 import { Package, Plus } from "lucide-react";
 import Link from "next/link";
 import MaterialGridClient from "@/app/kelola-material/MaterialGridClient";
-import Sidebar from "@/components/Sidebar";
+import Sidebar from "@/components/organisms/Sidebar";
 import { getProducts } from "@/lib/actions/product";
 import type { Product } from "@/types/product";
 

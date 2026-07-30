@@ -14,8 +14,8 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import LogoutButton from "@/components/LogoutButton";
-import Sidebar from "@/components/Sidebar";
+import LogoutButton from "@/components/atoms/LogoutButton";
+import Sidebar from "@/components/organisms/Sidebar";
 import { getProfile, ProfileActionError } from "@/lib/actions/profile";
 import { formatDate } from "@/lib/utils/format";
 

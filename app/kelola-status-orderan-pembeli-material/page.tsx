@@ -1,6 +1,6 @@
 // @/app/kelola-status-orderan-pembeli-material/page.tsx
 
-import Sidebar from "@/components/Sidebar";
+import Sidebar from "@/components/organisms/Sidebar";
 import OrderListClient from "./OrderListClient";
 
 export default function KelolaStatusOrderanPembeliMaterialPage() {

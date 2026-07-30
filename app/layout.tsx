@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Lora } from "next/font/google";
 import "./globals.css";
-import PageLoadingIndicator from "@/components/PageLoadingIndicator";
-import TanyaAIFab from "@/components/TanyaAIFab";
+import TanyaAIFab from "@/components/atoms/TanyaAIFab";
+import PageLoadingIndicator from "@/components/molecules/PageLoadingIndicator";
 import { ThemeProvider } from "@/contexts/ThemeContext";
 
 const lora = Lora({

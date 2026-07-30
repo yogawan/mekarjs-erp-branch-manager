@@ -2,7 +2,7 @@
 
 import { Plus } from "lucide-react";
 import Link from "next/link";
-import Sidebar from "@/components/Sidebar";
+import Sidebar from "@/components/organisms/Sidebar";
 import { getCustomers } from "@/lib/actions/customer";
 import type { Customer } from "@/types/customer";
 import CustomerGridClient from "./CustomerGridClient";

@@ -13,7 +13,7 @@ import {
 import NextImage from "next/image";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import Sidebar from "@/components/Sidebar";
+import Sidebar from "@/components/organisms/Sidebar";
 import { getLandingPage } from "@/lib/actions/landingPage";
 import type { LandingPage } from "@/types/landingPage";
 

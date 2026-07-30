@@ -4,7 +4,7 @@ import { ClipboardList, DollarSign, Plus, Users } from "lucide-react";
 import Link from "next/link";
 import EmployeeBranchFilter from "@/app/kelola-karyawan/EmployeeBranchFilter";
 import EmployeeGridClient from "@/app/kelola-karyawan/EmployeeGridClient";
-import Sidebar from "@/components/Sidebar";
+import Sidebar from "@/components/organisms/Sidebar";
 import { getEmployees } from "@/lib/actions/employee";
 import { formatCurrency } from "@/lib/utils/format";
 import type { Employee } from "@/types/employee";

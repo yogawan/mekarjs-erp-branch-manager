@@ -1,7 +1,7 @@
 // @/app/catat-pembelian/page.tsx
 import { Plus } from "lucide-react";
 import Link from "next/link";
-import Sidebar from "@/components/Sidebar";
+import Sidebar from "@/components/organisms/Sidebar";
 import { getPurchases } from "@/lib/actions/purchase";
 import type { Purchase } from "@/types/purchase";
 import PurchaseGridClient from "./PurchaseGridClient";

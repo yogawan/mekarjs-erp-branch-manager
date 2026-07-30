@@ -2,7 +2,7 @@
 
 import { Plus } from "lucide-react";
 import Link from "next/link";
-import Sidebar from "@/components/Sidebar";
+import Sidebar from "@/components/organisms/Sidebar";
 import { getInventoryMovements } from "@/lib/actions/inventoryMovement";
 import MovementListClient from "./MovementListClient";
 

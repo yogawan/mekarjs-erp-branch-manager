@@ -3,7 +3,7 @@
 import { AlertTriangle, Plus } from "lucide-react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import Sidebar from "@/components/Sidebar";
+import Sidebar from "@/components/organisms/Sidebar";
 import { getInventories } from "@/lib/actions/inventory";
 import type { Inventory } from "@/types/inventory";
 import InventoryGridClient from "./InventoryGridClient";

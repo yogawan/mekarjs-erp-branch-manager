@@ -15,7 +15,7 @@ import {
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import Sidebar from "@/components/Sidebar";
+import Sidebar from "@/components/organisms/Sidebar";
 import { deleteWarehouse, getWarehouseById } from "@/lib/actions/warehouse";
 import type { Warehouse as WarehouseEntity } from "@/types/warehouse";
 

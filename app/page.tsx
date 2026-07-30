@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { Moon, Sun } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import LoginForm from "@/components/LoginForm";
+import LoginForm from "@/components/organisms/LoginForm";
 import { useTheme } from "@/contexts/ThemeContext";
 
 export default function LoginPage() {

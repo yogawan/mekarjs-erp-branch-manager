@@ -3,7 +3,7 @@
 import { Building2, Plus } from "lucide-react";
 import Link from "next/link";
 import SupplierGridClient from "@/app/kelola-pemasok-material/SupplierGridClient";
-import Sidebar from "@/components/Sidebar";
+import Sidebar from "@/components/organisms/Sidebar";
 import { getSuppliers } from "@/lib/actions/supplier";
 import type { Supplier } from "@/types/supplier";
 

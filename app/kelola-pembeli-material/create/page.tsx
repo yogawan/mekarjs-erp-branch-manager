@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import Sidebar from "@/components/Sidebar";
+import Sidebar from "@/components/organisms/Sidebar";
 import { createCustomer } from "@/lib/actions/customer";
 
 const CreateKelolaPembeliMaterialPage = () => {
