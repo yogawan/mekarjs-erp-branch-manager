@@ -50,7 +50,7 @@ describe("ThemeProvider", () => {
   });
 
   it("toggles theme", () => {
-    function Test() {
+    function _Test() {
       const { theme } = useTheme();
       return <span data-testid="t">{theme}</span>;
     }
