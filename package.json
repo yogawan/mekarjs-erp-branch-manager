@@ -8,7 +8,10 @@
     "start": "next start",
     "lint": "biome check",
     "format": "biome format --write",
-    "test:unit": "vitest run",
+    "test:unit": "vitest run --config vitest.config.ts",
+    "test:components": "vitest run --config vitest.components.config.ts",
+    "test:integration": "vitest run --config vitest.integration.config.ts",
+    "test:e2e": "cypress run",
     "clean": "rm -rf .next node_modules build cypress/videos cypress/screenshots"
   },
   "dependencies": {
@@ -24,10 +27,17 @@
   "devDependencies": {
     "@biomejs/biome": "2.2.0",
     "@tailwindcss/postcss": "^4",
+    "@testing-library/jest-dom": "^6",
+    "@testing-library/react": "^16",
+    "@testing-library/user-event": "^14",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "cypress": "^14",
+    "jsdom": "^26",
+    "msw": "^2.15.0",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^3"
   }
 }
