@@ -1,4 +1,4 @@
-import type { StoryDefault, Story } from "@ladle/react";
+import type { Story, StoryDefault } from "@ladle/react";
 import TanyaAIFab from "./TanyaAIFab";
 
 export default { title: "Atoms / TanyaAIFab" } satisfies StoryDefault;

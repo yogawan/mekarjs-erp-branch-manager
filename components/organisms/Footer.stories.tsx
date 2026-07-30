@@ -1,4 +1,4 @@
-import type { StoryDefault, Story } from "@ladle/react";
+import type { Story, StoryDefault } from "@ladle/react";
 import Footer from "./Footer";
 
 export default { title: "Organisms / Footer" } satisfies StoryDefault;

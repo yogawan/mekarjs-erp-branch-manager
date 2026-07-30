@@ -1,0 +1,54 @@
+version: 2.1
+
+orbs:
+  cypress: cypress-io/cypress@3
+
+executors:
+  bun-executor:
+    docker:
+      - image: oven/bun:latest
+
+jobs:
+  lint-and-unit:
+    executor: bun-executor
+    steps:
+      - checkout
+      - run:
+          name: Install dependencies
+          command: bun install
+      - run:
+          name: Lint
+          command: bun run lint
+      - run:
+          name: Unit tests
+          command: bun run test:unit
+
+  e2e:
+    docker:
+      - image: cypress/browsers:latest
+    steps:
+      - checkout
+      - run:
+          name: Install Bun
+          command: |
+            curl -fsSL https://bun.sh/install | bash
+            echo 'export PATH="$HOME/.bun/bin:$PATH"' >> $BASH_ENV
+            source $BASH_ENV
+      - run:
+          name: Install dependencies
+          command: bun install
+      - run:
+          name: Start Next.js and run E2E
+          command: bun run test:e2e:ci
+      - store_artifacts:
+          path: cypress/videos
+      - store_artifacts:
+          path: cypress/screenshots
+
+workflows:
+  ci:
+    jobs:
+      - lint-and-unit
+      - e2e:
+          requires:
+            - lint-and-unit

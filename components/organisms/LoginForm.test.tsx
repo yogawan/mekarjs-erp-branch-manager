@@ -1,14 +1,18 @@
 /**
  * @vitest-environment jsdom
  */
-import { describe, it, expect, vi, beforeEach } from "vitest";
+
 import { render, screen } from "@testing-library/react";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mockLoginAction = vi.hoisted(() => vi.fn(() => null));
 vi.mock("@/lib/actions/auth", () => ({ loginAction: mockLoginAction }));
 
 import LoginForm from "./LoginForm";
-beforeEach(() => { vi.clearAllMocks(); });
+
+beforeEach(() => {
+  vi.clearAllMocks();
+});
 
 describe("LoginForm", () => {
   it("renders email input", () => {

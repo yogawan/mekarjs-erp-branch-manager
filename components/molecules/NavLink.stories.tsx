@@ -1,4 +1,4 @@
-import type { StoryDefault, Story } from "@ladle/react";
+import type { Story, StoryDefault } from "@ladle/react";
 import NavLink from "./NavLink";
 
 export default { title: "Molecules / NavLink" } satisfies StoryDefault;

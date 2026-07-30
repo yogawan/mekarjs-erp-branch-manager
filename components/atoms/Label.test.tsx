@@ -2,8 +2,8 @@
  * @vitest-environment jsdom
  */
 
-import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
 import Label from "./Label";
 
 describe("Label", () => {
@@ -20,7 +20,11 @@ describe("Label", () => {
   });
 
   it("applies custom className", () => {
-    render(<Label htmlFor="input" className="text-red-500">Error</Label>);
+    render(
+      <Label htmlFor="input" className="text-red-500">
+        Error
+      </Label>,
+    );
     expect(screen.getByText("Error").className).toContain("text-red-500");
   });
 });

@@ -1,4 +1,4 @@
-import type { StoryDefault, Story } from "@ladle/react";
+import type { Story, StoryDefault } from "@ladle/react";
 import LoginForm from "./LoginForm";
 
 export default { title: "Organisms / LoginForm" } satisfies StoryDefault;

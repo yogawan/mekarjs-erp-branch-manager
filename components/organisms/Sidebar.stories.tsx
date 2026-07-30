@@ -1,4 +1,4 @@
-import type { StoryDefault, Story } from "@ladle/react";
+import type { Story, StoryDefault } from "@ladle/react";
 import Sidebar from "./Sidebar";
 
 export default { title: "Organisms / Sidebar" } satisfies StoryDefault;

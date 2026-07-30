@@ -1,14 +1,20 @@
 /**
  * @vitest-environment jsdom
  */
-import { describe, it, expect } from "vitest";
+
 import { render, screen } from "@testing-library/react";
-import ProductList from "./ProductList";
+import { describe, expect, it } from "vitest";
 import type { Product } from "@/types/product";
+import ProductList from "./ProductList";
 
 const makeProduct = (overrides: Partial<Product> = {}): Product => ({
-  _id: "1", nama: "Besi Hollow", kodeSku: "BH-001", deskripsi: "Desc",
-  satuan: "batang", hargaJual: 150000, aktif: true,
+  _id: "1",
+  nama: "Besi Hollow",
+  kodeSku: "BH-001",
+  deskripsi: "Desc",
+  satuan: "batang",
+  hargaJual: 150000,
+  aktif: true,
   cabangId: { _id: "cbg1", namaCabang: "Cabang A", kodeCabang: "CBG-A" },
   ...overrides,
 });
@@ -25,7 +31,9 @@ describe("ProductList", () => {
   });
 
   it("shows Aktif/Nonaktif badge", () => {
-    render(<ProductList products={[makeProduct({ _id: "2", aktif: false })]} />);
+    render(
+      <ProductList products={[makeProduct({ _id: "2", aktif: false })]} />,
+    );
     expect(screen.getByText("Nonaktif")).toBeInTheDocument();
   });
 });

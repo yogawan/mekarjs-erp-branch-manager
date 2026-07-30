@@ -1,4 +1,4 @@
-import type { StoryDefault, Story } from "@ladle/react";
+import type { Story, StoryDefault } from "@ladle/react";
 import LogoutButton from "./LogoutButton";
 
 export default { title: "Atoms / LogoutButton" } satisfies StoryDefault;
