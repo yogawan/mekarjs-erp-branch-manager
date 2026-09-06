@@ -2,8 +2,8 @@
 
 import {
   AlertCircle,
-  FileText,
-  MapPin,
+  ChevronLeft,
+  ChevronRight,
   Plus,
   Search,
   Warehouse,
@@ -12,6 +12,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import type { Warehouse as WarehouseEntity } from "@/types/warehouse";
+
+const ITEMS_PER_PAGE = 10;
 
 interface WarehouseListClientProps {
   initialWarehouses: WarehouseEntity[];
@@ -28,6 +30,7 @@ export default function WarehouseListClient({
   // Search and Sort states
   const [searchQuery, setSearchQuery] = useState("");
   const [sortBy, setSortBy] = useState("newest");
+  const [currentPage, setCurrentPage] = useState(1);
 
   const filteredWarehouses = useMemo(() => {
     let result = [...warehouses];
@@ -65,6 +68,23 @@ export default function WarehouseListClient({
 
     return result;
   }, [warehouses, searchQuery, sortBy]);
+
+  const totalPages = Math.max(
+    1,
+    Math.ceil(filteredWarehouses.length / ITEMS_PER_PAGE),
+  );
+  const paginatedWarehouses = filteredWarehouses.slice(
+    (currentPage - 1) * ITEMS_PER_PAGE,
+    currentPage * ITEMS_PER_PAGE,
+  );
+  const startIndex =
+    filteredWarehouses.length === 0
+      ? 0
+      : (currentPage - 1) * ITEMS_PER_PAGE + 1;
+  const endIndex = Math.min(
+    currentPage * ITEMS_PER_PAGE,
+    filteredWarehouses.length,
+  );
 
   return (
     <>
@@ -109,14 +129,20 @@ export default function WarehouseListClient({
                 type="text"
                 placeholder="Cari nama, kode, atau alamat warehouse..."
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
+                onChange={(e) => {
+                  setSearchQuery(e.target.value);
+                  setCurrentPage(1);
+                }}
                 className="w-full pl-12 pr-4 py-3 bg-background border-1 border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition text-foreground"
               />
             </div>
             <div className="relative min-w-[200px]">
               <select
                 value={sortBy}
-                onChange={(e) => setSortBy(e.target.value)}
+                onChange={(e) => {
+                  setSortBy(e.target.value);
+                  setCurrentPage(1);
+                }}
                 className="w-full pl-4 pr-10 py-3 bg-background border-1 border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent appearance-none transition text-foreground"
               >
                 <option value="newest">Terbaru</option>
@@ -148,68 +174,125 @@ export default function WarehouseListClient({
       )}
 
       {filteredWarehouses.length > 0 ? (
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 xl:grid-cols-3">
-          {filteredWarehouses.map((warehouse) => {
-            return (
-              <div
-                key={warehouse._id}
-                className="rounded-3xl border border-card-border bg-background p-6 transition hover:border-primary/50"
-              >
-                <div className="mb-4 flex items-start justify-between">
-                  <div className="flex items-start gap-3">
-                    <div className="rounded-lg bg-primary/10 p-2">
-                      <Warehouse className="h-6 w-6 text-primary" />
-                    </div>
-                    <div>
-                      <h3 className="text-lg font-semibold text-foreground">
-                        {warehouse.nama}
-                      </h3>
-                      <span className="mt-1 inline-block rounded-full bg-blue-100 px-2 py-1 text-xs font-medium text-blue-800">
-                        {warehouse.kode}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="mb-4 flex items-start gap-2">
-                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-text-secondary" />
-                  <span className="line-clamp-2 text-sm text-text-secondary">
-                    {warehouse.alamat || "Alamat warehouse belum tersedia"}
-                  </span>
-                </div>
-
-                <div className="mb-4 rounded-2xl bg-background p-3 border border-card-border">
-                  <div className="mb-2 flex items-center gap-2">
-                    <FileText className="h-4 w-4 text-text-secondary" />
-                    <span className="text-sm font-medium text-foreground">
+        <>
+          <div className="overflow-hidden rounded-3xl border border-card-border bg-background">
+            <div className="overflow-x-auto">
+              <table className="min-w-full divide-y divide-card-border">
+                <thead className="bg-background">
+                  <tr>
+                    <th className="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wide text-text-muted">
+                      Warehouse
+                    </th>
+                    <th className="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wide text-text-muted">
+                      Alamat
+                    </th>
+                    <th className="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wide text-text-muted">
                       Deskripsi
-                    </span>
-                  </div>
-                  <p className="line-clamp-2 text-sm text-text-secondary">
-                    {warehouse.deskripsi || "Belum ada deskripsi warehouse"}
-                  </p>
-                </div>
+                    </th>
+                    <th className="px-5 py-3 text-right text-xs font-semibold uppercase tracking-wide text-text-muted">
+                      Aksi
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-card-border">
+                  {paginatedWarehouses.map((warehouse) => (
+                    <tr
+                      key={warehouse._id}
+                      className="transition hover:bg-primary/5"
+                    >
+                      <td className="px-5 py-4">
+                        <p className="text-sm font-semibold text-foreground">
+                          {warehouse.nama}
+                        </p>
+                        <span className="mt-1 inline-block rounded-full bg-blue-100 px-2 py-0.5 text-xs font-medium text-blue-800">
+                          {warehouse.kode}
+                        </span>
+                      </td>
+                      <td className="max-w-[220px] px-5 py-4">
+                        <p className="truncate text-sm text-text-secondary">
+                          {warehouse.alamat ||
+                            "Alamat warehouse belum tersedia"}
+                        </p>
+                      </td>
+                      <td className="max-w-[260px] px-5 py-4">
+                        <p className="truncate text-sm text-text-secondary">
+                          {warehouse.deskripsi ||
+                            "Belum ada deskripsi warehouse"}
+                        </p>
+                      </td>
+                      <td className="whitespace-nowrap px-5 py-4">
+                        <div className="flex justify-end gap-2">
+                          <Link
+                            href={`/kelola-warehouse/${warehouse._id}/detail`}
+                            className="rounded-full border border-card-border bg-background px-4 py-2 text-sm font-medium text-foreground transition hover:bg-primary/5"
+                          >
+                            Detail
+                          </Link>
+                          <Link
+                            href={`/kelola-warehouse/${warehouse._id}/update`}
+                            className="rounded-full bg-primary px-4 py-2 text-sm font-medium text-white transition hover:bg-primary/75"
+                          >
+                            Ubah
+                          </Link>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
 
-                <div className="pt-4 border-t border-card-border flex gap-2">
-                  <Link
-                    href={`/kelola-warehouse/${warehouse._id}/detail`}
-                    className="flex-1 text-center px-4 py-2 bg-background text-foreground border border-card-border rounded-full hover:bg-primary/5 transition text-sm font-medium"
-                  >
-                    Detail
-                  </Link>
-                  <Link
-                    href={`/kelola-warehouse/${warehouse._id}/update`}
-                    className="flex-1 text-center px-4 py-2 bg-primary text-white rounded-full hover:bg-primary/75 transition text-sm font-medium"
-                  >
-                    Ubah
-                  </Link>
-                </div>
+          {/* Pagination Controls */}
+          <div className="mt-6 flex flex-col items-center justify-between gap-4 rounded-3xl border border-card-border bg-background p-6 sm:flex-row">
+            <div className="text-sm text-text-secondary">
+              Menampilkan {startIndex} - {endIndex} dari{" "}
+              {filteredWarehouses.length} data
+            </div>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setCurrentPage((page) => Math.max(1, page - 1))}
+                disabled={currentPage === 1}
+                className="rounded-full border border-card-border p-2 text-foreground transition hover:bg-card-bg disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                <ChevronLeft className="w-5 h-5" />
+              </button>
+
+              <div className="hidden gap-1 sm:flex">
+                {Array.from({ length: totalPages }, (_, i) => i + 1).map(
+                  (page) => (
+                    <button
+                      type="button"
+                      key={page}
+                      onClick={() => setCurrentPage(page)}
+                      className={`px-3 py-1 rounded-lg text-sm font-medium transition ${
+                        page === currentPage
+                          ? "bg-primary text-black"
+                          : "border border-card-border text-foreground hover:bg-card-bg"
+                      }`}
+                    >
+                      {page}
+                    </button>
+                  ),
+                )}
               </div>
-            );
-          })}
-        </div>
+
+              <button
+                type="button"
+                onClick={() =>
+                  setCurrentPage((page) => Math.min(totalPages, page + 1))
+                }
+                disabled={currentPage === totalPages}
+                className="rounded-full border border-card-border p-2 text-foreground transition hover:bg-card-bg disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                <ChevronRight className="w-5 h-5" />
+              </button>
+            </div>
+          </div>
+        </>
       ) : (
-        <div className="rounded-3xl border border-card-border bg-background py-12 text-center mt-6">
+        <div className="rounded-3xl border border-card-border bg-background py-12 text-center">
           <Warehouse className="mx-auto mb-4 h-16 w-16 text-gray-300" />
           <h3 className="mb-2 text-xl font-semibold text-foreground">
             {loadError
@@ -240,6 +323,7 @@ export default function WarehouseListClient({
                 onClick={() => {
                   setSearchQuery("");
                   setSortBy("newest");
+                  setCurrentPage(1);
                 }}
                 className="inline-flex items-center gap-2 border border-card-border px-6 py-3 rounded-xl text-foreground transition hover:bg-card-bg"
               >
