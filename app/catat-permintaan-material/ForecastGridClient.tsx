@@ -2,19 +2,21 @@
 
 import {
   AlertCircle,
-  BarChart3,
   Calendar,
+  ChevronLeft,
+  ChevronRight,
   Filter,
   Package,
   Plus,
   Search,
   TrendingUp,
-  Warehouse,
 } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { formatDate } from "@/lib/utils/format";
 import type { InventoryForecast } from "@/types/forecast";
+
+const ITEMS_PER_PAGE = 10;
 
 interface ForecastGridClientProps {
   initialForecasts: InventoryForecast[];
@@ -28,6 +30,7 @@ export default function ForecastGridClient({
   const [searchQuery, setSearchQuery] = useState("");
   const [sortBy, setSortBy] = useState("newest");
   const [periodeFilter, setPeriodeFilter] = useState("all");
+  const [currentPage, setCurrentPage] = useState(1);
 
   const filteredForecasts = useMemo(() => {
     let result = [...initialForecasts];
@@ -76,6 +79,21 @@ export default function ForecastGridClient({
     return result;
   }, [initialForecasts, searchQuery, sortBy, periodeFilter]);
 
+  const totalPages = Math.max(
+    1,
+    Math.ceil(filteredForecasts.length / ITEMS_PER_PAGE),
+  );
+  const paginatedForecasts = filteredForecasts.slice(
+    (currentPage - 1) * ITEMS_PER_PAGE,
+    currentPage * ITEMS_PER_PAGE,
+  );
+  const startIndex =
+    filteredForecasts.length === 0 ? 0 : (currentPage - 1) * ITEMS_PER_PAGE + 1;
+  const endIndex = Math.min(
+    currentPage * ITEMS_PER_PAGE,
+    filteredForecasts.length,
+  );
+
   // Get period badge
   const getPeriodBadge = (periode: string) => {
     const badges: Record<string, string> = {
@@ -100,7 +118,10 @@ export default function ForecastGridClient({
             type="text"
             placeholder="Cari nama produk, SKU, atau gudang..."
             value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
+            onChange={(e) => {
+              setSearchQuery(e.target.value);
+              setCurrentPage(1);
+            }}
             className="w-full pl-12 pr-4 py-3 bg-background border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition text-foreground"
           />
         </div>
@@ -112,7 +133,10 @@ export default function ForecastGridClient({
           </div>
           <select
             value={periodeFilter}
-            onChange={(e) => setPeriodeFilter(e.target.value)}
+            onChange={(e) => {
+              setPeriodeFilter(e.target.value);
+              setCurrentPage(1);
+            }}
             className="w-full pl-12 pr-10 py-3 bg-background border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent appearance-none transition text-foreground"
           >
             <option value="all">Semua Periode</option>
@@ -146,7 +170,10 @@ export default function ForecastGridClient({
           </div>
           <select
             value={sortBy}
-            onChange={(e) => setSortBy(e.target.value)}
+            onChange={(e) => {
+              setSortBy(e.target.value);
+              setCurrentPage(1);
+            }}
             className="w-full pl-12 pr-10 py-3 bg-background border border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent appearance-none transition text-foreground"
           >
             <option value="newest">Terbaru</option>
@@ -180,131 +207,181 @@ export default function ForecastGridClient({
         Menampilkan {filteredForecasts.length} data permintaan
       </p>
 
-      {/* Forecasts Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
-        {filteredForecasts.map((forecast) => (
-          <div
-            key={forecast._id}
-            className="bg-background border border-card-border rounded-3xl p-6 transition hover:border-primary/50"
-          >
-            {/* Header */}
-            <div className="flex justify-between items-start mb-4">
-              <div className="flex items-start gap-3">
-                <div className="p-2 bg-primary/10 rounded-lg">
-                  <TrendingUp className="w-6 h-6 text-primary" />
-                </div>
-                <div>
-                  <h3 className="font-semibold text-lg text-foreground">
-                    {forecast.produkId?.nama || "Produk Umum"}
-                  </h3>
-                  {forecast.produkId?.kodeSku && (
-                    <p className="text-xs text-text-muted mt-0.5">
-                      {forecast.produkId.kodeSku}
-                    </p>
-                  )}
-                  <span
-                    className={`inline-block px-2 py-1 rounded-full text-xs font-medium mt-1 ${getPeriodBadge(forecast.periode)}`}
-                  >
-                    {forecast.periode.charAt(0).toUpperCase() +
-                      forecast.periode.slice(1)}
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            {/* Warehouse Info */}
-            {forecast.gudangId && (
-              <div className="bg-primary/5 p-3 rounded-2xl mb-4">
-                <div className="flex items-center gap-2 mb-2">
-                  <Warehouse className="w-4 h-4 text-text-secondary" />
-                  <span className="text-sm font-medium text-foreground">
-                    Gudang
-                  </span>
-                </div>
-                <p className="text-sm font-semibold text-foreground">
-                  {forecast.gudangId.nama}
-                </p>
-                <p className="text-xs text-text-secondary mt-1">
-                  {forecast.gudangId.kode}
-                </p>
-              </div>
-            )}
-
-            {/* Stock & Demand Info */}
-            <div className="space-y-3 mb-4">
-              <div className="flex justify-between items-center">
-                <span className="text-sm text-text-secondary flex items-center gap-1">
-                  <Package className="w-4 h-4" />
-                  Stok Saat Ini
-                </span>
-                <span className="text-sm font-semibold text-foreground">
-                  {forecast.stokSaatIni}
-                </span>
-              </div>
-              <div className="flex justify-between items-center pt-2 border-t border-card-border">
-                <span className="text-sm font-medium text-foreground flex items-center gap-1">
-                  <BarChart3 className="w-4 h-4" />
-                  Permintaan Diprediksi
-                </span>
-                <span className="text-lg font-bold text-primary">
-                  {forecast.permintaanDiprediksi}
-                </span>
-              </div>
-            </div>
-
-            {/* Stock Status */}
-            <div className="mb-4">
-              {isStockSufficient(
-                forecast.stokSaatIni,
-                forecast.permintaanDiprediksi,
-              ) ? (
-                <div className="flex items-center gap-2 p-2 bg-primary dark:bg-primary/20 rounded-lg">
-                  <Package className="w-4 h-4 text-white dark:text-primary" />
-                  <span className="text-sm text-white dark:text-primary font-medium">
-                    Stok mencukupi
-                  </span>
-                </div>
-              ) : (
-                <div className="flex items-center gap-2 p-2 bg-red-50 dark:bg-red-900/20 rounded-lg">
-                  <AlertCircle className="w-4 h-4 text-red-600" />
-                  <span className="text-sm text-red-800 dark:text-red-300 font-medium">
-                    Perlu restock (
-                    {forecast.permintaanDiprediksi - forecast.stokSaatIni} unit)
-                  </span>
-                </div>
-              )}
-            </div>
-
-            {/* Prediction Date */}
-            <div className="flex items-center gap-2 text-xs text-text-muted mb-4">
-              <Calendar className="w-3 h-3" />
-              <span>
-                Prediksi untuk: {formatDate(forecast.tanggalPrediksi)}
-              </span>
-            </div>
-
-            {/* Actions */}
-            <div className="pt-4 border-t border-card-border flex gap-2">
-              <Link
-                href={`/catat-permintaan-material/${forecast._id}/detail`}
-                className="flex-1 text-center px-4 py-2 bg-background text-foreground border border-card-border rounded-full hover:bg-primary/5 transition text-sm font-medium"
-              >
-                Detail
-              </Link>
-              <Link
-                href={`/catat-permintaan-material/${forecast._id}/update`}
-                className="flex-1 text-center px-4 py-2 bg-primary text-white rounded-full hover:bg-yellow-600 transition text-sm font-medium"
-              >
-                Ubah
-              </Link>
+      {/* Forecasts Table */}
+      {filteredForecasts.length > 0 && (
+        <>
+          <div className="overflow-hidden rounded-3xl border border-card-border bg-background">
+            <div className="overflow-x-auto">
+              <table className="min-w-full divide-y divide-card-border">
+                <thead className="bg-background">
+                  <tr>
+                    <th className="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wide text-text-muted">
+                      Produk
+                    </th>
+                    <th className="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wide text-text-muted">
+                      Gudang
+                    </th>
+                    <th className="px-5 py-3 text-right text-xs font-semibold uppercase tracking-wide text-text-muted">
+                      Stok Saat Ini
+                    </th>
+                    <th className="px-5 py-3 text-right text-xs font-semibold uppercase tracking-wide text-text-muted">
+                      Permintaan Diprediksi
+                    </th>
+                    <th className="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wide text-text-muted">
+                      Status Stok
+                    </th>
+                    <th className="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wide text-text-muted">
+                      Prediksi Untuk
+                    </th>
+                    <th className="px-5 py-3 text-right text-xs font-semibold uppercase tracking-wide text-text-muted">
+                      Aksi
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-card-border">
+                  {paginatedForecasts.map((forecast) => (
+                    <tr
+                      key={forecast._id}
+                      className="transition hover:bg-primary/5"
+                    >
+                      <td className="px-5 py-4">
+                        <p className="text-sm font-semibold text-foreground">
+                          {forecast.produkId?.nama || "Produk Umum"}
+                        </p>
+                        {forecast.produkId?.kodeSku && (
+                          <p className="text-xs text-text-muted mt-0.5">
+                            {forecast.produkId.kodeSku}
+                          </p>
+                        )}
+                        <span
+                          className={`inline-block px-2 py-0.5 rounded-full text-xs font-medium mt-1 ${getPeriodBadge(forecast.periode)}`}
+                        >
+                          {forecast.periode.charAt(0).toUpperCase() +
+                            forecast.periode.slice(1)}
+                        </span>
+                      </td>
+                      <td className="px-5 py-4">
+                        {forecast.gudangId ? (
+                          <>
+                            <p className="text-sm font-medium text-foreground">
+                              {forecast.gudangId.nama}
+                            </p>
+                            <p className="mt-1 text-xs text-text-secondary">
+                              {forecast.gudangId.kode}
+                            </p>
+                          </>
+                        ) : (
+                          <span className="text-sm text-text-muted">-</span>
+                        )}
+                      </td>
+                      <td className="whitespace-nowrap px-5 py-4 text-right text-sm text-foreground">
+                        {forecast.stokSaatIni}
+                      </td>
+                      <td className="whitespace-nowrap px-5 py-4 text-right text-sm font-bold text-primary">
+                        {forecast.permintaanDiprediksi}
+                      </td>
+                      <td className="whitespace-nowrap px-5 py-4">
+                        {isStockSufficient(
+                          forecast.stokSaatIni,
+                          forecast.permintaanDiprediksi,
+                        ) ? (
+                          <div className="inline-flex items-center gap-2 rounded-lg bg-primary px-2 py-1 dark:bg-primary/20">
+                            <Package className="w-4 h-4 text-white dark:text-primary" />
+                            <span className="text-sm font-medium text-white dark:text-primary">
+                              Stok mencukupi
+                            </span>
+                          </div>
+                        ) : (
+                          <div className="inline-flex items-center gap-2 rounded-lg bg-red-50 px-2 py-1 dark:bg-red-900/20">
+                            <AlertCircle className="w-4 h-4 text-red-600" />
+                            <span className="text-sm font-medium text-red-800 dark:text-red-300">
+                              Perlu restock (
+                              {forecast.permintaanDiprediksi -
+                                forecast.stokSaatIni}{" "}
+                              unit)
+                            </span>
+                          </div>
+                        )}
+                      </td>
+                      <td className="whitespace-nowrap px-5 py-4 text-sm text-text-muted">
+                        {formatDate(forecast.tanggalPrediksi)}
+                      </td>
+                      <td className="whitespace-nowrap px-5 py-4">
+                        <div className="flex justify-end gap-2">
+                          <Link
+                            href={`/catat-permintaan-material/${forecast._id}/detail`}
+                            className="rounded-full border border-card-border bg-background px-4 py-2 text-sm font-medium text-foreground transition hover:bg-primary/5"
+                          >
+                            Detail
+                          </Link>
+                          <Link
+                            href={`/catat-permintaan-material/${forecast._id}/update`}
+                            className="rounded-full bg-primary px-4 py-2 text-sm font-medium text-white transition hover:bg-yellow-600"
+                          >
+                            Ubah
+                          </Link>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
           </div>
-        ))}
-      </div>
+
+          {/* Pagination Controls */}
+          <div className="mt-6 flex flex-col items-center justify-between gap-4 rounded-3xl border border-card-border bg-background p-6 sm:flex-row">
+            <div className="text-sm text-text-secondary">
+              Menampilkan {startIndex} - {endIndex} dari{" "}
+              {filteredForecasts.length} data
+            </div>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setCurrentPage((page) => Math.max(1, page - 1))}
+                disabled={currentPage === 1}
+                className="rounded-full border border-card-border p-2 text-foreground transition hover:bg-card-bg disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                <ChevronLeft className="w-5 h-5" />
+              </button>
+
+              <div className="hidden gap-1 sm:flex">
+                {Array.from({ length: totalPages }, (_, i) => i + 1).map(
+                  (page) => (
+                    <button
+                      type="button"
+                      key={page}
+                      onClick={() => setCurrentPage(page)}
+                      className={`px-3 py-1 rounded-lg text-sm font-medium transition ${
+                        page === currentPage
+                          ? "bg-primary text-black"
+                          : "border border-card-border text-foreground hover:bg-card-bg"
+                      }`}
+                    >
+                      {page}
+                    </button>
+                  ),
+                )}
+              </div>
+
+              <button
+                type="button"
+                onClick={() =>
+                  setCurrentPage((page) => Math.min(totalPages, page + 1))
+                }
+                disabled={currentPage === totalPages}
+                className="rounded-full border border-card-border p-2 text-foreground transition hover:bg-card-bg disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                <ChevronRight className="w-5 h-5" />
+              </button>
+            </div>
+          </div>
+        </>
+      )}
 
       {/* Empty State */}
       {filteredForecasts.length === 0 && (
-        <div className="text-center py-12 bg-background rounded-3xl border border-card-border mt-6">
+        <div className="text-center py-12 bg-background rounded-3xl border border-card-border">
           <TrendingUp className="w-16 h-16 text-gray-300 mx-auto mb-4" />
           <h3 className="text-xl font-semibold text-foreground mb-2">
             {loadError
