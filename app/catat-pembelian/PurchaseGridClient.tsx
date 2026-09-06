@@ -1,11 +1,9 @@
 "use client";
 
 import {
-  Building2,
-  Calendar,
-  DollarSign,
+  ChevronLeft,
+  ChevronRight,
   Filter,
-  Package,
   Plus,
   Search,
   ShoppingCart,
@@ -13,6 +11,8 @@ import {
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import type { Purchase } from "@/types/purchase";
+
+const ITEMS_PER_PAGE = 10;
 
 interface PurchaseGridClientProps {
   initialPurchases: Purchase[];
@@ -23,6 +23,7 @@ export default function PurchaseGridClient({
 }: PurchaseGridClientProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const [sortBy, setSortBy] = useState("newest"); // newest, oldest, highest_price, lowest_price
+  const [currentPage, setCurrentPage] = useState(1);
 
   const filteredPurchases = useMemo(() => {
     let result = [...initialPurchases];
@@ -58,6 +59,21 @@ export default function PurchaseGridClient({
     return result;
   }, [initialPurchases, searchQuery, sortBy]);
 
+  const totalPages = Math.max(
+    1,
+    Math.ceil(filteredPurchases.length / ITEMS_PER_PAGE),
+  );
+  const paginatedPurchases = filteredPurchases.slice(
+    (currentPage - 1) * ITEMS_PER_PAGE,
+    currentPage * ITEMS_PER_PAGE,
+  );
+  const startIndex =
+    filteredPurchases.length === 0 ? 0 : (currentPage - 1) * ITEMS_PER_PAGE + 1;
+  const endIndex = Math.min(
+    currentPage * ITEMS_PER_PAGE,
+    filteredPurchases.length,
+  );
+
   // Format currency
   const formatCurrency = (amount: number) => {
     return new Intl.NumberFormat("id-ID", {
@@ -87,7 +103,10 @@ export default function PurchaseGridClient({
             type="text"
             placeholder="Cari nama material atau supplier..."
             value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
+            onChange={(e) => {
+              setSearchQuery(e.target.value);
+              setCurrentPage(1);
+            }}
             className="w-full pl-12 pr-4 py-3 bg-background border-1 border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition text-foreground"
           />
         </div>
@@ -99,7 +118,10 @@ export default function PurchaseGridClient({
           </div>
           <select
             value={sortBy}
-            onChange={(e) => setSortBy(e.target.value)}
+            onChange={(e) => {
+              setSortBy(e.target.value);
+              setCurrentPage(1);
+            }}
             className="w-full pl-12 pr-10 py-3 bg-background border-1 border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent appearance-none transition text-foreground"
           >
             <option value="newest">Terbaru</option>
@@ -133,101 +155,147 @@ export default function PurchaseGridClient({
         Menampilkan {filteredPurchases.length} data pembelian
       </p>
 
-      {/* Purchases Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
-        {filteredPurchases.map((purchase) => (
-          <div
-            key={purchase._id}
-            className="bg-background border border-card-border rounded-3xl p-6 transition hover:border-primary/50"
-          >
-            {/* Header */}
-            <div className="flex justify-between items-start mb-4">
-              <div className="flex items-start gap-3">
-                <div className="p-2 bg-primary/10 rounded-lg">
-                  <Package className="w-6 h-6 text-primary" />
-                </div>
-                <div>
-                  <h3 className="font-semibold text-lg text-foreground">
-                    {purchase.namaMaterial}
-                  </h3>
-                  <span className="inline-block px-2 py-1 bg-primary/10 text-foreground rounded-full text-xs font-medium mt-1">
-                    {purchase.unit}
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            {/* Supplier Info */}
-            <div className="bg-primary/5 p-3 rounded-2xl mb-4">
-              <div className="flex items-center gap-2 mb-2">
-                <Building2 className="w-4 h-4 text-text-secondary" />
-                <span className="text-sm font-medium text-foreground">
-                  Supplier
-                </span>
-              </div>
-              <p className="text-sm font-semibold text-foreground">
-                {purchase.supplierId.namaPerusahaan}
-              </p>
-              <p className="text-xs text-text-secondary mt-1">
-                {purchase.supplierId.kontak}
-              </p>
-            </div>
-
-            {/* Purchase Details */}
-            <div className="space-y-3 mb-4">
-              <div className="flex justify-between items-center">
-                <span className="text-sm text-text-secondary">Jumlah</span>
-                <span className="text-sm font-semibold text-foreground">
-                  {purchase.jumlah} {purchase.unit}
-                </span>
-              </div>
-              <div className="flex justify-between items-center">
-                <span className="text-sm text-text-secondary">
-                  Harga per Unit
-                </span>
-                <span className="text-sm font-semibold text-foreground">
-                  {formatCurrency(purchase.hargaPerUnit)}
-                </span>
-              </div>
-              <div className="flex justify-between items-center pt-2 border-t border-card-border">
-                <span className="text-sm font-medium text-foreground flex items-center gap-1">
-                  <DollarSign className="w-4 h-4" />
-                  Total Harga
-                </span>
-                <span className="text-lg font-bold text-primary">
-                  {formatCurrency(purchase.totalHarga)}
-                </span>
-              </div>
-            </div>
-
-            {/* Date */}
-            <div className="flex items-center gap-2 text-xs text-text-muted mb-4">
-              <Calendar className="w-3 h-3" />
-              <span>{formatDate(purchase.createdAt)}</span>
-            </div>
-
-            {/* Actions */}
-            <div className="pt-4 border-t border-card-border flex gap-2">
-              <Link
-                href={`/catat-pembelian/${purchase._id}/detail`}
-                className="flex-1 text-center px-4 py-2 bg-background text-foreground border border-card-border rounded-full hover:bg-primary/5 transition text-sm font-medium"
-              >
-                Detail
-              </Link>
-              <Link
-                href={`/catat-pembelian/${purchase._id}/update`}
-                className="flex-1 text-center px-4 py-2 bg-primary text-white rounded-full hover:bg-primary/75 transition text-sm font-medium"
-              >
-                Ubah
-              </Link>
+      {/* Purchases Table */}
+      {filteredPurchases.length > 0 && (
+        <>
+          <div className="overflow-hidden rounded-3xl border border-card-border bg-background">
+            <div className="overflow-x-auto">
+              <table className="min-w-full divide-y divide-card-border">
+                <thead className="bg-background">
+                  <tr>
+                    <th className="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wide text-text-muted">
+                      Material
+                    </th>
+                    <th className="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wide text-text-muted">
+                      Supplier
+                    </th>
+                    <th className="px-5 py-3 text-right text-xs font-semibold uppercase tracking-wide text-text-muted">
+                      Jumlah
+                    </th>
+                    <th className="px-5 py-3 text-right text-xs font-semibold uppercase tracking-wide text-text-muted">
+                      Harga per Unit
+                    </th>
+                    <th className="px-5 py-3 text-right text-xs font-semibold uppercase tracking-wide text-text-muted">
+                      Total Harga
+                    </th>
+                    <th className="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wide text-text-muted">
+                      Tanggal
+                    </th>
+                    <th className="px-5 py-3 text-right text-xs font-semibold uppercase tracking-wide text-text-muted">
+                      Aksi
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-card-border">
+                  {paginatedPurchases.map((purchase) => (
+                    <tr
+                      key={purchase._id}
+                      className="transition hover:bg-primary/5"
+                    >
+                      <td className="px-5 py-4">
+                        <p className="text-sm font-semibold text-foreground">
+                          {purchase.namaMaterial}
+                        </p>
+                        <span className="mt-1 inline-block rounded-full bg-primary/10 px-2 py-0.5 text-xs font-medium text-foreground">
+                          {purchase.unit}
+                        </span>
+                      </td>
+                      <td className="px-5 py-4">
+                        <p className="text-sm font-medium text-foreground">
+                          {purchase.supplierId.namaPerusahaan}
+                        </p>
+                        <p className="mt-1 text-xs text-text-secondary">
+                          {purchase.supplierId.kontak}
+                        </p>
+                      </td>
+                      <td className="whitespace-nowrap px-5 py-4 text-right text-sm text-foreground">
+                        {purchase.jumlah} {purchase.unit}
+                      </td>
+                      <td className="whitespace-nowrap px-5 py-4 text-right text-sm text-foreground">
+                        {formatCurrency(purchase.hargaPerUnit)}
+                      </td>
+                      <td className="whitespace-nowrap px-5 py-4 text-right text-sm font-bold text-primary">
+                        {formatCurrency(purchase.totalHarga)}
+                      </td>
+                      <td className="whitespace-nowrap px-5 py-4 text-sm text-text-muted">
+                        {formatDate(purchase.createdAt)}
+                      </td>
+                      <td className="whitespace-nowrap px-5 py-4">
+                        <div className="flex justify-end gap-2">
+                          <Link
+                            href={`/catat-pembelian/${purchase._id}/detail`}
+                            className="rounded-full border border-card-border bg-background px-4 py-2 text-sm font-medium text-foreground transition hover:bg-primary/5"
+                          >
+                            Detail
+                          </Link>
+                          <Link
+                            href={`/catat-pembelian/${purchase._id}/update`}
+                            className="rounded-full bg-primary px-4 py-2 text-sm font-medium text-white transition hover:bg-primary/75"
+                          >
+                            Ubah
+                          </Link>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
           </div>
-        ))}
-      </div>
+
+          {/* Pagination Controls */}
+          <div className="mt-6 flex flex-col items-center justify-between gap-4 rounded-3xl border border-card-border bg-background p-6 sm:flex-row">
+            <div className="text-sm text-text-secondary">
+              Menampilkan {startIndex} - {endIndex} dari{" "}
+              {filteredPurchases.length} data
+            </div>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setCurrentPage((page) => Math.max(1, page - 1))}
+                disabled={currentPage === 1}
+                className="rounded-full border border-card-border p-2 text-foreground transition hover:bg-card-bg disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                <ChevronLeft className="w-5 h-5" />
+              </button>
+
+              <div className="hidden gap-1 sm:flex">
+                {Array.from({ length: totalPages }, (_, i) => i + 1).map(
+                  (page) => (
+                    <button
+                      type="button"
+                      key={page}
+                      onClick={() => setCurrentPage(page)}
+                      className={`px-3 py-1 rounded-lg text-sm font-medium transition ${
+                        page === currentPage
+                          ? "bg-primary text-black"
+                          : "border border-card-border text-foreground hover:bg-card-bg"
+                      }`}
+                    >
+                      {page}
+                    </button>
+                  ),
+                )}
+              </div>
+
+              <button
+                type="button"
+                onClick={() =>
+                  setCurrentPage((page) => Math.min(totalPages, page + 1))
+                }
+                disabled={currentPage === totalPages}
+                className="rounded-full border border-card-border p-2 text-foreground transition hover:bg-card-bg disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                <ChevronRight className="w-5 h-5" />
+              </button>
+            </div>
+          </div>
+        </>
+      )}
 
       {/* Empty State */}
       {filteredPurchases.length === 0 && (
-        <div className="text-center py-12 bg-background rounded-3xl border border-card-border mt-6">
+        <div className="text-center py-12 bg-background rounded-3xl border border-card-border">
           <ShoppingCart className="w-16 h-16 text-gray-300 mx-auto mb-4" />
           <h3 className="text-xl font-semibold text-foreground mb-2">
             {initialPurchases.length === 0
