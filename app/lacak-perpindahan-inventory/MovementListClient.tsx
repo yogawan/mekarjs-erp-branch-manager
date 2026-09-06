@@ -3,17 +3,18 @@
 import {
   AlertCircle,
   ArrowRight,
-  Calendar,
-  FileText,
+  ChevronLeft,
+  ChevronRight,
   Filter,
   Package,
   Search,
-  Warehouse,
 } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import type { InventoryMovement } from "@/types/inventoryMovement";
+
+const ITEMS_PER_PAGE = 10;
 
 interface Props {
   initialMovements: InventoryMovement[];
@@ -31,6 +32,7 @@ export default function MovementListClient({
   const [searchQuery, setSearchQuery] = useState("");
   const [filterType, setFilterType] = useState(""); // "" means All
   const [sortBy, setSortBy] = useState("newest"); // "newest", "oldest", "qty_desc", "qty_asc"
+  const [currentPage, setCurrentPage] = useState(1);
 
   const formatDate = (dateString: string) => {
     return new Date(dateString).toLocaleDateString("id-ID", {
@@ -93,12 +95,28 @@ export default function MovementListClient({
     return result;
   }, [movements, filterType, searchQuery, sortBy]);
 
+  const totalPages = Math.max(
+    1,
+    Math.ceil(filteredMovements.length / ITEMS_PER_PAGE),
+  );
+  const paginatedMovements = filteredMovements.slice(
+    (currentPage - 1) * ITEMS_PER_PAGE,
+    currentPage * ITEMS_PER_PAGE,
+  );
+  const startIndex =
+    filteredMovements.length === 0 ? 0 : (currentPage - 1) * ITEMS_PER_PAGE + 1;
+  const endIndex = Math.min(
+    currentPage * ITEMS_PER_PAGE,
+    filteredMovements.length,
+  );
+
   const isFiltersActive = searchQuery || filterType || sortBy !== "newest";
 
   const handleResetFilters = () => {
     setSearchQuery("");
     setFilterType("");
     setSortBy("newest");
+    setCurrentPage(1);
   };
 
   return (
@@ -176,7 +194,10 @@ export default function MovementListClient({
                 type="text"
                 placeholder="Cari produk, SKU, atau nama gudang..."
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
+                onChange={(e) => {
+                  setSearchQuery(e.target.value);
+                  setCurrentPage(1);
+                }}
                 className="w-full pl-12 pr-4 py-3 bg-background border-1 border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition text-foreground"
               />
             </div>
@@ -188,7 +209,10 @@ export default function MovementListClient({
                 </div>
                 <select
                   value={filterType}
-                  onChange={(e) => setFilterType(e.target.value)}
+                  onChange={(e) => {
+                    setFilterType(e.target.value);
+                    setCurrentPage(1);
+                  }}
                   className="w-full pl-12 pr-10 py-3 bg-background border-1 border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent appearance-none transition text-foreground"
                 >
                   <option value="">Semua Tipe</option>
@@ -219,7 +243,10 @@ export default function MovementListClient({
               <div className="relative min-w-[200px]">
                 <select
                   value={sortBy}
-                  onChange={(e) => setSortBy(e.target.value)}
+                  onChange={(e) => {
+                    setSortBy(e.target.value);
+                    setCurrentPage(1);
+                  }}
                   className="w-full pl-4 pr-10 py-3 bg-background border-1 border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent appearance-none transition text-foreground"
                 >
                   <option value="newest">Terbaru</option>
@@ -295,123 +322,168 @@ export default function MovementListClient({
           )}
         </div>
       ) : (
-        <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
-          {filteredMovements.map((movement) => (
-            <div
-              key={movement._id}
-              className="bg-background border border-card-border rounded-3xl p-6 transition hover:border-primary/50"
-            >
-              <div className="flex items-start gap-3 mb-4">
-                <div className="p-2 bg-primary/20 rounded-lg">
-                  <Package className="w-6 h-6 text-primary" />
-                </div>
-                <div className="flex-1">
-                  <h3 className="font-semibold text-foreground">
-                    {movement.produkId.nama}
-                  </h3>
-                  <p className="text-xs text-text-secondary">
-                    SKU: {movement.produkId.kodeSku}
-                  </p>
-                  <span className="inline-block mt-1 px-2 py-1 bg-primary/20 text-foreground rounded-full text-xs font-medium border border-primary/30">
-                    {movement.tipe}
-                  </span>
-                </div>
-              </div>
-
-              <div className="bg-primary/10 p-3 rounded-2xl mb-4 border border-card-border">
-                <p className="text-xs text-text-secondary mb-1">Jumlah</p>
-                <p className="text-lg font-bold text-foreground">
-                  {movement.jumlah} {movement.produkId.satuan}
-                </p>
-              </div>
-
-              {movement.tipe === "TRANSFER" ? (
-                <div className="space-y-3 mb-4">
-                  <div className="flex items-center gap-2">
-                    <div className="flex-1 bg-primary/10 p-3 rounded-2xl border border-primary/30">
-                      <div className="flex items-center gap-2 mb-1">
-                        <Warehouse className="w-4 h-4 text-primary" />
-                        <p className="text-xs text-primary font-medium">Dari</p>
-                      </div>
-                      <p className="font-semibold text-sm text-foreground">
-                        {movement.gudangAsalId?.nama || "-"}
-                      </p>
-                      <p className="text-xs text-text-secondary">
-                        {movement.gudangAsalId?.kode || "-"}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex justify-center">
-                    <ArrowRight className="w-5 h-5 text-text-muted" />
-                  </div>
-
-                  <div className="flex items-center gap-2">
-                    <div className="flex-1 bg-primary/10 p-3 rounded-2xl border border-primary/30">
-                      <div className="flex items-center gap-2 mb-1">
-                        <Warehouse className="w-4 h-4 text-primary" />
-                        <p className="text-xs text-primary font-medium">Ke</p>
-                      </div>
-                      <p className="font-semibold text-sm text-foreground">
-                        {movement.gudangTujuanId?.nama || "-"}
-                      </p>
-                      <p className="text-xs text-text-secondary">
-                        {movement.gudangTujuanId?.kode || "-"}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              ) : (
-                <div className="mb-4 bg-primary/10 p-3 rounded-2xl border border-primary/30">
-                  <div className="flex items-center gap-2 mb-1">
-                    <Warehouse className="w-4 h-4 text-primary" />
-                    <p className="text-xs text-primary font-medium">Gudang</p>
-                  </div>
-                  <p className="font-semibold text-sm text-foreground">
-                    {movement.gudangId?.nama || "-"}
-                  </p>
-                  <p className="text-xs text-text-secondary">
-                    {movement.gudangId?.kode || "-"}
-                  </p>
-                </div>
-              )}
-
-              {movement.catatan && (
-                <div className="bg-background p-3 rounded-2xl mb-4 border border-card-border">
-                  <div className="flex items-center gap-2 mb-1">
-                    <FileText className="w-4 h-4 text-text-secondary" />
-                    <p className="text-xs text-text-secondary font-medium">
+        <>
+          <div className="overflow-hidden rounded-3xl border border-card-border bg-background">
+            <div className="overflow-x-auto">
+              <table className="min-w-full divide-y divide-card-border">
+                <thead className="bg-background">
+                  <tr>
+                    <th className="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wide text-text-muted">
+                      Produk
+                    </th>
+                    <th className="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wide text-text-muted">
+                      Tipe
+                    </th>
+                    <th className="px-5 py-3 text-right text-xs font-semibold uppercase tracking-wide text-text-muted">
+                      Jumlah
+                    </th>
+                    <th className="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wide text-text-muted">
+                      Gudang
+                    </th>
+                    <th className="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wide text-text-muted">
                       Catatan
-                    </p>
-                  </div>
-                  <p className="text-sm text-foreground">{movement.catatan}</p>
-                </div>
-              )}
-
-              <div className="pt-3 border-t border-card-border mb-4">
-                <div className="flex items-center gap-2 text-xs text-text-muted">
-                  <Calendar className="w-3 h-3" />
-                  <span>{formatDate(movement.createdAt)}</span>
-                </div>
-              </div>
-
-              <div className="pt-4 border-t border-card-border flex gap-2">
-                <Link
-                  href={`/lacak-perpindahan-inventory/${movement._id}/detail`}
-                  className="flex-1 text-center px-4 py-2 bg-background text-foreground border border-card-border rounded-full hover:bg-primary/5 transition text-sm font-medium"
-                >
-                  Detail
-                </Link>
-                <Link
-                  href={`/lacak-perpindahan-inventory/${movement._id}/update`}
-                  className="flex-1 text-center px-4 py-2 bg-primary text-white rounded-full hover:bg-primary/75 transition text-sm font-medium"
-                >
-                  Ubah
-                </Link>
-              </div>
+                    </th>
+                    <th className="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wide text-text-muted">
+                      Tanggal
+                    </th>
+                    <th className="px-5 py-3 text-right text-xs font-semibold uppercase tracking-wide text-text-muted">
+                      Aksi
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-card-border">
+                  {paginatedMovements.map((movement) => (
+                    <tr
+                      key={movement._id}
+                      className="transition hover:bg-primary/5"
+                    >
+                      <td className="px-5 py-4">
+                        <p className="text-sm font-semibold text-foreground">
+                          {movement.produkId.nama}
+                        </p>
+                        <p className="mt-0.5 text-xs text-text-secondary">
+                          {movement.produkId.kodeSku}
+                        </p>
+                      </td>
+                      <td className="whitespace-nowrap px-5 py-4">
+                        <span className="inline-block rounded-full border border-primary/30 bg-primary/20 px-2 py-0.5 text-xs font-medium text-foreground">
+                          {movement.tipe}
+                        </span>
+                      </td>
+                      <td className="whitespace-nowrap px-5 py-4 text-right text-sm font-bold text-foreground">
+                        {movement.jumlah} {movement.produkId.satuan}
+                      </td>
+                      <td className="px-5 py-4">
+                        {movement.tipe === "TRANSFER" ? (
+                          <div className="flex items-center gap-2 text-sm">
+                            <div>
+                              <p className="font-medium text-foreground">
+                                {movement.gudangAsalId?.nama || "-"}
+                              </p>
+                              <p className="text-xs text-text-secondary">
+                                {movement.gudangAsalId?.kode || "-"}
+                              </p>
+                            </div>
+                            <ArrowRight className="w-4 h-4 shrink-0 text-text-muted" />
+                            <div>
+                              <p className="font-medium text-foreground">
+                                {movement.gudangTujuanId?.nama || "-"}
+                              </p>
+                              <p className="text-xs text-text-secondary">
+                                {movement.gudangTujuanId?.kode || "-"}
+                              </p>
+                            </div>
+                          </div>
+                        ) : (
+                          <>
+                            <p className="text-sm font-medium text-foreground">
+                              {movement.gudangId?.nama || "-"}
+                            </p>
+                            <p className="mt-0.5 text-xs text-text-secondary">
+                              {movement.gudangId?.kode || "-"}
+                            </p>
+                          </>
+                        )}
+                      </td>
+                      <td className="max-w-[200px] px-5 py-4">
+                        <p className="truncate text-sm text-text-secondary">
+                          {movement.catatan || "-"}
+                        </p>
+                      </td>
+                      <td className="whitespace-nowrap px-5 py-4 text-sm text-text-muted">
+                        {formatDate(movement.createdAt)}
+                      </td>
+                      <td className="whitespace-nowrap px-5 py-4">
+                        <div className="flex justify-end gap-2">
+                          <Link
+                            href={`/lacak-perpindahan-inventory/${movement._id}/detail`}
+                            className="rounded-full border border-card-border bg-background px-4 py-2 text-sm font-medium text-foreground transition hover:bg-primary/5"
+                          >
+                            Detail
+                          </Link>
+                          <Link
+                            href={`/lacak-perpindahan-inventory/${movement._id}/update`}
+                            className="rounded-full bg-primary px-4 py-2 text-sm font-medium text-white transition hover:bg-primary/75"
+                          >
+                            Ubah
+                          </Link>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
-          ))}
-        </div>
+          </div>
+
+          {/* Pagination Controls */}
+          <div className="flex flex-col items-center justify-between gap-4 rounded-3xl border border-card-border bg-background p-6 sm:flex-row">
+            <div className="text-sm text-text-secondary">
+              Menampilkan {startIndex} - {endIndex} dari{" "}
+              {filteredMovements.length} data
+            </div>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setCurrentPage((page) => Math.max(1, page - 1))}
+                disabled={currentPage === 1}
+                className="rounded-full border border-card-border p-2 text-foreground transition hover:bg-card-bg disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                <ChevronLeft className="w-5 h-5" />
+              </button>
+
+              <div className="hidden gap-1 sm:flex">
+                {Array.from({ length: totalPages }, (_, i) => i + 1).map(
+                  (page) => (
+                    <button
+                      type="button"
+                      key={page}
+                      onClick={() => setCurrentPage(page)}
+                      className={`px-3 py-1 rounded-lg text-sm font-medium transition ${
+                        page === currentPage
+                          ? "bg-primary text-black"
+                          : "border border-card-border text-foreground hover:bg-card-bg"
+                      }`}
+                    >
+                      {page}
+                    </button>
+                  ),
+                )}
+              </div>
+
+              <button
+                type="button"
+                onClick={() =>
+                  setCurrentPage((page) => Math.min(totalPages, page + 1))
+                }
+                disabled={currentPage === totalPages}
+                className="rounded-full border border-card-border p-2 text-foreground transition hover:bg-card-bg disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                <ChevronRight className="w-5 h-5" />
+              </button>
+            </div>
+          </div>
+        </>
       )}
     </div>
   );
