@@ -4,10 +4,8 @@ import {
   ChevronLeft,
   ChevronRight,
   Filter,
-  Package,
   Search,
   ShoppingCart,
-  User,
 } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
@@ -283,117 +281,110 @@ export default function OrderListClient() {
         </div>
       )}
 
-      {/* Orders Grid */}
+      {/* Orders Table */}
       {!loading &&
         (orders.length > 0 ? (
           <>
-            <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6 mb-6">
-              {orders.map((order) => (
-                <div
-                  key={order._id}
-                  className="bg-background border border-card-border rounded-3xl p-6 transition hover:border-primary/50"
-                >
-                  {/* Header */}
-                  <div className="flex justify-between items-start mb-4">
-                    <div className="flex items-start gap-3">
-                      <div className="p-2 bg-primary/10 rounded-lg">
-                        <ShoppingCart className="w-6 h-6 text-primary" />
-                      </div>
-                      <div>
-                        <h3 className="font-semibold text-sm text-foreground">
-                          {order.orderId}
-                        </h3>
-                        <p className="text-xs text-text-muted mt-1">
-                          {formatDate(order.createdAt)}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Status Badges */}
-                  <div className="flex gap-2 mb-4">
-                    <span
-                      className={`inline-block px-2 py-1 rounded-full text-xs font-medium ${getPaymentStatusBadge(order.paymentStatus)}`}
-                    >
-                      {order.paymentStatus}
-                    </span>
-                    <span
-                      className={`inline-block px-2 py-1 rounded-full text-xs font-medium ${getOrderStatusBadge(order.orderStatus)}`}
-                    >
-                      {order.orderStatus}
-                    </span>
-                  </div>
-
-                  {/* Customer Info */}
-                  <div className="bg-primary/5 p-3 rounded-2xl mb-4 border border-card-border">
-                    <div className="flex items-center gap-2 mb-2">
-                      <User className="w-4 h-4 text-primary" />
-                      <span className="text-sm font-medium text-foreground">
+            <div className="mb-6 overflow-hidden rounded-3xl border border-card-border bg-background">
+              <div className="overflow-x-auto">
+                <table className="min-w-full divide-y divide-card-border">
+                  <thead className="bg-background">
+                    <tr>
+                      <th className="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wide text-text-muted">
+                        Order
+                      </th>
+                      <th className="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wide text-text-muted">
+                        Status
+                      </th>
+                      <th className="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wide text-text-muted">
                         Pelanggan
-                      </span>
-                    </div>
-                    <p className="text-sm font-semibold text-foreground">
-                      {order.customerId.nama}
-                    </p>
-                    <p className="text-xs text-text-secondary mt-1">
-                      {order.customerId.email}
-                    </p>
-                  </div>
-
-                  {/* Product Info */}
-                  <div className="mb-4">
-                    <div className="flex items-center gap-2 mb-2">
-                      <Package className="w-4 h-4 text-primary" />
-                      <span className="text-sm font-medium text-foreground">
+                      </th>
+                      <th className="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wide text-text-muted">
                         Produk
-                      </span>
-                    </div>
-                    <p className="text-sm font-semibold text-foreground">
-                      {order.productId.nama}
-                    </p>
-                    <p className="text-xs text-text-secondary">
-                      {order.productId.kodeSku} • {order.quantity}{" "}
-                      {order.productId.satuan}
-                    </p>
-                  </div>
-
-                  {/* Price Details */}
-                  <div className="space-y-2 mb-4 pt-3 border-t border-card-border">
-                    <div className="flex justify-between items-center">
-                      <span className="text-sm text-text-secondary">
+                      </th>
+                      <th className="px-5 py-3 text-right text-xs font-semibold uppercase tracking-wide text-text-muted">
                         Harga Satuan
-                      </span>
-                      <span className="text-sm font-semibold text-foreground">
-                        {formatCurrency(order.productId.hargaJual)}
-                      </span>
-                    </div>
-                    <div className="flex justify-between items-center">
-                      <span className="text-sm font-medium text-foreground">
+                      </th>
+                      <th className="px-5 py-3 text-right text-xs font-semibold uppercase tracking-wide text-text-muted">
                         Total
-                      </span>
-                      <span className="text-lg font-bold text-primary">
-                        {formatCurrency(order.grossAmount)}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Actions */}
-                  <div className="pt-4 border-t border-card-border flex gap-2">
-                    <Link
-                      href={`/kelola-status-orderan-pembeli-material/${order._id}/detail`}
-                      className="flex-1 text-center px-4 py-2 bg-background text-foreground border border-card-border rounded-full hover:bg-primary/5 transition text-sm font-medium"
-                    >
-                      Detail
-                    </Link>
-                    <Link
-                      href={`/kelola-status-orderan-pembeli-material/${order._id}/update`}
-                      className="flex-[1.5] text-center px-4 py-2 bg-primary text-white rounded-full hover:bg-primary/75 transition text-sm font-medium"
-                    >
-                      Ubah Status Pengiriman
-                    </Link>
-                  </div>
-                </div>
-              ))}
+                      </th>
+                      <th className="px-5 py-3 text-right text-xs font-semibold uppercase tracking-wide text-text-muted">
+                        Aksi
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-card-border">
+                    {orders.map((order) => (
+                      <tr
+                        key={order._id}
+                        className="transition hover:bg-primary/5"
+                      >
+                        <td className="whitespace-nowrap px-5 py-4">
+                          <p className="text-sm font-semibold text-foreground">
+                            {order.orderId}
+                          </p>
+                          <p className="mt-1 text-xs text-text-muted">
+                            {formatDate(order.createdAt)}
+                          </p>
+                        </td>
+                        <td className="px-5 py-4">
+                          <div className="flex flex-col items-start gap-1">
+                            <span
+                              className={`inline-block px-2 py-0.5 rounded-full text-xs font-medium ${getPaymentStatusBadge(order.paymentStatus)}`}
+                            >
+                              {order.paymentStatus}
+                            </span>
+                            <span
+                              className={`inline-block px-2 py-0.5 rounded-full text-xs font-medium ${getOrderStatusBadge(order.orderStatus)}`}
+                            >
+                              {order.orderStatus}
+                            </span>
+                          </div>
+                        </td>
+                        <td className="px-5 py-4">
+                          <p className="text-sm font-medium text-foreground">
+                            {order.customerId.nama}
+                          </p>
+                          <p className="mt-1 text-xs text-text-secondary">
+                            {order.customerId.email}
+                          </p>
+                        </td>
+                        <td className="px-5 py-4">
+                          <p className="text-sm font-medium text-foreground">
+                            {order.productId.nama}
+                          </p>
+                          <p className="mt-1 text-xs text-text-secondary">
+                            {order.productId.kodeSku} • {order.quantity}{" "}
+                            {order.productId.satuan}
+                          </p>
+                        </td>
+                        <td className="whitespace-nowrap px-5 py-4 text-right text-sm text-foreground">
+                          {formatCurrency(order.productId.hargaJual)}
+                        </td>
+                        <td className="whitespace-nowrap px-5 py-4 text-right text-sm font-bold text-primary">
+                          {formatCurrency(order.grossAmount)}
+                        </td>
+                        <td className="whitespace-nowrap px-5 py-4">
+                          <div className="flex justify-end gap-2">
+                            <Link
+                              href={`/kelola-status-orderan-pembeli-material/${order._id}/detail`}
+                              className="rounded-full border border-card-border bg-background px-4 py-2 text-sm font-medium text-foreground transition hover:bg-primary/5"
+                            >
+                              Detail
+                            </Link>
+                            <Link
+                              href={`/kelola-status-orderan-pembeli-material/${order._id}/update`}
+                              className="rounded-full bg-primary px-4 py-2 text-sm font-medium text-white transition hover:bg-primary/75"
+                            >
+                              Ubah Status
+                            </Link>
+                          </div>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </div>
 
             {/* Pagination Controls */}
