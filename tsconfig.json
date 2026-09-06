@@ -30,5 +30,20 @@
     ".next/dev/types/**/*.ts",
     "**/*.mts"
   ],
-  "exclude": ["node_modules", "**/*.stories.ts", "**/*.stories.tsx", "**/*.test.ts", "**/*.test.tsx", "**/*.cy.ts", "**/*.cy.tsx", "vite.config.ts", "vitest.config.ts", "vitest.components.config.ts", "vitest.integration.config.ts", "cypress.config.ts", "cypress", "tests"]
+  "exclude": [
+    "node_modules",
+    "**/*.stories.ts",
+    "**/*.stories.tsx",
+    "**/*.test.ts",
+    "**/*.test.tsx",
+    "**/*.cy.ts",
+    "**/*.cy.tsx",
+    "vite.config.ts",
+    "vitest.config.ts",
+    "vitest.components.config.ts",
+    "vitest.integration.config.ts",
+    "cypress.config.ts",
+    "cypress",
+    "tests"
+  ]
 }
