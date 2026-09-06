@@ -1,19 +1,20 @@
 "use client";
 
 import {
-  Building2,
-  DollarSign,
+  ChevronLeft,
+  ChevronRight,
   Filter,
   Package,
   Plus,
   Search,
-  Tag,
 } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import MaterialBranchFilter from "@/app/kelola-material/MaterialBranchFilter";
 import { formatCurrency } from "@/lib/utils/format";
 import type { Product } from "@/types/product";
+
+const ITEMS_PER_PAGE = 10;
 
 interface MaterialBranchOption {
   _id: string;
@@ -37,6 +38,7 @@ export default function MaterialGridClient({
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
   const [sortBy, setSortBy] = useState("newest");
+  const [currentPage, setCurrentPage] = useState(1);
 
   const filteredProducts = useMemo(() => {
     let result = [...initialProducts];
@@ -83,6 +85,21 @@ export default function MaterialGridClient({
     return result;
   }, [initialProducts, searchQuery, statusFilter, sortBy]);
 
+  const totalPages = Math.max(
+    1,
+    Math.ceil(filteredProducts.length / ITEMS_PER_PAGE),
+  );
+  const paginatedProducts = filteredProducts.slice(
+    (currentPage - 1) * ITEMS_PER_PAGE,
+    currentPage * ITEMS_PER_PAGE,
+  );
+  const startIndex =
+    filteredProducts.length === 0 ? 0 : (currentPage - 1) * ITEMS_PER_PAGE + 1;
+  const endIndex = Math.min(
+    currentPage * ITEMS_PER_PAGE,
+    filteredProducts.length,
+  );
+
   return (
     <div>
       {/* Search and Filter Controls */}
@@ -94,7 +111,10 @@ export default function MaterialGridClient({
             type="text"
             placeholder="Cari nama, SKU, deskripsi, atau cabang..."
             value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
+            onChange={(e) => {
+              setSearchQuery(e.target.value);
+              setCurrentPage(1);
+            }}
             className="w-full pl-12 pr-4 py-3 bg-background border-1 border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition text-foreground"
           />
         </div>
@@ -106,7 +126,10 @@ export default function MaterialGridClient({
           </div>
           <select
             value={statusFilter}
-            onChange={(e) => setStatusFilter(e.target.value)}
+            onChange={(e) => {
+              setStatusFilter(e.target.value);
+              setCurrentPage(1);
+            }}
             className="w-full pl-12 pr-10 py-3 bg-background border-1 border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent appearance-none transition text-foreground"
           >
             <option value="all">Semua Status</option>
@@ -139,7 +162,10 @@ export default function MaterialGridClient({
           </div>
           <select
             value={sortBy}
-            onChange={(e) => setSortBy(e.target.value)}
+            onChange={(e) => {
+              setSortBy(e.target.value);
+              setCurrentPage(1);
+            }}
             className="w-full pl-12 pr-10 py-3 bg-background border-1 border-card-border rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent appearance-none transition text-foreground"
           >
             <option value="newest">Terbaru</option>
@@ -180,108 +206,155 @@ export default function MaterialGridClient({
         Menampilkan {filteredProducts.length} data material
       </p>
 
-      {/* Products Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
-        {filteredProducts.map((product) => (
-          <div
-            key={product._id}
-            className="bg-background border border-card-border rounded-3xl p-6 transition hover:border-primary/50"
-          >
-            {/* Header */}
-            <div className="flex justify-between items-start mb-4">
-              <div className="flex items-start gap-3">
-                <div className="p-2 bg-primary/10 rounded-lg">
-                  <Package className="w-6 h-6 text-primary" />
-                </div>
-                <div>
-                  <h3 className="font-semibold text-lg text-foreground">
-                    {product.nama}
-                  </h3>
-                  <span
-                    className={`inline-block px-2 py-1 rounded-full text-xs font-medium mt-1 ${
-                      product.aktif
-                        ? "bg-green-100 text-green-800"
-                        : "bg-red-100 text-red-800"
-                    }`}
-                  >
-                    {product.aktif ? "Aktif" : "Nonaktif"}
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            {/* SKU */}
-            <div className="flex items-center gap-2 mb-4">
-              <Tag className="w-4 h-4 text-text-secondary" />
-              <span className="text-sm font-medium text-foreground">
-                SKU: {product.kodeSku}
-              </span>
-            </div>
-
-            {/* Branch Info */}
-            <div className="bg-primary/5 p-3 rounded-2xl mb-4">
-              <div className="flex items-center gap-2 mb-2">
-                <Building2 className="w-4 h-4 text-text-secondary" />
-                <span className="text-sm font-medium text-foreground">
-                  Cabang
-                </span>
-              </div>
-              <p className="text-sm font-semibold text-foreground">
-                {product.cabangId.namaCabang}
-              </p>
-              <p className="text-xs text-text-secondary mt-1">
-                {product.cabangId.kodeCabang}
-              </p>
-            </div>
-
-            {/* Description */}
-            <div className="mb-4">
-              <p className="text-sm text-text-secondary line-clamp-2">
-                {product.deskripsi}
-              </p>
-            </div>
-
-            {/* Price & Unit */}
-            <div className="space-y-3 mb-4">
-              <div className="flex justify-between items-center">
-                <span className="text-sm text-text-secondary">Satuan</span>
-                <span className="text-sm font-semibold text-foreground">
-                  {product.satuan}
-                </span>
-              </div>
-              <div className="flex justify-between items-center pt-2 border-t border-card-border">
-                <span className="text-sm font-medium text-foreground flex items-center gap-1">
-                  <DollarSign className="w-4 h-4" />
-                  Harga Jual
-                </span>
-                <span className="text-lg font-bold text-primary">
-                  {formatCurrency(product.hargaJual)}
-                </span>
-              </div>
-            </div>
-
-            {/* Actions */}
-            <div className="pt-4 border-t border-card-border flex gap-2">
-              <Link
-                href={`/kelola-material/${product._id}/detail`}
-                className="flex-1 text-center px-4 py-2 bg-background text-foreground border border-card-border rounded-full hover:bg-primary/5 transition text-sm font-medium"
-              >
-                Detail
-              </Link>
-              <Link
-                href={`/kelola-material/${product._id}/update`}
-                className="flex-1 text-center px-4 py-2 bg-primary text-white rounded-full hover:bg-yellow-600 transition text-sm font-medium"
-              >
-                Ubah
-              </Link>
+      {/* Products Table */}
+      {filteredProducts.length > 0 && (
+        <>
+          <div className="overflow-hidden rounded-3xl border border-card-border bg-background">
+            <div className="overflow-x-auto">
+              <table className="min-w-full divide-y divide-card-border">
+                <thead className="bg-background">
+                  <tr>
+                    <th className="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wide text-text-muted">
+                      Material
+                    </th>
+                    <th className="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wide text-text-muted">
+                      SKU
+                    </th>
+                    <th className="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wide text-text-muted">
+                      Cabang
+                    </th>
+                    <th className="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wide text-text-muted">
+                      Deskripsi
+                    </th>
+                    <th className="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wide text-text-muted">
+                      Satuan
+                    </th>
+                    <th className="px-5 py-3 text-right text-xs font-semibold uppercase tracking-wide text-text-muted">
+                      Harga Jual
+                    </th>
+                    <th className="px-5 py-3 text-right text-xs font-semibold uppercase tracking-wide text-text-muted">
+                      Aksi
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-card-border">
+                  {paginatedProducts.map((product) => (
+                    <tr
+                      key={product._id}
+                      className="transition hover:bg-primary/5"
+                    >
+                      <td className="px-5 py-4">
+                        <p className="text-sm font-semibold text-foreground">
+                          {product.nama}
+                        </p>
+                        <span
+                          className={`inline-block px-2 py-0.5 rounded-full text-xs font-medium mt-1 ${
+                            product.aktif
+                              ? "bg-green-100 text-green-800"
+                              : "bg-red-100 text-red-800"
+                          }`}
+                        >
+                          {product.aktif ? "Aktif" : "Nonaktif"}
+                        </span>
+                      </td>
+                      <td className="whitespace-nowrap px-5 py-4 text-sm text-foreground">
+                        {product.kodeSku}
+                      </td>
+                      <td className="px-5 py-4">
+                        <p className="text-sm font-medium text-foreground">
+                          {product.cabangId.namaCabang}
+                        </p>
+                        <p className="mt-1 text-xs text-text-secondary">
+                          {product.cabangId.kodeCabang}
+                        </p>
+                      </td>
+                      <td className="max-w-[220px] px-5 py-4">
+                        <p className="truncate text-sm text-text-secondary">
+                          {product.deskripsi}
+                        </p>
+                      </td>
+                      <td className="whitespace-nowrap px-5 py-4 text-sm text-foreground">
+                        {product.satuan}
+                      </td>
+                      <td className="whitespace-nowrap px-5 py-4 text-right text-sm font-bold text-primary">
+                        {formatCurrency(product.hargaJual)}
+                      </td>
+                      <td className="whitespace-nowrap px-5 py-4">
+                        <div className="flex justify-end gap-2">
+                          <Link
+                            href={`/kelola-material/${product._id}/detail`}
+                            className="rounded-full border border-card-border bg-background px-4 py-2 text-sm font-medium text-foreground transition hover:bg-primary/5"
+                          >
+                            Detail
+                          </Link>
+                          <Link
+                            href={`/kelola-material/${product._id}/update`}
+                            className="rounded-full bg-primary px-4 py-2 text-sm font-medium text-white transition hover:bg-yellow-600"
+                          >
+                            Ubah
+                          </Link>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
           </div>
-        ))}
-      </div>
+
+          {/* Pagination Controls */}
+          <div className="mt-6 flex flex-col items-center justify-between gap-4 rounded-3xl border border-card-border bg-background p-6 sm:flex-row">
+            <div className="text-sm text-text-secondary">
+              Menampilkan {startIndex} - {endIndex} dari{" "}
+              {filteredProducts.length} data
+            </div>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setCurrentPage((page) => Math.max(1, page - 1))}
+                disabled={currentPage === 1}
+                className="rounded-full border border-card-border p-2 text-foreground transition hover:bg-card-bg disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                <ChevronLeft className="w-5 h-5" />
+              </button>
+
+              <div className="hidden gap-1 sm:flex">
+                {Array.from({ length: totalPages }, (_, i) => i + 1).map(
+                  (page) => (
+                    <button
+                      type="button"
+                      key={page}
+                      onClick={() => setCurrentPage(page)}
+                      className={`px-3 py-1 rounded-lg text-sm font-medium transition ${
+                        page === currentPage
+                          ? "bg-primary text-black"
+                          : "border border-card-border text-foreground hover:bg-card-bg"
+                      }`}
+                    >
+                      {page}
+                    </button>
+                  ),
+                )}
+              </div>
+
+              <button
+                type="button"
+                onClick={() =>
+                  setCurrentPage((page) => Math.min(totalPages, page + 1))
+                }
+                disabled={currentPage === totalPages}
+                className="rounded-full border border-card-border p-2 text-foreground transition hover:bg-card-bg disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                <ChevronRight className="w-5 h-5" />
+              </button>
+            </div>
+          </div>
+        </>
+      )}
 
       {/* Empty State */}
       {filteredProducts.length === 0 && (
-        <div className="text-center py-12 bg-background rounded-3xl border border-card-border mt-6">
+        <div className="text-center py-12 bg-background rounded-3xl border border-card-border">
           <Package className="w-16 h-16 text-gray-300 mx-auto mb-4" />
           <h3 className="text-xl font-semibold text-foreground mb-2">
             {initialProducts.length === 0
