@@ -26,6 +26,7 @@ import {
   getFinancePayments,
 } from "@/lib/actions/finance";
 import type {
+  FinanceAnalyticsChartItem,
   FinanceAnalyticsData,
   FinanceAnalyticsGroupBy,
   FinanceAnalyticsTimeframe,
@@ -35,8 +36,54 @@ import type {
   FinanceOverview,
   FinancePayments,
   FinanceType,
-  PaymentAnalysis,
 } from "@/types/finance";
+
+// Validated against app surfaces #eeeeee (light) / #171717 (dark) with
+// scripts/validate_palette.js — all-pairs CVD + normal-vision + contrast pass.
+const barSeries = [
+  { key: "grossRevenue", label: "Revenue", color: "#d97706" },
+  { key: "purchaseExpense", label: "Expense", color: "#e11d48" },
+  { key: "netProfit", label: "Profit", color: "#0284c7" },
+] as const satisfies ReadonlyArray<{
+  key: keyof FinanceAnalyticsChartItem;
+  label: string;
+  color: string;
+}>;
+
+const donutSeriesColors = {
+  saleIncome: "#059669",
+  settledOrderIncome: "#7c3aed",
+};
+
+function getNiceAxisMax(value: number) {
+  if (value <= 0) {
+    return 1;
+  }
+
+  const exponent = Math.floor(Math.log10(value));
+  const fraction = value / 10 ** exponent;
+  const niceFraction =
+    fraction <= 1 ? 1 : fraction <= 2 ? 2 : fraction <= 5 ? 5 : 10;
+
+  return niceFraction * 10 ** exponent;
+}
+
+function formatCompactCurrency(value: number) {
+  const abs = Math.abs(value);
+  const sign = value < 0 ? "-" : "";
+
+  if (abs >= 1_000_000_000) {
+    return `${sign}Rp ${(abs / 1_000_000_000).toFixed(1)}M`;
+  }
+  if (abs >= 1_000_000) {
+    return `${sign}Rp ${(abs / 1_000_000).toFixed(1)}Jt`;
+  }
+  if (abs >= 1_000) {
+    return `${sign}Rp ${(abs / 1_000).toFixed(0)}Rb`;
+  }
+
+  return `${sign}Rp ${abs}`;
+}
 
 type FinanceDetailState =
   | { kind: "overview"; data: FinanceOverview }
@@ -56,15 +103,6 @@ const timeframeOptions: Array<{
   { value: "1yr", label: "1 Tahun", description: "12 bulan terakhir" },
 ];
 
-const groupByOptions: Array<{
-  value: FinanceAnalyticsGroupBy;
-  label: string;
-}> = [
-  { value: "day", label: "Harian" },
-  { value: "week", label: "Mingguan" },
-  { value: "month", label: "Bulanan" },
-];
-
 const detailTabs: Array<{
   type: FinanceType;
   label: string;
@@ -74,43 +112,6 @@ const detailTabs: Array<{
   { type: "payments", label: "Pembayaran" },
   { type: "income", label: "Pemasukan" },
   { type: "expenses", label: "Pengeluaran" },
-];
-
-const paymentSummaryItems: Array<{
-  key: keyof PaymentAnalysis;
-  label: string;
-  accentClassName: string;
-}> = [
-  {
-    key: "pending",
-    label: "Pending",
-    accentClassName: "bg-amber-100 text-amber-700",
-  },
-  {
-    key: "settlement",
-    label: "Settlement",
-    accentClassName: "bg-emerald-100 text-emerald-700",
-  },
-  {
-    key: "cancel",
-    label: "Cancel",
-    accentClassName: "bg-slate-200 text-slate-700",
-  },
-  {
-    key: "deny",
-    label: "Deny",
-    accentClassName: "bg-slate-200 text-slate-700",
-  },
-  {
-    key: "expire",
-    label: "Expire",
-    accentClassName: "bg-rose-100 text-rose-700",
-  },
-  {
-    key: "failure",
-    label: "Failure",
-    accentClassName: "bg-rose-100 text-rose-700",
-  },
 ];
 
 function SectionShell({
@@ -204,6 +205,407 @@ function EmptyBlock({
   );
 }
 
+function FinanceBarChart({
+  data,
+  formatCurrency,
+}: {
+  data: FinanceAnalyticsChartItem[];
+  formatCurrency: (amount: number) => string;
+}) {
+  const [showTable, setShowTable] = useState(false);
+  const [activeIndex, setActiveIndex] = useState<number | null>(null);
+
+  const width = Math.max(480, data.length * 72);
+  const height = 240;
+  const paddingLeft = 56;
+  const paddingBottom = 28;
+  const paddingTop = 12;
+  const plotWidth = width - paddingLeft - 12;
+  const plotHeight = height - paddingTop - paddingBottom;
+
+  const maxValue = getNiceAxisMax(
+    Math.max(
+      1,
+      ...data.flatMap((item) =>
+        barSeries.map((series) => Math.abs(item[series.key] as number)),
+      ),
+    ),
+  );
+  const tickValues = [0, 0.25, 0.5, 0.75, 1].map(
+    (fraction) => fraction * maxValue,
+  );
+
+  const groupWidth = plotWidth / Math.max(1, data.length);
+  const barWidth = 10;
+  const barGap = 3;
+  const clusterWidth =
+    barWidth * barSeries.length + barGap * (barSeries.length - 1);
+
+  const yFor = (value: number) =>
+    paddingTop +
+    plotHeight -
+    (Math.min(value, maxValue) / maxValue) * plotHeight;
+
+  const activeItem = data[activeIndex ?? data.length - 1];
+
+  return (
+    <div>
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-4">
+          {barSeries.map((series) => (
+            <span
+              key={series.key}
+              className="inline-flex items-center gap-2 text-xs font-medium text-text-secondary"
+            >
+              <span
+                className="h-2.5 w-2.5 rounded-full"
+                style={{ backgroundColor: series.color }}
+              />
+              {series.label}
+            </span>
+          ))}
+        </div>
+        <button
+          type="button"
+          onClick={() => setShowTable((value) => !value)}
+          className="text-xs font-medium text-text-secondary underline-offset-2 hover:text-primary hover:underline"
+        >
+          {showTable ? "Lihat sebagai chart" : "Lihat sebagai tabel"}
+        </button>
+      </div>
+
+      {showTable ? (
+        <div className="overflow-x-auto">
+          <table className="min-w-full divide-y divide-card-border text-sm">
+            <thead>
+              <tr>
+                <th className="px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide text-text-muted">
+                  Periode
+                </th>
+                {barSeries.map((series) => (
+                  <th
+                    key={series.key}
+                    className="px-3 py-2 text-right text-xs font-semibold uppercase tracking-wide text-text-muted"
+                  >
+                    {series.label}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-card-border">
+              {data.map((item) => (
+                <tr key={item.periodKey}>
+                  <td className="px-3 py-2 text-foreground">{item.label}</td>
+                  {barSeries.map((series) => (
+                    <td
+                      key={series.key}
+                      className="px-3 py-2 text-right text-foreground"
+                    >
+                      {formatCurrency(item[series.key] as number)}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : (
+        <>
+          <div className="overflow-x-auto">
+            <svg
+              width={width}
+              height={height}
+              role="img"
+              aria-label="Grafik tren revenue, expense, dan profit per periode"
+            >
+              {tickValues.map((tick) => {
+                const y = yFor(tick);
+                return (
+                  <g key={tick}>
+                    <line
+                      x1={paddingLeft}
+                      x2={width - 8}
+                      y1={y}
+                      y2={y}
+                      stroke="var(--card-border)"
+                      strokeWidth={1}
+                    />
+                    <text
+                      x={paddingLeft - 8}
+                      y={y + 3}
+                      textAnchor="end"
+                      fontSize={10}
+                      fill="var(--text-muted)"
+                    >
+                      {formatCompactCurrency(tick)}
+                    </text>
+                  </g>
+                );
+              })}
+
+              {data.map((item, index) => {
+                const groupX =
+                  paddingLeft +
+                  index * groupWidth +
+                  (groupWidth - clusterWidth) / 2;
+                const isActive = activeIndex === null || activeIndex === index;
+
+                return (
+                  // biome-ignore lint/a11y/useSemanticElements: SVG mark, <button> isn't a valid child of <svg>
+                  <g
+                    key={item.periodKey}
+                    role="button"
+                    aria-label={`${item.label}: ${barSeries
+                      .map(
+                        (series) =>
+                          `${series.label} ${formatCurrency(item[series.key] as number)}`,
+                      )
+                      .join(", ")}`}
+                    tabIndex={0}
+                    onMouseEnter={() => setActiveIndex(index)}
+                    onMouseLeave={() => setActiveIndex(null)}
+                    onFocus={() => setActiveIndex(index)}
+                    onBlur={() => setActiveIndex(null)}
+                    style={{ outline: "none", cursor: "pointer" }}
+                    opacity={isActive ? 1 : 0.35}
+                  >
+                    <rect
+                      x={groupX - 10}
+                      y={paddingTop}
+                      width={clusterWidth + 20}
+                      height={plotHeight}
+                      fill="transparent"
+                    />
+                    {barSeries.map((series, seriesIndex) => {
+                      const raw = item[series.key] as number;
+                      const barHeight = Math.max(
+                        2,
+                        (Math.abs(raw) / maxValue) * plotHeight,
+                      );
+                      const x = groupX + seriesIndex * (barWidth + barGap);
+                      const y = paddingTop + plotHeight - barHeight;
+
+                      return (
+                        <rect
+                          key={series.key}
+                          x={x}
+                          y={y}
+                          width={barWidth}
+                          height={barHeight}
+                          rx={4}
+                          fill={series.color}
+                        />
+                      );
+                    })}
+                    <text
+                      x={groupX + clusterWidth / 2}
+                      y={height - 8}
+                      textAnchor="middle"
+                      fontSize={10}
+                      fill="var(--text-muted)"
+                    >
+                      {item.label}
+                    </text>
+                  </g>
+                );
+              })}
+            </svg>
+          </div>
+
+          {activeItem && (
+            <div className="mt-3 rounded-2xl border border-card-border bg-background p-4">
+              <p className="mb-2 text-sm font-semibold text-foreground">
+                {activeItem.label}
+              </p>
+              <div className="grid grid-cols-3 gap-3">
+                {barSeries.map((series) => (
+                  <div key={series.key}>
+                    <span className="inline-flex items-center gap-1.5 text-xs text-text-secondary">
+                      <span
+                        className="h-2 w-2 rounded-full"
+                        style={{ backgroundColor: series.color }}
+                      />
+                      {series.label}
+                    </span>
+                    <p className="mt-1 text-sm font-semibold text-foreground">
+                      {formatCurrency(activeItem[series.key] as number)}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </>
+      )}
+    </div>
+  );
+}
+
+function FinanceDonutChart({
+  segments,
+  formatCurrency,
+}: {
+  segments: Array<{ key: string; label: string; value: number; color: string }>;
+  formatCurrency: (amount: number) => string;
+}) {
+  const [showTable, setShowTable] = useState(false);
+  const [activeIndex, setActiveIndex] = useState<number | null>(null);
+
+  const total = segments.reduce(
+    (sum, segment) => sum + Math.max(0, segment.value),
+    0,
+  );
+  const size = 180;
+  const strokeWidth = 28;
+  const radius = (size - strokeWidth) / 2;
+  const circumference = 2 * Math.PI * radius;
+  const gap = 3;
+
+  let cumulative = 0;
+  const arcs = segments.map((segment) => {
+    const fraction = total > 0 ? Math.max(0, segment.value) / total : 0;
+    const rawLength = fraction * circumference;
+    const visibleLength = Math.max(0, rawLength - gap);
+    const dashOffset = -cumulative;
+    cumulative += rawLength;
+
+    return { ...segment, fraction, visibleLength, dashOffset };
+  });
+
+  return (
+    <div>
+      <div className="mb-4 flex justify-end">
+        <button
+          type="button"
+          onClick={() => setShowTable((value) => !value)}
+          className="text-xs font-medium text-text-secondary underline-offset-2 hover:text-primary hover:underline"
+        >
+          {showTable ? "Lihat sebagai chart" : "Lihat sebagai tabel"}
+        </button>
+      </div>
+
+      {showTable ? (
+        <table className="min-w-full divide-y divide-card-border text-sm">
+          <thead>
+            <tr>
+              <th className="px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide text-text-muted">
+                Sumber
+              </th>
+              <th className="px-3 py-2 text-right text-xs font-semibold uppercase tracking-wide text-text-muted">
+                Nominal
+              </th>
+              <th className="px-3 py-2 text-right text-xs font-semibold uppercase tracking-wide text-text-muted">
+                Persentase
+              </th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-card-border">
+            {arcs.map((arc) => (
+              <tr key={arc.key}>
+                <td className="px-3 py-2 text-foreground">{arc.label}</td>
+                <td className="px-3 py-2 text-right text-foreground">
+                  {formatCurrency(arc.value)}
+                </td>
+                <td className="px-3 py-2 text-right text-foreground">
+                  {(arc.fraction * 100).toFixed(1)}%
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      ) : (
+        <div className="flex flex-col items-center gap-6">
+          <div
+            className="relative shrink-0"
+            style={{ width: size, height: size }}
+          >
+            <svg
+              width={size}
+              height={size}
+              viewBox={`0 0 ${size} ${size}`}
+              role="img"
+              aria-label="Komposisi pemasukan"
+            >
+              <circle
+                cx={size / 2}
+                cy={size / 2}
+                r={radius}
+                fill="none"
+                stroke="var(--card-border)"
+                strokeWidth={strokeWidth}
+              />
+              {arcs.map((arc, index) => (
+                // biome-ignore lint/a11y/useSemanticElements: SVG mark, <button> isn't a valid child of <svg>
+                <circle
+                  key={arc.key}
+                  role="button"
+                  aria-label={`${arc.label}: ${formatCurrency(arc.value)} (${(arc.fraction * 100).toFixed(1)}%)`}
+                  cx={size / 2}
+                  cy={size / 2}
+                  r={radius}
+                  fill="none"
+                  stroke={arc.color}
+                  strokeWidth={strokeWidth}
+                  strokeDasharray={`${arc.visibleLength} ${circumference - arc.visibleLength}`}
+                  strokeDashoffset={arc.dashOffset}
+                  strokeLinecap="butt"
+                  transform={`rotate(-90 ${size / 2} ${size / 2})`}
+                  opacity={
+                    activeIndex === null || activeIndex === index ? 1 : 0.4
+                  }
+                  tabIndex={0}
+                  onMouseEnter={() => setActiveIndex(index)}
+                  onMouseLeave={() => setActiveIndex(null)}
+                  onFocus={() => setActiveIndex(index)}
+                  onBlur={() => setActiveIndex(null)}
+                  style={{
+                    outline: "none",
+                    cursor: "pointer",
+                    transition: "opacity 0.15s",
+                  }}
+                />
+              ))}
+            </svg>
+            <div className="absolute inset-0 flex flex-col items-center justify-center">
+              <p className="text-[10px] uppercase tracking-wide text-text-muted">
+                Total
+              </p>
+              <p className="px-2 text-center text-sm font-semibold text-foreground">
+                {formatCompactCurrency(total)}
+              </p>
+            </div>
+          </div>
+
+          <div className="w-full max-w-xs space-y-3">
+            {arcs.map((arc) => (
+              <div
+                key={arc.key}
+                className="flex items-center justify-between gap-3 text-sm"
+              >
+                <span className="flex items-center gap-2 text-text-secondary">
+                  <span
+                    className="h-2.5 w-2.5 shrink-0 rounded-full"
+                    style={{ backgroundColor: arc.color }}
+                  />
+                  {arc.label}
+                </span>
+                <span className="text-right">
+                  <span className="block font-semibold text-foreground">
+                    {formatCurrency(arc.value)}
+                  </span>
+                  <span className="block text-xs text-text-muted">
+                    {(arc.fraction * 100).toFixed(1)}%
+                  </span>
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
 function formatDateValue(date: Date) {
   const year = date.getFullYear();
   const month = `${date.getMonth() + 1}`.padStart(2, "0");
@@ -238,14 +640,6 @@ function getPaymentStatusColor(status: string) {
     default:
       return "bg-slate-200 text-slate-700";
   }
-}
-
-function getChartHeight(value: number, maxValue: number) {
-  if (maxValue <= 0) {
-    return 8;
-  }
-
-  return Math.max(8, (Math.abs(value) / maxValue) * 100);
 }
 
 export default function DashboardKeuanganPage() {
@@ -424,7 +818,6 @@ export default function DashboardKeuanganPage() {
   };
 
   const timeframe = analyticsQuery.timeframe;
-  const groupBy = analyticsQuery.groupBy;
   const detailType = detailQuery.type;
 
   const handleRefresh = () => {
@@ -443,13 +836,6 @@ export default function DashboardKeuanganPage() {
     }));
   };
 
-  const handleGroupByChange = (nextGroupBy: FinanceAnalyticsGroupBy) => {
-    setAnalyticsQuery((currentValue) => ({
-      ...currentValue,
-      groupBy: nextGroupBy,
-    }));
-  };
-
   const handleDetailTypeChange = (nextType: FinanceType) => {
     setDetailQuery((currentValue) => ({
       ...currentValue,
@@ -462,16 +848,6 @@ export default function DashboardKeuanganPage() {
   const isInitialLoading =
     !analytics && !detail && (analyticsLoading || detailLoading);
   const isRefreshing = analyticsLoading || detailLoading;
-  const chartMaxValue = analytics
-    ? Math.max(
-        1,
-        ...analytics.chart.flatMap((item) => [
-          item.grossRevenue,
-          item.purchaseExpense,
-          Math.abs(item.netProfit),
-        ]),
-      )
-    : 1;
 
   const renderOverviewDetail = (overview: FinanceOverview) => {
     const recentMonthlyData = overview.monthlyData.slice(-6).reverse();
@@ -1103,7 +1479,7 @@ export default function DashboardKeuanganPage() {
       <Sidebar />
       <main className="flex-1 space-y-6 p-4 lg:ml-64 lg:p-8">
         <section className="overflow-hidden rounded-3xl border border-card-border bg-background">
-          <div className="flex flex-col gap-8 border-b border-card-border px-6 py-6 lg:flex-row lg:items-start lg:justify-between lg:px-8">
+          <div className="flex flex-col gap-8 px-6 py-6 lg:flex-row lg:items-start lg:justify-between lg:px-8">
             <div className="max-w-3xl">
               <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-4 py-2 text-sm font-medium text-primary">
                 <BarChart3 className="h-4 w-4" />
@@ -1112,35 +1488,35 @@ export default function DashboardKeuanganPage() {
               <h1 className="mt-4 text-3xl font-semibold text-foreground lg:text-4xl">
                 Ringkasan Keuangan Cabang
               </h1>
+
+              <div className="mt-4 flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setShowCurrency((currentValue) => !currentValue)
+                  }
+                  className="inline-flex items-center gap-2 rounded-full border border-card-border bg-background px-4 py-3 text-sm font-medium text-foreground transition hover:bg-primary/5"
+                >
+                  {showCurrency ? (
+                    <EyeOff className="h-4 w-4" />
+                  ) : (
+                    <Eye className="h-4 w-4" />
+                  )}
+                  {showCurrency ? "Sembunyikan angka" : "Tampilkan angka"}
+                </button>
+                <button
+                  type="button"
+                  onClick={handleRefresh}
+                  className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-3 text-sm font-medium text-foreground transition hover:bg-primary/90"
+                >
+                  <RefreshCw
+                    className={`h-4 w-4 ${isRefreshing ? "animate-spin" : ""}`}
+                  />
+                  Muat Ulang
+                </button>
+              </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                onClick={() => setShowCurrency((currentValue) => !currentValue)}
-                className="inline-flex items-center gap-2 rounded-full border border-card-border bg-background px-4 py-3 text-sm font-medium text-foreground transition hover:bg-primary/5"
-              >
-                {showCurrency ? (
-                  <EyeOff className="h-4 w-4" />
-                ) : (
-                  <Eye className="h-4 w-4" />
-                )}
-                {showCurrency ? "Sembunyikan angka" : "Tampilkan angka"}
-              </button>
-              <button
-                type="button"
-                onClick={handleRefresh}
-                className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-3 text-sm font-medium text-foreground transition hover:bg-primary/90"
-              >
-                <RefreshCw
-                  className={`h-4 w-4 ${isRefreshing ? "animate-spin" : ""}`}
-                />
-                Muat Ulang
-              </button>
-            </div>
-          </div>
-
-          <div className="grid gap-6 px-6 py-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(280px,0.65fr)] lg:px-8">
             <div>
               <p className="mb-3 text-sm font-medium text-text-secondary">
                 Rentang
@@ -1161,28 +1537,6 @@ export default function DashboardKeuanganPage() {
                     <p className="text-xs text-text-secondary">
                       {option.description}
                     </p>
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div>
-              <p className="mb-3 text-sm font-medium text-text-secondary">
-                Grouping
-              </p>
-              <div className="flex flex-wrap gap-3">
-                {groupByOptions.map((option) => (
-                  <button
-                    key={option.value}
-                    type="button"
-                    onClick={() => handleGroupByChange(option.value)}
-                    className={`rounded-full border px-4 py-3 text-sm font-medium transition ${
-                      option.value === groupBy
-                        ? "border-primary bg-primary/10 text-primary"
-                        : "border-card-border bg-background text-foreground hover:bg-primary/5"
-                    }`}
-                  >
-                    {option.label}
                   </button>
                 ))}
               </div>
@@ -1218,13 +1572,13 @@ export default function DashboardKeuanganPage() {
             />
             <MetricCard
               iconSrc="/Pemasukan Penjualan.png"
-              title="Pemasukan Penjualan"
+              title="Pemasukan dari Branch Manager"
               value={formatCurrency(analytics.summary.saleIncome)}
               accentClassName="bg-primary/10 text-primary"
             />
             <MetricCard
               iconSrc="/Settled Order Income.png"
-              title="Settled Order Income"
+              title="Pemasukan dari Aplikasi Mobile"
               value={formatCurrency(analytics.summary.settledOrderIncome)}
               accentClassName="bg-amber-100 text-amber-700"
             />
@@ -1296,94 +1650,13 @@ export default function DashboardKeuanganPage() {
         </SectionShell>
 
         <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1.45fr)_minmax(320px,0.55fr)]">
-          <SectionShell
-            title="Tren Keuangan"
-            action={
-              <div className="flex flex-wrap gap-2 text-xs text-text-secondary">
-                <span className="rounded-full border border-card-border bg-background px-3 py-1.5">
-                  Revenue
-                </span>
-                <span className="rounded-full border border-card-border bg-background px-3 py-1.5">
-                  Expense
-                </span>
-                <span className="rounded-full border border-card-border bg-background px-3 py-1.5">
-                  Profit
-                </span>
-              </div>
-            }
-          >
+          <SectionShell title="Tren Keuangan">
             {analytics ? (
               analytics.chart.length > 0 ? (
-                <div className="overflow-x-auto pb-2">
-                  <div className="flex min-w-max items-end gap-5 px-1">
-                    {analytics.chart.map((item) => (
-                      <div
-                        key={item.periodKey}
-                        className="rounded-3xl border border-card-border bg-background p-4"
-                      >
-                        <div className="flex h-52 items-end justify-center gap-2">
-                          <div className="flex flex-col items-center gap-2">
-                            <div
-                              className="w-4 rounded-t-full bg-primary"
-                              style={{
-                                height: `${getChartHeight(
-                                  item.grossRevenue,
-                                  chartMaxValue,
-                                )}%`,
-                              }}
-                            />
-                            <span className="text-[10px] font-medium uppercase tracking-wide text-text-muted">
-                              Rev
-                            </span>
-                          </div>
-                          <div className="flex flex-col items-center gap-2">
-                            <div
-                              className="w-4 rounded-t-full bg-rose-400"
-                              style={{
-                                height: `${getChartHeight(
-                                  item.purchaseExpense,
-                                  chartMaxValue,
-                                )}%`,
-                              }}
-                            />
-                            <span className="text-[10px] font-medium uppercase tracking-wide text-text-muted">
-                              Exp
-                            </span>
-                          </div>
-                          <div className="flex flex-col items-center gap-2">
-                            <div
-                              className={`w-4 rounded-t-full ${
-                                item.netProfit >= 0
-                                  ? "bg-emerald-500"
-                                  : "bg-amber-400"
-                              }`}
-                              style={{
-                                height: `${getChartHeight(
-                                  item.netProfit,
-                                  chartMaxValue,
-                                )}%`,
-                              }}
-                            />
-                            <span className="text-[10px] font-medium uppercase tracking-wide text-text-muted">
-                              Pft
-                            </span>
-                          </div>
-                        </div>
-                        <div className="mt-4 space-y-1 text-center">
-                          <p className="text-sm font-semibold text-foreground">
-                            {item.label}
-                          </p>
-                          <p className="text-xs text-text-secondary">
-                            Revenue {formatCurrency(item.grossRevenue)}
-                          </p>
-                          <p className="text-xs text-text-muted">
-                            Profit {formatCurrency(item.netProfit)}
-                          </p>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
+                <FinanceBarChart
+                  data={analytics.chart}
+                  formatCurrency={formatCurrency}
+                />
               ) : (
                 <EmptyBlock
                   title="Belum ada data chart"
@@ -1395,36 +1668,27 @@ export default function DashboardKeuanganPage() {
             )}
           </SectionShell>
 
-          <SectionShell title="Status Pembayaran">
+          <SectionShell title="Komposisi Pemasukan">
             {analytics ? (
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-1">
-                {paymentSummaryItems.map((item) => {
-                  const bucket = analytics.paymentSummary[item.key];
-
-                  return (
-                    <div
-                      key={item.key}
-                      className="rounded-3xl border border-card-border bg-background p-4"
-                    >
-                      <div className="flex items-center justify-between gap-3">
-                        <span
-                          className={`rounded-full px-3 py-1 text-xs font-medium ${item.accentClassName}`}
-                        >
-                          {item.label}
-                        </span>
-                        <span className="text-sm font-semibold text-foreground">
-                          {bucket.count} trx
-                        </span>
-                      </div>
-                      <p className="mt-3 text-lg font-semibold text-foreground">
-                        {formatCurrency(bucket.amount)}
-                      </p>
-                    </div>
-                  );
-                })}
-              </div>
+              <FinanceDonutChart
+                segments={[
+                  {
+                    key: "saleIncome",
+                    label: "Branch Manager",
+                    value: analytics.summary.saleIncome,
+                    color: donutSeriesColors.saleIncome,
+                  },
+                  {
+                    key: "settledOrderIncome",
+                    label: "Aplikasi Mobile",
+                    value: analytics.summary.settledOrderIncome,
+                    color: donutSeriesColors.settledOrderIncome,
+                  },
+                ]}
+                formatCurrency={formatCurrency}
+              />
             ) : (
-              <LoadingBlock label="Memuat ringkasan pembayaran..." />
+              <LoadingBlock label="Memuat komposisi pemasukan..." />
             )}
           </SectionShell>
         </div>
