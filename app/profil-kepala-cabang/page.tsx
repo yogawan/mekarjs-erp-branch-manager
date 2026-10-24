@@ -2,16 +2,15 @@
 
 import {
   AlertTriangle,
-  Building2,
   Calendar,
   CheckCircle,
   ExternalLink,
   Mail,
   MapPin,
   Phone,
-  User,
   XCircle,
 } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import LogoutButton from "@/components/atoms/LogoutButton";
@@ -155,9 +154,13 @@ export default async function ProfilKepalaCabangPage() {
           {/* Personal Information Card */}
           <div className="bg-background rounded-4xl p-6 border border-card-border">
             <div className="flex items-center gap-3 mb-6">
-              <div className="p-3 bg-primary/10 rounded-xl">
-                <User className="w-6 h-6 text-primary" />
-              </div>
+              <Image
+                src="/Karyawan Aktif.png"
+                alt=""
+                width={56}
+                height={56}
+                className="h-14 w-14 object-contain"
+              />
               <div>
                 <h2 className="text-xl font-bold text-foreground">
                   Informasi Pribadi
@@ -244,9 +247,13 @@ export default async function ProfilKepalaCabangPage() {
           {/* Branch Information Card */}
           <div className="bg-background rounded-4xl p-6 border border-card-border">
             <div className="flex items-center gap-3 mb-6">
-              <div className="p-3 bg-primary/10 rounded-xl">
-                <Building2 className="w-6 h-6 text-primary" />
-              </div>
+              <Image
+                src="/Lokasi Berbeda.png"
+                alt=""
+                width={56}
+                height={56}
+                className="h-14 w-14 object-contain"
+              />
               <div>
                 <h2 className="text-xl font-bold text-foreground">
                   Informasi Cabang
