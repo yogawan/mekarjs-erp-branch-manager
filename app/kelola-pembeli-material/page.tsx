@@ -1,6 +1,7 @@
 // @/app/kelola-pembeli-material/page.tsx
 
 import { Plus } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import Sidebar from "@/components/organisms/Sidebar";
 import { getCustomers } from "@/lib/actions/customer";
@@ -53,23 +54,52 @@ export default async function KelolaPembeliMaterialPage() {
           <>
             {/* Stats */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-              <div className="bg-background border border-card-border p-5 rounded-3xl">
-                <p className="text-text-secondary text-sm">Total Pembeli</p>
-                <p className="text-2xl font-bold text-foreground">
-                  {customers.length}
-                </p>
+              <div className="flex items-center justify-between gap-3 bg-background border border-card-border p-5 rounded-3xl">
+                <div>
+                  <p className="text-text-secondary text-sm">Total Pembeli</p>
+                  <p className="mt-1 text-2xl font-bold text-foreground">
+                    {customers.length}
+                  </p>
+                </div>
+                <Image
+                  src="/Total Pemasok.png"
+                  alt=""
+                  width={64}
+                  height={64}
+                  className="h-16 w-16 object-contain"
+                />
               </div>
-              <div className="bg-background border border-card-border p-5 rounded-3xl">
-                <p className="text-text-secondary text-sm">Pembeli Aktif</p>
-                <p className="text-2xl font-bold text-primary">
-                  {customers.filter((customer) => customer.isActive).length}
-                </p>
+              <div className="flex items-center justify-between gap-3 bg-background border border-card-border p-5 rounded-3xl">
+                <div>
+                  <p className="text-text-secondary text-sm">Pembeli Aktif</p>
+                  <p className="mt-1 text-2xl font-bold text-primary">
+                    {customers.filter((customer) => customer.isActive).length}
+                  </p>
+                </div>
+                <Image
+                  src="/Pemasok Aktif.png"
+                  alt=""
+                  width={64}
+                  height={64}
+                  className="h-16 w-16 object-contain"
+                />
               </div>
-              <div className="bg-background border border-card-border p-5 rounded-3xl">
-                <p className="text-text-secondary text-sm">Pembeli Nonaktif</p>
-                <p className="text-2xl font-bold text-text-secondary">
-                  {customers.filter((customer) => !customer.isActive).length}
-                </p>
+              <div className="flex items-center justify-between gap-3 bg-background border border-card-border p-5 rounded-3xl">
+                <div>
+                  <p className="text-text-secondary text-sm">
+                    Pembeli Nonaktif
+                  </p>
+                  <p className="mt-1 text-2xl font-bold text-text-secondary">
+                    {customers.filter((customer) => !customer.isActive).length}
+                  </p>
+                </div>
+                <Image
+                  src="/Pemasok Nonaktif.png"
+                  alt=""
+                  width={64}
+                  height={64}
+                  className="h-16 w-16 object-contain"
+                />
               </div>
             </div>
 
