@@ -1,5 +1,6 @@
 // @/app/catat-pembelian/page.tsx
 import { Plus } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import Sidebar from "@/components/organisms/Sidebar";
 import { getPurchases } from "@/lib/actions/purchase";
@@ -73,25 +74,52 @@ export default async function CatatPembelianPage() {
           <>
             {/* Stats */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-              <div className="bg-background p-5 rounded-3xl border border-card-border">
-                <p className="text-text-secondary text-sm">Total Pembelian</p>
-                <p className="text-2xl font-bold text-foreground">
-                  {totalPurchases}
-                </p>
+              <div className="flex items-center justify-between gap-3 bg-background p-5 rounded-3xl border border-card-border">
+                <div>
+                  <p className="text-text-secondary text-sm">Total Pembelian</p>
+                  <p className="mt-1 text-2xl font-bold text-foreground">
+                    {totalPurchases}
+                  </p>
+                </div>
+                <Image
+                  src="/Total Pembelian.png"
+                  alt=""
+                  width={64}
+                  height={64}
+                  className="h-16 w-16 object-contain"
+                />
               </div>
-              <div className="bg-background p-5 rounded-3xl border border-card-border">
-                <p className="text-text-secondary text-sm">
-                  Total Nilai Pembelian
-                </p>
-                <p className="text-2xl font-bold text-primary">
-                  {formatCurrency(totalValue)}
-                </p>
+              <div className="flex items-center justify-between gap-3 bg-background p-5 rounded-3xl border border-card-border">
+                <div>
+                  <p className="text-text-secondary text-sm">
+                    Total Nilai Pembelian
+                  </p>
+                  <p className="mt-1 text-2xl font-bold text-primary">
+                    {formatCurrency(totalValue)}
+                  </p>
+                </div>
+                <Image
+                  src="/Total Nilai Pembelian.png"
+                  alt=""
+                  width={64}
+                  height={64}
+                  className="h-16 w-16 object-contain"
+                />
               </div>
-              <div className="bg-background p-5 rounded-3xl border border-card-border">
-                <p className="text-text-secondary text-sm">Total Material</p>
-                <p className="text-2xl font-bold text-primary">
-                  {uniqueMaterials}
-                </p>
+              <div className="flex items-center justify-between gap-3 bg-background p-5 rounded-3xl border border-card-border">
+                <div>
+                  <p className="text-text-secondary text-sm">Total Material</p>
+                  <p className="mt-1 text-2xl font-bold text-primary">
+                    {uniqueMaterials}
+                  </p>
+                </div>
+                <Image
+                  src="/Total Material.png"
+                  alt=""
+                  width={64}
+                  height={64}
+                  className="h-16 w-16 object-contain"
+                />
               </div>
             </div>
 
