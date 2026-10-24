@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { Lora } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import TanyaAIFab from "@/components/atoms/TanyaAIFab";
 import PageLoadingIndicator from "@/components/molecules/PageLoadingIndicator";
 import { ThemeProvider } from "@/contexts/ThemeContext";
 
-const lora = Lora({
-  variable: "--font-lora",
+const plusJakartaSans = Plus_Jakarta_Sans({
+  variable: "--font-plus-jakarta-sans",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
@@ -24,7 +24,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${lora.variable} antialiased`}>
+      <body className={`${plusJakartaSans.variable} antialiased`}>
         <ThemeProvider>
           <PageLoadingIndicator />
           {children}
