@@ -14,7 +14,8 @@ import {
   Users,
   Wallet,
 } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
+import { logoutAction } from "@/lib/actions/auth";
 import {
   type AIProvider,
   type AssistantErrorResponse,
@@ -344,6 +345,10 @@ async function askAssistant(
   return responseData.responseGemini;
 }
 
+function isSessionExpiredMessage(message: string): boolean {
+  return message.toLowerCase().includes("session anda telah berakhir");
+}
+
 function isRetryableAIError(message: string): boolean {
   const normalizedMessage = message.toLowerCase();
 
@@ -384,6 +389,7 @@ const TanyaAIPage = () => {
     string | null
   >(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const [, startTransition] = useTransition();
 
   useEffect(() => {
     if (messages.length > 0 || isLoading) {
@@ -431,11 +437,19 @@ const TanyaAIPage = () => {
 
       setMessages((prev) => [...prev, aiMessage]);
     } catch (err) {
-      setError(
+      const message =
         err instanceof Error
           ? err.message
-          : "Terjadi kesalahan saat menghubungi AI",
-      );
+          : "Terjadi kesalahan saat menghubungi AI";
+
+      if (isSessionExpiredMessage(message)) {
+        startTransition(async () => {
+          await logoutAction();
+        });
+        return;
+      }
+
+      setError(message);
     } finally {
       setIsLoading(false);
     }
