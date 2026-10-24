@@ -18,6 +18,7 @@ import {
   Users,
   Warehouse,
 } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTheme } from "@/contexts/ThemeContext";
@@ -137,9 +138,18 @@ export default function Sidebar() {
       <aside className="hidden lg:flex fixed left-0 top-0 bottom-0 w-64 bg-background text-foreground p-4 flex-col z-40 overflow-y-auto scrollbar-hide">
         {/* Header & Theme Toggle */}
         <div className="flex items-center justify-between mb-6 px-4">
-          <span className="font-bold text-lg tracking-wide text-foreground">
-            MekarJS ERP
-          </span>
+          <div className="flex items-center gap-2">
+            <Image
+              src="/MekarJS.png"
+              alt="MekarJS"
+              width={64}
+              height={64}
+              className="h-16 w-16 object-contain"
+            />
+            <span className="font-bold text-sm tracking-wide text-foreground">
+              MekarJS ERP
+            </span>
+          </div>
           <button
             type="button"
             onClick={toggleTheme}
@@ -156,7 +166,7 @@ export default function Sidebar() {
         <nav className="flex flex-col gap-6">
           {menuSections.map((section) => (
             <div key={section.module}>
-              <p className="px-4 mb-2 text-xs font-semibold uppercase tracking-wide text-text-secondary">
+              <p className="px-4 mb-2 text-xs font-semibold tracking-wide text-text-secondary">
                 {section.module}
               </p>
 
