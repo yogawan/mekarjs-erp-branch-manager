@@ -10,14 +10,10 @@ import {
   Landmark,
   LoaderCircle,
   type LucideIcon,
-  Package,
-  Percent,
   RefreshCw,
-  ShoppingBag,
   TrendingDown,
-  TrendingUp,
-  Wallet,
 } from "lucide-react";
+import Image from "next/image";
 import { type ReactNode, useEffect, useState } from "react";
 import PageLoadingIndicator from "@/components/molecules/PageLoadingIndicator";
 import Sidebar from "@/components/organisms/Sidebar";
@@ -72,33 +68,12 @@ const groupByOptions: Array<{
 const detailTabs: Array<{
   type: FinanceType;
   label: string;
-  description: string;
 }> = [
-  {
-    type: "overview",
-    label: "Ringkasan",
-    description: "Komposisi pemasukan, pengeluaran, dan profit margin.",
-  },
-  {
-    type: "cashflow",
-    label: "Arus Kas",
-    description: "Pergerakan saldo terbaru dari transaksi cabang.",
-  },
-  {
-    type: "payments",
-    label: "Pembayaran",
-    description: "Status pembayaran customer dan transaksi terakhir.",
-  },
-  {
-    type: "income",
-    label: "Pemasukan",
-    description: "Penjualan langsung dan order yang sudah settled.",
-  },
-  {
-    type: "expenses",
-    label: "Pengeluaran",
-    description: "Pembelian material dan total biaya cabang.",
-  },
+  { type: "overview", label: "Ringkasan" },
+  { type: "cashflow", label: "Arus Kas" },
+  { type: "payments", label: "Pembayaran" },
+  { type: "income", label: "Pemasukan" },
+  { type: "expenses", label: "Pengeluaran" },
 ];
 
 const paymentSummaryItems: Array<{
@@ -140,22 +115,17 @@ const paymentSummaryItems: Array<{
 
 function SectionShell({
   title,
-  description,
   action,
   children,
 }: {
   title: string;
-  description: string;
   action?: ReactNode;
   children: ReactNode;
 }) {
   return (
     <section className="rounded-3xl border border-card-border bg-background p-6">
-      <div className="mb-5 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-        <div>
-          <h2 className="text-xl font-semibold text-foreground">{title}</h2>
-          <p className="text-sm text-text-secondary">{description}</p>
-        </div>
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+        <h2 className="text-xl font-semibold text-foreground">{title}</h2>
         {action}
       </div>
       {children}
@@ -165,31 +135,45 @@ function SectionShell({
 
 function MetricCard({
   icon: Icon,
+  iconSrc,
   title,
   value,
   footnote,
   accentClassName,
 }: {
-  icon: LucideIcon;
+  icon?: LucideIcon;
+  iconSrc?: string;
   title: string;
   value: ReactNode;
-  footnote: string;
+  footnote?: string;
   accentClassName: string;
 }) {
   return (
     <div className="rounded-3xl border border-card-border bg-background p-5">
-      <div className="mb-4 flex items-center justify-between gap-3">
+      <div
+        className={`flex items-center justify-between gap-3 ${footnote ? "mb-4" : ""}`}
+      >
         <div>
           <p className="text-sm text-text-secondary">{title}</p>
           <div className="mt-2 text-2xl font-semibold text-foreground">
             {value}
           </div>
         </div>
-        <div className={`rounded-2xl p-3 ${accentClassName}`}>
-          <Icon className="h-5 w-5" />
-        </div>
+        {iconSrc ? (
+          <Image
+            src={iconSrc}
+            alt=""
+            width={64}
+            height={64}
+            className="h-16 w-16 object-contain"
+          />
+        ) : Icon ? (
+          <div className={`rounded-2xl p-3 ${accentClassName}`}>
+            <Icon className="h-5 w-5" />
+          </div>
+        ) : null}
       </div>
-      <p className="text-xs text-text-muted">{footnote}</p>
+      {footnote ? <p className="text-xs text-text-muted">{footnote}</p> : null}
     </div>
   );
 }
@@ -473,17 +457,8 @@ export default function DashboardKeuanganPage() {
     }));
   };
 
-  const activeTimeframe =
-    timeframeOptions.find((option) => option.value === timeframe) ??
-    timeframeOptions[1];
-  const activeGroupBy =
-    groupByOptions.find((option) => option.value === groupBy) ??
-    groupByOptions[2];
   const activeDetailTab =
     detailTabs.find((tab) => tab.type === detailType) ?? detailTabs[0];
-  const { startDate, endDate } = getDateRangeFromTimeframe(
-    detailQuery.timeframe,
-  );
   const isInitialLoading =
     !analytics && !detail && (analyticsLoading || detailLoading);
   const isRefreshing = analyticsLoading || detailLoading;
@@ -505,31 +480,27 @@ export default function DashboardKeuanganPage() {
       <div className="space-y-6">
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
           <MetricCard
-            icon={ArrowUpCircle}
+            iconSrc="/Total Pemasukan.png"
             title="Total Pemasukan"
             value={formatCurrency(overview.totalIncome)}
-            footnote="Akumulasi pemasukan dari rentang detail aktif."
             accentClassName="bg-primary/10 text-primary"
           />
           <MetricCard
-            icon={ArrowDownCircle}
+            iconSrc="/Total Pengeluaran.png"
             title="Total Pengeluaran"
             value={formatCurrency(overview.totalExpenses)}
-            footnote="Akumulasi biaya pembelian material cabang."
             accentClassName="bg-rose-100 text-rose-700"
           />
           <MetricCard
-            icon={Wallet}
+            iconSrc="/Laba Bersih.png"
             title="Laba Bersih"
             value={formatCurrency(overview.netProfit)}
-            footnote="Selisih total pemasukan dan total pengeluaran."
             accentClassName="bg-emerald-100 text-emerald-700"
           />
           <MetricCard
-            icon={Percent}
+            iconSrc="/Margin Keuntungan.png"
             title="Margin Keuntungan"
             value={`${overview.profitMargin.toFixed(1)}%`}
-            footnote="Persentase profit terhadap total pemasukan."
             accentClassName="bg-amber-100 text-amber-700"
           />
         </div>
@@ -631,9 +602,6 @@ export default function DashboardKeuanganPage() {
             <h3 className="text-lg font-semibold text-foreground">
               Ringkasan Bulanan Terbaru
             </h3>
-            <p className="text-sm text-text-secondary">
-              Enam periode terbaru dari endpoint finance overview.
-            </p>
           </div>
           {recentMonthlyData.length > 0 ? (
             <div className="overflow-x-auto">
@@ -694,17 +662,15 @@ export default function DashboardKeuanganPage() {
       <div className="space-y-6">
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <MetricCard
-            icon={Wallet}
+            iconSrc="/Net Balance.png"
             title="Saldo Akhir"
             value={formatCurrency(cashflow.finalBalance)}
-            footnote="Saldo kumulatif berdasarkan transaksi cashflow terbaru."
             accentClassName="bg-primary/10 text-primary"
           />
           <MetricCard
             icon={BarChart3}
             title="Jumlah Transaksi"
             value={cashflow.cashflow.length}
-            footnote="Total pergerakan kas pada rentang detail aktif."
             accentClassName="bg-slate-200 text-slate-700"
           />
         </div>
@@ -791,7 +757,6 @@ export default function DashboardKeuanganPage() {
             icon={Landmark}
             title="Total Pembayaran"
             value={payments.summary.total}
-            footnote="Semua transaksi pembayaran yang tercatat."
             accentClassName="bg-primary/10 text-primary"
           />
           <MetricCard
@@ -812,7 +777,6 @@ export default function DashboardKeuanganPage() {
             icon={TrendingDown}
             title="Failed"
             value={payments.summary.failed}
-            footnote="Pembayaran gagal, expire, atau status gagal lain."
             accentClassName="bg-rose-100 text-rose-700"
           />
         </div>
@@ -898,24 +862,23 @@ export default function DashboardKeuanganPage() {
       <div className="space-y-6">
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
           <MetricCard
-            icon={TrendingUp}
+            iconSrc="/Total Pemasukan.png"
             title="Total Pemasukan"
             value={formatCurrency(income.summary.totalIncome)}
-            footnote="Gabungan penjualan langsung dan settled order."
             accentClassName="bg-primary/10 text-primary"
           />
           <MetricCard
-            icon={ShoppingBag}
+            iconSrc="/Pemasukan Penjualan.png"
             title="Dari Penjualan"
             value={formatCurrency(income.summary.totalFromSales)}
-            footnote={`${income.summary.salesCount} transaksi penjualan langsung.`}
+            footnote={`${income.summary.salesCount} transaksi`}
             accentClassName="bg-emerald-100 text-emerald-700"
           />
           <MetricCard
-            icon={Landmark}
+            iconSrc="/Settled Order Income.png"
             title="Dari Order"
             value={formatCurrency(income.summary.totalFromOrders)}
-            footnote={`${income.summary.ordersCount} order customer sudah settled.`}
+            footnote={`${income.summary.ordersCount} order settled`}
             accentClassName="bg-amber-100 text-amber-700"
           />
         </div>
@@ -1010,24 +973,21 @@ export default function DashboardKeuanganPage() {
       <div className="space-y-6">
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
           <MetricCard
-            icon={ArrowDownCircle}
+            iconSrc="/Total Pengeluaran.png"
             title="Total Pengeluaran"
             value={formatCurrency(expenses.summary.totalExpenses)}
-            footnote="Akumulasi seluruh pengeluaran pembelian material."
             accentClassName="bg-rose-100 text-rose-700"
           />
           <MetricCard
-            icon={Package}
+            iconSrc="/Biaya Pembelian.png"
             title="Dari Pembelian"
             value={formatCurrency(expenses.summary.totalFromPurchases)}
-            footnote="Pengeluaran yang berasal dari catat pembelian."
             accentClassName="bg-slate-200 text-slate-700"
           />
           <MetricCard
-            icon={BarChart3}
+            iconSrc="/Total Pembelian.png"
             title="Jumlah Pembelian"
             value={expenses.summary.purchasesCount}
-            footnote="Transaksi pembelian yang tercatat pada rentang detail."
             accentClassName="bg-primary/10 text-primary"
           />
         </div>
@@ -1150,23 +1110,8 @@ export default function DashboardKeuanganPage() {
                 Dashboard Keuangan Cabang
               </div>
               <h1 className="mt-4 text-3xl font-semibold text-foreground lg:text-4xl">
-                Ringkasan finance berbasis analytics terbaru
+                Ringkasan Keuangan Cabang
               </h1>
-              <p className="mt-3 text-sm leading-6 text-text-secondary lg:text-base">
-                Endpoint analytics dipakai untuk ringkasan dan tren, sementara
-                endpoint finance dipakai untuk detail operasional per tab.
-              </p>
-              <div className="mt-4 flex flex-wrap gap-3 text-sm text-text-secondary">
-                <span className="rounded-full bg-background border border-card-border px-3 py-1.5">
-                  Rentang aktif: {activeTimeframe.label}
-                </span>
-                <span className="rounded-full bg-background border border-card-border px-3 py-1.5">
-                  Group by: {activeGroupBy.label}
-                </span>
-                <span className="rounded-full bg-background border border-card-border px-3 py-1.5">
-                  Detail: {startDate} s.d. {endDate}
-                </span>
-              </div>
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
@@ -1198,7 +1143,7 @@ export default function DashboardKeuanganPage() {
           <div className="grid gap-6 px-6 py-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(280px,0.65fr)] lg:px-8">
             <div>
               <p className="mb-3 text-sm font-medium text-text-secondary">
-                Rentang Analytics
+                Rentang
               </p>
               <div className="flex flex-wrap gap-3">
                 {timeframeOptions.map((option) => (
@@ -1223,7 +1168,7 @@ export default function DashboardKeuanganPage() {
 
             <div>
               <p className="mb-3 text-sm font-medium text-text-secondary">
-                Pengelompokan Chart
+                Grouping
               </p>
               <div className="flex flex-wrap gap-3">
                 {groupByOptions.map((option) => (
@@ -1266,47 +1211,39 @@ export default function DashboardKeuanganPage() {
         {analytics ? (
           <section className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
             <MetricCard
-              icon={ArrowDownCircle}
+              iconSrc="/Biaya Pembelian.png"
               title="Biaya Pembelian"
               value={formatCurrency(analytics.summary.purchaseExpense)}
-              footnote="Total pengeluaran pembelian material dari analytics."
               accentClassName="bg-rose-100 text-rose-700"
             />
             <MetricCard
-              icon={ShoppingBag}
+              iconSrc="/Pemasukan Penjualan.png"
               title="Pemasukan Penjualan"
               value={formatCurrency(analytics.summary.saleIncome)}
-              footnote="Pemasukan dari transaksi penjualan langsung cabang."
               accentClassName="bg-primary/10 text-primary"
             />
             <MetricCard
-              icon={Landmark}
+              iconSrc="/Settled Order Income.png"
               title="Settled Order Income"
               value={formatCurrency(analytics.summary.settledOrderIncome)}
-              footnote="Order customer yang sudah settlement."
               accentClassName="bg-amber-100 text-amber-700"
             />
             <MetricCard
-              icon={TrendingUp}
+              iconSrc="/Gross Revenue.png"
               title="Gross Revenue"
               value={formatCurrency(analytics.summary.grossRevenue)}
-              footnote="Gabungan sale income dan settled order income."
               accentClassName="bg-emerald-100 text-emerald-700"
             />
             <MetricCard
-              icon={Wallet}
+              iconSrc="/Net Profit.png"
               title="Net Profit"
               value={formatCurrency(analytics.summary.netProfit)}
-              footnote="Pendapatan kotor dikurangi pengeluaran pembelian."
               accentClassName="bg-sky-100 text-sky-700"
             />
             <MetricCard
-              icon={
-                analytics.summary.netBalance >= 0 ? TrendingUp : TrendingDown
-              }
+              iconSrc="/Net Balance.png"
               title="Net Balance"
               value={formatCurrency(analytics.summary.netBalance)}
-              footnote="Posisi bersih finance dari endpoint analytics."
               accentClassName={
                 analytics.summary.netBalance >= 0
                   ? "bg-emerald-100 text-emerald-700"
@@ -1336,7 +1273,6 @@ export default function DashboardKeuanganPage() {
 
         <SectionShell
           title="Detail Operasional"
-          description={activeDetailTab.description}
           action={
             <div className="flex flex-wrap gap-2">
               {detailTabs.map((tab) => (
@@ -1362,7 +1298,6 @@ export default function DashboardKeuanganPage() {
         <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1.45fr)_minmax(320px,0.55fr)]">
           <SectionShell
             title="Tren Keuangan"
-            description={`Chart analytics ${activeTimeframe.label.toLowerCase()} dengan grouping ${activeGroupBy.label.toLowerCase()}.`}
             action={
               <div className="flex flex-wrap gap-2 text-xs text-text-secondary">
                 <span className="rounded-full border border-card-border bg-background px-3 py-1.5">
@@ -1460,10 +1395,7 @@ export default function DashboardKeuanganPage() {
             )}
           </SectionShell>
 
-          <SectionShell
-            title="Status Pembayaran"
-            description="Ringkasan jumlah dan nominal per status pembayaran dari analytics."
-          >
+          <SectionShell title="Status Pembayaran">
             {analytics ? (
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-1">
                 {paymentSummaryItems.map((item) => {
