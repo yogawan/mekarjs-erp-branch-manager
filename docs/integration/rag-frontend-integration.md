@@ -99,6 +99,8 @@ Authorization: Bearer <token>
 - Token berlaku **7 hari** (`expiresIn: "7d"`), tidak ada refresh-token. Setelah expired, user harus login ulang.
 - Jika header tidak ada / token invalid / expired → selalu `401`, berapapun endpointnya (lihat [Error Handling](#6-error-handling)).
 
+> **Implementasi di proyek ini (mekarjs-erp-branch-manager-end-user):** token **tidak** disimpan di client-side storage dan **tidak** di-attach dari JavaScript browser seperti contoh di atas. Token disimpan sebagai **httpOnly cookie** (`auth_token`, lihat `lib/actions/auth.ts`) saat login, lalu setiap request ke `/api/assistant/*` dibungkus lewat Route Handler internal (`app/api/assistant/[provider]/route.ts`) yang membaca cookie tersebut di server dan menambahkan header `Authorization: Bearer <token>` sebelum memanggil base URL eksternal. Pola BFF ini dipilih supaya token tidak pernah terekspos ke client-side JS. Contoh kode `fetch` dengan token sebagai parameter di dokumen ini relevan untuk frontend lain yang belum punya layer BFF semacam ini.
+
 ---
 
 ## 3. Pola A — AI Chat Assistant (paling umum)
@@ -380,6 +382,8 @@ Access-Control-Allow-Origin: *
 Access-Control-Allow-Methods: GET, POST, PUT, DELETE, PATCH, OPTIONS
 Access-Control-Allow-Headers: Content-Type, Authorization, Accept
 ```
+
+> Catatan: dukungan CORS ini ditujukan untuk frontend yang belum punya BFF sendiri. Proyek ini tetap memanggil lewat proxy internal (lihat catatan di [§2.2](#22-memakai-token)) demi keamanan token, jadi CORS di atas tidak benar-benar dimanfaatkan dari browser di sini.
 
 ---
 
