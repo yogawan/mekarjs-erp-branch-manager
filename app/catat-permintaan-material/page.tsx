@@ -1,10 +1,5 @@
-import {
-  AlertCircle,
-  BarChart3,
-  Plus,
-  TrendingUp,
-  Warehouse,
-} from "lucide-react";
+import { AlertCircle, Plus } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import Sidebar from "@/components/organisms/Sidebar";
 import { getInventoryForecasts } from "@/lib/actions/forecast";
@@ -63,38 +58,67 @@ export default async function CatatPermintaanMaterialPage() {
 
         {/* Stats */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
-          <div className="bg-background p-5 rounded-3xl border border-card-border">
-            <p className="text-text-secondary text-sm">Total Catatan</p>
-            <p className="text-2xl font-bold text-foreground">
-              {totalForecasts}
-            </p>
+          <div className="flex items-center justify-between gap-3 bg-background p-5 rounded-3xl border border-card-border">
+            <div>
+              <p className="text-text-secondary text-sm">Total Catatan</p>
+              <p className="mt-1 text-2xl font-bold text-foreground">
+                {totalForecasts}
+              </p>
+            </div>
+            <Image
+              src="/Total Catatan.png"
+              alt=""
+              width={64}
+              height={64}
+              className="h-16 w-16 object-contain"
+            />
           </div>
-          <div className="bg-background p-5 rounded-3xl border border-card-border">
-            <div className="flex items-center gap-2 mb-1">
-              <Warehouse className="w-4 h-4 text-text-secondary" />
+          <div className="flex items-center justify-between gap-3 bg-background p-5 rounded-3xl border border-card-border">
+            <div>
               <p className="text-text-secondary text-sm">Total Stok Saat Ini</p>
+              <p className="mt-1 text-2xl font-bold text-primary">
+                {totalCurrentStock}
+              </p>
             </div>
-            <p className="text-2xl font-bold text-primary">
-              {totalCurrentStock}
-            </p>
+            <Image
+              src="/Total Stok Saat Ini.png"
+              alt=""
+              width={64}
+              height={64}
+              className="h-16 w-16 object-contain"
+            />
           </div>
-          <div className="bg-background p-5 rounded-3xl border border-card-border">
-            <div className="flex items-center gap-2 mb-1">
-              <BarChart3 className="w-4 h-4 text-text-secondary" />
+          <div className="flex items-center justify-between gap-3 bg-background p-5 rounded-3xl border border-card-border">
+            <div>
               <p className="text-text-secondary text-sm">Total Permintaan</p>
+              <p className="mt-1 text-2xl font-bold text-primary">
+                {totalPredictedDemand}
+              </p>
             </div>
-            <p className="text-2xl font-bold text-primary">
-              {totalPredictedDemand}
-            </p>
+            <Image
+              src="/Total Permintaan.png"
+              alt=""
+              width={64}
+              height={64}
+              className="h-16 w-16 object-contain"
+            />
           </div>
-          <div className="bg-background p-5 rounded-3xl border border-card-border">
-            <div className="flex items-center gap-2 mb-1">
-              <TrendingUp className="w-4 h-4 text-text-secondary" />
+          <div className="flex items-center justify-between gap-3 bg-background p-5 rounded-3xl border border-card-border">
+            <div>
               <p className="text-text-secondary text-sm">
                 Rata-rata Permintaan
               </p>
+              <p className="mt-1 text-2xl font-bold text-primary">
+                {avgDemand}
+              </p>
             </div>
-            <p className="text-2xl font-bold text-primary">{avgDemand}</p>
+            <Image
+              src="/Rata-rata Permintaan.png"
+              alt=""
+              width={64}
+              height={64}
+              className="h-16 w-16 object-contain"
+            />
           </div>
         </div>
 
