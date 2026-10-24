@@ -1,6 +1,6 @@
 // @/app/page.tsx
 "use client";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { Moon, Sun } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useState } from "react";
@@ -35,6 +35,7 @@ export default function LoginPage() {
     { code: "USD", flag: "🇺🇸", name: "US Dollar" },
   ];
 
+  const [showSplash, setShowSplash] = useState(true);
   const [currentBranchIndex, setCurrentBranchIndex] = useState(0);
   const [_showProfit, _setShowProfit] = useState(true);
   const [selectedCurrency, _setSelectedCurrency] = useState("IDR");
@@ -44,6 +45,11 @@ export default function LoginPage() {
     MYR: 0.00029,
     USD: 0.000063,
   });
+
+  useEffect(() => {
+    const timer = setTimeout(() => setShowSplash(false), 1200);
+    return () => clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -98,86 +104,128 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen grid md:grid-cols-2 overflow-hidden">
-      {/* Dark Mode Toggle - Fixed Position */}
-      <motion.div
-        initial={{ opacity: 0, scale: 0.8 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.5, delay: 0.3 }}
-        className="fixed top-6 right-6 z-50"
-      >
-        <motion.button
-          whileHover={{ scale: 1.1 }}
-          whileTap={{ scale: 0.95 }}
-          onClick={toggleTheme}
-          className="p-3 bg-card-bg rounded-full shadow-lg hover:shadow-xl transition-all border border-card-border"
-          aria-label="Toggle theme"
-        >
-          {theme === "light" ? (
-            <Moon className="w-6 h-6 text-text-secondary" />
-          ) : (
-            <Sun className="w-6 h-6 text-yellow-500" />
-          )}
-        </motion.button>
-      </motion.div>
+    <>
+      <AnimatePresence>
+        {showSplash && (
+          <motion.div
+            initial={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.5, ease: "easeOut" }}
+            className="fixed inset-0 z-[9999] flex items-center justify-center bg-background"
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.85 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.5, ease: "easeOut" }}
+            >
+              <Image
+                src="/MekarJS.png"
+                alt="MekarJS"
+                width={240}
+                height={240}
+                className="h-60 w-60 object-contain"
+                priority
+              />
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
-      {/* Left - Login Form */}
-      <motion.div
-        initial={{ opacity: 0, x: -50 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.6, ease: "easeOut" }}
-        className="bg-background flex items-center justify-center px-4 py-8 relative"
-      >
-        {/* Animated Background Gradient */}
+      <div className="min-h-screen grid md:grid-cols-2 overflow-hidden">
+        {/* Dark Mode Toggle - Fixed Position */}
         <motion.div
-          animate={{
-            background: [
-              "radial-gradient(circle at 20% 50%, rgba(255, 187, 0, 0.1) 0%, transparent 50%)",
-              "radial-gradient(circle at 80% 50%, rgba(255, 187, 0, 0.1) 0%, transparent 50%)",
-              "radial-gradient(circle at 20% 50%, rgba(255, 187, 0, 0.1) 0%, transparent 50%)",
-            ],
-          }}
-          transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
-          className="absolute inset-0 pointer-events-none"
-        />
-
-        <div className="w-full max-w-md relative z-10">
-          {/* Header */}
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-left mb-8"
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.5, delay: 0.3 }}
+          className="fixed top-6 right-6 z-50"
+        >
+          <motion.button
+            whileHover={{ scale: 1.1 }}
+            whileTap={{ scale: 0.95 }}
+            onClick={toggleTheme}
+            className="p-3 bg-card-bg rounded-full shadow-lg hover:shadow-xl transition-all border border-card-border"
+            aria-label="Toggle theme"
           >
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.6, delay: 0.5 }}
-              className="text-text-secondary text-lg mb-3"
-            >
-              <i>MekarJS ERP System</i>
-            </motion.p>
+            {theme === "light" ? (
+              <Moon className="w-6 h-6 text-text-secondary" />
+            ) : (
+              <Sun className="w-6 h-6 text-yellow-500" />
+            )}
+          </motion.button>
+        </motion.div>
 
-            <motion.h1
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.6, delay: 0.4 }}
-              className="text-5xl font-medium text-foreground dark:text-foreground mb-1"
-            >
-              Masuk dan kelola bisnis anda dengan mudah
-            </motion.h1>
-          </motion.div>
-
+        {/* Left - Login Form */}
+        <motion.div
+          initial={{ opacity: 0, x: -50 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
+          className="bg-background flex items-center justify-center px-4 py-8 relative"
+        >
+          {/* Animated Background Gradient */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.6 }}
-          >
-            <LoginForm />
-          </motion.div>
+            animate={{
+              background: [
+                "radial-gradient(circle at 20% 50%, rgba(255, 187, 0, 0.1) 0%, transparent 50%)",
+                "radial-gradient(circle at 80% 50%, rgba(255, 187, 0, 0.1) 0%, transparent 50%)",
+                "radial-gradient(circle at 20% 50%, rgba(255, 187, 0, 0.1) 0%, transparent 50%)",
+              ],
+            }}
+            transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
+            className="absolute inset-0 pointer-events-none"
+          />
 
-          {/* Net Profit Display */}
-          {/* <motion.div
+          <div className="w-full max-w-md relative z-10">
+            {/* Header */}
+            <motion.div
+              initial={{ opacity: 0, y: -20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="text-left mb-8"
+            >
+              <motion.div
+                initial={{ opacity: 0, scale: 0.85 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.5, delay: 0.1, ease: "easeOut" }}
+                className="mb-3"
+              >
+                <Image
+                  src="/MekarJS.png"
+                  alt="MekarJS"
+                  width={96}
+                  height={96}
+                  className="h-24 w-24 object-contain"
+                />
+              </motion.div>
+
+              <motion.p
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.6, delay: 0.5 }}
+                className="text-text-secondary text-lg mb-3"
+              >
+                <i>MekarJS ERP System</i>
+              </motion.p>
+
+              <motion.h1
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.6, delay: 0.4 }}
+                className="text-5xl font-medium text-foreground dark:text-foreground mb-1"
+              >
+                Masuk dan kelola bisnis anda dengan mudah
+              </motion.h1>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.6 }}
+            >
+              <LoginForm />
+            </motion.div>
+
+            {/* Net Profit Display */}
+            {/* <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.7 }}
@@ -287,80 +335,81 @@ export default function LoginPage() {
             </div>
           </motion.div> */}
 
-          {/* Footer */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.8 }}
-            className="mt-8 text-center text-sm text-text-muted"
-          >
-            <motion.p
-              whileHover={{ scale: 1.05 }}
-              transition={{ type: "spring", stiffness: 300 }}
-            >
-              © 2025 PT. Mekar Jaya Sejahtera
-            </motion.p>
-          </motion.div>
-        </div>
-      </motion.div>
-
-      {/* Right - Image */}
-      <motion.div
-        initial={{ opacity: 0, x: 50 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.6, ease: "easeOut" }}
-        className="hidden md:block relative overflow-hidden"
-      >
-        <motion.div
-          initial={{ scale: 1.2 }}
-          animate={{ scale: 1 }}
-          transition={{ duration: 1, ease: "easeOut" }}
-          className="relative w-full h-full"
-        >
-          <Image
-            src="/assets/exacavator.webp"
-            alt="MekarJS ERP"
-            fill
-            className="object-cover"
-            priority
-          />
-          {/* Overlay Gradient */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1, delay: 0.3 }}
-            className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"
-          />
-
-          {/* Floating Text */}
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.5 }}
-            className="absolute bottom-12 left-12 right-12 text-white"
-          >
-            <motion.h2
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6, delay: 0.7 }}
-              className="text-3xl font-bold mb-3"
-            >
-              Kelola Bisnis Anda dengan Mudah
-            </motion.h2>
-            <motion.p
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
+            {/* Footer */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.8 }}
-              className="text-lg text-gray-200"
+              className="mt-8 text-center text-sm text-text-muted"
             >
-              Sistem ERP milik PT. Mekar Jaya Sejahtera terintegrasi untuk
-              manajemen cabang yang efisien
-            </motion.p>
+              <motion.p
+                whileHover={{ scale: 1.05 }}
+                transition={{ type: "spring", stiffness: 300 }}
+              >
+                © 2025 PT. Mekar Jaya Sejahtera
+              </motion.p>
+            </motion.div>
+          </div>
+        </motion.div>
+
+        {/* Right - Image */}
+        <motion.div
+          initial={{ opacity: 0, x: 50 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
+          className="relative m-4 h-64 overflow-hidden rounded-3xl sm:h-80 md:h-auto"
+        >
+          <motion.div
+            initial={{ scale: 1.2 }}
+            animate={{ scale: 1 }}
+            transition={{ duration: 1, ease: "easeOut" }}
+            className="relative w-full h-full"
+          >
+            <Image
+              src="/assets/exacavator.webp"
+              alt="MekarJS ERP"
+              fill
+              className="object-cover"
+              priority
+            />
+            {/* Overlay Gradient */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 1, delay: 0.3 }}
+              className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"
+            />
+
+            {/* Floating Text */}
+            <motion.div
+              initial={{ opacity: 0, y: 50 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.5 }}
+              className="absolute bottom-4 left-4 right-4 text-white sm:bottom-6 sm:left-6 sm:right-6 md:bottom-12 md:left-12 md:right-12"
+            >
+              <motion.h2
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.6, delay: 0.7 }}
+                className="text-lg font-bold mb-1 sm:text-2xl sm:mb-2 md:text-3xl md:mb-3"
+              >
+                Kelola Bisnis Anda dengan Mudah
+              </motion.h2>
+              <motion.p
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.6, delay: 0.8 }}
+                className="text-xs text-gray-200 sm:text-sm md:text-lg"
+              >
+                Sistem ERP milik PT. Mekar Jaya Sejahtera terintegrasi untuk
+                manajemen cabang yang efisien
+              </motion.p>
+            </motion.div>
           </motion.div>
         </motion.div>
-      </motion.div>
 
-      {/* <Footer /> */}
-    </div>
+        {/* <Footer /> */}
+      </div>
+    </>
   );
 }
