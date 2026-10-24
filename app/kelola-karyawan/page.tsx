@@ -1,6 +1,7 @@
 // @/app/kelola-karyawan/page.tsx
 
-import { ClipboardList, DollarSign, Plus, Users } from "lucide-react";
+import { ClipboardList, Plus } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import EmployeeBranchFilter from "@/app/kelola-karyawan/EmployeeBranchFilter";
 import EmployeeGridClient from "@/app/kelola-karyawan/EmployeeGridClient";
@@ -121,37 +122,69 @@ export default async function KelolaKaryawanPage({ searchParams }: PageProps) {
           <>
             {/* Stats */}
             <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
-              <div className="bg-background p-5 rounded-3xl border border-card-border">
-                <div className="flex items-center gap-2 mb-1">
-                  <Users className="w-4 h-4 text-text-secondary" />
+              <div className="flex items-center justify-between gap-3 bg-background p-5 rounded-3xl border border-card-border">
+                <div>
                   <p className="text-text-secondary text-sm">Total Karyawan</p>
+                  <p className="mt-1 text-2xl font-bold text-foreground">
+                    {totalEmployees}
+                  </p>
                 </div>
-                <p className="text-2xl font-bold text-foreground">
-                  {totalEmployees}
-                </p>
+                <Image
+                  src="/Total Karyawan.png"
+                  alt=""
+                  width={64}
+                  height={64}
+                  className="h-16 w-16 object-contain"
+                />
               </div>
-              <div className="bg-background p-5 rounded-3xl border border-card-border">
-                <p className="text-text-secondary text-sm">Karyawan Aktif</p>
-                <p className="text-2xl font-bold text-green-600">
-                  {activeEmployees}
-                </p>
+              <div className="flex items-center justify-between gap-3 bg-background p-5 rounded-3xl border border-card-border">
+                <div>
+                  <p className="text-text-secondary text-sm">Karyawan Aktif</p>
+                  <p className="mt-1 text-2xl font-bold text-green-600">
+                    {activeEmployees}
+                  </p>
+                </div>
+                <Image
+                  src="/Karyawan Aktif.png"
+                  alt=""
+                  width={64}
+                  height={64}
+                  className="h-16 w-16 object-contain"
+                />
               </div>
-              <div className="bg-background p-5 rounded-3xl border border-card-border">
-                <p className="text-text-secondary text-sm">Karyawan Nonaktif</p>
-                <p className="text-2xl font-bold text-red-600">
-                  {inactiveEmployees}
-                </p>
+              <div className="flex items-center justify-between gap-3 bg-background p-5 rounded-3xl border border-card-border">
+                <div>
+                  <p className="text-text-secondary text-sm">
+                    Karyawan Nonaktif
+                  </p>
+                  <p className="mt-1 text-2xl font-bold text-red-600">
+                    {inactiveEmployees}
+                  </p>
+                </div>
+                <Image
+                  src="/Karyawan Nonaktif.png"
+                  alt=""
+                  width={64}
+                  height={64}
+                  className="h-16 w-16 object-contain"
+                />
               </div>
-              <div className="bg-background p-5 rounded-3xl border border-card-border">
-                <div className="flex items-center gap-2 mb-1">
-                  <DollarSign className="w-4 h-4 text-text-secondary" />
+              <div className="flex items-center justify-between gap-3 bg-background p-5 rounded-3xl border border-card-border">
+                <div>
                   <p className="text-text-secondary text-sm">
                     Total Gaji Aktif
                   </p>
+                  <p className="mt-1 text-2xl font-bold text-blue-600">
+                    {formatCurrency(totalSalary)}
+                  </p>
                 </div>
-                <p className="text-2xl font-bold text-blue-600">
-                  {formatCurrency(totalSalary)}
-                </p>
+                <Image
+                  src="/Total Pengeluaran.png"
+                  alt=""
+                  width={64}
+                  height={64}
+                  className="h-16 w-16 object-contain"
+                />
               </div>
             </div>
 
