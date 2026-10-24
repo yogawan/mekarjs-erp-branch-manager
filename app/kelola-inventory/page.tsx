@@ -1,6 +1,7 @@
 // @/app/kelola-inventory/page.tsx
 
 import { AlertTriangle, Plus } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import Sidebar from "@/components/organisms/Sidebar";
@@ -51,28 +52,61 @@ export default async function KelolaInventoryPage() {
 
         {/* Stats */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
-          <div className="bg-background p-5 rounded-3xl border border-card-border">
-            <p className="text-text-secondary text-sm">Total Item</p>
-            <p className="text-2xl font-bold text-foreground">
-              {inventories.length}
-            </p>
-          </div>
-          <div className="bg-background p-5 rounded-3xl border border-card-border">
-            <p className="text-text-secondary text-sm">Total Stok</p>
-            <p className="text-2xl font-bold text-primary">{totalItems}</p>
-          </div>
-          <div className="bg-background p-5 rounded-3xl border border-card-border">
-            <div className="flex items-center gap-2 mb-1">
-              <AlertTriangle className="w-4 h-4 text-red-500" />
-              <p className="text-text-secondary text-sm">Stok Rendah</p>
+          <div className="flex items-center justify-between gap-3 bg-background p-5 rounded-3xl border border-card-border">
+            <div>
+              <p className="text-text-secondary text-sm">Total Item</p>
+              <p className="mt-1 text-2xl font-bold text-foreground">
+                {inventories.length}
+              </p>
             </div>
-            <p className="text-2xl font-bold text-red-600">{lowStockItems}</p>
+            <Image
+              src="/Total Material.png"
+              alt=""
+              width={64}
+              height={64}
+              className="h-16 w-16 object-contain"
+            />
           </div>
-          <div className="bg-background p-5 rounded-3xl border border-card-border">
-            <p className="text-text-secondary text-sm">Total Gudang</p>
-            <p className="text-2xl font-bold text-primary">
-              {uniqueWarehouses}
-            </p>
+          <div className="flex items-center justify-between gap-3 bg-background p-5 rounded-3xl border border-card-border">
+            <div>
+              <p className="text-text-secondary text-sm">Total Stok</p>
+              <p className="mt-1 text-2xl font-bold text-primary">
+                {totalItems}
+              </p>
+            </div>
+            <Image
+              src="/Total Stok Saat Ini.png"
+              alt=""
+              width={64}
+              height={64}
+              className="h-16 w-16 object-contain"
+            />
+          </div>
+          <div className="flex items-center justify-between gap-3 bg-background p-5 rounded-3xl border border-card-border">
+            <div>
+              <p className="text-text-secondary text-sm">Stok Rendah</p>
+              <p className="mt-1 text-2xl font-bold text-red-600">
+                {lowStockItems}
+              </p>
+            </div>
+            <div className="rounded-2xl p-3 bg-red-100 text-red-600">
+              <AlertTriangle className="h-5 w-5" />
+            </div>
+          </div>
+          <div className="flex items-center justify-between gap-3 bg-background p-5 rounded-3xl border border-card-border">
+            <div>
+              <p className="text-text-secondary text-sm">Total Gudang</p>
+              <p className="mt-1 text-2xl font-bold text-primary">
+                {uniqueWarehouses}
+              </p>
+            </div>
+            <Image
+              src="/Total Pemasok.png"
+              alt=""
+              width={64}
+              height={64}
+              className="h-16 w-16 object-contain"
+            />
           </div>
         </div>
 

@@ -9,6 +9,7 @@ import {
   Package,
   Search,
 } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
@@ -136,54 +137,94 @@ export default function MovementListClient({
       {movements.length > 0 && (
         <>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="bg-background p-5 rounded-3xl border border-card-border">
-              <p className="text-text-secondary text-sm mb-1">
-                Total Perpindahan
-              </p>
-              <p className="text-2xl font-bold text-foreground">
-                {filteredMovements.length}
-              </p>
+            <div className="flex items-center justify-between gap-3 bg-background p-5 rounded-3xl border border-card-border">
+              <div>
+                <p className="text-text-secondary text-sm mb-1">
+                  Total Perpindahan
+                </p>
+                <p className="text-2xl font-bold text-foreground">
+                  {filteredMovements.length}
+                </p>
+              </div>
+              <Image
+                src="/Total Catatan.png"
+                alt=""
+                width={64}
+                height={64}
+                className="h-16 w-16 object-contain"
+              />
             </div>
-            <div className="bg-background p-5 rounded-3xl border border-card-border">
-              <p className="text-text-secondary text-sm mb-1">
-                Total Kuantitas
-              </p>
-              <p className="text-2xl font-bold text-primary">
-                {filteredMovements.reduce(
-                  (sum, movement) => sum + movement.jumlah,
-                  0,
-                )}
-              </p>
+            <div className="flex items-center justify-between gap-3 bg-background p-5 rounded-3xl border border-card-border">
+              <div>
+                <p className="text-text-secondary text-sm mb-1">
+                  Total Kuantitas
+                </p>
+                <p className="text-2xl font-bold text-primary">
+                  {filteredMovements.reduce(
+                    (sum, movement) => sum + movement.jumlah,
+                    0,
+                  )}
+                </p>
+              </div>
+              <Image
+                src="/Rata-rata Permintaan.png"
+                alt=""
+                width={64}
+                height={64}
+                className="h-16 w-16 object-contain"
+              />
             </div>
-            <div className="bg-background p-5 rounded-3xl border border-card-border">
-              <p className="text-text-secondary text-sm mb-1">Produk Berbeda</p>
-              <p className="text-2xl font-bold text-primary">
-                {
-                  new Set(
-                    filteredMovements.map((movement) => movement.produkId._id),
-                  ).size
-                }
-              </p>
-            </div>
-            <div className="bg-background p-5 rounded-3xl border border-card-border">
-              <p className="text-text-secondary text-sm mb-1">
-                Gudang Terlibat
-              </p>
-              <p className="text-2xl font-bold text-primary">
-                {
-                  new Set(
-                    filteredMovements
-                      .flatMap((movement) => [
-                        movement.gudangId?._id,
-                        movement.gudangAsalId?._id,
-                        movement.gudangTujuanId?._id,
-                      ])
-                      .filter((warehouseId): warehouseId is string =>
-                        Boolean(warehouseId),
+            <div className="flex items-center justify-between gap-3 bg-background p-5 rounded-3xl border border-card-border">
+              <div>
+                <p className="text-text-secondary text-sm mb-1">
+                  Produk Berbeda
+                </p>
+                <p className="text-2xl font-bold text-primary">
+                  {
+                    new Set(
+                      filteredMovements.map(
+                        (movement) => movement.produkId._id,
                       ),
-                  ).size
-                }
-              </p>
+                    ).size
+                  }
+                </p>
+              </div>
+              <Image
+                src="/Total Material.png"
+                alt=""
+                width={64}
+                height={64}
+                className="h-16 w-16 object-contain"
+              />
+            </div>
+            <div className="flex items-center justify-between gap-3 bg-background p-5 rounded-3xl border border-card-border">
+              <div>
+                <p className="text-text-secondary text-sm mb-1">
+                  Gudang Terlibat
+                </p>
+                <p className="text-2xl font-bold text-primary">
+                  {
+                    new Set(
+                      filteredMovements
+                        .flatMap((movement) => [
+                          movement.gudangId?._id,
+                          movement.gudangAsalId?._id,
+                          movement.gudangTujuanId?._id,
+                        ])
+                        .filter((warehouseId): warehouseId is string =>
+                          Boolean(warehouseId),
+                        ),
+                    ).size
+                  }
+                </p>
+              </div>
+              <Image
+                src="/Total Pemasok.png"
+                alt=""
+                width={64}
+                height={64}
+                className="h-16 w-16 object-contain"
+              />
             </div>
           </div>
 

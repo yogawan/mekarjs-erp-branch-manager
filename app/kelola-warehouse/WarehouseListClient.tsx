@@ -4,10 +4,12 @@ import {
   AlertCircle,
   ChevronLeft,
   ChevronRight,
+  MapPin,
   Plus,
   Search,
   Warehouse,
 } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
@@ -101,23 +103,37 @@ export default function WarehouseListClient({
       {warehouses.length > 0 && (
         <>
           <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-2">
-            <div className="rounded-3xl border border-card-border bg-background p-5">
-              <p className="text-sm text-text-secondary">Total Warehouse</p>
-              <p className="text-2xl font-bold text-foreground">
-                {filteredWarehouses.length}
-              </p>
+            <div className="flex items-center justify-between gap-3 rounded-3xl border border-card-border bg-background p-5">
+              <div>
+                <p className="text-sm text-text-secondary">Total Warehouse</p>
+                <p className="mt-1 text-2xl font-bold text-foreground">
+                  {filteredWarehouses.length}
+                </p>
+              </div>
+              <Image
+                src="/Total Pemasok.png"
+                alt=""
+                width={64}
+                height={64}
+                className="h-16 w-16 object-contain"
+              />
             </div>
-            <div className="rounded-3xl border border-card-border bg-background p-5">
-              <p className="text-sm text-text-secondary">Lokasi Berbeda</p>
-              <p className="text-2xl font-bold text-blue-600">
-                {
-                  new Set(
-                    filteredWarehouses.map(
-                      (warehouse) => warehouse.alamat || "Tanpa alamat",
-                    ),
-                  ).size
-                }
-              </p>
+            <div className="flex items-center justify-between gap-3 rounded-3xl border border-card-border bg-background p-5">
+              <div>
+                <p className="text-sm text-text-secondary">Lokasi Berbeda</p>
+                <p className="mt-1 text-2xl font-bold text-blue-600">
+                  {
+                    new Set(
+                      filteredWarehouses.map(
+                        (warehouse) => warehouse.alamat || "Tanpa alamat",
+                      ),
+                    ).size
+                  }
+                </p>
+              </div>
+              <div className="rounded-2xl p-3 bg-blue-100 text-blue-600">
+                <MapPin className="h-5 w-5" />
+              </div>
             </div>
           </div>
 
