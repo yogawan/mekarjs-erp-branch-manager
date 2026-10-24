@@ -1,6 +1,7 @@
 // @/app/kelola-pemasok-material/page.tsx
 
-import { Building2, Plus } from "lucide-react";
+import { Plus } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import SupplierGridClient from "@/app/kelola-pemasok-material/SupplierGridClient";
 import Sidebar from "@/components/organisms/Sidebar";
@@ -57,24 +58,52 @@ export default async function KelolaPemasokMaterialPage() {
           <>
             {/* Stats */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-              <div className="bg-background p-5 rounded-3xl border border-card-border">
-                <div className="flex items-center gap-2 mb-1">
-                  <Building2 className="w-4 h-4 text-text-secondary" />
+              <div className="flex items-center justify-between gap-3 bg-background p-5 rounded-3xl border border-card-border">
+                <div>
                   <p className="text-text-secondary text-sm">Total Pemasok</p>
+                  <p className="mt-1 text-2xl font-bold text-foreground">
+                    {suppliers.length}
+                  </p>
                 </div>
-                <p className="text-2xl font-bold text-foreground">
-                  {suppliers.length}
-                </p>
+                <Image
+                  src="/Total Pemasok.png"
+                  alt=""
+                  width={64}
+                  height={64}
+                  className="h-16 w-16 object-contain"
+                />
               </div>
-              <div className="bg-background p-5 rounded-3xl border border-card-border">
-                <p className="text-text-secondary text-sm">Pemasok Aktif</p>
-                <p className="text-2xl font-bold text-primary">{activeCount}</p>
+              <div className="flex items-center justify-between gap-3 bg-background p-5 rounded-3xl border border-card-border">
+                <div>
+                  <p className="text-text-secondary text-sm">Pemasok Aktif</p>
+                  <p className="mt-1 text-2xl font-bold text-primary">
+                    {activeCount}
+                  </p>
+                </div>
+                <Image
+                  src="/Pemasok Aktif.png"
+                  alt=""
+                  width={64}
+                  height={64}
+                  className="h-16 w-16 object-contain"
+                />
               </div>
-              <div className="bg-background p-5 rounded-3xl border border-card-border">
-                <p className="text-text-secondary text-sm">Pemasok Nonaktif</p>
-                <p className="text-2xl font-bold text-text-secondary">
-                  {inactiveCount}
-                </p>
+              <div className="flex items-center justify-between gap-3 bg-background p-5 rounded-3xl border border-card-border">
+                <div>
+                  <p className="text-text-secondary text-sm">
+                    Pemasok Nonaktif
+                  </p>
+                  <p className="mt-1 text-2xl font-bold text-text-secondary">
+                    {inactiveCount}
+                  </p>
+                </div>
+                <Image
+                  src="/Pemasok Nonaktif.png"
+                  alt=""
+                  width={64}
+                  height={64}
+                  className="h-16 w-16 object-contain"
+                />
               </div>
             </div>
 
