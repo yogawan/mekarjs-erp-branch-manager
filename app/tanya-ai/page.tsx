@@ -3,12 +3,16 @@
 import {
   AlertTriangle,
   ArrowLeft,
+  BarChart3,
   Bot,
   CheckCircle,
+  Flame,
   RefreshCcw,
   Send,
   Sparkles,
   User,
+  Users,
+  Wallet,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -529,30 +533,34 @@ const TanyaAIPage = () => {
                   onClick={() =>
                     setInput("Bagaimana kondisi keuangan cabang saat ini?")
                   }
-                  className="px-6 py-3 bg-card-bg border border-card-border hover:bg-primary/5 text-foreground rounded-full transition-colors text-sm font-medium"
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-card-bg border border-card-border hover:bg-primary/5 text-foreground rounded-full transition-colors text-sm font-medium"
                 >
-                  💰 Analisis Keuangan
+                  <Wallet className="w-4 h-4 text-primary" />
+                  Analisis Keuangan
                 </button>
                 <button
                   type="button"
                   onClick={() => setInput("Berapa total penjualan bulan ini?")}
-                  className="px-6 py-3 bg-card-bg border border-card-border hover:bg-primary/5 text-foreground rounded-full transition-colors text-sm font-medium"
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-card-bg border border-card-border hover:bg-primary/5 text-foreground rounded-full transition-colors text-sm font-medium"
                 >
-                  📊 Total Penjualan
+                  <BarChart3 className="w-4 h-4 text-primary" />
+                  Total Penjualan
                 </button>
                 <button
                   type="button"
                   onClick={() => setInput("Apa saja produk yang paling laku?")}
-                  className="px-6 py-3 bg-card-bg border border-card-border hover:bg-primary/5 text-foreground rounded-full transition-colors text-sm font-medium"
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-card-bg border border-card-border hover:bg-primary/5 text-foreground rounded-full transition-colors text-sm font-medium"
                 >
-                  🔥 Produk Terlaris
+                  <Flame className="w-4 h-4 text-primary" />
+                  Produk Terlaris
                 </button>
                 <button
                   type="button"
                   onClick={() => setInput("Bagaimana performa karyawan?")}
-                  className="px-6 py-3 bg-card-bg border border-card-border hover:bg-primary/5 text-foreground rounded-full transition-colors text-sm font-medium"
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-card-bg border border-card-border hover:bg-primary/5 text-foreground rounded-full transition-colors text-sm font-medium"
                 >
-                  👥 Performa Karyawan
+                  <Users className="w-4 h-4 text-primary" />
+                  Performa Karyawan
                 </button>
               </div>
 
