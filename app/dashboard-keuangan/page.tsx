@@ -1572,7 +1572,7 @@ export default function DashboardKeuanganPage() {
             />
             <MetricCard
               iconSrc="/Pemasukan Penjualan.png"
-              title="Pemasukan dari Branch Manager"
+              title="Pemasukan dari Dashboard Kepala Cabang"
               value={formatCurrency(analytics.summary.saleIncome)}
               accentClassName="bg-primary/10 text-primary"
             />
